@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17484d">
+<script>
+  /* Set the theme before first paint — no flash. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("journal-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/journal/assets/css/journal.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="describedby" type="text/markdown" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Wellyington — Журнал" href="/journal/ru/feed.xml">
+<link rel="alternate" hreflang="en" href="https://wellyington.github.io/journal/en/articles/a-whole-day-by-the-sea/">
+<link rel="alternate" hreflang="x-default" href="https://wellyington.github.io/journal/en/articles/a-whole-day-by-the-sea/">
+<link rel="alternate" hreflang="es" href="https://wellyington.github.io/journal/es/articles/un-dia-entero-junto-al-mar/">
+<link rel="alternate" hreflang="pt-BR" href="https://wellyington.github.io/journal/pt/articles/um-dia-inteiro-a-beira-mar/">
+<link rel="alternate" hreflang="ru" href="https://wellyington.github.io/journal/ru/articles/tselyi-den-u-morya/">
+<script src="/js/consent.js" data-ga="G-4XBY16BPLY" data-bg="rgb(var(--fg))" data-fg="rgb(var(--bg))" defer></script>
+<title>Концепция сайта бич-клуба: Nube Estepona, Плайя-дель-Кристо · Wellyington</title>
+<meta name="description" content="Концепция одностраничного сайта для Nube Estepona, бич-клуба и средиземноморского ресторана на Плайя-дель-Кристо: небо, меняющееся при прокрутке, кухня на от...">
+<meta name="keywords" content="дизайн сайта для бич-клуба, сайт для бич-клуба с рестораном, одностраничный сайт ресторана с часами работы в реальном времени, сайт с анимированным небом при прокрутке, бич-клуб в Эстепоне, ресторан на Плайя-дель-Кристо в Эстепоне, сайт для ужина с шоу кабаре и фламенко, концепция сайта средиземноморского ресторана, веб-дизайнер в Эстепоне, челлендж 100 дней 100 сайтов">
+<meta name="author" content="Wellyington">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://wellyington.github.io/journal/ru/articles/tselyi-den-u-morya/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wellyington — Журнал">
+<meta property="og:title" content="Концепция сайта бич-клуба: Nube Estepona, Плайя-дель-Кристо">
+<meta property="og:description" content="Концепция одностраничного сайта для Nube Estepona, бич-клуба и средиземноморского ресторана на Плайя-дель-Кристо: небо, меняющееся при прокрутке, кухня на от...">
+<meta property="og:url" content="https://wellyington.github.io/journal/ru/articles/tselyi-den-u-morya/">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:image" content="https://wellyington.github.io/images/journal/100-days-day-12/13-landscape.webp">
+<meta property="og:image:alt" content="Обложка кейса концепции сайта Nube Estepona: Design Challenge Day 12, Closer to the sky, компьютер с логотипом Nube над мягким небом и морем и телефон с полноэкранным меню.">
+<meta property="article:published_time" content="2026-11-28T21:00:00+01:00">
+<meta property="article:modified_time" content="2026-11-28T21:00:00+01:00">
+<meta property="article:author" content="https://wellyington.github.io/">
+<meta property="article:section" content="100 дней">
+<meta property="article:tag" content="дизайн сайта для бич-клуба">
+<meta property="article:tag" content="сайт для бич-клуба с рестораном">
+<meta property="article:tag" content="одностраничный сайт ресторана с часами работы в реальном времени">
+<meta property="article:tag" content="сайт с анимированным небом при прокрутке">
+<meta property="article:tag" content="бич-клуб в Эстепоне">
+<meta property="article:tag" content="ресторан на Плайя-дель-Кристо в Эстепоне">
+<meta property="article:tag" content="сайт для ужина с шоу кабаре и фламенко">
+<meta property="article:tag" content="концепция сайта средиземноморского ресторана">
+<meta property="article:tag" content="веб-дизайнер в Эстепоне">
+<meta property="article:tag" content="челлендж 100 дней 100 сайтов">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Концепция сайта бич-клуба: Nube Estepona, Плайя-дель-Кристо">
+<meta name="twitter:description" content="Концепция одностраничного сайта для Nube Estepona, бич-клуба и средиземноморского ресторана на Плайя-дель-Кристо: небо, меняющееся при прокрутке, кухня на от...">
+<meta name="twitter:image" content="https://wellyington.github.io/images/journal/100-days-day-12/13-landscape.webp">
+<meta name="twitter:image:alt" content="Обложка кейса концепции сайта Nube Estepona: Design Challenge Day 12, Closer to the sky, компьютер с логотипом Nube над мягким небом и морем и телефон с полноэкранным меню.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://wellyington.github.io/journal/ru/articles/tselyi-den-u-morya/#article",
+      "url": "https://wellyington.github.io/journal/ru/articles/tselyi-den-u-morya/",
+      "mainEntityOfPage": "https://wellyington.github.io/journal/ru/articles/tselyi-den-u-morya/",
+      "headline": "Концепция сайта бич-клуба: Nube Estepona, Плайя-дель-Кристо",
+      "alternativeHeadline": "целый день у моря",
+      "description": "Концепция одностраничного сайта для Nube Estepona, бич-клуба и средиземноморского ресторана на Плайя-дель-Кристо: небо, меняющееся при прокрутке, кухня на от...",
+      "inLanguage": "ru",
+      "datePublished": "2026-11-28T21:00:00+01:00",
+      "dateModified": "2026-11-28T21:00:00+01:00",
+      "articleSection": "100 дней",
+      "keywords": "дизайн сайта для бич-клуба, сайт для бич-клуба с рестораном, одностраничный сайт ресторана с часами работы в реальном времени, сайт с анимированным небом при прокрутке, бич-клуб в Эстепоне, ресторан на Плайя-дель-Кристо в Эстепоне, сайт для ужина с шоу кабаре и фламенко, концепция сайта средиземноморского ресторана, веб-дизайнер в Эстепоне, челлендж 100 дней 100 сайтов",
+      "image": { "@type": "ImageObject", "url": "https://wellyington.github.io/images/journal/100-days-day-12/13-landscape.webp", "caption": "Обложка кейса концепции сайта Nube Estepona: Design Challenge Day 12, Closer to the sky, компьютер с логотипом Nube над мягким небом и морем и телефон с полноэкранным меню." },
+      "about": {
+        "@type": "Restaurant",
+        "name": "Nube Estepona", "url": "https://nubeestepona.es/", "address": { "@type": "PostalAddress", "addressLocality": "Estepona", "addressCountry": "ES" }
+      },
+      "isPartOf": { "@type": "CreativeWorkSeries", "name": "100 дней", "url": "https://wellyington.github.io/journal/ru/" },
+      "author": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" },
+      "publisher": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Журнал", "item": "https://wellyington.github.io/journal/ru/" },
+        { "@type": "ListItem", "position": 2, "name": "целый день у моря", "item": "https://wellyington.github.io/journal/ru/articles/tselyi-den-u-morya/" }
+      ]
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body class="layout-article">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <div class="grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="bar" data-header>
+  <a href="/journal/ru/" class="bar-cell bar-brand" aria-label="Wellyington Журнал">
+    <span class="wordmark">Wellyington</span>
+    <span class="wordmark-dot" aria-hidden="true"></span>
+    <span class="bar-kicker">/ журнал</span>
+  </a>
+
+  <div class="bar-cell bar-ticker">
+    <p class="sr-only">Местное время и над чем я сейчас работаю.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" data-marquee><span class="tick tick--home">
+          <span>Estepona</span>
+          <span class="mono" data-clock="Europe/Madrid">--:--:--</span>
+          <span class="dim">CET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>London</span>
+          <span class="mono" data-clock="Europe/London">--:--:--</span>
+          <span class="dim">GMT</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>New York</span>
+          <span class="mono" data-clock="America/New_York">--:--:--</span>
+          <span class="dim">ET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>Dubai</span>
+          <span class="mono" data-clock="Asia/Dubai">--:--:--</span>
+          <span class="dim">GST</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Пишу</span><span>заметки о маленьких запусках</span></span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Слушаю</span><span>Wellyington — студийные черновики</span></span>
+        <span class="tick-sep">/</span></div>
+    </div>
+  </div>
+
+  <nav class="bar-cell lang-switch" aria-label="Язык">
+    <a href="/journal/en/articles/a-whole-day-by-the-sea/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/un-dia-entero-junto-al-mar/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/um-dia-inteiro-a-beira-mar/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/tselyi-den-u-morya/" hreflang="ru" lang="ru" data-set-lang="ru" aria-current="true" title="Русский">RU</a>
+  </nav>
+
+  <button type="button" class="bar-cell theme-toggle" data-theme-toggle aria-pressed="false"
+          aria-label="Включить тёмную тему" data-label-dark="Включить тёмную тему" data-label-light="Включить светлую тему">
+    <span class="roll label"><span class="theme-word" data-light="Светлая" data-dark="Тёмная"></span><span class="theme-word" data-light="Светлая" data-dark="Тёмная" aria-hidden="true"></span></span>
+    <span class="theme-square" aria-hidden="true"><span></span></span>
+  </button><span class="progress" aria-hidden="true"><span data-progress></span></span></header>
+
+<button type="button" class="menu-btn" data-menu-btn aria-label="Открыть меню" data-label-open="Открыть меню" data-label-close="Закрыть меню" aria-expanded="false" aria-controls="menu">
+  <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+</button>
+
+  <div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Навигация" aria-hidden="true" inert data-menu>
+  <div class="menu-grid">
+    <nav aria-label="Навигация">
+      <p class="label">Навигация</p>
+      <ul class="menu-links"><li>
+          <a href="/journal/ru/" class="rollable">
+            <span class="roll"><span>журнал.</span><span aria-hidden="true">журнал.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/archive/" class="rollable">
+            <span class="roll"><span>архив.</span><span aria-hidden="true">архив.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/about/" class="rollable">
+            <span class="roll"><span>обо мне.</span><span aria-hidden="true">обо мне.</span></span>
+          </a>
+        </li><li>
+          <a href="https://wellyington.github.io/ru/" target="_blank" rel="noopener" class="rollable">
+            <span class="roll"><span>основной сайт.</span><span aria-hidden="true">основной сайт.</span></span>
+          </a>
+        </li></ul>
+    </nav>
+
+    <div class="menu-latest">
+      <p class="label">Последние записи</p><ol><li>
+          <a href="/journal/ru/articles/tselyi-den-u-morya/" class="menu-entry">
+            <span class="mono dim">№ 014</span>
+            <span>целый день у моря<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/articles/vsyo-na-svoikh-mestakh/" class="menu-entry">
+            <span class="mono dim">№ 013</span>
+            <span>всё на своих местах<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/articles/kachestvo-vazhnee-mody/" class="menu-entry">
+            <span class="mono dim">№ 012</span>
+            <span>качество важнее моды<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/articles/pochemu-sait-ne-privodit-klientov/" class="menu-entry">
+            <span class="mono dim">№ 011</span>
+            <span>десять причин, почему сайт не приводит клиентов<span class="dot">.</span></span>
+          </a>
+        </li></ol></div>
+  </div>
+
+  <div class="menu-foot">
+    <nav class="lang-switch lang-switch--menu" aria-label="Язык"><a href="/journal/en/articles/a-whole-day-by-the-sea/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/un-dia-entero-junto-al-mar/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/um-dia-inteiro-a-beira-mar/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/tselyi-den-u-morya/" hreflang="ru" lang="ru" data-set-lang="ru" aria-current="true" title="Русский">RU</a></nav>
+    <a class="label rollable" href="/journal/ru/feed.xml"><span class="roll"><span>RSS-лента →</span><span aria-hidden="true">RSS-лента →</span></span></a>
+  </div>
+</div>
+
+
+  <main id="main" tabindex="-1">
+    <article class="entry">
+
+  <div class="rail entry-bar">
+    <a href="/journal/ru/" class="entry-cell entry-back rollable"><span class="roll"><span>← журнал</span><span aria-hidden="true">← журнал</span></span></a>
+    <span class="entry-cell mono">№ 014</span>
+    <span class="entry-cell label">100 дней</span>
+    <time class="entry-cell" datetime="2026-11-28T21:00:00+01:00">28 ноября 2026</time>
+    <span class="entry-cell">12 мин чтения</span>
+  </div>
+
+  <header class="rail entry-head">
+    <h1 class="entry-title">целый день у моря<span class="dot">.</span></h1><p class="entry-lede">День двенадцатый из ста: концепция одностраничного сайта для Nube Estepona, бич-клуба и средиземноморского ресторана на пляже Плайя-дель-Кристо, где небо на странице при прокрутке переходит от обеда к полуночи.</p></header>
+
+  <div class="rail entry-cover">
+    <div class="cover cover--lg"><img src="https://wellyington.github.io/images/journal/100-days-day-12/13-landscape.webp" alt="Обложка кейса концепции сайта Nube Estepona: Design Challenge Day 12, Closer to the sky, компьютер с логотипом Nube над мягким небом и морем и телефон с полноэкранным меню." fetchpriority="high" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 014</span>
+</div>
+<p class="caption label">День двенадцатый. Концепция для Nube Estepona на Плайя-дель-Кристо.</p></div>
+
+  <div class="rail entry-grid">
+    <aside class="entry-aside" aria-label="на этой странице.">
+      <div class="entry-aside-inner">
+        <nav class="toc" data-toc hidden>
+          <p class="label">на этой странице.</p>
+          <ol data-toc-list></ol>
+        </nav>
+        <div class="share">
+          <p class="label">поделиться.</p>
+          <button type="button" class="share-btn rollable" data-copy-link data-copied="скопировано."><span class="roll"><span>скопировать ссылку</span><span aria-hidden="true">скопировать ссылку</span></span></button>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://x.com/intent/post?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fru%2Farticles%2Ftselyi-den-u-morya%2F&text=%D1%86%D0%B5%D0%BB%D1%8B%D0%B9+%D0%B4%D0%B5%D0%BD%D1%8C+%D1%83+%D0%BC%D0%BE%D1%80%D1%8F"><span class="roll"><span>опубликовать в X</span><span aria-hidden="true">опубликовать в X</span></span></a>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fru%2Farticles%2Ftselyi-den-u-morya%2F"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="prose" data-prose>
+      <p>28 ноября я опубликовал двенадцатую заметку этой серии — челленджа, который придумал Рамайя Траск: сто дней, сто бизнесов, сто сайтов. День первый — семейная строительная компания с Марина-Альты. <a href="https://wellyington.github.io/journal/ru/articles/sait-do-slova-da/">Эта страница здесь.</a> День второй — театр в Малаге. <a href="https://wellyington.github.io/journal/ru/articles/mesto-dlya-tselogo-sezona/">Она здесь.</a> День третий — семейный ресторан в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/mesto-za-dlinnym-stolom/">Она здесь.</a> День четвёртый — частная консалтинговая компания по недвижимости в Малаге. <a href="https://wellyington.github.io/journal/ru/articles/suzhdenie-vazhnee-obema/">Она здесь.</a> День пятый — ресторан дегустационных меню в Мотриле. <a href="https://wellyington.github.io/journal/ru/articles/tak-zhe-tshchatelno-kak-na-kukhne/">Она здесь.</a> День шестой — заведение с курицей-гриль в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/ot-prilavka-do-cheka/">Она здесь.</a> День седьмой — семейный отель в Кавосе на Корфу. <a href="https://wellyington.github.io/journal/ru/articles/tot-zhe-bassein-nochyu/">Она здесь.</a> День восьмой — три дома в историческом центре Малаги. <a href="https://wellyington.github.io/journal/ru/articles/tri-doma-odna-dver/">Она здесь.</a> День девятый — модельное агентство из Марбельи и Лондона. <a href="https://wellyington.github.io/journal/ru/articles/pust-govoryat-fotografii/">Она здесь.</a> День десятый — студия пилатеса в Марбелье. <a href="https://wellyington.github.io/journal/ru/articles/kachestvo-vazhnee-mody/">Она здесь.</a> День одиннадцатый — виртуальный ассистент из Лидса. <a href="https://wellyington.github.io/journal/ru/articles/vsyo-na-svoikh-mestakh/">Она здесь.</a></p>
+
+<p>Сегодня — совсем рядом с домом. Nube — бич-клуб и средиземноморский ресторан на пляже Плайя-дель-Кристо в Эстепоне, городе, где я работаю. Под одной крышей здесь очень многое: обеды и ужины на открытом огне, лежаки у бассейна и на пляже, бар с коктейлями и кальяном на закате, вечера кабаре и фламенко с ужином, открытый каток на крыше зимой, а ещё свадьбы, частные праздники и корпоративы. Своя фраза для всего этого у клуба — closer to the sky, ближе к небу. Нынешний сайт — <a href="https://nubeestepona.es/">nubeestepona.es</a>.</p>
+
+<p>Концепция здесь: <a href="https://wellyington.github.io/challenge/day12/">Nube Estepona, день двенадцатый</a>.</p>
+
+<h2 id="одно-место-целый-день">одно место, целый день</h2>
+
+<p>У такого места, как Nube, в интернете особая проблема. Это не один бизнес. Это ресторан, бич-клуб, бар, площадка для шоу, зимний аттракцион и пространство для мероприятий, и у каждого своя аудитория. Семья, которая ищет воскресный обед, пара, которая ищет вечер фламенко, и компания, планирующая рождественский ужин, — все приходят на одну и ту же главную страницу.</p>
+
+<p>Обычный ответ — меню из дюжины ссылок и отдельная страница для каждого направления. Это работает, но ломает то, ради чего в Nube стоит ехать: там можно провести весь день, и день меняется на ходу. Обед перетекает в послеобеденные часы на лежаках, те — в коктейль на закате, а он — в ужин и шоу.</p>
+
+<p>Поэтому концепция построена вокруг этого дня. Это одна длинная страница, и пока вы её прокручиваете, небо на фоне переходит от раннего дня к золотому часу и к ночи. Каждая часть Nube появляется в то время суток, которому принадлежит. Читать страницу сверху вниз — немного похоже на то, чтобы провести там день.</p>
+
+<p><img src="/images/journal/100-days-day-12/01-cover.webp" alt="Design Challenge Day 12: Nube Estepona, closer to the sky. Компьютер и телефон с логотипом Nube над нарисованным небом и спокойным морем." />
+<em>День двенадцатый: одностраничный сайт бич-клуба и средиземноморского ресторана на Плайя-дель-Кристо.</em></p>
+
+<h2 id="ближе-к-небу">ближе к небу</h2>
+
+<p>Страница открывается самим небом. За всем содержимым — живая сцена, которую рисует браузер: движущееся море, мягкие облака, медленно плывущие поперёк, и солнце, стоящее достаточно низко, чтобы бросить по воде яркую дорожку. Это не видео. Сцена рисуется прямо у вас на глазах, поэтому движется непрерывно, а не прокручивает один и тот же ролик.</p>
+
+<p>Поверх неё, по центру, — всё, что нужно человеку, пришедшему впервые. Маленькая строка: бич-клуб и средиземноморский ресторан. Логотип Nube — облако над буквами. Фраза closer to the sky тонким курсивом. Одно предложение: кухня на открытом огне, свежие средиземноморские продукты и море у вашего стола — от первого обеда до последней песни. Две кнопки: забронировать столик и узнать Nube. А под ними маленькая зелёная точка и строка, которая говорит, открыт ли Nube прямо сейчас и до какого часа, — по часам Эстепоны, а не посетителя, так что ответ верен и для того, кто смотрит из Лондона или Мадрида.</p>
+
+<p>Мне хотелось, чтобы первый экран делал то же, что и само место: заставлял на секунду остановиться и посмотреть на море. А потом давал возможность забронировать, ещё ничего не прокрутив.</p>
+
+<p><img src="/images/journal/100-days-day-12/02-hero.webp" alt="Первый экран на компьютере: ссылки в шапке, логотип Nube и Closer to the sky над мягким небом и морем, кнопки Reserve a table, Discover Nube и строка Open now until 01:00." />
+<em>Первый экран: логотип, одно предложение, две кнопки и то, открыт ли Nube прямо сейчас.</em></p>
+
+<h2 id="часы-на-полях">часы на полях</h2>
+
+<p>Как только вы начинаете прокручивать, у левого края страницы появляются маленькие часы — циферблат и подпись. Они начинают с 13:00, обед у моря. По мере прокрутки идут вперёд по четверть часа: день на лежаках, золотой час, коктейли на закате, ужин и шоу, ночи в Nube — пока внизу не дойдут до часа ночи.</p>
+
+<p>Одновременно меняется и небо. Полуденная синева сменяется тёплым днём, потом оранжевым и розовым, пока солнце садится за разделами ресторана и бара, затем фиолетовым для шоу и, наконец, тёмной ночью со звёздами для разделов о зиме, мероприятиях и визите.</p>
+
+<p>От посетителя ничего не требуется. Он просто прокручивает, как на любом сайте. Но, добравшись до конца, он видит, как выглядит целый день в Nube — в правильном порядке и со светом, который меняется так, как меняется на побережье.</p>
+
+<h2 id="меню-с-адресом-внутри">меню с адресом внутри</h2>
+
+<p>Шапка простая. На большом экране Restaurant, Bar и Shows слева, Winter, Events и Visit справа, логотип посередине и кнопка Reserve справа с краю. Сначала шапка прозрачная поверх неба, а при прокрутке становится плотной, чтобы ссылки читались на любом цвете.</p>
+
+<p>Ниже 1040 пикселей ссылки сворачиваются в кнопку Menu. Она открывает тёмную полноэкранную панель с шестью строками классической антиквой: Restaurant, Bar &amp; Shisha, Cabaret &amp; Flamenco, Winter on the rooftop, Private events, Visit. Ниже — то, что ищут с телефона: адрес, телефон и почта для бронирования, и всё это нажимается.</p>
+
+<p>Кнопка Reserve остаётся в верхнем углу на экране любого размера, потому что на таком сайте это действие, ради которого приходит большинство.</p>
+
+<p><img src="/images/journal/100-days-day-12/03-menu.webp" alt="Меню на компьютере и телефоне: на компьютере ссылки в шапке, на телефоне — тёмный полноэкранный список от Restaurant до Visit с адресом, телефоном и почтой для бронирования." />
+<em>На телефоне меню открывается на весь экран, под ссылками — адрес, телефон и почта.</em></p>
+
+<h2 id="день-в-nube">день в Nube</h2>
+
+<p>Первый раздел после первого экрана — день в миниатюре. Над небом парит светлая карточка с одной фразой крупной антиквой: одно место, чтобы провести весь день у моря — от обеда и лежаков до коктейлей на закате и клубных ночей.</p>
+
+<p>Под ней четыре фотографии в ряд, у каждой своё время. 13:00 — обед у моря, средиземноморская кухня на огне. 16:00 — лежаки, долгие дни у бассейна и на пляже. 19:30 — закат, коктейли, пока меняется небо. 22:00 — ночи: шоу, музыка и клубные вечера.</p>
+
+<p>Это работает как оглавление остальной страницы, только написанное как расписание. Тот, кто прочитает лишь этот раздел, уже понимает, что предлагает Nube и примерно когда приходить за каждым.</p>
+
+<p><img src="/images/journal/100-days-day-12/04-day.webp" alt="Раздел A day at Nube: одно место, чтобы провести весь день у моря, и четыре фотографии — 13:00 Lunch by the sea, 16:00 Loungers, 19:30 Sunset и 22:00 Nights." />
+<em>Четыре времени суток, четыре фотографии: обед, лежаки, закат и ночь.</em></p>
+
+<h2 id="эстепона-коста-дель-соль">Эстепона, Коста-дель-Соль</h2>
+
+<p>Дальше — само место. Широкая аэрофотография показывает белые арки Nube над бухтой, изгиб пляжа и город на холме позади. В углу — маленькая карточка с описанием самого клуба: гастрономия, искусство, музыка и развлечения собраны в одном месте на средиземноморском побережье. От семейных обедов до вечерних шоу, от свиданий вдвоём до больших торжеств: откройте свой Nube.</p>
+
+<p>Тому, кто не знает этих мест, фотография лучше любой карты отвечает, где это и как выглядит. Тому, кто знает, — напоминает о виде.</p>
+
+<p><img src="/images/journal/100-days-day-12/05-setting.webp" alt="Раздел о месте: аэрофотография Nube над бухтой Плайя-дель-Кристо и карточка с текстом Dining, art, music and entertainment come together in one place on the Mediterranean coast." />
+<em>Бухта Плайя-дель-Кристо и описание того, что там происходит, словами Nube.</em></p>
+
+<h2 id="приготовлено-на-открытом-огне">приготовлено на открытом огне</h2>
+
+<p>Раздел ресторана — в свете раннего дня. Слева большая фотография стола: хлеб с огня, соусы и маленькие тарелки, а в неё вставлена фотография поменьше — обеденный зал. Справа заголовок: cooked over an open flame, приготовлено на открытом огне.</p>
+
+<p>Текст короткий: свежие средиземноморские продукты, неожиданные сочетания вкусов и неспешное удовольствие длинного стола у воды. Каждый обед и ужин — повод замедлиться и насладиться жизнью у моря. Ниже — четыре повода в аккуратной сетке: семейные обеды, романтические ужины, встречи с друзьями, столики с видом на море, — чтобы каждый нашёл свою причину забронировать.</p>
+
+<p>Затем две кнопки: забронировать столик и меню. Кнопки бронирования по всей странице ведут в онлайн-систему бронирования, которой Nube уже пользуется, так что за кулисами ничего нового настраивать не нужно, а ссылка на меню ведёт к меню на сайте самого Nube.</p>
+
+<p><img src="/images/journal/100-days-day-12/06-restaurant.webp" alt="Раздел ресторана: фотография хлеба, соусов и маленьких тарелок с вставленной фотографией зала, рядом Cooked over an open flame, четыре повода и кнопки Book a table и The menus." />
+<em>Обед и ужин на открытом огне, четыре повода и две кнопки.</em></p>
+
+<h2 id="когда-небо-становится-золотым">когда небо становится золотым</h2>
+
+<p>К разделу бара небо на странице уже закатное, розовое и оранжевое, и раздел перенимает этот свет в собственные цвета. Заголовок: when the sky turns gold — когда небо становится золотым.</p>
+
+<p>Текст задаёт сцену двумя фразами: коктейли, вина и расслабленная атмосфера у моря. Займите место, пока солнце садится над Средиземным морем, останьтесь на кальян и позвольте вечеру решить всё самому. Четыре слова в сетке — коктейли, вина, кальян, виды на закат — и одна кнопка для меню бара и винной карты.</p>
+
+<p>На фотографиях — два поднятых бокала и гостья с кальяном на террасе. Этот раздел продаёт час между днём и вечером, а именно он часто решает, останутся ли люди на ужин.</p>
+
+<p><img src="/images/journal/100-days-day-12/07-bar.webp" alt="Раздел Bar &amp; Shisha на фоне закатного неба: When the sky turns gold, коктейли, вина, кальян и виды на закат, и фотография двух поднятых коктейлей." />
+<em>Золотой час в баре, а за ним розовеет небо самой страницы.</em></p>
+
+<h2 id="ужин-а-потом-шоу">ужин, а потом шоу</h2>
+
+<p>Потом небо становится фиолетовым, и начинается вечер. Раздел шоу открывается заголовком по центру — dinner, then the show, ужин, а потом шоу — и одной строкой: гастрономия, искусство, музыка и развлечения собраны в одном месте на побережье.</p>
+
+<p>Ниже две большие фотографии рядом, у каждой своя карточка. Кабаре: песни и танцы, поданные к ужину, — вечернее шоу с живым вокалом и танцами в элегантной обстановке. Фламенко: живое фламенко в ритмах Испании — ужин под живое фламенко, гитара, голос и танец, в нескольких шагах от моря. У каждой — ссылка, чтобы забронировать вечер, и ведёт она сразу на страницу впечатлений в системе бронирования Nube, а не в общий поиск столиков.</p>
+
+<p>На сайтах ресторанов шоу обычно закопаны на странице мероприятий или в посте в соцсетях. Здесь им отдан целый раздел — в то время вечера, когда они идут, потому что для многих именно они причина выбрать Nube, а не ресторан по соседству.</p>
+
+<p><img src="/images/journal/100-days-day-12/08-shows.webp" alt="Раздел Evenings: Dinner, then the show, две фотографии — номер кабаре и танцовщица фламенко, у каждой ссылка Book the evening." />
+<em>Кабаре и фламенко — у каждого своя карточка и своя ссылка на бронирование.</em></p>
+
+<h2 id="зима-на-крыше">зима на крыше</h2>
+
+<p>У сайта бич-клуба с ноября по март обычно одна беда: все фотографии летние. У Nube на это есть хороший ответ, и концепция выносит его на первый план.</p>
+
+<p>Раздел о зиме — под ночным небом. Заголовок — winter on the rooftop, зима на крыше, со стрелками для переключения трёх карточек. Открытый каток: катайтесь над Средиземным морем — открытый каток на крыше Nube с видом на море. Рождество: отпразднуйте Рождество в Nube — праздничные столы у моря для семьи, друзей и коллег. 31 декабря: Новый год — праздничный ужин и развлекательная программа, чтобы проводить год у моря. И кнопка сезонных впечатлений.</p>
+
+<p>Этот раздел будет меняться от года к году сильнее всех, поэтому он сделан рядом карточек: события следующего сезона можно добавить или заменить, не трогая остальную страницу.</p>
+
+<p><img src="/images/journal/100-days-day-12/09-winter.webp" alt="Раздел This season: Winter on the rooftop, три карточки — открытый каток, Рождество в Nube и Новый год — и кнопка Seasonal experiences." />
+<em>Каток на крыше, Рождество у моря и Новый год в ряду карточек.</em></p>
+
+<h2 id="ваш-праздник-у-моря">ваш праздник у моря</h2>
+
+<p>Дальше — частные мероприятия, всё ещё под ночным небом, на котором уже появились звёзды. С одной стороны фотография свадебного стола под аркой из белых цветов на закате. С другой — заголовок your celebration, by the sea, ваш праздник у моря, и обещание: от камерных ужинов до больших торжеств команда Nube выстраивает событие вокруг вас — меню, пространство, музыку и шоу.</p>
+
+<p>Затем кнопка «спланировать мероприятие», которая открывает письмо команде мероприятий с уже заполненной темой, адрес для мероприятий ниже и три вида событий в аккордеоне. Свадьбы: скажите «да» на фоне Средиземного моря, а потом ужинайте, танцуйте и празднуйте до глубокой ночи. Частные праздники: дни рождения, годовщины и семейные встречи, с кухней на огне и вечерним шоу, если захотите. Корпоративы: командные обеды, ужины с клиентами и праздники компании в месте, которое запомнится гостям.</p>
+
+<p>Запросы на мероприятия — одни из самых ценных писем, которые получает заведение, и обычно им нужен разговор, а не форма бронирования. Поэтому этот раздел направляет их к человеку, на отдельный адрес, а не в систему бронирования столиков.</p>
+
+<p><img src="/images/journal/100-days-day-12/10-events.webp" alt="Раздел Private events под звёздным небом: свадебная фотография рядом с Your celebration, by the sea, кнопка Plan an event, адрес для мероприятий и аккордеон с открытым разделом Weddings." />
+<em>Свадьбы, частные праздники и корпоративы — у каждого своя строка, и одна почта для всех.</em></p>
+
+<h2 id="пусть-ваш-визит-запомнится">пусть ваш визит запомнится</h2>
+
+<p>Страница заканчивается в час ночи — практической информацией. Заголовок: let us make your visit memorable, пусть ваш визит запомнится, и рядом ещё одна кнопка бронирования.</p>
+
+<p>Ниже три колонки. Часы работы ресторана на каждый день недели: понедельник и вторник — выходные, с 13:00 до 23:00 со среды по четверг и в воскресенье, с 13:00 до 01:00 в пятницу и субботу. Сегодняшняя строка отмечена — по времени Эстепоны. Затем «как нас найти»: C. Playa del Cristo, 1V, 29680 Estepona, Málaga, ссылка на маршрут и телефон +34 610 133 121. Затем «напишите нам» — три разных адреса для трёх видов писем: бронирования и вопросы, мероприятия и частные бронирования, маркетинг и сотрудничество. И ссылки на Instagram, Facebook и TikTok.</p>
+
+<p>Разделить почту — мелочь, которая помогает всем. Невесте не нужно гадать, не попадёт ли её письмо к тому, кто отвечает на бронирования столиков, а промоутер не забивает ящик бронирований.</p>
+
+<p>На телефоне три колонки встают друг под другом, и часы работы идут первыми, потому что их проверяют чаще всего.</p>
+
+<p><img src="/images/journal/100-days-day-12/11-hours.webp" alt="Раздел Visit: Let us make your visit memorable, часы работы по дням с субботой, отмеченной как сегодня, адрес и телефон и три адреса почты — для бронирований, мероприятий и маркетинга." />
+<em>Часы работы с отмеченным сегодняшним днём, адрес, телефон и три адреса для трёх видов писем.</em></p>
+
+<p><img src="/images/journal/100-days-day-12/12-contact.webp" alt="Раздел Visit на компьютере и телефоне: на телефоне часы работы идут первыми, суббота отмечена как сегодня." />
+<em>На телефоне часы работы идут первыми.</em></p>
+
+<h2 id="детали">детали</h2>
+
+<p>В типографике классическая антиква Cormorant Garamond для заголовков и меню сочетается с чистым геометрическим гротеском Jost — маленькими разреженными прописными для меток и лёгкими начертаниями для текста. Антиква придаёт вечерним разделам ощущение события. Гротеск оставляет практические части простыми.</p>
+
+<p>Фиксированной палитры нет. Цвета берутся с неба: карточки, текст и кнопки получают оттенок от времени суток за ними — светлые и прохладные в полдень, тёплые на закате, тёмные ночью. Если устройство посетителя не может нарисовать живую сцену, страница переходит на нарисованный градиент, который всё так же меняется при прокрутке.</p>
+
+<p>На телефонах в сцене меньше облаков и ниже разрешение, чтобы всё шло плавно и не сажало батарею. Для тех, кто попросил устройство уменьшить анимацию, море и облака почти останавливаются, плавная прокрутка отключается, а небо просто меняется при прокрутке. Шрифты и 3D-библиотека загружаются с моего собственного сайта, а не из Google или публичного CDN, так что, открывая страницу, никто не передаёт свой адрес третьей стороне.</p>
+
+<h2 id="что-это-за-концепция-и-что-дальше">что это за концепция и что дальше</h2>
+
+<p>Факты в концепции — от Nube: ресторан, бар, шоу, зимняя программа и мероприятия, часы работы, адрес, телефон и адреса почты.</p>
+
+<p>Новое — это структура: одна страница, которая следует за днём в Nube от обеда до после полуночи, живое небо, меняющееся вместе с ним, часы, которые показывают, где вы находитесь, каждая часть бизнеса в своём разделе и в своё время, статус работы, который всегда верен, и все кнопки бронирования, ведущие в систему, которой Nube уже пользуется.</p>
+
+<p>Цифр по бронированиям у меня нет, и выдумывать их я не буду. Чтобы превратить концепцию в работающий сайт, нужны практические шаги: испанская версия рядом с английской, потому что многие гости Nube местные; меню в виде страниц на самом сайте, чтобы их можно было читать с телефона, не уходя с него; и простой способ для команды самой обновлять зимние карточки и часы работы, ведь и то и другое меняется с сезоном.</p>
+
+<h2 id="двенадцать-готово">двенадцать готово</h2>
+
+<p>Некоторые бизнесы — это что-то одно, и их сайт должен ясно говорить об этом одном. Другие — несколько вещей сразу, и трудность в том, чтобы показать их все, не превратив сайт в список ссылок. В Nube всё связывает время: обед, день, закат, шоу, ночь. Построив сайт вокруг дня, удалось показать всё в одном месте и в осмысленном порядке.</p>
+
+<p>Если ваш бизнес делает больше одного дела, найдите такую нить. Это может быть день, сезон, путешествие или процесс. Постройте страницу вокруг неё и дайте каждой части бизнеса своё место на этом пути. И что бы ещё ни было на странице, сделайте кнопку бронирования или покупки самой заметной — на любом экране.</p>
+
+<p>Я веб-дизайнер из Эстепоны на Коста-дель-Соль, проектирую и делаю сайты для бизнеса в Испании и за её пределами. Если это похоже на ваш бизнес, напишите мне через <a href="https://wellyington.github.io/ru/">основной сайт</a>. Расскажите, чем вы занимаетесь и где, и я отвечу понятным языком. Концепция <a href="https://wellyington.github.io/challenge/day12/">здесь</a>, а нынешний сайт Nube — <a href="https://nubeestepona.es/">здесь</a>, чтобы вы могли сравнить. Двенадцать готово, осталось восемьдесят восемь.</p>
+
+      <p class="fin" aria-label="Конец записи">конец.</p>
+    </div>
+  </div><div class="rail entry-tags">
+    <span class="label">рубрики</span>
+    <ul class="chips"><li>100 дней</li><li>кейс</li><li>бич-клуб</li><li>ресторан</li><li>эстепона</li></ul>
+  </div><nav class="rail pager" aria-label="ещё записи."><a class="pager-cell rollable" href="/journal/ru/articles/vsyo-na-svoikh-mestakh/">
+      <span class="label">← предыдущая</span>
+      <span class="pager-title">всё на своих местах<span class="dot">.</span></span>
+    </a><span class="pager-cell pager-cell--next pager-cell--empty"><span class="label">последняя запись.</span></span></nav>
+</article><section class="section section--last" aria-labelledby="more-title">
+  <div class="rail section-head">
+    <span class="label">Читайте дальше</span>
+    <h2 id="more-title" class="h-section">ещё записи.</h2>
+  </div>
+  <div class="rail">
+    <ul class="cards"><li class="card"><a href="/journal/ru/articles/vsyo-na-svoikh-mestakh/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-11/13-landscape.webp" alt="Обложка кейса концепции сайта Elevate Admin Studio: Design Challenge Day 11, компьютер с надписью Virtual assistant support for busy business owners рядом с фигурой из тонких линий и телефон с полноэкранным тёмно-синим меню." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 013</span>
+</div>
+<span class="label">100 дней · 27.11.26</span><span class="card-title">всё на своих местах<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/ru/articles/kachestvo-vazhnee-mody/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-10/13-landscape.webp" alt="Обложка кейса концепции сайта Nordic Balance Studios: Design Challenge Day 10, компьютер с надписью Move better, live better вокруг кадра из видео студии и телефон с полноэкранным меню." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 012</span>
+</div>
+<span class="label">100 дней · 26.11.26</span><span class="card-title">качество важнее моды<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/ru/articles/pust-govoryat-fotografii/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-9/10-landscape.webp" alt="Обложка кейса концепта сайта Target Models: Design Challenge Day 9, Марбелья и Лондон, компьютер с крупным логотипом targetmodels среди колонок портретов и телефон с полноэкранным меню." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 010</span>
+</div>
+<span class="label">100 дней · 25.11.26</span><span class="card-title">пусть говорят фотографии<span class="dot">.</span></span></a></li></ul>
+  </div>
+</section>
+  </main>
+
+  <footer class="foot"><div class="foot-banner">
+    <img src="/images/footer-city.webp" alt="" loading="lazy" decoding="async">
+    <p class="label">Независимый дизайн · Пишу открыто</p>
+  </div><nav class="foot-nav" aria-label="Footer"><a href="/journal/ru/" class="rollable"><span class="roll"><span>журнал</span><span aria-hidden="true">журнал</span></span>
+    </a><a href="/journal/ru/archive/" class="rollable"><span class="roll"><span>архив</span><span aria-hidden="true">архив</span></span>
+    </a><a href="/journal/ru/about/" class="rollable"><span class="roll"><span>обо мне</span><span aria-hidden="true">обо мне</span></span>
+    </a><a href="https://wellyington.github.io/ru/" target="_blank" rel="noopener" class="rollable"><span class="roll"><span>основной сайт</span><span aria-hidden="true">основной сайт</span></span>
+    </a></nav>
+
+  <div class="rail rail--light">
+    <div class="foot-cols">
+      <div class="foot-col">
+        <p class="label">в других местах</p>
+        <ul class="foot-social"><li><a href="https://x.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>X</span><span aria-hidden="true">X</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://instagram.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>Instagram</span><span aria-hidden="true">Instagram</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://www.linkedin.com/in/wellyington/" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="/journal/ru/feed.xml" class="rollable"><span class="roll"><span>RSS</span><span aria-hidden="true">RSS</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-col--right">
+        <p class="label">напишите мне</p>
+        <a class="foot-mail" href="mailto:welly.almeida@gmail.com">welly.almeida@gmail.com</a>
+        <p class="foot-small">Я читаю все ответы. Каждый.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="wordmark-xl" aria-hidden="true">Wellyington</p><nav class="foot-legal" aria-label="Правовая информация">
+    <a href="/ru/privacy/">Конфиденциальность</a>
+    <a href="/ru/cookies/">Cookies</a>
+    <a href="/ru/terms/">Правовая информация</a>
+    <a href="#" data-cookie-settings>Настройки cookies</a>
+  </nav>
+
+  <div class="foot-colophon">
+    <span>© 2026 Wellyington</span>
+    <span>Набрано Space Grotesk · Собрано на Jekyll</span>
+    <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
+  </div>
+</footer>
+
+
+  <div class="hover-peek" aria-hidden="true" data-peek><img alt=""></div>
+  <script src="/journal/assets/js/journal.js" defer></script>
+</body>
+</html>
