@@ -58,6 +58,7 @@ PAGES = {
     8: {"DM Serif Display": ["400", "400-italic"], "Jost": ["400", "500", "600"]},
     9: {"Inter Tight": ["wght"], "Cormorant Garamond": ["400", "500", "400-italic", "500-italic"]},
     10: {"Jost": ["300", "400", "500", "600"]},
+    12: {"Cormorant Garamond": ["300", "400", "500", "300-italic", "400-italic"], "Jost": ["300", "400", "500"]},
 }
 
 BLOCK = re.compile(r"/\*\s*([^*]+?)\s*\*/\s*(@font-face\s*\{[^}]*\})", re.S)
