@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17484d">
+<script>
+  /* Set the theme before first paint — no flash. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("journal-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/journal/assets/css/journal.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="describedby" type="text/markdown" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Wellyington — Diário" href="/journal/pt/feed.xml">
+<link rel="alternate" hreflang="en" href="https://wellyington.github.io/journal/en/articles/a-brand-that-keeps-moving/">
+<link rel="alternate" hreflang="x-default" href="https://wellyington.github.io/journal/en/articles/a-brand-that-keeps-moving/">
+<link rel="alternate" hreflang="es" href="https://wellyington.github.io/journal/es/articles/una-marca-en-movimiento/">
+<link rel="alternate" hreflang="pt-BR" href="https://wellyington.github.io/journal/pt/articles/uma-marca-em-movimento/">
+<link rel="alternate" hreflang="ru" href="https://wellyington.github.io/journal/ru/articles/brend-v-dvizhenii/">
+<script src="/js/consent.js" data-ga="G-4XBY16BPLY" data-bg="rgb(var(--fg))" data-fg="rgb(var(--bg))" defer></script>
+<title>Conceito de site para agência criativa: Damorph, Riad e Fujairah · Wellyington</title>
+<meta name="description" content="Um conceito de site de uma página para a Damorph, agência criativa do Golfo com estúdios em Riad e Fujairah: uma forma 3D que muda com a rolagem, tipografia ...">
+<meta name="keywords" content="design de site para agência criativa, site para agência de branding na Arábia Saudita, agência criativa em Riad, design de site bilíngue em inglês e árabe, site 3D com Three.js que muda com a rolagem, site de agência de uma página com portfólio, site de agência com briefing por WhatsApp, agência de branding e conteúdo no Golfo, web designer na Costa del Sol, desafio 100 dias 100 sites">
+<meta name="author" content="Wellyington">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://wellyington.github.io/journal/pt/articles/uma-marca-em-movimento/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wellyington — Diário">
+<meta property="og:title" content="Conceito de site para agência criativa: Damorph, Riad e Fujairah">
+<meta property="og:description" content="Um conceito de site de uma página para a Damorph, agência criativa do Golfo com estúdios em Riad e Fujairah: uma forma 3D que muda com a rolagem, tipografia ...">
+<meta property="og:url" content="https://wellyington.github.io/journal/pt/articles/uma-marca-em-movimento/">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:image" content="https://wellyington.github.io/images/journal/100-days-day-13/10-landscape.webp">
+<meta property="og:image:alt" content="Capa do caso do conceito de site da Damorph: Design Challenge Day 13, um computador com The next best version of your brand ao lado de uma forma 3D de linhas vermelhas, e um celular com o menu vermelho em tela cheia.">
+<meta property="article:published_time" content="2026-11-29T21:00:00+01:00">
+<meta property="article:modified_time" content="2026-11-29T21:00:00+01:00">
+<meta property="article:author" content="https://wellyington.github.io/">
+<meta property="article:section" content="100 dias">
+<meta property="article:tag" content="design de site para agência criativa">
+<meta property="article:tag" content="site para agência de branding na Arábia Saudita">
+<meta property="article:tag" content="agência criativa em Riad">
+<meta property="article:tag" content="design de site bilíngue em inglês e árabe">
+<meta property="article:tag" content="site 3D com Three.js que muda com a rolagem">
+<meta property="article:tag" content="site de agência de uma página com portfólio">
+<meta property="article:tag" content="site de agência com briefing por WhatsApp">
+<meta property="article:tag" content="agência de branding e conteúdo no Golfo">
+<meta property="article:tag" content="web designer na Costa del Sol">
+<meta property="article:tag" content="desafio 100 dias 100 sites">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Conceito de site para agência criativa: Damorph, Riad e Fujairah">
+<meta name="twitter:description" content="Um conceito de site de uma página para a Damorph, agência criativa do Golfo com estúdios em Riad e Fujairah: uma forma 3D que muda com a rolagem, tipografia ...">
+<meta name="twitter:image" content="https://wellyington.github.io/images/journal/100-days-day-13/10-landscape.webp">
+<meta name="twitter:image:alt" content="Capa do caso do conceito de site da Damorph: Design Challenge Day 13, um computador com The next best version of your brand ao lado de uma forma 3D de linhas vermelhas, e um celular com o menu vermelho em tela cheia.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://wellyington.github.io/journal/pt/articles/uma-marca-em-movimento/#article",
+      "url": "https://wellyington.github.io/journal/pt/articles/uma-marca-em-movimento/",
+      "mainEntityOfPage": "https://wellyington.github.io/journal/pt/articles/uma-marca-em-movimento/",
+      "headline": "Conceito de site para agência criativa: Damorph, Riad e Fujairah",
+      "alternativeHeadline": "uma marca em movimento",
+      "description": "Um conceito de site de uma página para a Damorph, agência criativa do Golfo com estúdios em Riad e Fujairah: uma forma 3D que muda com a rolagem, tipografia ...",
+      "inLanguage": "pt-BR",
+      "datePublished": "2026-11-29T21:00:00+01:00",
+      "dateModified": "2026-11-29T21:00:00+01:00",
+      "articleSection": "100 dias",
+      "keywords": "design de site para agência criativa, site para agência de branding na Arábia Saudita, agência criativa em Riad, design de site bilíngue em inglês e árabe, site 3D com Three.js que muda com a rolagem, site de agência de uma página com portfólio, site de agência com briefing por WhatsApp, agência de branding e conteúdo no Golfo, web designer na Costa del Sol, desafio 100 dias 100 sites",
+      "image": { "@type": "ImageObject", "url": "https://wellyington.github.io/images/journal/100-days-day-13/10-landscape.webp", "caption": "Capa do caso do conceito de site da Damorph: Design Challenge Day 13, um computador com The next best version of your brand ao lado de uma forma 3D de linhas vermelhas, e um celular com o menu vermelho em tela cheia." },
+      "about": {
+        "@type": "ProfessionalService",
+        "name": "Damorph", "url": "https://damorph.com/", "address": { "@type": "PostalAddress", "addressLocality": "Riyadh", "addressCountry": "SA" }
+      },
+      "isPartOf": { "@type": "CreativeWorkSeries", "name": "100 dias", "url": "https://wellyington.github.io/journal/pt/" },
+      "author": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" },
+      "publisher": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Diário", "item": "https://wellyington.github.io/journal/pt/" },
+        { "@type": "ListItem", "position": 2, "name": "uma marca em movimento", "item": "https://wellyington.github.io/journal/pt/articles/uma-marca-em-movimento/" }
+      ]
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body class="layout-article">
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <div class="grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="bar" data-header>
+  <a href="/journal/pt/" class="bar-cell bar-brand" aria-label="Wellyington Diário">
+    <span class="wordmark">Wellyington</span>
+    <span class="wordmark-dot" aria-hidden="true"></span>
+    <span class="bar-kicker">/ diário</span>
+  </a>
+
+  <div class="bar-cell bar-ticker">
+    <p class="sr-only">Horário local e no que estou trabalhando.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" data-marquee><span class="tick tick--home">
+          <span>Estepona</span>
+          <span class="mono" data-clock="Europe/Madrid">--:--:--</span>
+          <span class="dim">CET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>London</span>
+          <span class="mono" data-clock="Europe/London">--:--:--</span>
+          <span class="dim">GMT</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>New York</span>
+          <span class="mono" data-clock="America/New_York">--:--:--</span>
+          <span class="dim">ET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>Dubai</span>
+          <span class="mono" data-clock="Asia/Dubai">--:--:--</span>
+          <span class="dim">GST</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Escrevendo</span><span>notas sobre lançar pequeno</span></span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Ouvindo</span><span>Wellyington — demos de estúdio</span></span>
+        <span class="tick-sep">/</span></div>
+    </div>
+  </div>
+
+  <nav class="bar-cell lang-switch" aria-label="Idioma">
+    <a href="/journal/en/articles/a-brand-that-keeps-moving/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/una-marca-en-movimiento/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/uma-marca-em-movimento/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" aria-current="true" title="Português">PT</a><a href="/journal/ru/articles/brend-v-dvizhenii/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a>
+  </nav>
+
+  <button type="button" class="bar-cell theme-toggle" data-theme-toggle aria-pressed="false"
+          aria-label="Mudar para o tema escuro" data-label-dark="Mudar para o tema escuro" data-label-light="Mudar para o tema claro">
+    <span class="roll label"><span class="theme-word" data-light="Claro" data-dark="Escuro"></span><span class="theme-word" data-light="Claro" data-dark="Escuro" aria-hidden="true"></span></span>
+    <span class="theme-square" aria-hidden="true"><span></span></span>
+  </button><span class="progress" aria-hidden="true"><span data-progress></span></span></header>
+
+<button type="button" class="menu-btn" data-menu-btn aria-label="Abrir menu" data-label-open="Abrir menu" data-label-close="Fechar menu" aria-expanded="false" aria-controls="menu">
+  <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+</button>
+
+  <div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Navegação" aria-hidden="true" inert data-menu>
+  <div class="menu-grid">
+    <nav aria-label="Navegação">
+      <p class="label">Navegação</p>
+      <ul class="menu-links"><li>
+          <a href="/journal/pt/" class="rollable">
+            <span class="roll"><span>diário.</span><span aria-hidden="true">diário.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/pt/archive/" class="rollable">
+            <span class="roll"><span>arquivo.</span><span aria-hidden="true">arquivo.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/pt/about/" class="rollable">
+            <span class="roll"><span>sobre.</span><span aria-hidden="true">sobre.</span></span>
+          </a>
+        </li><li>
+          <a href="https://wellyington.github.io/pt/" target="_blank" rel="noopener" class="rollable">
+            <span class="roll"><span>site principal.</span><span aria-hidden="true">site principal.</span></span>
+          </a>
+        </li></ul>
+    </nav>
+
+    <div class="menu-latest">
+      <p class="label">Últimas entradas</p><ol><li>
+          <a href="/journal/pt/articles/uma-marca-em-movimento/" class="menu-entry">
+            <span class="mono dim">Nº 015</span>
+            <span>uma marca em movimento<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/pt/articles/um-dia-inteiro-a-beira-mar/" class="menu-entry">
+            <span class="mono dim">Nº 014</span>
+            <span>um dia inteiro à beira-mar<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/pt/articles/cada-coisa-no-seu-lugar/" class="menu-entry">
+            <span class="mono dim">Nº 013</span>
+            <span>cada coisa no seu lugar<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/pt/articles/qualidade-acima-de-modismos/" class="menu-entry">
+            <span class="mono dim">Nº 012</span>
+            <span>qualidade acima de modismos<span class="dot">.</span></span>
+          </a>
+        </li></ol></div>
+  </div>
+
+  <div class="menu-foot">
+    <nav class="lang-switch lang-switch--menu" aria-label="Idioma"><a href="/journal/en/articles/a-brand-that-keeps-moving/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/una-marca-en-movimiento/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/uma-marca-em-movimento/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" aria-current="true" title="Português">PT</a><a href="/journal/ru/articles/brend-v-dvizhenii/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a></nav>
+    <a class="label rollable" href="/journal/pt/feed.xml"><span class="roll"><span>Feed RSS →</span><span aria-hidden="true">Feed RSS →</span></span></a>
+  </div>
+</div>
+
+
+  <main id="main" tabindex="-1">
+    <article class="entry">
+
+  <div class="rail entry-bar">
+    <a href="/journal/pt/" class="entry-cell entry-back rollable"><span class="roll"><span>← diário</span><span aria-hidden="true">← diário</span></span></a>
+    <span class="entry-cell mono">Nº 015</span>
+    <span class="entry-cell label">100 dias</span>
+    <time class="entry-cell" datetime="2026-11-29T21:00:00+01:00">29 de novembro de 2026</time>
+    <span class="entry-cell">13 min de leitura</span>
+  </div>
+
+  <header class="rail entry-head">
+    <h1 class="entry-title">uma marca em movimento<span class="dot">.</span></h1><p class="entry-lede">Dia treze de cem: um conceito de site de uma página para a Damorph, uma agência criativa com estúdios em Riad e Fujairah, onde uma única forma de linhas vermelhas muda de figura enquanto você rola e cada seção fala inglês com sotaque árabe.</p></header>
+
+  <div class="rail entry-cover">
+    <div class="cover cover--lg"><img src="https://wellyington.github.io/images/journal/100-days-day-13/10-landscape.webp" alt="Capa do caso do conceito de site da Damorph: Design Challenge Day 13, um computador com The next best version of your brand ao lado de uma forma 3D de linhas vermelhas, e um celular com o menu vermelho em tela cheia." fetchpriority="high" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nº 015</span>
+</div>
+<p class="caption label">Dia treze. Um conceito para a Damorph em Riad e Fujairah.</p></div>
+
+  <div class="rail entry-grid">
+    <aside class="entry-aside" aria-label="nesta página.">
+      <div class="entry-aside-inner">
+        <nav class="toc" data-toc hidden>
+          <p class="label">nesta página.</p>
+          <ol data-toc-list></ol>
+        </nav>
+        <div class="share">
+          <p class="label">compartilhar.</p>
+          <button type="button" class="share-btn rollable" data-copy-link data-copied="copiado."><span class="roll"><span>copiar link</span><span aria-hidden="true">copiar link</span></span></button>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://x.com/intent/post?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fpt%2Farticles%2Fuma-marca-em-movimento%2F&text=uma+marca+em+movimento"><span class="roll"><span>publicar no X</span><span aria-hidden="true">publicar no X</span></span></a>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fpt%2Farticles%2Fuma-marca-em-movimento%2F"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="prose" data-prose>
+      <p>No dia 29 de novembro publiquei a décima terceira nota desta série, o desafio que Ramiah Trask lançou: cem dias, cem negócios, cem sites. O dia um foi uma construtora familiar da Marina Alta. <a href="https://wellyington.github.io/journal/pt/articles/o-site-antes-do-sim/">Essa página está aqui.</a> O dia dois, um teatro em Málaga. <a href="https://wellyington.github.io/journal/pt/articles/espaco-para-a-temporada-inteira/">Essa está aqui.</a> O dia três, um restaurante familiar em Estepona. <a href="https://wellyington.github.io/journal/pt/articles/um-lugar-na-mesa-comprida/">Essa está aqui.</a> O dia quatro, uma consultoria imobiliária privada em Málaga. <a href="https://wellyington.github.io/journal/pt/articles/criterio-antes-de-volume/">Essa está aqui.</a> O dia cinco, um restaurante de menus degustação em Motril. <a href="https://wellyington.github.io/journal/pt/articles/tao-cuidadoso-quanto-a-cozinha/">Essa está aqui.</a> O dia seis, uma casa de frango assado em Estepona. <a href="https://wellyington.github.io/journal/pt/articles/do-balcao-a-comanda/">Essa está aqui.</a> O dia sete, um hotel familiar em Kavos, Corfu. <a href="https://wellyington.github.io/journal/pt/articles/a-mesma-piscina-a-noite/">Essa está aqui.</a> O dia oito, três casas no centro histórico de Málaga. <a href="https://wellyington.github.io/journal/pt/articles/tres-casas-uma-so-porta/">Essa está aqui.</a> O dia nove, uma agência de modelos de Marbella e Londres. <a href="https://wellyington.github.io/journal/pt/articles/deixe-as-fotos-falarem/">Essa está aqui.</a> O dia dez, um estúdio de Pilates em Marbella. <a href="https://wellyington.github.io/journal/pt/articles/qualidade-acima-de-modismos/">Essa está aqui.</a> O dia onze, uma assistente virtual em Leeds. <a href="https://wellyington.github.io/journal/pt/articles/cada-coisa-no-seu-lugar/">Essa está aqui.</a> O dia doze, um beach club em Estepona. <a href="https://wellyington.github.io/journal/pt/articles/um-dia-inteiro-a-beira-mar/">Essa está aqui.</a></p>
+
+<p>Hoje é uma agência criativa, e bem longe da Costa del Sol. A Damorph é uma agência full service com estúdios em Riad e Fujairah, que trabalha com branding, comunicação, conteúdo, mídia digital, mídia tradicional e IA. Entre os trabalhos dela estão o naming e a identidade do The Echo of AlUla para a Royal Commission for AlUla, uma série de volta às aulas nas redes sociais para a Indomie e as embalagens e a frota da Golden Chicken. A frase dela para o que faz é the next best version of your brand, a melhor próxima versão da sua marca. O site atual está em <a href="https://damorph.com/">damorph.com</a>.</p>
+
+<p>O conceito está aqui: <a href="https://wellyington.github.io/challenge/day13/">Damorph, dia treze</a>.</p>
+
+<h2 id="o-site-de-uma-agência-é-o-seu-showreel">o site de uma agência é o seu showreel</h2>
+
+<p>Todos os negócios desta série até agora vendiam algo que existe fora do site: uma refeição, um quarto, uma aula, um serviço. Uma agência é diferente. O que ela vende é a capacidade de fazer as coisas parecerem e serem sentidas de um certo jeito, e a primeira coisa que ela faz para qualquer visitante é o próprio site. Se esse site parece um template, o visitante conclui, em silêncio, que o trabalho também vai parecer.</p>
+
+<p>Isso eleva a régua. Um restaurante pode ter um site limpo e calmo e deixar as fotografias falarem. Uma agência não. O site dela tem de mostrar gosto, coragem e ofício nos primeiros segundos, antes de alguém ler uma linha, e ainda assim fazer bem as coisas chatas e importantes: dizer o que a agência faz, mostrar provas e facilitar o começo de uma conversa.</p>
+
+<p>O nome me deu a ideia. Damorph soa como morph, mudar de forma, e todo o discurso da agência é a transformação. Então o conceito é construído em torno de uma coisa que não para de mudar: uma única forma feita de linhas vermelhas que assume uma figura diferente em cada seção da página. Nada de fotos de banco de imagens de gente em reunião, nada de papel de parede corporativo. Vermelho intenso, cantos retos e uma forma que não fica parada.</p>
+
+<p><img src="/images/journal/100-days-day-13/01-cover.webp" alt="Design Challenge Day 13: Damorph, creative agency. Um computador e um celular com The next best version of your brand ao lado de uma forma 3D de linhas vermelhas sobre fundo vermelho escuro." />
+<em>Dia treze: um site de uma página para uma agência full service em Riad e Fujairah.</em></p>
+
+<h2 id="a-melhor-próxima-versão-da-sua-marca">a melhor próxima versão da sua marca</h2>
+
+<p>A página abre quase preta, com um brilho vermelho profundo. À esquerda, embaixo, o título em maiúsculas pesadas: the next best version of your brand, com a última palavra em vermelho. Abaixo, à direita, a mesma promessa em árabe: نُحوِّل علامتك التجارية إلى أفضل نسخةٍ منها, transformamos a sua marca na melhor versão dela mesma.</p>
+
+<p>Ao lado do título, ocupando quase toda a tela, está a forma. Na primeira tela ela é uma fita, um laço torcido de linhas vermelhas finas, uma faixa de Möbius que não tem dentro nem fora nem fim. Gira devagar, pega a luz e se inclina um pouco na direção do cursor quando você o move.</p>
+
+<p>Embaixo corre uma frase simples, agência full service de branding, conteúdo, digital, mídia tradicional e IA, feita no Golfo, e dois botões, começar um projeto e ver o trabalho. No canto superior, uma pequena indicação: scroll to morph, role para transformar.</p>
+
+<p>Eu queria que a primeira tela defendesse uma ideia sem dizê-la. Quase todo site de agência diz ser ousado. Este começa a se mexer antes de você ler a frase.</p>
+
+<p><img src="/images/journal/100-days-day-13/02-hero.webp" alt="A abertura num computador: o logotipo da Damorph, os links Why Morph, Disciplines, Work e Contact, o título The next best version of your brand ao lado de uma fita de linhas vermelhas, a linha em árabe embaixo e os botões Start a project e See the work." />
+<em>A primeira tela: o título em inglês e em árabe, e a fita ao lado.</em></p>
+
+<h2 id="cinco-figuras-uma-forma">cinco figuras, uma forma</h2>
+
+<p>Quando você rola, a fita não desaparece. Ela vira a figura seguinte, e depois a seguinte. São cinco, uma para cada parte da página, e cada uma tem um nome que aparece num pequeno índice na borda direita da tela.</p>
+
+<p>Ribbon, a fita, para a apresentação: transformação sem fim. Field, o campo, para o porquê da Damorph: linhas soltas que ondulam como tecido ao vento. Prism, o prisma, para as disciplinas: anéis quadrados empilhados numa torre, só estrutura e cantos. Dune, a duna, para o trabalho: as linhas deitadas como cristas de areia, um aceno ao deserto de AlUla do primeiro case. E Star, a estrela, para o contato: uma estrela de oito pontas desenhada como um cristal lapidado.</p>
+
+<p>Todas as figuras são feitas das mesmas linhas. Nada some e nada novo aparece: as próprias linhas se dobram de uma forma para a seguinte enquanto você desce. Role rápido e elas tremem com a energia extra antes de se acalmar. O fundo muda junto, de quase preto a vermelho vivo, a pedra clara e de volta, então cada seção tem a sua cor além da sua figura.</p>
+
+<p>É uma imagem literal do que a agência diz que faz: pegar algo que já existe e transformá-lo na próxima versão de si mesmo, sem perder aquilo de que era feito.</p>
+
+<h2 id="um-menu-vermelho-em-duas-línguas">um menu vermelho, em duas línguas</h2>
+
+<p>O cabeçalho é uma linha só. O logotipo à esquerda e quatro links à direita: Why Morph, Disciplines, Work, Contact. Essa é a página inteira, e quatro links bastam para chegar a qualquer parte dela.</p>
+
+<p>Abaixo de 900 pixels, os links se recolhem num botão quadrado, sem cantos arredondados em lugar nenhum, como o resto do design. Ao tocar, a tela inteira fica vermelho vivo. Os quatro links ficam embaixo, em maiúsculas pesadas, cada um com o nome em árabe alinhado à direita na mesma linha: لماذا دامورف, خدماتنا, أعمالنا, تواصل معنا. Abaixo, o e-mail e as duas cidades, Riad e Fujairah.</p>
+
+<p>Os links ficam embaixo de propósito. No celular, é ali que o polegar já está.</p>
+
+<p><img src="/images/journal/100-days-day-13/03-menu.webp" alt="O menu num computador e num celular: no computador os quatro links ficam no cabeçalho; no celular, um painel vermelho em tela cheia com Why Morph, Disciplines, Work e Contact e os nomes em árabe, o e-mail e Riyadh · Fujairah." />
+<em>No celular o menu enche a tela de vermelho, com cada link em inglês e em árabe.</em></p>
+
+<h2 id="evoluir-não-só-continuar-relevante">evoluir, não só continuar relevante</h2>
+
+<p>A segunda seção deixa a tela toda vermelha, e as linhas se abrem atrás no campo solto. Por cima, a posição da agência numa frase grande: evoluir não é só continuar relevante, é inspirar mudança.</p>
+
+<p>Embaixo, três colunas curtas explicam por que alguém escolheria a Damorph. Um só teto: da estratégia à mídia, uma só equipe. Feita no Golfo: estúdios em Riad e Fujairah. Acelerada por IA: conteúdo e vídeo com IA, ofício humano.</p>
+
+<p>Três frases de sete ou oito palavras. Respondem às perguntas que um diretor de marketing faz antes de marcar uma reunião: preciso de vários fornecedores ou de um, eles conhecem este mercado, estão atualizados. Não é uma declaração de missão. É uma lista curta de motivos, e deixa o resto para o trabalho provar.</p>
+
+<p><img src="/images/journal/100-days-day-13/04-why.webp" alt="A seção Why Morph sobre fundo vermelho vivo com linhas soltas: Evolution isn't just staying relevant, it's about inspiring change, sobre três colunas, One roof, Built in the Gulf e AI-accelerated." />
+<em>Uma frase de posição e três motivos de uma linha cada.</em></p>
+
+<h2 id="seis-disciplinas-uma-equipe-que-muda-de-forma">seis disciplinas, uma equipe que muda de forma</h2>
+
+<p>A seção de disciplinas é onde o site de uma agência costuma virar uma lista longa. A Damorph faz muita coisa: nas seis disciplinas há perto de trinta serviços diferentes. Listados todos de uma vez, viram um muro que ninguém lê.</p>
+
+<p>Então as seis disciplinas ficam num acordeão, com uma aberta de cada vez, sob o título six disciplines, one shape-shifting team, seis disciplinas, uma equipe que muda de forma. Branding começa aberta, e o nome fica vermelho. Os serviços aparecem como pequenas etiquetas de cantos retos: estratégia e posicionamento de marca, logotipo e identidade visual, manual de marca e tom de voz, embalagem e design de produto, rebranding e renovação de marca. As outras cinco estão fechadas, com um sinal de mais: Communication, Content, Digital media, Traditional, AI.</p>
+
+<p>Abra qualquer uma e os serviços seguem o mesmo padrão. Comunicação cobre campanhas integradas, filmes imersivos, responsabilidade social, comunicação interna, lançamentos de produto, ativações, motion graphics e infográficos. Mídia digital cobre marketing de performance, SEO, marketing e automação por e-mail e por WhatsApp, e análise de sites e apps. Tradicional cobre impressos, TV e rádio, mídia exterior e branding de eventos. IA cobre conteúdo e vídeo gerados por IA.</p>
+
+<p>Atrás da lista, as linhas se empilharam no prisma, uma torre de anéis quadrados. É a mais ordenada das cinco figuras, para a seção mais ordenada da página.</p>
+
+<p><img src="/images/journal/100-days-day-13/05-disciplines.webp" alt="A seção Disciplines: Six disciplines. One shape-shifting team, com Branding aberta e os serviços como etiquetas, e Communication, Content, Digital media, Traditional e AI fechadas, ao lado de uma torre de anéis quadrados vermelhos." />
+<em>Seis disciplinas num acordeão. Branding abre primeiro, com os serviços como etiquetas.</em></p>
+
+<h2 id="marcas-que-movemos">marcas que movemos</h2>
+
+<p>Depois a página clareia. A seção de trabalhos tem um fundo de pedra clara, para que as fotografias apareçam nas próprias cores e não através de um filtro vermelho, e as linhas se deitam atrás como um campo de dunas.</p>
+
+<p>O título é brands we have moved, marcas que movemos, e são três cases. The Echo of AlUla para a Royal Commission for AlUla em 2019: naming e identidade para a RCU Student Summit nos Estados Unidos e no Reino Unido, com a marca do encontro sobre as formações rochosas de AlUla à noite. Indomie, volta às aulas: uma série para as redes construída letra por letra, numa grade de posts vivos e divertidos com balões de fala em árabe. E Golden Chicken, embalagem e frota: um caminhão de entregas envelopado com as embalagens da marca e a frase “your creativity has no limit”, a sua criatividade não tem limite.</p>
+
+<p>Cada case tem um cliente, um ano ou um tipo de trabalho, um título e uma frase. Só isso. O visitante entende o alcance em poucos segundos: uma comissão real, uma marca de macarrão instantâneo e uma marca de frango; identidade, redes e mídia exterior. Os cases ficam numa fileira que se percorre com setas ou com o teclado, e dá para acrescentar mais à medida que forem publicados.</p>
+
+<p>Três cases não é muito para uma agência full service. Mas três trabalhos reais e reconhecíveis, com nome, dizem mais do que uma grade de vinte mockups anônimos.</p>
+
+<p><img src="/images/journal/100-days-day-13/06-work.webp" alt="A seção Selected work sobre fundo claro: Brands we have moved, com The Echo of AlUla para a Royal Commission for AlUla, uma série de volta às aulas da Indomie e a embalagem e a frota da Golden Chicken." />
+<em>Três cases publicados: AlUla, Indomie e Golden Chicken.</em></p>
+
+<h2 id="vamos-transformar">vamos transformar</h2>
+
+<p>A última seção é para onde a página inteira apontava. Fica cinza, as linhas se juntam na estrela de oito pontas e o título são duas palavras: let’s morph, vamos transformar.</p>
+
+<p>À esquerda há um gerador de briefing. Começa com uma pergunta, what should we transform?, o que vamos transformar, e as seis disciplinas como etiquetas que se podem marcar. Depois três campos: nome, empresa e mensagem. Conforme você preenche, a página escreve o briefing por você. Toque em email the brief e o seu aplicativo de e-mail abre com uma mensagem para a agência já escrita, com o nome da sua empresa no assunto e, no corpo, as disciplinas escolhidas, o seu nome e a sua mensagem. Toque em send on WhatsApp e o mesmo briefing abre no WhatsApp, endereçado ao número do estúdio de Riad.</p>
+
+<p>Não há um formulário que some num servidor, nem uma página de “obrigado, entraremos em contato”, nem dados guardados no caminho. O briefing vai direto do visitante para a agência, por dois canais que as pessoas já usam todos os dias.</p>
+
+<p>À direita, os dados: hello@damorph.com em letra grande e, depois, os dois estúdios, cada um com o nome em árabe. Riad, 8292 Anas Ibn Malik, Al Malka, +966 50 855 4828. Fujairah, Creative Zone, +971 55 114 5198. E o Instagram da agência. No celular, o briefing vem primeiro e os dois estúdios se empilham embaixo.</p>
+
+<p><img src="/images/journal/100-days-day-13/07-contact.webp" alt="A seção de contato sobre fundo cinza: Let's morph, com um gerador de briefing que oferece Branding, Communication, Content, Digital media, Traditional e AI como etiquetas, campos de nome, empresa e mensagem, e os botões Email the brief e Send on WhatsApp." />
+<em>Um gerador de briefing: escolha as disciplinas, escreva uma mensagem e envie por e-mail ou WhatsApp.</em></p>
+
+<p><img src="/images/journal/100-days-day-13/08-studios.webp" alt="Os dados dos estúdios sobre uma estrela de linhas vermelhas: hello@damorph.com, Riad em 8292 Anas Ibn Malik, Al Malka, Fujairah em Creative Zone, os telefones e o Instagram." />
+<em>Dois estúdios, cada um com endereço, telefone e nome em árabe.</em></p>
+
+<p><img src="/images/journal/100-days-day-13/09-touch.webp" alt="A seção de contato num computador e num celular: no celular o e-mail e os dois estúdios se empilham abaixo do briefing." />
+<em>No celular, primeiro o briefing e depois os dois estúdios.</em></p>
+
+<h2 id="os-detalhes">os detalhes</h2>
+
+<p>A tipografia são duas famílias. A Montserrat, em maiúsculas pesadas, leva os títulos e o menu, e em pesos leves, o texto de leitura. A IBM Plex Sans Arabic leva todas as linhas em árabe, para que as duas escritas convivam de igual para igual e nenhuma pareça um remendo. As fontes são servidas do meu próprio site, assim como a biblioteca 3D que desenha as linhas, então abrir a página não envia o endereço de ninguém ao Google nem a um CDN público.</p>
+
+<p>Não há cantos arredondados em lugar nenhum: botões, etiquetas, cartões, o botão do menu e os campos do formulário são todos quadrados. É uma regra pequena, e faz muito para o site parecer talhado e não moldado.</p>
+
+<p>As linhas são desenhadas ao vivo no navegador. Em telas menores há menos linhas, para a página continuar fluida no celular, e as figuras vão para o centro e ficam um pouco mais apagadas, para o texto continuar fácil de ler. Para quem pediu ao aparelho que reduza as animações, as figuras se movem a um quarto da velocidade, pulam a construção inicial, mudam de uma vez entre seções em vez de se transformar, e a rolagem suave é desligada. Se um aparelho não consegue desenhar 3D, a página mostra no lugar um degradê vermelho profundo e funciona do mesmo jeito.</p>
+
+<h2 id="o-que-é-o-conceito-e-o-que-vem-depois">o que é o conceito, e o que vem depois</h2>
+
+<p>Os dados do conceito vêm da Damorph: as disciplinas e os serviços de cada uma, os três cases e as imagens deles, os estúdios, os telefones e o e-mail.</p>
+
+<p>O que é novo é a estrutura e a ideia por trás dela: uma página só, uma forma que muda de figura de seção em seção, um menu em duas línguas, os serviços num acordeão em vez de um muro, o trabalho com nomes e datas, e um gerador de briefing que transforma um contato numa primeira mensagem útil.</p>
+
+<p>Não tenho números de contatos, e não vou inventá-los. Transformar o conceito num site funcionando exigiria os passos práticos: uma versão completa em árabe, da direita para a esquerda, ao lado da inglesa; uma página para cada case, com a história por trás do trabalho; e um aviso de privacidade para os mercados da agência, já que o gerador de briefing passa nomes e mensagens para o e-mail e o WhatsApp.</p>
+
+<h2 id="treze-feitos">treze feitos</h2>
+
+<p>Há um tipo de site que se esforça muito para não incomodar ninguém. É limpo, seguro e esquecível, e para muitos negócios isso está ótimo. Para uma agência é um problema, porque o próprio site é o primeiro trabalho que um cliente vê. A pergunta não é se o site está arrumado. É se ele faz alguém querer ver o que mais você sabe fazer.</p>
+
+<p>Se você vende trabalho criativo, design, fotografia, texto, qualquer coisa em que o gosto faz parte do produto, o seu site não é um folheto. É uma amostra. Dê a ele uma ideia forte que venha de quem você é, leve essa ideia por todas as seções e depois garanta que as partes chatas continuam funcionando: o que você faz, provas de que já fez e uma forma simples de começar.</p>
+
+<p>Sou web designer em Estepona, na Costa del Sol, e desenho e construo sites para negócios na Espanha e fora dela. Se isto se parece com o seu negócio, escreva-me pelo <a href="https://wellyington.github.io/pt/">site principal</a>. Conte o que você faz e onde, e eu respondo em linguagem clara. O conceito está <a href="https://wellyington.github.io/challenge/day13/">aqui</a>, e o site atual da Damorph <a href="https://damorph.com/">aqui</a>. Treze feitos, faltam oitenta e sete.</p>
+
+      <p class="fin" aria-label="Fim da entrada">fim.</p>
+    </div>
+  </div><div class="rail entry-tags">
+    <span class="label">arquivado em</span>
+    <ul class="chips"><li>100 dias</li><li>caso real</li><li>agência criativa</li><li>riad</li><li>branding</li></ul>
+  </div><nav class="rail pager" aria-label="mais entradas."><a class="pager-cell rollable" href="/journal/pt/articles/um-dia-inteiro-a-beira-mar/">
+      <span class="label">← anterior</span>
+      <span class="pager-title">um dia inteiro à beira-mar<span class="dot">.</span></span>
+    </a><span class="pager-cell pager-cell--next pager-cell--empty"><span class="label">a entrada mais recente.</span></span></nav>
+</article><section class="section section--last" aria-labelledby="more-title">
+  <div class="rail section-head">
+    <span class="label">Continue lendo</span>
+    <h2 id="more-title" class="h-section">mais entradas.</h2>
+  </div>
+  <div class="rail">
+    <ul class="cards"><li class="card"><a href="/journal/pt/articles/um-dia-inteiro-a-beira-mar/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-12/13-landscape.webp" alt="Capa do caso do conceito de site do Nube Estepona: Design Challenge Day 12, Closer to the sky, um computador com o logotipo do Nube sobre um céu e um mar suaves, e um celular com o menu em tela cheia." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nº 014</span>
+</div>
+<span class="label">100 dias · 28.11.26</span><span class="card-title">um dia inteiro à beira-mar<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/pt/articles/cada-coisa-no-seu-lugar/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-11/13-landscape.webp" alt="Capa do caso do conceito de site do Elevate Admin Studio: Design Challenge Day 11, um computador com Virtual assistant support for busy business owners ao lado de uma forma desenhada em linhas, e um celular com o menu azul-marinho em tela cheia." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nº 013</span>
+</div>
+<span class="label">100 dias · 27.11.26</span><span class="card-title">cada coisa no seu lugar<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/pt/articles/qualidade-acima-de-modismos/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-10/13-landscape.webp" alt="Capa do caso do conceito de site do Nordic Balance Studios: Design Challenge Day 10, um computador com Move better, live better em volta de um quadro de um vídeo do estúdio, e um celular com o menu em tela cheia." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nº 012</span>
+</div>
+<span class="label">100 dias · 26.11.26</span><span class="card-title">qualidade acima de modismos<span class="dot">.</span></span></a></li></ul>
+  </div>
+</section>
+  </main>
+
+  <footer class="foot"><div class="foot-banner">
+    <img src="/images/footer-city.webp" alt="" loading="lazy" decoding="async">
+    <p class="label">Independente por design · Escrito em público</p>
+  </div><nav class="foot-nav" aria-label="Footer"><a href="/journal/pt/" class="rollable"><span class="roll"><span>diário</span><span aria-hidden="true">diário</span></span>
+    </a><a href="/journal/pt/archive/" class="rollable"><span class="roll"><span>arquivo</span><span aria-hidden="true">arquivo</span></span>
+    </a><a href="/journal/pt/about/" class="rollable"><span class="roll"><span>sobre</span><span aria-hidden="true">sobre</span></span>
+    </a><a href="https://wellyington.github.io/pt/" target="_blank" rel="noopener" class="rollable"><span class="roll"><span>site principal</span><span aria-hidden="true">site principal</span></span>
+    </a></nav>
+
+  <div class="rail rail--light">
+    <div class="foot-cols">
+      <div class="foot-col">
+        <p class="label">em outros lugares</p>
+        <ul class="foot-social"><li><a href="https://x.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>X</span><span aria-hidden="true">X</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://instagram.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>Instagram</span><span aria-hidden="true">Instagram</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://www.linkedin.com/in/wellyington/" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="/journal/pt/feed.xml" class="rollable"><span class="roll"><span>RSS</span><span aria-hidden="true">RSS</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-col--right">
+        <p class="label">escreva para mim</p>
+        <a class="foot-mail" href="mailto:welly.almeida@gmail.com">welly.almeida@gmail.com</a>
+        <p class="foot-small">Eu leio todas as respostas. Todas.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="wordmark-xl" aria-hidden="true">Wellyington</p><nav class="foot-legal" aria-label="Legal">
+    <a href="/pt/privacidade/">Privacidade</a>
+    <a href="/pt/cookies/">Cookies</a>
+    <a href="/pt/termos/">Aviso legal</a>
+    <a href="#" data-cookie-settings>Configurar cookies</a>
+  </nav>
+
+  <div class="foot-colophon">
+    <span>© 2026 Wellyington</span>
+    <span>Composto em Space Grotesk · Feito com Jekyll</span>
+    <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
+  </div>
+</footer>
+
+
+  <div class="hover-peek" aria-hidden="true" data-peek><img alt=""></div>
+  <script src="/journal/assets/js/journal.js" defer></script>
+</body>
+</html>

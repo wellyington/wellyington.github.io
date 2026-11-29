@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17484d">
+<script>
+  /* Set the theme before first paint — no flash. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("journal-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/journal/assets/css/journal.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="describedby" type="text/markdown" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Wellyington — Журнал" href="/journal/ru/feed.xml">
+<link rel="alternate" hreflang="en" href="https://wellyington.github.io/journal/en/articles/a-brand-that-keeps-moving/">
+<link rel="alternate" hreflang="x-default" href="https://wellyington.github.io/journal/en/articles/a-brand-that-keeps-moving/">
+<link rel="alternate" hreflang="es" href="https://wellyington.github.io/journal/es/articles/una-marca-en-movimiento/">
+<link rel="alternate" hreflang="pt-BR" href="https://wellyington.github.io/journal/pt/articles/uma-marca-em-movimento/">
+<link rel="alternate" hreflang="ru" href="https://wellyington.github.io/journal/ru/articles/brend-v-dvizhenii/">
+<script src="/js/consent.js" data-ga="G-4XBY16BPLY" data-bg="rgb(var(--fg))" data-fg="rgb(var(--bg))" defer></script>
+<title>Концепция сайта креативного агентства: Damorph, Эр-Рияд и Фуджейра · Wellyington</title>
+<meta name="description" content="Концепция одностраничного сайта для Damorph, креативного агентства из стран Залива со студиями в Эр-Рияде и Фуджейре: 3D-форма, меняющаяся при прокрутке, анг...">
+<meta name="keywords" content="дизайн сайта для креативного агентства, сайт брендингового агентства в Саудовской Аравии, креативное агентство в Эр-Рияде, двуязычный сайт на английском и арабском, 3D-сайт на Three.js, меняющийся при прокрутке, одностраничный сайт агентства с портфолио, сайт агентства с брифом через WhatsApp, агентство брендинга и контента в странах Залива, веб-дизайнер на Коста-дель-Соль, челлендж 100 дней 100 сайтов">
+<meta name="author" content="Wellyington">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://wellyington.github.io/journal/ru/articles/brend-v-dvizhenii/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wellyington — Журнал">
+<meta property="og:title" content="Концепция сайта креативного агентства: Damorph, Эр-Рияд и Фуджейра">
+<meta property="og:description" content="Концепция одностраничного сайта для Damorph, креативного агентства из стран Залива со студиями в Эр-Рияде и Фуджейре: 3D-форма, меняющаяся при прокрутке, анг...">
+<meta property="og:url" content="https://wellyington.github.io/journal/ru/articles/brend-v-dvizhenii/">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:image" content="https://wellyington.github.io/images/journal/100-days-day-13/10-landscape.webp">
+<meta property="og:image:alt" content="Обложка кейса концепции сайта Damorph: Design Challenge Day 13, компьютер с надписью The next best version of your brand рядом с 3D-формой из красных линий и телефон с полноэкранным красным меню.">
+<meta property="article:published_time" content="2026-11-29T21:00:00+01:00">
+<meta property="article:modified_time" content="2026-11-29T21:00:00+01:00">
+<meta property="article:author" content="https://wellyington.github.io/">
+<meta property="article:section" content="100 дней">
+<meta property="article:tag" content="дизайн сайта для креативного агентства">
+<meta property="article:tag" content="сайт брендингового агентства в Саудовской Аравии">
+<meta property="article:tag" content="креативное агентство в Эр-Рияде">
+<meta property="article:tag" content="двуязычный сайт на английском и арабском">
+<meta property="article:tag" content="3D-сайт на Three.js, меняющийся при прокрутке">
+<meta property="article:tag" content="одностраничный сайт агентства с портфолио">
+<meta property="article:tag" content="сайт агентства с брифом через WhatsApp">
+<meta property="article:tag" content="агентство брендинга и контента в странах Залива">
+<meta property="article:tag" content="веб-дизайнер на Коста-дель-Соль">
+<meta property="article:tag" content="челлендж 100 дней 100 сайтов">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Концепция сайта креативного агентства: Damorph, Эр-Рияд и Фуджейра">
+<meta name="twitter:description" content="Концепция одностраничного сайта для Damorph, креативного агентства из стран Залива со студиями в Эр-Рияде и Фуджейре: 3D-форма, меняющаяся при прокрутке, анг...">
+<meta name="twitter:image" content="https://wellyington.github.io/images/journal/100-days-day-13/10-landscape.webp">
+<meta name="twitter:image:alt" content="Обложка кейса концепции сайта Damorph: Design Challenge Day 13, компьютер с надписью The next best version of your brand рядом с 3D-формой из красных линий и телефон с полноэкранным красным меню.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://wellyington.github.io/journal/ru/articles/brend-v-dvizhenii/#article",
+      "url": "https://wellyington.github.io/journal/ru/articles/brend-v-dvizhenii/",
+      "mainEntityOfPage": "https://wellyington.github.io/journal/ru/articles/brend-v-dvizhenii/",
+      "headline": "Концепция сайта креативного агентства: Damorph, Эр-Рияд и Фуджейра",
+      "alternativeHeadline": "бренд в движении",
+      "description": "Концепция одностраничного сайта для Damorph, креативного агентства из стран Залива со студиями в Эр-Рияде и Фуджейре: 3D-форма, меняющаяся при прокрутке, анг...",
+      "inLanguage": "ru",
+      "datePublished": "2026-11-29T21:00:00+01:00",
+      "dateModified": "2026-11-29T21:00:00+01:00",
+      "articleSection": "100 дней",
+      "keywords": "дизайн сайта для креативного агентства, сайт брендингового агентства в Саудовской Аравии, креативное агентство в Эр-Рияде, двуязычный сайт на английском и арабском, 3D-сайт на Three.js, меняющийся при прокрутке, одностраничный сайт агентства с портфолио, сайт агентства с брифом через WhatsApp, агентство брендинга и контента в странах Залива, веб-дизайнер на Коста-дель-Соль, челлендж 100 дней 100 сайтов",
+      "image": { "@type": "ImageObject", "url": "https://wellyington.github.io/images/journal/100-days-day-13/10-landscape.webp", "caption": "Обложка кейса концепции сайта Damorph: Design Challenge Day 13, компьютер с надписью The next best version of your brand рядом с 3D-формой из красных линий и телефон с полноэкранным красным меню." },
+      "about": {
+        "@type": "ProfessionalService",
+        "name": "Damorph", "url": "https://damorph.com/", "address": { "@type": "PostalAddress", "addressLocality": "Riyadh", "addressCountry": "SA" }
+      },
+      "isPartOf": { "@type": "CreativeWorkSeries", "name": "100 дней", "url": "https://wellyington.github.io/journal/ru/" },
+      "author": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" },
+      "publisher": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Журнал", "item": "https://wellyington.github.io/journal/ru/" },
+        { "@type": "ListItem", "position": 2, "name": "бренд в движении", "item": "https://wellyington.github.io/journal/ru/articles/brend-v-dvizhenii/" }
+      ]
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body class="layout-article">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <div class="grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="bar" data-header>
+  <a href="/journal/ru/" class="bar-cell bar-brand" aria-label="Wellyington Журнал">
+    <span class="wordmark">Wellyington</span>
+    <span class="wordmark-dot" aria-hidden="true"></span>
+    <span class="bar-kicker">/ журнал</span>
+  </a>
+
+  <div class="bar-cell bar-ticker">
+    <p class="sr-only">Местное время и над чем я сейчас работаю.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" data-marquee><span class="tick tick--home">
+          <span>Estepona</span>
+          <span class="mono" data-clock="Europe/Madrid">--:--:--</span>
+          <span class="dim">CET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>London</span>
+          <span class="mono" data-clock="Europe/London">--:--:--</span>
+          <span class="dim">GMT</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>New York</span>
+          <span class="mono" data-clock="America/New_York">--:--:--</span>
+          <span class="dim">ET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>Dubai</span>
+          <span class="mono" data-clock="Asia/Dubai">--:--:--</span>
+          <span class="dim">GST</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Пишу</span><span>заметки о маленьких запусках</span></span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Слушаю</span><span>Wellyington — студийные черновики</span></span>
+        <span class="tick-sep">/</span></div>
+    </div>
+  </div>
+
+  <nav class="bar-cell lang-switch" aria-label="Язык">
+    <a href="/journal/en/articles/a-brand-that-keeps-moving/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/una-marca-en-movimiento/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/uma-marca-em-movimento/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/brend-v-dvizhenii/" hreflang="ru" lang="ru" data-set-lang="ru" aria-current="true" title="Русский">RU</a>
+  </nav>
+
+  <button type="button" class="bar-cell theme-toggle" data-theme-toggle aria-pressed="false"
+          aria-label="Включить тёмную тему" data-label-dark="Включить тёмную тему" data-label-light="Включить светлую тему">
+    <span class="roll label"><span class="theme-word" data-light="Светлая" data-dark="Тёмная"></span><span class="theme-word" data-light="Светлая" data-dark="Тёмная" aria-hidden="true"></span></span>
+    <span class="theme-square" aria-hidden="true"><span></span></span>
+  </button><span class="progress" aria-hidden="true"><span data-progress></span></span></header>
+
+<button type="button" class="menu-btn" data-menu-btn aria-label="Открыть меню" data-label-open="Открыть меню" data-label-close="Закрыть меню" aria-expanded="false" aria-controls="menu">
+  <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+</button>
+
+  <div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Навигация" aria-hidden="true" inert data-menu>
+  <div class="menu-grid">
+    <nav aria-label="Навигация">
+      <p class="label">Навигация</p>
+      <ul class="menu-links"><li>
+          <a href="/journal/ru/" class="rollable">
+            <span class="roll"><span>журнал.</span><span aria-hidden="true">журнал.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/archive/" class="rollable">
+            <span class="roll"><span>архив.</span><span aria-hidden="true">архив.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/about/" class="rollable">
+            <span class="roll"><span>обо мне.</span><span aria-hidden="true">обо мне.</span></span>
+          </a>
+        </li><li>
+          <a href="https://wellyington.github.io/ru/" target="_blank" rel="noopener" class="rollable">
+            <span class="roll"><span>основной сайт.</span><span aria-hidden="true">основной сайт.</span></span>
+          </a>
+        </li></ul>
+    </nav>
+
+    <div class="menu-latest">
+      <p class="label">Последние записи</p><ol><li>
+          <a href="/journal/ru/articles/brend-v-dvizhenii/" class="menu-entry">
+            <span class="mono dim">№ 015</span>
+            <span>бренд в движении<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/articles/tselyi-den-u-morya/" class="menu-entry">
+            <span class="mono dim">№ 014</span>
+            <span>целый день у моря<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/articles/vsyo-na-svoikh-mestakh/" class="menu-entry">
+            <span class="mono dim">№ 013</span>
+            <span>всё на своих местах<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/articles/kachestvo-vazhnee-mody/" class="menu-entry">
+            <span class="mono dim">№ 012</span>
+            <span>качество важнее моды<span class="dot">.</span></span>
+          </a>
+        </li></ol></div>
+  </div>
+
+  <div class="menu-foot">
+    <nav class="lang-switch lang-switch--menu" aria-label="Язык"><a href="/journal/en/articles/a-brand-that-keeps-moving/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/una-marca-en-movimiento/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/uma-marca-em-movimento/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/brend-v-dvizhenii/" hreflang="ru" lang="ru" data-set-lang="ru" aria-current="true" title="Русский">RU</a></nav>
+    <a class="label rollable" href="/journal/ru/feed.xml"><span class="roll"><span>RSS-лента →</span><span aria-hidden="true">RSS-лента →</span></span></a>
+  </div>
+</div>
+
+
+  <main id="main" tabindex="-1">
+    <article class="entry">
+
+  <div class="rail entry-bar">
+    <a href="/journal/ru/" class="entry-cell entry-back rollable"><span class="roll"><span>← журнал</span><span aria-hidden="true">← журнал</span></span></a>
+    <span class="entry-cell mono">№ 015</span>
+    <span class="entry-cell label">100 дней</span>
+    <time class="entry-cell" datetime="2026-11-29T21:00:00+01:00">29 ноября 2026</time>
+    <span class="entry-cell">10 мин чтения</span>
+  </div>
+
+  <header class="rail entry-head">
+    <h1 class="entry-title">бренд в движении<span class="dot">.</span></h1><p class="entry-lede">День тринадцатый из ста: концепция одностраничного сайта для Damorph, креативного агентства со студиями в Эр-Рияде и Фуджейре, где одна форма из красных линий меняет облик при прокрутке, а каждый раздел говорит по-английски с арабским акцентом.</p></header>
+
+  <div class="rail entry-cover">
+    <div class="cover cover--lg"><img src="https://wellyington.github.io/images/journal/100-days-day-13/10-landscape.webp" alt="Обложка кейса концепции сайта Damorph: Design Challenge Day 13, компьютер с надписью The next best version of your brand рядом с 3D-формой из красных линий и телефон с полноэкранным красным меню." fetchpriority="high" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 015</span>
+</div>
+<p class="caption label">День тринадцатый. Концепция для Damorph в Эр-Рияде и Фуджейре.</p></div>
+
+  <div class="rail entry-grid">
+    <aside class="entry-aside" aria-label="на этой странице.">
+      <div class="entry-aside-inner">
+        <nav class="toc" data-toc hidden>
+          <p class="label">на этой странице.</p>
+          <ol data-toc-list></ol>
+        </nav>
+        <div class="share">
+          <p class="label">поделиться.</p>
+          <button type="button" class="share-btn rollable" data-copy-link data-copied="скопировано."><span class="roll"><span>скопировать ссылку</span><span aria-hidden="true">скопировать ссылку</span></span></button>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://x.com/intent/post?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fru%2Farticles%2Fbrend-v-dvizhenii%2F&text=%D0%B1%D1%80%D0%B5%D0%BD%D0%B4+%D0%B2+%D0%B4%D0%B2%D0%B8%D0%B6%D0%B5%D0%BD%D0%B8%D0%B8"><span class="roll"><span>опубликовать в X</span><span aria-hidden="true">опубликовать в X</span></span></a>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fru%2Farticles%2Fbrend-v-dvizhenii%2F"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="prose" data-prose>
+      <p>29 ноября я опубликовал тринадцатую заметку этой серии — челленджа, который придумал Рамайя Траск: сто дней, сто бизнесов, сто сайтов. День первый — семейная строительная компания с Марина-Альты. <a href="https://wellyington.github.io/journal/ru/articles/sait-do-slova-da/">Эта страница здесь.</a> День второй — театр в Малаге. <a href="https://wellyington.github.io/journal/ru/articles/mesto-dlya-tselogo-sezona/">Она здесь.</a> День третий — семейный ресторан в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/mesto-za-dlinnym-stolom/">Она здесь.</a> День четвёртый — частная консалтинговая компания по недвижимости в Малаге. <a href="https://wellyington.github.io/journal/ru/articles/suzhdenie-vazhnee-obema/">Она здесь.</a> День пятый — ресторан дегустационных меню в Мотриле. <a href="https://wellyington.github.io/journal/ru/articles/tak-zhe-tshchatelno-kak-na-kukhne/">Она здесь.</a> День шестой — заведение с курицей-гриль в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/ot-prilavka-do-cheka/">Она здесь.</a> День седьмой — семейный отель в Кавосе на Корфу. <a href="https://wellyington.github.io/journal/ru/articles/tot-zhe-bassein-nochyu/">Она здесь.</a> День восьмой — три дома в историческом центре Малаги. <a href="https://wellyington.github.io/journal/ru/articles/tri-doma-odna-dver/">Она здесь.</a> День девятый — модельное агентство из Марбельи и Лондона. <a href="https://wellyington.github.io/journal/ru/articles/pust-govoryat-fotografii/">Она здесь.</a> День десятый — студия пилатеса в Марбелье. <a href="https://wellyington.github.io/journal/ru/articles/kachestvo-vazhnee-mody/">Она здесь.</a> День одиннадцатый — виртуальный ассистент из Лидса. <a href="https://wellyington.github.io/journal/ru/articles/vsyo-na-svoikh-mestakh/">Она здесь.</a> День двенадцатый — бич-клуб в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/tselyi-den-u-morya/">Она здесь.</a></p>
+
+<p>Сегодня — креативное агентство, и далеко от Коста-дель-Соль. Damorph — агентство полного цикла со студиями в Эр-Рияде и Фуджейре: брендинг, коммуникации, контент, цифровые и традиционные медиа и ИИ. Среди его работ — нейминг и айдентика The Echo of AlUla для Королевской комиссии по Аль-Уле, серия для соцсетей к началу учебного года для Indomie, упаковка и оформление автопарка Golden Chicken. Своя фраза для того, что оно делает, — the next best version of your brand, следующая, лучшая версия вашего бренда. Нынешний сайт — <a href="https://damorph.com/">damorph.com</a>.</p>
+
+<p>Концепция здесь: <a href="https://wellyington.github.io/challenge/day13/">Damorph, день тринадцатый</a>.</p>
+
+<h2 id="сайт-агентства--это-его-шоурил">сайт агентства — это его шоурил</h2>
+
+<p>Все бизнесы этой серии до сих пор продавали то, что существует вне сайта: еду, номер, занятие, услугу. С агентством иначе. Оно продаёт умение сделать так, чтобы вещи выглядели и ощущались определённым образом, и первое, что оно делает для любого посетителя, — собственный сайт. Если сайт похож на шаблон, посетитель молча решает, что и работа будет такой же.</p>
+
+<p>Это поднимает планку. Ресторан может позволить себе чистый спокойный сайт и дать говорить фотографиям. Агентство — нет. Его сайт должен показать вкус, смелость и мастерство за первые секунды, раньше, чем кто-то прочитает строчку, и при этом хорошо делать скучные, но важные вещи: говорить, что агентство делает, показывать доказательства и облегчать начало разговора.</p>
+
+<p>Идею подсказало название. Damorph звучит как morph — менять форму, а весь смысл агентства — трансформация. Поэтому концепция построена вокруг одной вещи, которая всё время меняется: единой формы из красных линий, которая в каждом разделе страницы принимает новый облик. Никаких стоковых фото людей на совещаниях, никаких корпоративных обоев. Глубокий красный, острые углы и форма, которая не стоит на месте.</p>
+
+<p><img src="/images/journal/100-days-day-13/01-cover.webp" alt="Design Challenge Day 13: Damorph, creative agency. Компьютер и телефон с надписью The next best version of your brand рядом с 3D-формой из красных линий на тёмно-красном фоне." />
+<em>День тринадцатый: одностраничный сайт агентства полного цикла в Эр-Рияде и Фуджейре.</em></p>
+
+<h2 id="следующая-лучшая-версия-вашего-бренда">следующая, лучшая версия вашего бренда</h2>
+
+<p>Страница открывается почти чёрной, с глубоким красным свечением. Слева, внизу экрана, заголовок жирными прописными: the next best version of your brand, последнее слово — красным. Ниже, справа, то же обещание по-арабски: نُحوِّل علامتك التجارية إلى أفضل نسخةٍ منها — мы превращаем ваш бренд в лучшую версию его самого.</p>
+
+<p>Рядом с заголовком, занимая почти весь экран, — форма. На первом экране это лента: закрученная петля из тонких красных линий, лента Мёбиуса, у которой нет ни внутренней, ни внешней стороны, ни конца. Она медленно вращается, ловит свет и чуть тянется к курсору, когда вы его двигаете.</p>
+
+<p>Внизу — одна простая фраза: агентство полного цикла для брендинга, контента, цифровых и традиционных медиа и ИИ, созданное в странах Залива, — и две кнопки: начать проект и посмотреть работы. В верхнем углу маленькая подсказка: scroll to morph — прокрутите, чтобы преобразить.</p>
+
+<p>Мне хотелось, чтобы первый экран доказывал мысль, не произнося её. Почти каждый сайт агентства называет себя смелым. Этот начинает двигаться раньше, чем вы прочтёте это слово.</p>
+
+<p><img src="/images/journal/100-days-day-13/02-hero.webp" alt="Первый экран на компьютере: логотип Damorph, ссылки Why Morph, Disciplines, Work и Contact, заголовок The next best version of your brand рядом с лентой из красных линий, арабская строка ниже и кнопки Start a project и See the work." />
+<em>Первый экран: заголовок по-английски и по-арабски и лента рядом.</em></p>
+
+<h2 id="пять-фигур-одна-форма">пять фигур, одна форма</h2>
+
+<p>При прокрутке лента не исчезает. Она превращается в следующую фигуру, потом в следующую. Их пять — по одной на каждую часть страницы, и у каждой есть имя, которое появляется в маленьком указателе у правого края экрана.</p>
+
+<p>Ribbon, лента, — для вступления: трансформация без конца. Field, поле, — для раздела «почему Damorph»: свободные линии, колышущиеся, как ткань на ветру. Prism, призма, — для направлений: квадратные кольца, сложенные в башню, сплошная структура и углы. Dune, дюна, — для работ: линии ложатся гребнями песка, отсылка к пустыне Аль-Улы из первого кейса. И Star, звезда, — для контактов: восьмиконечная звезда, нарисованная как гранёный кристалл.</p>
+
+<p>Все фигуры сделаны из одних и тех же линий. Ничего не исчезает и ничего нового не появляется: сами линии перетекают из одной формы в другую по мере прокрутки. Прокрутите быстро — и они дрожат от лишней энергии, прежде чем успокоиться. Фон меняется вместе с ними: от почти чёрного к ярко-красному, к светлому камню и обратно, так что у каждого раздела свой цвет, а не только своя фигура.</p>
+
+<p>Это буквальная картинка того, что агентство обещает делать: взять то, что уже есть, и превратить в следующую версию самого себя, не потеряв того, из чего оно сделано.</p>
+
+<h2 id="красное-меню-на-двух-языках">красное меню на двух языках</h2>
+
+<p>Шапка — одна строка. Логотип слева, четыре ссылки справа: Why Morph, Disciplines, Work, Contact. Это вся страница, и четырёх ссылок хватает, чтобы попасть в любое её место.</p>
+
+<p>Ниже 900 пикселей ссылки сворачиваются в квадратную кнопку — скруглённых углов здесь нет нигде, как и во всём дизайне. Нажмёшь — и весь экран становится ярко-красным. Четыре ссылки стоят внизу жирными прописными, у каждой справа на той же строке — арабское название: لماذا دامورف, خدماتنا, أعمالنا, تواصل معنا. Под ними — почта и два города, Эр-Рияд и Фуджейра.</p>
+
+<p>Ссылки внизу специально. На телефоне именно там уже находится большой палец.</p>
+
+<p><img src="/images/journal/100-days-day-13/03-menu.webp" alt="Меню на компьютере и телефоне: на компьютере четыре ссылки в шапке, на телефоне — красная полноэкранная панель с Why Morph, Disciplines, Work и Contact и их арабскими названиями, почтой и Riyadh · Fujairah." />
+<em>На телефоне меню заливает экран красным, каждая ссылка — по-английски и по-арабски.</em></p>
+
+<h2 id="эволюция-а-не-просто-актуальность">эволюция, а не просто актуальность</h2>
+
+<p>Второй раздел делает весь экран красным, а линии позади раскрываются свободным полем. Поверх — позиция агентства одной крупной фразой: эволюция — это не просто оставаться актуальным, это вдохновлять перемены.</p>
+
+<p>Ниже три короткие колонки объясняют, почему стоит выбрать Damorph. Под одной крышей: от стратегии до медиа, одна команда. Создано в Заливе: студии в Эр-Рияде и Фуджейре. С ускорением ИИ: контент и видео с ИИ, человеческое мастерство.</p>
+
+<p>Три фразы по семь-восемь слов. Они отвечают на вопросы, которые задаёт себе директор по маркетингу перед встречей: нужно ли мне несколько подрядчиков или один, знают ли они этот рынок, идут ли в ногу со временем. Это не миссия. Это короткий список причин, а остальное пусть докажет работа.</p>
+
+<p><img src="/images/journal/100-days-day-13/04-why.webp" alt="Раздел Why Morph на ярко-красном фоне со свободными линиями: Evolution isn't just staying relevant, it's about inspiring change, над тремя колонками One roof, Built in the Gulf и AI-accelerated." />
+<em>Одна фраза о позиции и три причины, по строке на каждую.</em></p>
+
+<h2 id="шесть-направлений-одна-команда-оборотень">шесть направлений, одна команда-оборотень</h2>
+
+<p>Раздел направлений — то место, где сайт агентства обычно превращается в длинный список. Damorph делает очень многое: в шести направлениях почти тридцать отдельных услуг. Если перечислить всё подряд, получится стена, которую никто не читает.</p>
+
+<p>Поэтому шесть направлений собраны в аккордеон, где открыто одно, под заголовком six disciplines, one shape-shifting team — шесть направлений, одна команда, меняющая форму. Брендинг открыт с самого начала, и его название становится красным. Услуги показаны маленькими метками с острыми углами: стратегия и позиционирование бренда, логотип и визуальная айдентика, брендбук и тон коммуникации, упаковка и дизайн продукта, ребрендинг и обновление бренда. Остальные пять закрыты, со знаком плюс: Communication, Content, Digital media, Traditional, AI.</p>
+
+<p>Откройте любое — услуги следуют той же схеме. Коммуникации: интегрированные кампании, иммерсивные фильмы, КСО, внутренние коммуникации, запуски продуктов, активации, моушн-графика и инфографика. Цифровые медиа: перформанс-маркетинг, SEO, маркетинг и автоматизация через почту и WhatsApp, веб- и мобильная аналитика. Традиционные медиа: печать, ТВ и радио, наружная реклама и брендинг мероприятий. ИИ: контент и видео, созданные с помощью ИИ.</p>
+
+<p>За списком линии сложились в призму — башню из квадратных колец. Это самая упорядоченная из пяти фигур для самого упорядоченного раздела страницы.</p>
+
+<p><img src="/images/journal/100-days-day-13/05-disciplines.webp" alt="Раздел Disciplines: Six disciplines. One shape-shifting team, с открытым Branding и услугами-метками, закрытыми Communication, Content, Digital media, Traditional и AI, рядом — башня из красных квадратных колец." />
+<em>Шесть направлений в аккордеоне. Первым открыт брендинг, его услуги — метками.</em></p>
+
+<h2 id="бренды-которые-мы-сдвинули">бренды, которые мы сдвинули</h2>
+
+<p>Потом страница светлеет. У раздела работ фон светлого камня, чтобы фотографии были видны в своих цветах, а не сквозь красный фильтр, а линии позади ложатся полем дюн.</p>
+
+<p>Заголовок — brands we have moved, бренды, которые мы сдвинули с места, и кейсов три. The Echo of AlUla для Королевской комиссии по Аль-Уле, 2019 год: нейминг и айдентика студенческого саммита RCU в США и Великобритании — знак саммита на фоне ночных скал Аль-Улы. Indomie, снова в школу: серия для соцсетей, собранная буква за буквой, — сетка ярких, весёлых постов с арабскими облачками реплик. И Golden Chicken, упаковка и автопарк: фургон доставки, оклеенный упаковкой бренда, с фразой «your creativity has no limit» — ваша креативность не знает границ.</p>
+
+<p>У каждого кейса — клиент, год или вид работы, название и одна фраза. Больше ничего. Посетитель за секунды видит диапазон: королевская комиссия, бренд лапши и бренд курицы; айдентика, соцсети и наружная реклама. Кейсы стоят в ряд, который листается стрелками или клавиатурой, и новые можно добавлять по мере публикации.</p>
+
+<p>Три кейса — немного для агентства полного цикла. Но три настоящие, узнаваемые работы с именами говорят больше, чем сетка из двадцати анонимных макетов.</p>
+
+<p><img src="/images/journal/100-days-day-13/06-work.webp" alt="Раздел Selected work на светлом фоне: Brands we have moved — The Echo of AlUla для Royal Commission for AlUla, серия Indomie к началу учебного года и упаковка и автопарк Golden Chicken." />
+<em>Три опубликованных кейса: Аль-Ула, Indomie и Golden Chicken.</em></p>
+
+<h2 id="давайте-преображать">давайте преображать</h2>
+
+<p>Последний раздел — то, к чему вела вся страница. Он становится серым, линии собираются в восьмиконечную звезду, а заголовок — два слова: let’s morph, давайте преображать.</p>
+
+<p>Слева — конструктор брифа. Он начинается с вопроса what should we transform? — что будем преображать? — и шести направлений в виде меток, которые можно отметить. Затем три поля: имя, компания и сообщение. Пока вы заполняете их, страница сама пишет бриф. Нажмите email the brief — откроется почтовая программа с уже написанным письмом агентству: в теме название вашей компании, в тексте выбранные направления, ваше имя и сообщение. Нажмите send on WhatsApp — тот же бриф откроется в WhatsApp, адресованный номеру студии в Эр-Рияде.</p>
+
+<p>Нет формы, которая исчезает где-то на сервере, нет страницы «спасибо, мы свяжемся с вами», и нигде по пути не сохраняются данные. Бриф идёт прямо от посетителя к агентству по двум каналам, которыми люди и так пользуются каждый день.</p>
+
+<p>Справа — контакты: hello@damorph.com крупно, затем две студии, у каждой арабское название. Эр-Рияд: 8292 Anas Ibn Malik, Al Malka, +966 50 855 4828. Фуджейра: Creative Zone, +971 55 114 5198. И Instagram агентства. На телефоне бриф идёт первым, а обе студии встают под ним.</p>
+
+<p><img src="/images/journal/100-days-day-13/07-contact.webp" alt="Раздел контактов на сером фоне: Let's morph, конструктор брифа с метками Branding, Communication, Content, Digital media, Traditional и AI, поля имени, компании и сообщения и кнопки Email the brief и Send on WhatsApp." />
+<em>Конструктор брифа: выберите направления, напишите сообщение и отправьте по почте или в WhatsApp.</em></p>
+
+<p><img src="/images/journal/100-days-day-13/08-studios.webp" alt="Контакты студий поверх звезды из красных линий: hello@damorph.com, Эр-Рияд — 8292 Anas Ibn Malik, Al Malka, Фуджейра — Creative Zone, телефоны и Instagram." />
+<em>Две студии — у каждой адрес, телефон и арабское название.</em></p>
+
+<p><img src="/images/journal/100-days-day-13/09-touch.webp" alt="Раздел контактов на компьютере и телефоне: на телефоне почта и две студии встают под брифом." />
+<em>На телефоне сначала бриф, затем обе студии.</em></p>
+
+<h2 id="детали">детали</h2>
+
+<p>Шрифтов два. Montserrat жирными прописными несёт заголовки и меню, а в лёгких начертаниях — основной текст. IBM Plex Sans Arabic несёт каждую арабскую строку, чтобы две письменности стояли на равных и ни одна не выглядела приставкой. Шрифты загружаются с моего собственного сайта, как и 3D-библиотека, которая рисует линии, так что, открывая страницу, никто не передаёт свой адрес Google или публичному CDN.</p>
+
+<p>Скруглённых углов нет нигде: кнопки, метки, карточки, кнопка меню и поля формы — всё квадратное. Маленькое правило, но именно оно делает сайт скорее вырезанным, чем отлитым.</p>
+
+<p>Линии рисуются в браузере в реальном времени. На небольших экранах их меньше, чтобы на телефоне всё шло плавно, а фигуры смещаются в центр и немного бледнеют, чтобы текст оставался читаемым. Для тех, кто попросил устройство уменьшить анимацию, фигуры движутся вчетверо медленнее, пропускают начальную сборку, сменяются между разделами мгновенно, а не перетекают, и плавная прокрутка отключена. Если устройство вообще не умеет рисовать 3D, на этом месте показывается глубокий красный градиент, и всё работает так же.</p>
+
+<h2 id="что-это-за-концепция-и-что-дальше">что это за концепция и что дальше</h2>
+
+<p>Факты в концепции — от Damorph: направления и услуги в каждом, три кейса и их изображения, студии, телефоны и почта.</p>
+
+<p>Новое — это структура и идея за ней: одна страница, одна форма, меняющая облик от раздела к разделу, меню на двух языках, услуги в аккордеоне вместо стены, работы с именами и датами и конструктор брифа, который превращает обращение в полезное первое письмо.</p>
+
+<p>Цифр по обращениям у меня нет, и выдумывать их я не буду. Чтобы превратить концепцию в работающий сайт, нужны практические шаги: полная арабская версия страницы, справа налево, рядом с английской; отдельная страница для каждого кейса с историей работы; и уведомление о конфиденциальности для рынков агентства, ведь конструктор брифа передаёт имена и сообщения в почту и WhatsApp.</p>
+
+<h2 id="тринадцать-готово">тринадцать готово</h2>
+
+<p>Есть сайты, которые изо всех сил стараются никого не задеть. Они чистые, безопасные и забываются сразу, и для многих бизнесов это нормально. Для агентства это проблема, потому что сайт — первая работа, которую видит клиент. Вопрос не в том, аккуратен ли сайт. А в том, хочется ли после него посмотреть, что ещё вы умеете.</p>
+
+<p>Если вы продаёте творческую работу — дизайн, фотографию, тексты, всё, где вкус часть продукта, — ваш сайт не буклет. Это образец. Дайте ему одну сильную идею, которая идёт от того, кто вы есть, проведите её через каждый раздел, а потом убедитесь, что скучные части по-прежнему работают: что вы делаете, доказательства, что вы это уже делали, и простой способ начать.</p>
+
+<p>Я веб-дизайнер из Эстепоны на Коста-дель-Соль, проектирую и делаю сайты для бизнеса в Испании и за её пределами. Если это похоже на ваш бизнес, напишите мне через <a href="https://wellyington.github.io/ru/">основной сайт</a>. Расскажите, чем вы занимаетесь и где, и я отвечу понятным языком. Концепция <a href="https://wellyington.github.io/challenge/day13/">здесь</a>, а нынешний сайт Damorph — <a href="https://damorph.com/">здесь</a>. Тринадцать готово, осталось восемьдесят семь.</p>
+
+      <p class="fin" aria-label="Конец записи">конец.</p>
+    </div>
+  </div><div class="rail entry-tags">
+    <span class="label">рубрики</span>
+    <ul class="chips"><li>100 дней</li><li>кейс</li><li>креативное агентство</li><li>эр-рияд</li><li>брендинг</li></ul>
+  </div><nav class="rail pager" aria-label="ещё записи."><a class="pager-cell rollable" href="/journal/ru/articles/tselyi-den-u-morya/">
+      <span class="label">← предыдущая</span>
+      <span class="pager-title">целый день у моря<span class="dot">.</span></span>
+    </a><span class="pager-cell pager-cell--next pager-cell--empty"><span class="label">последняя запись.</span></span></nav>
+</article><section class="section section--last" aria-labelledby="more-title">
+  <div class="rail section-head">
+    <span class="label">Читайте дальше</span>
+    <h2 id="more-title" class="h-section">ещё записи.</h2>
+  </div>
+  <div class="rail">
+    <ul class="cards"><li class="card"><a href="/journal/ru/articles/tselyi-den-u-morya/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-12/13-landscape.webp" alt="Обложка кейса концепции сайта Nube Estepona: Design Challenge Day 12, Closer to the sky, компьютер с логотипом Nube над мягким небом и морем и телефон с полноэкранным меню." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 014</span>
+</div>
+<span class="label">100 дней · 28.11.26</span><span class="card-title">целый день у моря<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/ru/articles/vsyo-na-svoikh-mestakh/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-11/13-landscape.webp" alt="Обложка кейса концепции сайта Elevate Admin Studio: Design Challenge Day 11, компьютер с надписью Virtual assistant support for busy business owners рядом с фигурой из тонких линий и телефон с полноэкранным тёмно-синим меню." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 013</span>
+</div>
+<span class="label">100 дней · 27.11.26</span><span class="card-title">всё на своих местах<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/ru/articles/kachestvo-vazhnee-mody/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-10/13-landscape.webp" alt="Обложка кейса концепции сайта Nordic Balance Studios: Design Challenge Day 10, компьютер с надписью Move better, live better вокруг кадра из видео студии и телефон с полноэкранным меню." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 012</span>
+</div>
+<span class="label">100 дней · 26.11.26</span><span class="card-title">качество важнее моды<span class="dot">.</span></span></a></li></ul>
+  </div>
+</section>
+  </main>
+
+  <footer class="foot"><div class="foot-banner">
+    <img src="/images/footer-city.webp" alt="" loading="lazy" decoding="async">
+    <p class="label">Независимый дизайн · Пишу открыто</p>
+  </div><nav class="foot-nav" aria-label="Footer"><a href="/journal/ru/" class="rollable"><span class="roll"><span>журнал</span><span aria-hidden="true">журнал</span></span>
+    </a><a href="/journal/ru/archive/" class="rollable"><span class="roll"><span>архив</span><span aria-hidden="true">архив</span></span>
+    </a><a href="/journal/ru/about/" class="rollable"><span class="roll"><span>обо мне</span><span aria-hidden="true">обо мне</span></span>
+    </a><a href="https://wellyington.github.io/ru/" target="_blank" rel="noopener" class="rollable"><span class="roll"><span>основной сайт</span><span aria-hidden="true">основной сайт</span></span>
+    </a></nav>
+
+  <div class="rail rail--light">
+    <div class="foot-cols">
+      <div class="foot-col">
+        <p class="label">в других местах</p>
+        <ul class="foot-social"><li><a href="https://x.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>X</span><span aria-hidden="true">X</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://instagram.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>Instagram</span><span aria-hidden="true">Instagram</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://www.linkedin.com/in/wellyington/" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="/journal/ru/feed.xml" class="rollable"><span class="roll"><span>RSS</span><span aria-hidden="true">RSS</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-col--right">
+        <p class="label">напишите мне</p>
+        <a class="foot-mail" href="mailto:welly.almeida@gmail.com">welly.almeida@gmail.com</a>
+        <p class="foot-small">Я читаю все ответы. Каждый.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="wordmark-xl" aria-hidden="true">Wellyington</p><nav class="foot-legal" aria-label="Правовая информация">
+    <a href="/ru/privacy/">Конфиденциальность</a>
+    <a href="/ru/cookies/">Cookies</a>
+    <a href="/ru/terms/">Правовая информация</a>
+    <a href="#" data-cookie-settings>Настройки cookies</a>
+  </nav>
+
+  <div class="foot-colophon">
+    <span>© 2026 Wellyington</span>
+    <span>Набрано Space Grotesk · Собрано на Jekyll</span>
+    <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
+  </div>
+</footer>
+
+
+  <div class="hover-peek" aria-hidden="true" data-peek><img alt=""></div>
+  <script src="/journal/assets/js/journal.js" defer></script>
+</body>
+</html>

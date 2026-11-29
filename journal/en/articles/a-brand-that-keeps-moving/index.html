@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17484d">
+<script>
+  /* Set the theme before first paint — no flash. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("journal-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/journal/assets/css/journal.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="describedby" type="text/markdown" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Wellyington — Journal" href="/journal/en/feed.xml">
+<link rel="alternate" hreflang="en" href="https://wellyington.github.io/journal/en/articles/a-brand-that-keeps-moving/">
+<link rel="alternate" hreflang="x-default" href="https://wellyington.github.io/journal/en/articles/a-brand-that-keeps-moving/">
+<link rel="alternate" hreflang="es" href="https://wellyington.github.io/journal/es/articles/una-marca-en-movimiento/">
+<link rel="alternate" hreflang="pt-BR" href="https://wellyington.github.io/journal/pt/articles/uma-marca-em-movimento/">
+<link rel="alternate" hreflang="ru" href="https://wellyington.github.io/journal/ru/articles/brend-v-dvizhenii/">
+<script src="/js/consent.js" data-ga="G-4XBY16BPLY" data-bg="rgb(var(--fg))" data-fg="rgb(var(--bg))" defer></script>
+<title>Creative Agency Website Concept: Damorph, Riyadh and Fujairah · Wellyington</title>
+<meta name="description" content="A one-page website concept for Damorph, a GCC creative agency in Riyadh and Fujairah: a scroll-driven 3D line form, English and Arabic type, six disciplines,...">
+<meta name="keywords" content="creative agency website design, website for a branding agency in Saudi Arabia, creative agency in Riyadh, bilingual English and Arabic website design, scroll-driven 3D website with Three.js, one-page agency website with portfolio, agency website with a WhatsApp brief form, GCC branding and content agency, web designer on the Costa del Sol, 100 days 100 websites challenge">
+<meta name="author" content="Wellyington">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://wellyington.github.io/journal/en/articles/a-brand-that-keeps-moving/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wellyington — Journal">
+<meta property="og:title" content="Creative Agency Website Concept: Damorph, Riyadh and Fujairah">
+<meta property="og:description" content="A one-page website concept for Damorph, a GCC creative agency in Riyadh and Fujairah: a scroll-driven 3D line form, English and Arabic type, six disciplines,...">
+<meta property="og:url" content="https://wellyington.github.io/journal/en/articles/a-brand-that-keeps-moving/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:image" content="https://wellyington.github.io/images/journal/100-days-day-13/10-landscape.webp">
+<meta property="og:image:alt" content="Case study cover of the Damorph website concept: Design Challenge Day 13, a desktop showing The next best version of your brand beside a red 3D line form, and a phone with the full-screen red menu.">
+<meta property="article:published_time" content="2026-11-29T21:00:00+01:00">
+<meta property="article:modified_time" content="2026-11-29T21:00:00+01:00">
+<meta property="article:author" content="https://wellyington.github.io/">
+<meta property="article:section" content="100 Days">
+<meta property="article:tag" content="creative agency website design">
+<meta property="article:tag" content="website for a branding agency in Saudi Arabia">
+<meta property="article:tag" content="creative agency in Riyadh">
+<meta property="article:tag" content="bilingual English and Arabic website design">
+<meta property="article:tag" content="scroll-driven 3D website with Three.js">
+<meta property="article:tag" content="one-page agency website with portfolio">
+<meta property="article:tag" content="agency website with a WhatsApp brief form">
+<meta property="article:tag" content="GCC branding and content agency">
+<meta property="article:tag" content="web designer on the Costa del Sol">
+<meta property="article:tag" content="100 days 100 websites challenge">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Creative Agency Website Concept: Damorph, Riyadh and Fujairah">
+<meta name="twitter:description" content="A one-page website concept for Damorph, a GCC creative agency in Riyadh and Fujairah: a scroll-driven 3D line form, English and Arabic type, six disciplines,...">
+<meta name="twitter:image" content="https://wellyington.github.io/images/journal/100-days-day-13/10-landscape.webp">
+<meta name="twitter:image:alt" content="Case study cover of the Damorph website concept: Design Challenge Day 13, a desktop showing The next best version of your brand beside a red 3D line form, and a phone with the full-screen red menu.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://wellyington.github.io/journal/en/articles/a-brand-that-keeps-moving/#article",
+      "url": "https://wellyington.github.io/journal/en/articles/a-brand-that-keeps-moving/",
+      "mainEntityOfPage": "https://wellyington.github.io/journal/en/articles/a-brand-that-keeps-moving/",
+      "headline": "Creative Agency Website Concept: Damorph, Riyadh and Fujairah",
+      "alternativeHeadline": "a brand that keeps moving",
+      "description": "A one-page website concept for Damorph, a GCC creative agency in Riyadh and Fujairah: a scroll-driven 3D line form, English and Arabic type, six disciplines,...",
+      "inLanguage": "en",
+      "datePublished": "2026-11-29T21:00:00+01:00",
+      "dateModified": "2026-11-29T21:00:00+01:00",
+      "articleSection": "100 Days",
+      "keywords": "creative agency website design, website for a branding agency in Saudi Arabia, creative agency in Riyadh, bilingual English and Arabic website design, scroll-driven 3D website with Three.js, one-page agency website with portfolio, agency website with a WhatsApp brief form, GCC branding and content agency, web designer on the Costa del Sol, 100 days 100 websites challenge",
+      "image": { "@type": "ImageObject", "url": "https://wellyington.github.io/images/journal/100-days-day-13/10-landscape.webp", "caption": "Case study cover of the Damorph website concept: Design Challenge Day 13, a desktop showing The next best version of your brand beside a red 3D line form, and a phone with the full-screen red menu." },
+      "about": {
+        "@type": "ProfessionalService",
+        "name": "Damorph", "url": "https://damorph.com/", "address": { "@type": "PostalAddress", "addressLocality": "Riyadh", "addressCountry": "SA" }
+      },
+      "isPartOf": { "@type": "CreativeWorkSeries", "name": "100 Days", "url": "https://wellyington.github.io/journal/en/" },
+      "author": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" },
+      "publisher": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Journal", "item": "https://wellyington.github.io/journal/en/" },
+        { "@type": "ListItem", "position": 2, "name": "a brand that keeps moving", "item": "https://wellyington.github.io/journal/en/articles/a-brand-that-keeps-moving/" }
+      ]
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body class="layout-article">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="bar" data-header>
+  <a href="/journal/en/" class="bar-cell bar-brand" aria-label="Wellyington Journal">
+    <span class="wordmark">Wellyington</span>
+    <span class="wordmark-dot" aria-hidden="true"></span>
+    <span class="bar-kicker">/ journal</span>
+  </a>
+
+  <div class="bar-cell bar-ticker">
+    <p class="sr-only">Local times and what I'm working on.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" data-marquee><span class="tick tick--home">
+          <span>Estepona</span>
+          <span class="mono" data-clock="Europe/Madrid">--:--:--</span>
+          <span class="dim">CET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>London</span>
+          <span class="mono" data-clock="Europe/London">--:--:--</span>
+          <span class="dim">GMT</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>New York</span>
+          <span class="mono" data-clock="America/New_York">--:--:--</span>
+          <span class="dim">ET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>Dubai</span>
+          <span class="mono" data-clock="Asia/Dubai">--:--:--</span>
+          <span class="dim">GST</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Now writing</span><span>notes on shipping small</span></span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Now listening</span><span>Wellyington — studio drafts</span></span>
+        <span class="tick-sep">/</span></div>
+    </div>
+  </div>
+
+  <nav class="bar-cell lang-switch" aria-label="Language">
+    <a href="/journal/en/articles/a-brand-that-keeps-moving/" hreflang="en" lang="en" data-set-lang="en" aria-current="true" title="English">EN</a><a href="/journal/es/articles/una-marca-en-movimiento/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/uma-marca-em-movimento/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/brend-v-dvizhenii/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a>
+  </nav>
+
+  <button type="button" class="bar-cell theme-toggle" data-theme-toggle aria-pressed="false"
+          aria-label="Switch to dark theme" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme">
+    <span class="roll label"><span class="theme-word" data-light="Light" data-dark="Dark"></span><span class="theme-word" data-light="Light" data-dark="Dark" aria-hidden="true"></span></span>
+    <span class="theme-square" aria-hidden="true"><span></span></span>
+  </button><span class="progress" aria-hidden="true"><span data-progress></span></span></header>
+
+<button type="button" class="menu-btn" data-menu-btn aria-label="Open menu" data-label-open="Open menu" data-label-close="Close menu" aria-expanded="false" aria-controls="menu">
+  <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+</button>
+
+  <div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Navigation" aria-hidden="true" inert data-menu>
+  <div class="menu-grid">
+    <nav aria-label="Navigation">
+      <p class="label">Navigation</p>
+      <ul class="menu-links"><li>
+          <a href="/journal/en/" class="rollable">
+            <span class="roll"><span>journal.</span><span aria-hidden="true">journal.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/en/archive/" class="rollable">
+            <span class="roll"><span>archive.</span><span aria-hidden="true">archive.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/en/about/" class="rollable">
+            <span class="roll"><span>about.</span><span aria-hidden="true">about.</span></span>
+          </a>
+        </li><li>
+          <a href="https://wellyington.github.io/" target="_blank" rel="noopener" class="rollable">
+            <span class="roll"><span>main site.</span><span aria-hidden="true">main site.</span></span>
+          </a>
+        </li></ul>
+    </nav>
+
+    <div class="menu-latest">
+      <p class="label">Latest entries</p><ol><li>
+          <a href="/journal/en/articles/a-brand-that-keeps-moving/" class="menu-entry">
+            <span class="mono dim">No. 015</span>
+            <span>a brand that keeps moving<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/en/articles/a-whole-day-by-the-sea/" class="menu-entry">
+            <span class="mono dim">No. 014</span>
+            <span>a whole day by the sea<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/en/articles/everything-in-its-place/" class="menu-entry">
+            <span class="mono dim">No. 013</span>
+            <span>everything in its place<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/en/articles/quality-over-trends/" class="menu-entry">
+            <span class="mono dim">No. 012</span>
+            <span>quality over trends<span class="dot">.</span></span>
+          </a>
+        </li></ol></div>
+  </div>
+
+  <div class="menu-foot">
+    <nav class="lang-switch lang-switch--menu" aria-label="Language"><a href="/journal/en/articles/a-brand-that-keeps-moving/" hreflang="en" lang="en" data-set-lang="en" aria-current="true" title="English">EN</a><a href="/journal/es/articles/una-marca-en-movimiento/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/uma-marca-em-movimento/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/brend-v-dvizhenii/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a></nav>
+    <a class="label rollable" href="/journal/en/feed.xml"><span class="roll"><span>RSS feed →</span><span aria-hidden="true">RSS feed →</span></span></a>
+  </div>
+</div>
+
+
+  <main id="main" tabindex="-1">
+    <article class="entry">
+
+  <div class="rail entry-bar">
+    <a href="/journal/en/" class="entry-cell entry-back rollable"><span class="roll"><span>← journal</span><span aria-hidden="true">← journal</span></span></a>
+    <span class="entry-cell mono">No. 015</span>
+    <span class="entry-cell label">100 Days</span>
+    <time class="entry-cell" datetime="2026-11-29T21:00:00+01:00">29 November 2026</time>
+    <span class="entry-cell">12 min read</span>
+  </div>
+
+  <header class="rail entry-head">
+    <h1 class="entry-title">a brand that keeps moving<span class="dot">.</span></h1><p class="entry-lede">Day thirteen of a hundred: a one-page website concept for Damorph, a creative agency with studios in Riyadh and Fujairah, where a single red line form changes shape as you scroll, and every section speaks English with an Arabic accent.</p></header>
+
+  <div class="rail entry-cover">
+    <div class="cover cover--lg"><img src="https://wellyington.github.io/images/journal/100-days-day-13/10-landscape.webp" alt="Case study cover of the Damorph website concept: Design Challenge Day 13, a desktop showing The next best version of your brand beside a red 3D line form, and a phone with the full-screen red menu." fetchpriority="high" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>No. 015</span>
+</div>
+<p class="caption label">Day thirteen. A concept for Damorph in Riyadh and Fujairah.</p></div>
+
+  <div class="rail entry-grid">
+    <aside class="entry-aside" aria-label="on this page.">
+      <div class="entry-aside-inner">
+        <nav class="toc" data-toc hidden>
+          <p class="label">on this page.</p>
+          <ol data-toc-list></ol>
+        </nav>
+        <div class="share">
+          <p class="label">share.</p>
+          <button type="button" class="share-btn rollable" data-copy-link data-copied="copied."><span class="roll"><span>copy link</span><span aria-hidden="true">copy link</span></span></button>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://x.com/intent/post?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fen%2Farticles%2Fa-brand-that-keeps-moving%2F&text=a+brand+that+keeps+moving"><span class="roll"><span>post on X</span><span aria-hidden="true">post on X</span></span></a>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fen%2Farticles%2Fa-brand-that-keeps-moving%2F"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="prose" data-prose>
+      <p>On 29 November I posted the thirteenth note of this run, the challenge Ramiah Trask set: a hundred days, a hundred businesses, a hundred websites. Day one was a family builder in the Marina Alta. <a href="https://wellyington.github.io/journal/en/articles/built-before-the-yes/">That page is here.</a> Day two was a theatre in Málaga. <a href="https://wellyington.github.io/journal/en/articles/room-for-a-whole-season/">That one is here.</a> Day three was a family restaurant in Estepona. <a href="https://wellyington.github.io/journal/en/articles/a-seat-at-the-long-table/">That one is here.</a> Day four was a private property practice in Málaga. <a href="https://wellyington.github.io/journal/en/articles/judgement-over-volume/">That one is here.</a> Day five was a tasting-menu restaurant in Motril. <a href="https://wellyington.github.io/journal/en/articles/as-careful-as-the-kitchen/">That one is here.</a> Day six was a rotisserie chicken house in Estepona. <a href="https://wellyington.github.io/journal/en/articles/from-the-counter-to-the-ticket/">That one is here.</a> Day seven was a family-run hotel in Kavos, Corfu. <a href="https://wellyington.github.io/journal/en/articles/the-same-pool-after-dark/">That one is here.</a> Day eight was three houses in Málaga’s old town. <a href="https://wellyington.github.io/journal/en/articles/three-houses-one-front-door/">That one is here.</a> Day nine was a model agency in Marbella and London. <a href="https://wellyington.github.io/journal/en/articles/let-the-photographs-talk/">That one is here.</a> Day ten was a Pilates studio in Marbella. <a href="https://wellyington.github.io/journal/en/articles/quality-over-trends/">That one is here.</a> Day eleven was a virtual assistant in Leeds. <a href="https://wellyington.github.io/journal/en/articles/everything-in-its-place/">That one is here.</a> Day twelve was a beach club in Estepona. <a href="https://wellyington.github.io/journal/en/articles/a-whole-day-by-the-sea/">That one is here.</a></p>
+
+<p>Today is a creative agency, and a long way from the Costa del Sol. Damorph is a full-service agency with studios in Riyadh and Fujairah, working across branding, communication, content, digital media, traditional media and AI. Its work includes the naming and identity of The Echo of AlUla for the Royal Commission for AlUla, a back-to-school social series for Indomie and packaging and fleet graphics for Golden Chicken. Its own line for what it does is the next best version of your brand. Its current site is at <a href="https://damorph.com/">damorph.com</a>.</p>
+
+<p>The concept is here: <a href="https://wellyington.github.io/challenge/day13/">Damorph, day thirteen</a>.</p>
+
+<h2 id="an-agencys-site-is-its-showreel">an agency’s site is its showreel</h2>
+
+<p>Every business in this series so far has sold something that exists outside the website: a meal, a room, a class, a service. An agency is different. What it sells is the ability to make things look and feel a certain way, and the first thing it makes for any visitor is its own website. If that site looks like a template, the visitor quietly assumes the work will too.</p>
+
+<p>That raises the bar. A restaurant can get away with a clean, quiet site and let the photographs do the talking. An agency cannot. Its site has to show taste, nerve and craft in the first few seconds, before anyone has read a line, and it still has to do the dull, important things well: say what the agency does, show proof, and make it easy to start a conversation.</p>
+
+<p>The name gave me the idea. Damorph sounds like morph, to change shape, and the agency’s whole pitch is transformation. So the concept is built around one thing that keeps changing: a single form made of red lines that takes a different shape in every section of the page. No stock photographs of people in meetings, no corporate wallpaper. Deep red, sharp corners, and a shape that will not sit still.</p>
+
+<p><img src="/images/journal/100-days-day-13/01-cover.webp" alt="Design Challenge Day 13: Damorph, creative agency. A desktop and a phone showing The next best version of your brand beside a red 3D line form on a deep red background." />
+<em>Day thirteen: a one-page site for a full-service agency in Riyadh and Fujairah.</em></p>
+
+<h2 id="the-next-best-version-of-your-brand">the next best version of your brand</h2>
+
+<p>The page opens almost black, with a deep red glow. On the left, low on the screen, the headline in heavy capitals: the next best version of your brand, with the last word in red. Under it, on the right, the same promise in Arabic: نُحوِّل علامتك التجارية إلى أفضل نسخةٍ منها, we turn your brand into the best version of itself.</p>
+
+<p>Beside the headline, taking up most of the screen, is the form. On the first screen it is a ribbon, a twisted loop of fine red lines, a Möbius strip that has no inside or outside and no end. It turns slowly, catches the light, and leans a little towards your cursor as you move it.</p>
+
+<p>Along the bottom runs one plain sentence, full-service agency for branding, content, digital, traditional and AI, built in the GCC, and two buttons, start a project and see the work. In the top corner, a small prompt: scroll to morph.</p>
+
+<p>I wanted the first screen to make an argument without saying it. Most agency sites claim to be bold. This one starts moving before you have read the claim.</p>
+
+<p><img src="/images/journal/100-days-day-13/02-hero.webp" alt="The hero on a desktop: the Damorph logo, the links Why Morph, Disciplines, Work and Contact, the headline The next best version of your brand beside a red ribbon of lines, the Arabic line underneath, and the buttons Start a project and See the work." />
+<em>The first screen: the headline in English and Arabic, and the ribbon beside it.</em></p>
+
+<h2 id="five-shapes-one-form">five shapes, one form</h2>
+
+<p>As you scroll, the ribbon does not disappear. It changes into the next shape, and then the next. There are five, one for each part of the page, and each has a name that appears in a small index on the right edge of the screen.</p>
+
+<p>Ribbon, for the introduction: transformation without end. Field, for why Damorph: loose lines that ripple like fabric in the wind. Prism, for the disciplines: square rings stacked into a tower, all structure and sharp corners. Dune, for the work: the lines laid flat as ridges of sand, a nod to the desert at AlUla in the first case study. And Star, for contact: an eight-point star drawn as a faceted crystal.</p>
+
+<p>Every shape is made of the same lines. Nothing fades out and nothing new appears; the lines themselves bend from one form into the next as you move down the page. Scroll fast and they shiver with the extra energy before settling. The background changes with them, from near black to bright red to pale stone and back, so each section has its own colour as well as its own shape.</p>
+
+<p>It is a literal picture of what the agency says it does: take something that exists and turn it into the next version of itself, without losing what it was made of.</p>
+
+<h2 id="a-red-menu-in-two-languages">a red menu, in two languages</h2>
+
+<p>The header is a single line. The logo on the left, four links on the right: Why Morph, Disciplines, Work, Contact. That is the whole page, and four links are enough to reach any of it.</p>
+
+<p>Below 900 pixels, the links fold into a square button, with no rounded corners anywhere, in keeping with the rest of the design. Tap it and the whole screen turns bright red. The four links are set at the bottom, in heavy capitals, each with its Arabic name aligned to the right on the same line: لماذا دامورف, خدماتنا, أعمالنا, تواصل معنا. Under them, the email address and the two cities, Riyadh and Fujairah.</p>
+
+<p>The links sit at the bottom of the screen on purpose. On a phone, that is where the thumb already is.</p>
+
+<p><img src="/images/journal/100-days-day-13/03-menu.webp" alt="The menu on a desktop and a phone: on the desktop the four links sit in the header; on the phone a full-screen red panel shows Why Morph, Disciplines, Work and Contact with their Arabic names, the email and Riyadh · Fujairah." />
+<em>On a phone the menu fills the screen in red, with each link in English and Arabic.</em></p>
+
+<h2 id="evolution-not-just-relevance">evolution, not just relevance</h2>
+
+<p>The second section turns the whole screen red, and the lines spread out behind it into the loose field. Over it, the agency’s position in one sentence, set big: evolution isn’t just staying relevant, it’s about inspiring change.</p>
+
+<p>Under the line, three short columns explain why someone would choose Damorph. One roof: strategy to media, one team. Built in the Gulf: Riyadh and Fujairah studios. AI-accelerated: AI content and video, human craft.</p>
+
+<p>Three phrases, seven or eight words each. They answer the questions a marketing director asks before booking a meeting: do I need several suppliers or one, do they know this market, and are they keeping up. It is not a mission statement. It is a short list of reasons, and it leaves the rest for the work to prove.</p>
+
+<p><img src="/images/journal/100-days-day-13/04-why.webp" alt="The Why Morph section on a bright red background with loose red lines: Evolution isn't just staying relevant, it's about inspiring change, above three columns, One roof, Built in the Gulf and AI-accelerated." />
+<em>One sentence of position, and three reasons in a line each.</em></p>
+
+<h2 id="six-disciplines-one-shape-shifting-team">six disciplines, one shape-shifting team</h2>
+
+<p>The disciplines section is where an agency site usually turns into a long list. Damorph does a lot: across the six disciplines there are close to thirty separate services. Listed in full, that becomes a wall nobody reads.</p>
+
+<p>So the six disciplines sit in an accordion, with one open at a time, under the heading six disciplines, one shape-shifting team. Branding starts open, and the name turns red. Its services appear as small square-edged tags: brand strategy and positioning, logo design and visual identity, brand guidelines and tone of voice, packaging and product design, rebranding and brand refresh. The other five are closed, with a plus sign: Communication, Content, Digital media, Traditional, AI.</p>
+
+<p>Open one and the services follow the same pattern. Communication covers integrated campaigns, immersive films, CSR, internal communication, product launches, activations, motion graphics and infographics. Digital media covers performance marketing, SEO, email and WhatsApp marketing and automation, and web and app analytics. Traditional covers print, TV and radio, out-of-home and event branding. AI covers AI-generated content and AI video.</p>
+
+<p>Behind the list, the lines have stacked themselves into the prism, a tower of square rings. It is the most ordered of the five shapes, for the most ordered section of the page.</p>
+
+<p><img src="/images/journal/100-days-day-13/05-disciplines.webp" alt="The Disciplines section: Six disciplines. One shape-shifting team, with Branding open and its services as tags, and Communication, Content, Digital media, Traditional and AI closed, beside a tower of red square rings." />
+<em>Six disciplines in an accordion. Branding opens first, with its services as tags.</em></p>
+
+<h2 id="brands-we-have-moved">brands we have moved</h2>
+
+<p>Then the page goes pale. The work section has a light stone background, so the photographs can be seen in their own colours rather than through a red filter, and the lines lie down behind it as a field of dunes.</p>
+
+<p>The heading is brands we have moved, and there are three cases. The Echo of AlUla for the Royal Commission for AlUla in 2019: naming and identity for the RCU Student Summit in the USA and UK, shown with the summit’s mark set against the rock formations of AlUla at night. Indomie, back to school: a social series built letter by letter, shown as a grid of bright, playful posts with Arabic speech bubbles. And Golden Chicken, packaging and fleet, shown as a delivery truck wrapped in the brand’s packaging, with the line “your creativity has no limit.”</p>
+
+<p>Each case has a client, a year or a type of work, a title and one sentence. That is all. A visitor gets the range in a few seconds: a royal commission, a noodle brand and a poultry brand; identity, social and out-of-home. The cases sit in a row you can move through with arrows, or with the keyboard, and more can be added as they are published.</p>
+
+<p>Three cases is not many for a full-service agency. But three real, recognisable pieces with names attached do more than a grid of twenty anonymous mock-ups.</p>
+
+<p><img src="/images/journal/100-days-day-13/06-work.webp" alt="The Selected work section on a pale background: Brands we have moved, with The Echo of AlUla for the Royal Commission for AlUla, an Indomie back-to-school social series and Golden Chicken packaging and fleet." />
+<em>Three published cases: AlUla, Indomie and Golden Chicken.</em></p>
+
+<h2 id="lets-morph">let’s morph</h2>
+
+<p>The last section is where the page has been heading all along. It turns grey, the lines gather into the eight-point star, and the heading is two words: let’s morph.</p>
+
+<p>On the left is a brief builder. It starts with a question, what should we transform?, and the six disciplines as tags you can tap to select. Then three fields: name, company and message. As you fill them in, the page writes the brief for you. Press email the brief and your email app opens with a message to the agency already written, the subject line naming your company, the body listing the disciplines you picked, your name and your message. Press send on WhatsApp and the same brief opens in WhatsApp, addressed to the Riyadh studio’s number.</p>
+
+<p>There is no form that disappears into a server, no “thank you, we’ll be in touch” page and no data stored anywhere on the way. The brief goes straight from the visitor to the agency, through two channels people already use every day.</p>
+
+<p>On the right, the details: hello@damorph.com in large type, then the two studios, each with its Arabic name. Riyadh, 8292 Anas Ibn Malik, Al Malka, +966 50 855 4828. Fujairah, Creative Zone, +971 55 114 5198. And the agency’s Instagram. On a phone, the brief comes first and the two studios stack underneath it.</p>
+
+<p><img src="/images/journal/100-days-day-13/07-contact.webp" alt="The Contact section on a grey background: Let's morph, with a brief builder offering Branding, Communication, Content, Digital media, Traditional and AI as tags, fields for name, company and message, and the buttons Email the brief and Send on WhatsApp." />
+<em>A brief builder: pick the disciplines, add a message, and send it by email or WhatsApp.</em></p>
+
+<p><img src="/images/journal/100-days-day-13/08-studios.webp" alt="The studio details over a red star of lines: hello@damorph.com, Riyadh at 8292 Anas Ibn Malik, Al Malka, Fujairah at Creative Zone, the phone numbers and Instagram." />
+<em>Two studios, each with its address, phone and Arabic name.</em></p>
+
+<p><img src="/images/journal/100-days-day-13/09-touch.webp" alt="The contact section on a desktop and a phone: on the phone the email and the two studios stack under the brief." />
+<em>On a phone the brief comes first, then both studios.</em></p>
+
+<h2 id="the-details">the details</h2>
+
+<p>The type is two families. Montserrat, in heavy capitals, carries the headlines and the menu, and in light weights carries the reading. IBM Plex Sans Arabic carries every Arabic line, so the two scripts sit together as equals rather than one looking like an afterthought. The fonts are served from my own site, and so is the 3D library that draws the lines, so loading the page sends nobody’s address to Google or a public CDN.</p>
+
+<p>There are no rounded corners anywhere on the page: buttons, tags, cards, the menu button and the form fields are all square. It is a small rule, and it does a lot to make the site feel cut rather than moulded.</p>
+
+<p>The lines are drawn live in the browser. On smaller screens there are fewer of them, so the page stays smooth on a phone, and the shapes move to the centre and fade back a little, so the text stays easy to read. For visitors who have asked their device to reduce motion, the shapes move at a quarter of the speed, skip the opening build and change instantly between sections instead of morphing, and smooth scrolling is off. If a device cannot draw 3D at all, the page shows a deep red gradient in its place and works just the same.</p>
+
+<h2 id="what-the-concept-is-and-what-comes-next">what the concept is, and what comes next</h2>
+
+<p>The facts in the concept come from Damorph: the disciplines and the services in each, the three cases and their images, the studios, the phone numbers and the email address.</p>
+
+<p>What is new is the structure and the idea behind it: one page, one form that changes shape from section to section, a menu in two languages, the services in an accordion instead of a wall, the work shown with names and dates, and a brief builder that turns an enquiry into a useful first message.</p>
+
+<p>I have no figures for enquiries, and I will not make any up. Turning the concept into a working site would take the practical steps: a full Arabic version of the page, written right to left, alongside the English one; a page for each case study, with the story behind the work; and a privacy notice for the agency’s markets, since the brief builder passes names and messages to email and WhatsApp.</p>
+
+<h2 id="thirteen-down">thirteen down</h2>
+
+<p>There is a kind of website that tries hard not to offend anyone. It is clean, safe and forgettable, and for a lot of businesses that is fine. For an agency it is a problem, because the site itself is the first piece of work a client sees. The question is not whether the site is tidy. It is whether it makes someone want to see what else you can do.</p>
+
+<p>If you sell creative work, design, photography, writing, anything where taste is part of the product, your website is not a brochure. It is a sample. Give it one strong idea that comes from who you are, carry that idea through every section, and then make sure the dull parts still work: what you do, proof that you have done it, and a simple way to start.</p>
+
+<p>I am a web designer based in Estepona, on the Costa del Sol, and I design and build websites for businesses in Spain and beyond. If that sounds like your business, write to me from <a href="https://wellyington.github.io/">the main site</a>. Tell me what you do and where, and I will reply in plain language. The concept is <a href="https://wellyington.github.io/challenge/day13/">here</a>, and Damorph’s current site is <a href="https://damorph.com/">here</a>. Thirteen down, eighty-seven to go.</p>
+
+      <p class="fin" aria-label="End of entry">fin.</p>
+    </div>
+  </div><div class="rail entry-tags">
+    <span class="label">filed under</span>
+    <ul class="chips"><li>100 days</li><li>case study</li><li>creative agency</li><li>riyadh</li><li>branding</li></ul>
+  </div><nav class="rail pager" aria-label="more entries."><a class="pager-cell rollable" href="/journal/en/articles/a-whole-day-by-the-sea/">
+      <span class="label">← previous</span>
+      <span class="pager-title">a whole day by the sea<span class="dot">.</span></span>
+    </a><span class="pager-cell pager-cell--next pager-cell--empty"><span class="label">latest entry.</span></span></nav>
+</article><section class="section section--last" aria-labelledby="more-title">
+  <div class="rail section-head">
+    <span class="label">Keep reading</span>
+    <h2 id="more-title" class="h-section">more entries.</h2>
+  </div>
+  <div class="rail">
+    <ul class="cards"><li class="card"><a href="/journal/en/articles/a-whole-day-by-the-sea/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-12/13-landscape.webp" alt="Case study cover of the Nube Estepona website concept: Design Challenge Day 12, Closer to the sky, a desktop showing the Nube logo over a soft sky and sea, and a phone with the full-screen menu." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>No. 014</span>
+</div>
+<span class="label">100 Days · 28.11.26</span><span class="card-title">a whole day by the sea<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/en/articles/everything-in-its-place/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-11/13-landscape.webp" alt="Case study cover of the Elevate Admin Studio website concept: Design Challenge Day 11, a desktop showing Virtual assistant support for busy business owners beside a line-drawn shape, and a phone with the full-screen navy menu." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>No. 013</span>
+</div>
+<span class="label">100 Days · 27.11.26</span><span class="card-title">everything in its place<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/en/articles/quality-over-trends/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-10/13-landscape.webp" alt="Case study cover of the Nordic Balance Studios website concept: Design Challenge Day 10, a desktop showing Move better, live better around a still from a studio film, and a phone with the full-screen menu." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>No. 012</span>
+</div>
+<span class="label">100 Days · 26.11.26</span><span class="card-title">quality over trends<span class="dot">.</span></span></a></li></ul>
+  </div>
+</section>
+  </main>
+
+  <footer class="foot"><div class="foot-banner">
+    <img src="/images/footer-city.webp" alt="" loading="lazy" decoding="async">
+    <p class="label">Independent by design · Written in public</p>
+  </div><nav class="foot-nav" aria-label="Footer"><a href="/journal/en/" class="rollable"><span class="roll"><span>journal</span><span aria-hidden="true">journal</span></span>
+    </a><a href="/journal/en/archive/" class="rollable"><span class="roll"><span>archive</span><span aria-hidden="true">archive</span></span>
+    </a><a href="/journal/en/about/" class="rollable"><span class="roll"><span>about</span><span aria-hidden="true">about</span></span>
+    </a><a href="https://wellyington.github.io/" target="_blank" rel="noopener" class="rollable"><span class="roll"><span>main site</span><span aria-hidden="true">main site</span></span>
+    </a></nav>
+
+  <div class="rail rail--light">
+    <div class="foot-cols">
+      <div class="foot-col">
+        <p class="label">elsewhere</p>
+        <ul class="foot-social"><li><a href="https://x.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>X</span><span aria-hidden="true">X</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://instagram.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>Instagram</span><span aria-hidden="true">Instagram</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://www.linkedin.com/in/wellyington/" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="/journal/en/feed.xml" class="rollable"><span class="roll"><span>RSS</span><span aria-hidden="true">RSS</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-col--right">
+        <p class="label">write back</p>
+        <a class="foot-mail" href="mailto:welly.almeida@gmail.com">welly.almeida@gmail.com</a>
+        <p class="foot-small">Replies are read. Every one.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="wordmark-xl" aria-hidden="true">Wellyington</p><nav class="foot-legal" aria-label="Legal">
+    <a href="/privacy/">Privacy</a>
+    <a href="/cookies/">Cookies</a>
+    <a href="/legal/">Legal notice</a>
+    <a href="#" data-cookie-settings>Cookie settings</a>
+  </nav>
+
+  <div class="foot-colophon">
+    <span>© 2026 Wellyington</span>
+    <span>Set in Space Grotesk · Built with Jekyll</span>
+    <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
+  </div>
+</footer>
+
+
+  <div class="hover-peek" aria-hidden="true" data-peek><img alt=""></div>
+  <script src="/journal/assets/js/journal.js" defer></script>
+</body>
+</html>
