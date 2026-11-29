@@ -10,8 +10,8 @@ writes /challenge/dayN/fonts.css, so the pages load nothing from Google.
 Usage (needs the Fontsource packages installed somewhere):
     python3 scripts/self-host-challenge-fonts.py /path/to/node_modules
 
-Only the latin and latin-ext subsets are kept: the pages are in Spanish and
-English. Add a page to PAGES when a new day uses Google Fonts, run the script,
+Only the latin and latin-ext subsets are kept, as the pages are in Spanish and
+English; a family can name other subsets (Arabic, say) in EXTRA_SUBSETS. Add a page to PAGES when a new day uses Google Fonts, run the script,
 then swap its Google <link> tags for <link rel="stylesheet" href="fonts.css">.
 """
 import os
@@ -39,6 +39,18 @@ FAMILIES = {
     "DM Serif Display": ("@fontsource/dm-serif-display", ["400", "400-italic"]),
     "Caveat": ("@fontsource/caveat", ["600", "700"]),
     "Inter Tight": ("@fontsource-variable/inter-tight", ["wght"]),
+    "Montserrat Variable": ("@fontsource-variable/montserrat", ["wght", "wght-italic"]),
+    "IBM Plex Sans Arabic": ("@fontsource/ibm-plex-sans-arabic", ["300", "400", "500"]),
+}
+
+# families whose page text needs a subset beyond latin; they keep only these
+EXTRA_SUBSETS = {
+    "IBM Plex Sans Arabic": ("arabic",),
+}
+
+# family as the font file is published -> family as the page names it
+CSS_NAME = {
+    "Montserrat Variable": "Montserrat",
 }
 
 # day -> families, with the weights each page actually asks Google for
@@ -59,6 +71,7 @@ PAGES = {
     9: {"Inter Tight": ["wght"], "Cormorant Garamond": ["400", "500", "400-italic", "500-italic"]},
     10: {"Jost": ["300", "400", "500", "600"]},
     12: {"Cormorant Garamond": ["300", "400", "500", "300-italic", "400-italic"], "Jost": ["300", "400", "500"]},
+    13: {"Montserrat Variable": ["wght", "wght-italic"], "IBM Plex Sans Arabic": ["300", "400", "500"]},
 }
 
 BLOCK = re.compile(r"/\*\s*([^*]+?)\s*\*/\s*(@font-face\s*\{[^}]*\})", re.S)
@@ -70,16 +83,20 @@ def faces(modules, family, css_name):
     css = open(path, encoding="utf-8").read()
     out = []
     for label, block in BLOCK.findall(css):
-        subset = next((s for s in sorted(SUBSETS, key=len, reverse=True) if "-" + s + "-" in label), None)
+        wanted = EXTRA_SUBSETS.get(family, SUBSETS)
+        # labels read "<family>-<subset>-<weight>-<style>"; match the subset
+        # just before the weight, since a family name can contain "arabic"
+        subset = next((s for s in sorted(wanted, key=len, reverse=True)
+                       if re.search(r"-%s-(?:\d|wght|opsz)" % re.escape(s), label)), None)
         if subset is None:
             continue
         src = re.search(r"url\(\./files/([^)]+\.woff2)\)", block).group(1)
         shutil.copyfile(os.path.join(modules, pkg, "files", src), os.path.join(OUT, src))
         block = re.sub(r"src:[^;]+;", "src: url(/challenge/fonts/%s) format('woff2');" % src, block)
-        block = re.sub(r"font-family:[^;]+;", "font-family: '%s';" % family, block)
+        block = re.sub(r"font-family:[^;]+;", "font-family: '%s';" % CSS_NAME.get(family, family), block)
         out.append(block)
     if not out:
-        raise SystemExit("no latin faces in " + path)
+        raise SystemExit("no wanted faces in " + path)
     return out
 
 
