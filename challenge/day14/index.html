@@ -101,7 +101,8 @@ body.menu-open #menu aside{opacity:1}
 #menu aside .v a{border-bottom:1px solid rgba(226,245,255,.3)}
 
 /* ---------- side index ---------- */
-.index{position:fixed;left:var(--pad);bottom:28px;z-index:40;display:flex;align-items:center;gap:14px;mix-blend-mode:difference;color:#fff;pointer-events:none}
+.index{position:fixed;left:var(--pad);bottom:28px;z-index:40;display:flex;align-items:center;gap:14px;mix-blend-mode:difference;color:#fff;pointer-events:none;transition:opacity .5s}
+.index.off{opacity:0}
 .index .track{width:80px;height:1px;background:rgba(255,255,255,.25);position:relative}
 .index .track i{position:absolute;inset:0;background:#fff;transform-origin:left;transform:scaleX(0)}
 .scrollcue{position:fixed;right:var(--pad);bottom:28px;z-index:40;mix-blend-mode:difference;color:#fff;display:flex;align-items:center;gap:12px;transition:opacity .5s}
@@ -236,7 +237,7 @@ form .btn{margin-top:32px;width:100%;cursor:pointer}
 form .fine{color:var(--mute);margin-top:14px}
 
 /* ---------- footer ---------- */
-footer{background:var(--bg);border-top:1px solid var(--line);padding:clamp(60px,10vh,100px) var(--pad) 84px;overflow:hidden}
+footer{background:var(--bg);border-top:1px solid var(--line);padding:clamp(60px,10vh,100px) var(--pad) 28px;overflow:hidden}
 .ft{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;padding-bottom:clamp(40px,8vh,80px)}
 .ft .k{color:var(--mute);margin-bottom:14px}
 .ft a{display:block;width:max-content;padding:3px 0}
@@ -688,6 +689,7 @@ function updateIndex(force){
   const navLight = secs.some(s=>s.hasAttribute('data-light') && (r=>r.top<=36 && r.bottom>36)(s.getBoundingClientRect()));
   nav.classList.toggle('light',navLight && !document.body.classList.contains('menu-open'));
   cue.style.opacity = scrollY>80?0:1;
+  document.querySelector('.index').classList.toggle('off', document.querySelector('footer').getBoundingClientRect().top < innerHeight);
   // manifesto words
   const mr=mani.getBoundingClientRect();
   const p=Math.min(1,Math.max(0,(innerHeight*.85-mr.top)/(mr.height+innerHeight*.35)));
