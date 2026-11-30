@@ -564,9 +564,11 @@ function newestEntry(code) {
 // The 100 Days concept pages in /challenge/dayN/. A page whose canonical
 // points to another address, or that is marked noindex, is left out:
 // Google should only be given pages that stand as their own canonical.
+// lastmod is the date of the English journal note that presents the day.
 function challengeUrls() {
   const dir = path.join(root, "challenge");
   if (!fs.existsSync(dir)) return [];
+  const published = challengeDates();
   return fs
     .readdirSync(dir)
     .filter(function (name) {
@@ -578,63 +580,68 @@ function challengeUrls() {
     .map(function (name) {
       const url = origin + "/challenge/" + name + "/";
       const html = fs.readFileSync(path.join(dir, name, "index.html"), "utf8");
-      const canonical = html.match(/<link[^>]+rel=["']canonical["'][^>]*href=["']([^"']+)["']/i);
+      const link = (html.match(/<link\b[^>]*\brel=["']canonical["'][^>]*>/i) || [""])[0];
+      const canonical = link.match(/\bhref=["']([^"']+)["']/i);
       const noindex = /<meta[^>]+name=["']robots["'][^>]*noindex/i.test(html);
       if (noindex || (canonical && canonical[1] !== url)) return null;
-      return url;
+      return { url: url, lastmod: published[name] || newestEntry("en") };
     })
     .filter(Boolean);
 }
 
+// dayN -> date of the English 100 Days note that links to /challenge/dayN/
+function challengeDates() {
+  const dir = path.join(root, "journal-src", "en", "articles");
+  const out = {};
+  if (!fs.existsSync(dir)) return out;
+  fs.readdirSync(dir).forEach(function (file) {
+    if (!file.endsWith(".md")) return;
+    const text = fs.readFileSync(path.join(dir, file), "utf8");
+    const date = text.match(/^date:\s*(\d{4}-\d{2}-\d{2})/m);
+    if (!date || !/^category:\s*"?100 Days"?\s*$/m.test(text)) return;
+    const seen = {};
+    (text.match(/\/challenge\/day\d+\//g) || []).forEach(function (m) {
+      seen[m.slice(11, -1)] = true;
+    });
+    Object.keys(seen).forEach(function (day) {
+      // if two notes link the same day, the earlier one presented it
+      if (!out[day] || date[1] < out[day]) out[day] = date[1];
+    });
+  });
+  return out;
+}
+
+// One <url> entry in the standard order: loc, lastmod, changefreq, priority.
+// Language versions are declared with hreflang links in each page's <head>,
+// so the sitemap stays a plain list of addresses.
+function sitemapEntry(loc, lastmod, changefreq, priority) {
+  return (
+    "  <url>\n" +
+    "    <loc>" + loc + "</loc>\n" +
+    "    <lastmod>" + lastmod + "</lastmod>\n" +
+    "    <changefreq>" + changefreq + "</changefreq>\n" +
+    "    <priority>" + priority + "</priority>\n" +
+    "  </url>"
+  );
+}
+
 function writeSitemap() {
   const locales = localesCached();
-  const alternates = codes
-    .map(function (code) {
-      const item = locales[code];
-      return "    <xhtml:link rel=\"alternate\" hreflang=\"" + item.hreflang + "\" href=\"" + pageUrl(item) + "\"/>";
-    })
-    .concat(["    <xhtml:link rel=\"alternate\" hreflang=\"x-default\" href=\"" + origin + "/\"/>"])
-    .join("\n");
-  const urls = codes
-    .map(function (code) {
-      const item = locales[code];
-      return (
-        "  <url>\n" +
-        "    <loc>" + pageUrl(item) + "</loc>\n" +
-        alternates + "\n" +
-        "    <lastmod>" + (newestEntry(code) || "2026-11-08") + "</lastmod>\n" +
-        "    <changefreq>weekly</changefreq>\n" +
-        "    <priority>" + (code === "en" ? "1.0" : "0.8") + "</priority>\n" +
-        "  </url>"
-      );
-    })
-    .join("\n");
-  const cv =
-    "  <url>\n" +
-    "    <loc>" + origin + "/cv/</loc>\n" +
-    "    <lastmod>2026-11-11</lastmod>\n" +
-    "    <changefreq>monthly</changefreq>\n" +
-    "    <priority>0.8</priority>\n" +
-    "  </url>";
-  const challenge = challengeUrls()
-    .map(function (url) {
-      return (
-        "  <url>\n" +
-        "    <loc>" + url + "</loc>\n" +
-        "    <changefreq>monthly</changefreq>\n" +
-        "    <priority>0.6</priority>\n" +
-        "  </url>"
-      );
-    })
-    .join("\n");
-  const brine = require("./brineclub-i18n").brineclubSitemap();
+  const entries = []
+    .concat(codes.map(function (code) {
+      return sitemapEntry(pageUrl(locales[code]), newestEntry(code) || "2026-11-08", "weekly", code === "en" ? "1.0" : "0.9");
+    }))
+    .concat([sitemapEntry(origin + "/cv/", "2026-11-11", "monthly", "0.8")])
+    .concat(challengeUrls().map(function (item) {
+      return sitemapEntry(item.url, item.lastmod, "monthly", "0.6");
+    }))
+    .concat(require("./brineclub-i18n").PAGES.map(function (page) {
+      return sitemapEntry(page.url, "2026-11-14", "monthly", page.code === "en" ? "0.7" : "0.6");
+    }));
   const xml =
     "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
-    "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\" xmlns:xhtml=\"http://www.w3.org/1999/xhtml\">\n" +
-    urls + "\n" +
-    cv + "\n" +
-    (challenge ? challenge + "\n" : "") +
-    brine + "\n" +
+    "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n" +
+    entries.join("\n") + "\n" +
     "</urlset>\n";
   fs.writeFileSync(path.join(root, "sitemap.xml"), xml);
 }
