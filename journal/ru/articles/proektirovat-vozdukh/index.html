@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17484d">
+<script>
+  /* Set the theme before first paint — no flash. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("journal-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/journal/assets/css/journal.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="describedby" type="text/markdown" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Wellyington — Журнал" href="/journal/ru/feed.xml">
+<link rel="alternate" hreflang="en" href="https://wellyington.github.io/journal/en/articles/designing-the-air/">
+<link rel="alternate" hreflang="x-default" href="https://wellyington.github.io/journal/en/articles/designing-the-air/">
+<link rel="alternate" hreflang="es" href="https://wellyington.github.io/journal/es/articles/disenar-el-aire/">
+<link rel="alternate" hreflang="pt-BR" href="https://wellyington.github.io/journal/pt/articles/projetar-o-ar/">
+<link rel="alternate" hreflang="ru" href="https://wellyington.github.io/journal/ru/articles/proektirovat-vozdukh/">
+<script src="/js/consent.js" data-ga="G-4XBY16BPLY" data-bg="rgb(var(--fg))" data-fg="rgb(var(--bg))" defer></script>
+<title>Сайт для компании по кондиционерам: Coolclima, Эстепона · Wellyington</title>
+<meta name="description" content="Одностраничный сайт для Coolclima, авторизованного по RITE установщика кондиционеров и отопления в Эстепоне и Марбелье: 3D-оборудование, интерактивный термос...">
+<meta name="keywords" content="дизайн сайта для компании по кондиционерам, сайт для установщика климатического оборудования, установка кондиционеров в Эстепоне, кондиционеры в Марбелье и на Коста-дель-Соль, сайт для авторизованного установщика RITE, сайт со светлой и тёмной темой, интерактивный термостат на сайте, 3D-сайт на Three.js в линиях, веб-дизайнер в Эстепоне, челлендж 100 дней 100 сайтов">
+<meta name="author" content="Wellyington">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://wellyington.github.io/journal/ru/articles/proektirovat-vozdukh/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wellyington — Журнал">
+<meta property="og:title" content="Сайт для компании по кондиционерам: Coolclima, Эстепона">
+<meta property="og:description" content="Одностраничный сайт для Coolclima, авторизованного по RITE установщика кондиционеров и отопления в Эстепоне и Марбелье: 3D-оборудование, интерактивный термос...">
+<meta property="og:url" content="https://wellyington.github.io/journal/ru/articles/proektirovat-vozdukh/">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:image" content="https://wellyington.github.io/images/journal/100-days-day-14/10-landscape.webp">
+<meta property="og:image:alt" content="Обложка кейса сайта Coolclima: Design Challenge Day 14, El aire, bien hecho, компьютер с кондиционером, нарисованным синими линиями, и телефон с полноэкранным меню.">
+<meta property="article:published_time" content="2026-11-30T21:00:00+01:00">
+<meta property="article:modified_time" content="2026-11-30T21:00:00+01:00">
+<meta property="article:author" content="https://wellyington.github.io/">
+<meta property="article:section" content="100 дней">
+<meta property="article:tag" content="дизайн сайта для компании по кондиционерам">
+<meta property="article:tag" content="сайт для установщика климатического оборудования">
+<meta property="article:tag" content="установка кондиционеров в Эстепоне">
+<meta property="article:tag" content="кондиционеры в Марбелье и на Коста-дель-Соль">
+<meta property="article:tag" content="сайт для авторизованного установщика RITE">
+<meta property="article:tag" content="сайт со светлой и тёмной темой">
+<meta property="article:tag" content="интерактивный термостат на сайте">
+<meta property="article:tag" content="3D-сайт на Three.js в линиях">
+<meta property="article:tag" content="веб-дизайнер в Эстепоне">
+<meta property="article:tag" content="челлендж 100 дней 100 сайтов">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Сайт для компании по кондиционерам: Coolclima, Эстепона">
+<meta name="twitter:description" content="Одностраничный сайт для Coolclima, авторизованного по RITE установщика кондиционеров и отопления в Эстепоне и Марбелье: 3D-оборудование, интерактивный термос...">
+<meta name="twitter:image" content="https://wellyington.github.io/images/journal/100-days-day-14/10-landscape.webp">
+<meta name="twitter:image:alt" content="Обложка кейса сайта Coolclima: Design Challenge Day 14, El aire, bien hecho, компьютер с кондиционером, нарисованным синими линиями, и телефон с полноэкранным меню.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://wellyington.github.io/journal/ru/articles/proektirovat-vozdukh/#article",
+      "url": "https://wellyington.github.io/journal/ru/articles/proektirovat-vozdukh/",
+      "mainEntityOfPage": "https://wellyington.github.io/journal/ru/articles/proektirovat-vozdukh/",
+      "headline": "Сайт для компании по кондиционерам: Coolclima, Эстепона",
+      "alternativeHeadline": "проектировать воздух",
+      "description": "Одностраничный сайт для Coolclima, авторизованного по RITE установщика кондиционеров и отопления в Эстепоне и Марбелье: 3D-оборудование, интерактивный термос...",
+      "inLanguage": "ru",
+      "datePublished": "2026-11-30T21:00:00+01:00",
+      "dateModified": "2026-11-30T21:00:00+01:00",
+      "articleSection": "100 дней",
+      "keywords": "дизайн сайта для компании по кондиционерам, сайт для установщика климатического оборудования, установка кондиционеров в Эстепоне, кондиционеры в Марбелье и на Коста-дель-Соль, сайт для авторизованного установщика RITE, сайт со светлой и тёмной темой, интерактивный термостат на сайте, 3D-сайт на Three.js в линиях, веб-дизайнер в Эстепоне, челлендж 100 дней 100 сайтов",
+      "image": { "@type": "ImageObject", "url": "https://wellyington.github.io/images/journal/100-days-day-14/10-landscape.webp", "caption": "Обложка кейса сайта Coolclima: Design Challenge Day 14, El aire, bien hecho, компьютер с кондиционером, нарисованным синими линиями, и телефон с полноэкранным меню." },
+      "about": {
+        "@type": "HVACBusiness",
+        "name": "Coolclima", "url": "https://coolclima.es/", "address": { "@type": "PostalAddress", "addressLocality": "Estepona", "addressCountry": "ES" }
+      },
+      "isPartOf": { "@type": "CreativeWorkSeries", "name": "100 дней", "url": "https://wellyington.github.io/journal/ru/" },
+      "author": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" },
+      "publisher": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Журнал", "item": "https://wellyington.github.io/journal/ru/" },
+        { "@type": "ListItem", "position": 2, "name": "проектировать воздух", "item": "https://wellyington.github.io/journal/ru/articles/proektirovat-vozdukh/" }
+      ]
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body class="layout-article">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <div class="grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="bar" data-header>
+  <a href="/journal/ru/" class="bar-cell bar-brand" aria-label="Wellyington Журнал">
+    <span class="wordmark">Wellyington</span>
+    <span class="wordmark-dot" aria-hidden="true"></span>
+    <span class="bar-kicker">/ журнал</span>
+  </a>
+
+  <div class="bar-cell bar-ticker">
+    <p class="sr-only">Местное время и над чем я сейчас работаю.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" data-marquee><span class="tick tick--home">
+          <span>Estepona</span>
+          <span class="mono" data-clock="Europe/Madrid">--:--:--</span>
+          <span class="dim">CET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>London</span>
+          <span class="mono" data-clock="Europe/London">--:--:--</span>
+          <span class="dim">GMT</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>New York</span>
+          <span class="mono" data-clock="America/New_York">--:--:--</span>
+          <span class="dim">ET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>Dubai</span>
+          <span class="mono" data-clock="Asia/Dubai">--:--:--</span>
+          <span class="dim">GST</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Пишу</span><span>заметки о маленьких запусках</span></span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Слушаю</span><span>Wellyington — студийные черновики</span></span>
+        <span class="tick-sep">/</span></div>
+    </div>
+  </div>
+
+  <nav class="bar-cell lang-switch" aria-label="Язык">
+    <a href="/journal/en/articles/designing-the-air/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/disenar-el-aire/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/projetar-o-ar/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/proektirovat-vozdukh/" hreflang="ru" lang="ru" data-set-lang="ru" aria-current="true" title="Русский">RU</a>
+  </nav>
+
+  <button type="button" class="bar-cell theme-toggle" data-theme-toggle aria-pressed="false"
+          aria-label="Включить тёмную тему" data-label-dark="Включить тёмную тему" data-label-light="Включить светлую тему">
+    <span class="roll label"><span class="theme-word" data-light="Светлая" data-dark="Тёмная"></span><span class="theme-word" data-light="Светлая" data-dark="Тёмная" aria-hidden="true"></span></span>
+    <span class="theme-square" aria-hidden="true"><span></span></span>
+  </button><span class="progress" aria-hidden="true"><span data-progress></span></span></header>
+
+<button type="button" class="menu-btn" data-menu-btn aria-label="Открыть меню" data-label-open="Открыть меню" data-label-close="Закрыть меню" aria-expanded="false" aria-controls="menu">
+  <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+</button>
+
+  <div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Навигация" aria-hidden="true" inert data-menu>
+  <div class="menu-grid">
+    <nav aria-label="Навигация">
+      <p class="label">Навигация</p>
+      <ul class="menu-links"><li>
+          <a href="/journal/ru/" class="rollable">
+            <span class="roll"><span>журнал.</span><span aria-hidden="true">журнал.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/archive/" class="rollable">
+            <span class="roll"><span>архив.</span><span aria-hidden="true">архив.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/about/" class="rollable">
+            <span class="roll"><span>обо мне.</span><span aria-hidden="true">обо мне.</span></span>
+          </a>
+        </li><li>
+          <a href="https://wellyington.github.io/ru/" target="_blank" rel="noopener" class="rollable">
+            <span class="roll"><span>основной сайт.</span><span aria-hidden="true">основной сайт.</span></span>
+          </a>
+        </li></ul>
+    </nav>
+
+    <div class="menu-latest">
+      <p class="label">Последние записи</p><ol><li>
+          <a href="/journal/ru/articles/proektirovat-vozdukh/" class="menu-entry">
+            <span class="mono dim">№ 016</span>
+            <span>проектировать воздух<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/articles/brend-v-dvizhenii/" class="menu-entry">
+            <span class="mono dim">№ 015</span>
+            <span>бренд в движении<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/articles/tselyi-den-u-morya/" class="menu-entry">
+            <span class="mono dim">№ 014</span>
+            <span>целый день у моря<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/articles/vsyo-na-svoikh-mestakh/" class="menu-entry">
+            <span class="mono dim">№ 013</span>
+            <span>всё на своих местах<span class="dot">.</span></span>
+          </a>
+        </li></ol></div>
+  </div>
+
+  <div class="menu-foot">
+    <nav class="lang-switch lang-switch--menu" aria-label="Язык"><a href="/journal/en/articles/designing-the-air/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/disenar-el-aire/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/projetar-o-ar/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/proektirovat-vozdukh/" hreflang="ru" lang="ru" data-set-lang="ru" aria-current="true" title="Русский">RU</a></nav>
+    <a class="label rollable" href="/journal/ru/feed.xml"><span class="roll"><span>RSS-лента →</span><span aria-hidden="true">RSS-лента →</span></span></a>
+  </div>
+</div>
+
+
+  <main id="main" tabindex="-1">
+    <article class="entry">
+
+  <div class="rail entry-bar">
+    <a href="/journal/ru/" class="entry-cell entry-back rollable"><span class="roll"><span>← журнал</span><span aria-hidden="true">← журнал</span></span></a>
+    <span class="entry-cell mono">№ 016</span>
+    <span class="entry-cell label">100 дней</span>
+    <time class="entry-cell" datetime="2026-11-30T21:00:00+01:00">30 ноября 2026</time>
+    <span class="entry-cell">12 мин чтения</span>
+  </div>
+
+  <header class="rail entry-head">
+    <h1 class="entry-title">проектировать воздух<span class="dot">.</span></h1><p class="entry-lede">День четырнадцатый из ста: одностраничный сайт для Coolclima, установщика кондиционеров и отопления в Эстепоне, — оборудование, нарисованное линиями света, термостат, который можно двигать, цены на виду и светлая и тёмная темы.</p></header>
+
+  <div class="rail entry-cover">
+    <div class="cover cover--lg"><img src="https://wellyington.github.io/images/journal/100-days-day-14/10-landscape.webp" alt="Обложка кейса сайта Coolclima: Design Challenge Day 14, El aire, bien hecho, компьютер с кондиционером, нарисованным синими линиями, и телефон с полноэкранным меню." fetchpriority="high" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 016</span>
+</div>
+<p class="caption label">День четырнадцатый. Сайт для Coolclima в Эстепоне.</p></div>
+
+  <div class="rail entry-grid">
+    <aside class="entry-aside" aria-label="на этой странице.">
+      <div class="entry-aside-inner">
+        <nav class="toc" data-toc hidden>
+          <p class="label">на этой странице.</p>
+          <ol data-toc-list></ol>
+        </nav>
+        <div class="share">
+          <p class="label">поделиться.</p>
+          <button type="button" class="share-btn rollable" data-copy-link data-copied="скопировано."><span class="roll"><span>скопировать ссылку</span><span aria-hidden="true">скопировать ссылку</span></span></button>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://x.com/intent/post?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fru%2Farticles%2Fproektirovat-vozdukh%2F&text=%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C+%D0%B2%D0%BE%D0%B7%D0%B4%D1%83%D1%85"><span class="roll"><span>опубликовать в X</span><span aria-hidden="true">опубликовать в X</span></span></a>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fru%2Farticles%2Fproektirovat-vozdukh%2F"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="prose" data-prose>
+      <p>30 ноября я опубликовал четырнадцатую заметку этой серии — челленджа, который придумал Рамайя Траск: сто дней, сто бизнесов, сто сайтов. День первый — семейная строительная компания с Марина-Альты. <a href="https://wellyington.github.io/journal/ru/articles/sait-do-slova-da/">Эта страница здесь.</a> День второй — театр в Малаге. <a href="https://wellyington.github.io/journal/ru/articles/mesto-dlya-tselogo-sezona/">Она здесь.</a> День третий — семейный ресторан в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/mesto-za-dlinnym-stolom/">Она здесь.</a> День четвёртый — частная консалтинговая компания по недвижимости в Малаге. <a href="https://wellyington.github.io/journal/ru/articles/suzhdenie-vazhnee-obema/">Она здесь.</a> День пятый — ресторан дегустационных меню в Мотриле. <a href="https://wellyington.github.io/journal/ru/articles/tak-zhe-tshchatelno-kak-na-kukhne/">Она здесь.</a> День шестой — заведение с курицей-гриль в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/ot-prilavka-do-cheka/">Она здесь.</a> День седьмой — семейный отель в Кавосе на Корфу. <a href="https://wellyington.github.io/journal/ru/articles/tot-zhe-bassein-nochyu/">Она здесь.</a> День восьмой — три дома в историческом центре Малаги. <a href="https://wellyington.github.io/journal/ru/articles/tri-doma-odna-dver/">Она здесь.</a> День девятый — модельное агентство из Марбельи и Лондона. <a href="https://wellyington.github.io/journal/ru/articles/pust-govoryat-fotografii/">Она здесь.</a> День десятый — студия пилатеса в Марбелье. <a href="https://wellyington.github.io/journal/ru/articles/kachestvo-vazhnee-mody/">Она здесь.</a> День одиннадцатый — виртуальный ассистент из Лидса. <a href="https://wellyington.github.io/journal/ru/articles/vsyo-na-svoikh-mestakh/">Она здесь.</a> День двенадцатый — бич-клуб в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/tselyi-den-u-morya/">Она здесь.</a> День тринадцатый — креативное агентство из Эр-Рияда и Фуджейры. <a href="https://wellyington.github.io/journal/ru/articles/brend-v-dvizhenii/">Она здесь.</a></p>
+
+<p>Сегодня снова Эстепона. Coolclima устанавливает, обслуживает и ремонтирует кондиционеры, отопление и вентиляцию в домах, виллах и коммерческих помещениях по всему Коста-дель-Соль — от Эстепоны и Марбельи и дальше. Компания — авторизованный установщик по RITE, зарегистрированный в правительстве Андалусии, выезжает на аварии круглосуточно, а работы подписывает техник с именем — Мигель Марин Мартин. Нынешний сайт — <a href="https://coolclima.es/">coolclima.es</a>.</p>
+
+<p>Сайт здесь: <a href="https://wellyington.github.io/challenge/day14/">Coolclima, день четырнадцатый</a>.</p>
+
+<h2 id="каталог-из-2009-го">каталог из 2009-го</h2>
+
+<p>Поищите компании по кондиционерам почти в любом городе — и найдёте один и тот же сайт. Стоковое фото белого настенного блока, довольная семья на диване, ряд логотипов брендов и телефон красным. Многие выглядят так, будто их сделали около 2009 года и больше не трогали.</p>
+
+<p>Такой вид отправляет сигнал, даже если никто этого не хочет. Он говорит: это типовой товар, один установщик не хуже другого, выбирайте самого дешёвого. Для такой компании, как Coolclima, это ровно неправильный сигнал. Она продаёт не машину — её можно купить где угодно. Она продаёт работу вокруг: замерить помещения, подобрать правильную мощность, аккуратно провести трассы, выдать официальные сертификаты и вернуться, если что-то сломалось.</p>
+
+<p>Поэтому задача была дать техническому ремеслу сайт, сделанный так же тщательно, как сама работа. Никаких стоковых фото и никакого каталога. Вместо них — само оборудование, нарисованное тонкими синими линиями в трёх измерениях, и воздух, который оно гонит, нарисованный потоками света. Две полноценные темы, тёмная и светлая. И простая полезная информация, которую люди на самом деле ищут: сколько стоит, какие гарантии и как вызвать мастера.</p>
+
+<p><img src="/images/journal/100-days-day-14/01-cover.webp" alt="Design Challenge Day 14: Coolclima, el aire bien hecho. Компьютер и телефон с надписью El aire, bien hecho рядом с кондиционером, нарисованным синими линиями." />
+<em>День четырнадцатый: одностраничный сайт о климате в Эстепоне, Марбелье и на Коста-дель-Соль.</em></p>
+
+<h2 id="воздух-сделанный-как-надо">воздух, сделанный как надо</h2>
+
+<p>Страница открывается коротким экраном загрузки — calibrando el aire, калибруем воздух — с температурой, которая растёт от 16 градусов. Потом появляется первый экран.</p>
+
+<p>Заголовок — высокой узкой антиквой: el aire, bien hecho, воздух, сделанный как надо, вторая строка курсивом и небесно-голубым. Под ним одна фраза: Coolclima проектирует, устанавливает и обслуживает климат домов, вилл и бизнеса по всему Коста-дель-Соль; авторизованный установщик RITE; аварийный выезд круглосуточно. Две кнопки: запросить смету и выбрать свой климат.</p>
+
+<p>За текстом, справа, парит настенная сплит-система — такая есть в любой спальне на побережье, — нарисованная одними тонкими линиями. Её жалюзи медленно качаются, и из неё течёт воздух штрихами света, которые сползают вниз по экрану.</p>
+
+<p>По краям — мелкие детали моноширинным шрифтом, как на техническом чертеже: координаты Эстепоны, 36.42° N, 5.14° W; три направления — кондиционирование, отопление, вентиляция; и часы с текущим временем в Эстепоне, тикающие каждую секунду. Они маленькие и тихие, но задают тон. Это компания, которая всё измеряет.</p>
+
+<h2 id="два-климата-один-сайт">два климата, один сайт</h2>
+
+<p>В шапке маленькая кнопка с луной или солнцем. Нажмите — и весь сайт переходит из тёмного в светлый, или обратно.</p>
+
+<p>Тёмная тема — глубокий тёмно-синий, цвет летней ночи на побережье, линии светятся небесно-голубым. Светлая — бледный ледяной голубой, ближе к прохладному утру, линии в ней темнее, чтобы по-прежнему выделяться. Это не просто смена фона: у текста, кнопок, 3D-оборудования и воздуха свои цвета в каждой теме, так что обе версии спроектированы, и ни одна не является перевёрнутой копией другой.</p>
+
+<p>Сайт запоминает выбор. Вернитесь завтра — и он откроется в той теме, в которой вы его оставили. Даже цвет строки браузера на телефоне меняется в тон.</p>
+
+<p>Мне особенно нравится эта функция для компании по кондиционерам. Это маленькая игривая демонстрация главной идеи бизнеса: вы выбираете климат, который хотите, — и он у вас есть.</p>
+
+<p><img src="/images/journal/100-days-day-14/02-themes.webp" alt="Один и тот же первый экран в двух темах на компьютере и телефоне: тёмно-синий слева с подписью Oscuro и ледяной голубой справа с подписью Claro." />
+<em>Одна страница в двух темах: Oscuro — глубокий тёмно-синий, Claro — бледный ледяной голубой.</em></p>
+
+<h2 id="меню-с-телефоном-внутри">меню с телефоном внутри</h2>
+
+<p>На большом экране в шапке — логотип, четыре пронумерованные ссылки (Servicios, Tu clima, Método и Contacto), маленький переключатель ES и EN, небесно-голубая кнопка с круглосуточным номером, кнопка темы и кнопка меню.</p>
+
+<p>Кнопка меню есть на экране любого размера. Она открывает полноэкранную панель глубокого сине-зелёного цвета, одинаковую в обеих темах, с пятью пронумерованными строками антиквой: Inicio, Servicios, Tu clima, Método, Contacto. Ниже — то, что нужно в спешке: круглосуточный аварийный номер, почта и ссылки на Instagram и Facebook, затем переключатель языка.</p>
+
+<p>На телефоне шапка сжимается до логотипа, кнопки телефона, кнопки темы и меню. Кнопка телефона остаётся там на каждом экране, потому что когда кондиционер ломается в августе, это единственная кнопка, которая имеет значение.</p>
+
+<p>Переключатель языка меняет страницу с испанского на английский без перезагрузки: заголовки, услуги, термостат, метод и форму. На побережье многие владельцы вилл с кондиционерами читают по-английски легче, чем по-испански, и установщик, который объясняет на их языке, получает фору.</p>
+
+<p><img src="/images/journal/100-days-day-14/03-menu.webp" alt="Открытое меню на двух телефонах, в тёмной и светлой темах: Inicio, Servicios, Tu clima, Método и Contacto, ниже — круглосуточный номер, почта и соцсети." />
+<em>Полноэкранное меню с круглосуточным номером и почтой под ссылками.</em></p>
+
+<h2 id="мы-не-продаём-аппараты">мы не продаём аппараты</h2>
+
+<p>Второй раздел — манифест, и он короткий. Крупной антиквой: no vendemos aparatos — мы не продаём аппараты. Мы проектируем воздух в вашем доме: как он входит, как циркулирует, как обновляется. Каждая установка — с официальным сертификатом. Каждый техник — с именем.</p>
+
+<p>Слова загораются одно за другим по мере прокрутки, а ключевые — воздух и обновляется — набраны небесно-голубым курсивом. Ниже — маленькая подпись: M, Мигель Марин Мартин, авторизованный техник-установщик.</p>
+
+<p>За текстом сплит превратился в наружный блок — ящик, что стоит на террасе или крыше, с вращающимся большим вентилятором. Под манифестом — четыре цифры в полосе: 24 часа на аварии и ремонт, установка сплит-системы от 250 €, чистка азотом от 95 € и RITE, правительство Андалусии.</p>
+
+<p>Этот раздел делает работу, которую обычно пытается сделать стоковое фото счастливой семьи, и делает её лучше. Он говорит, кто приедет, во что верит компания, и даёт три факта, за которые её можно держать.</p>
+
+<p><img src="/images/journal/100-days-day-14/04-manifesto.webp" alt="Раздел манифеста в тёмной теме: No vendemos aparatos, diseñamos el aire de tu casa, подпись Мигеля Марина Мартина и наружный блок, нарисованный линиями, на фоне." />
+<em>No vendemos aparatos: манифест, подписанный техником.</em></p>
+
+<h2 id="двенадцать-способов-дышать-лучше">двенадцать способов дышать лучше</h2>
+
+<p>Раздел услуг называется doce formas de respirar mejor — двенадцать способов дышать лучше, рядом одна строка: от сплита в спальне до центральной системы отеля; понятные цены, когда это возможно, официальные документы — всегда.</p>
+
+<p>Дальше двенадцать строк, у каждой номер, название, описание в одну строку и цена. Установка сплит-системы — от 250 €. Канальные и кассетные системы. Мульти-сплит: один наружный блок и несколько комнат, мощность считается по каждой комнате. Обслуживание по RITE. Чистка азотом — от 95 €. Заправка хладагентом и поиск утечек. Вентиляция. Отопление. Водонагреватели. Электропроводка под оборудование. Магазины и отели — плановое обслуживание по графику каждой зоны. И аварийный ремонт 24 часа.</p>
+
+<p>Где фиксированной цены нет, в строке написано a medida — по расчёту, вместо пустого места или спрятанной колонки. Это маленькое выражение важно. Оно говорит, что цена зависит от работы, а не что компания предпочитает о ней молчать.</p>
+
+<p>Наведите курсор на строку на компьютере — она заливается цветом, а название становится курсивным.</p>
+
+<p><img src="/images/journal/100-days-day-14/05-services.webp" alt="Раздел услуг: Doce formas de respirar mejor, строки Instalación split от 250 €, Conductos y cassette, Multi-split, Mantenimiento RITE и Limpieza con nitrógeno от 95 €." />
+<em>Двенадцать услуг: цена, где она есть, и a medida, где её нет.</em></p>
+
+<h2 id="двигайте-воздух--почувствуйте-его">двигайте воздух — почувствуйте его</h2>
+
+<p>С этой частью люди играют. Раздел называется tu clima, ваш климат, а заголовок — mueve el aire, siéntelo: двигайте воздух — почувствуйте его.</p>
+
+<p>Слева — крупное показание температуры и режим. Справа — ползунок от 16 до 30 градусов и четыре предустановки: verano, лето, 25°; invierno, зима, 21°; noche fresca, прохладная ночь, 18°; и agosto, август, 29°.</p>
+
+<p>Сдвиньте ползунок — и произойдут три вещи. Изменится число. Изменится режим, с поясняющей строкой: на холодном краю — максимальный холод, компрессор на полную мощность, вентилятор на максимуме, ледяной воздух; затем свежесть — мягкое охлаждение, идеально для сна в июле; затем комфорт — диапазон, который рекомендует RITE, где аппарат почти не работает; затем тепло — тепловой насос в мягком режиме для зимних ночей; и наверху — максимальный нагрев, тепловой насос на полную мощность. А за разделом оборудование, теперь настенный термостат из линий, поворачивает стрелку вслед за вами, и весь воздух на странице ускоряется или замедляется. Уведите ползунок к любому краю — и потоки несутся; оставьте на 25 — и они едва движутся.</p>
+
+<p>Под ползунком — техническая строка мелкими прописными: диапазон комфорта RITE в жилых помещениях — 23–25 °C летом и 21–23 °C зимой.</p>
+
+<p>Это игрушка, и это аргумент. Без единой рекламной фразы она показывает, что правильная температура — та, при которой машине почти не нужно работать, а это дешевле, тише и лучше для оборудования. Именно такой совет даёт хороший установщик при личной встрече.</p>
+
+<p><img src="/images/journal/100-days-day-14/06-climate.webp" alt="Раздел Tu clima: крупное показание 25 °C в режиме Confort, ползунок от 16 до 30 градусов и предустановки Verano 25°, Invierno 21°, Noche fresca 18° и Agosto 29° поверх термостата из линий." />
+<em>Термостат, который можно двигать. 25 °C, Confort — диапазон, который рекомендует RITE.</em></p>
+
+<h2 id="четыре-шага-без-сюрпризов">четыре шага без сюрпризов</h2>
+
+<p>Раздел метода, здесь в светлой теме, описывает работу от начала до конца под заголовком cuatro pasos, sin sorpresas — четыре шага без сюрпризов.</p>
+
+<p>I, визит: диагностика на месте. Замеряются комнаты, ориентация и то, как ими пользуются, и мощность считается по каждой комнате, а не на глаз. II, предложение: фиксированная смета. Один понятный документ: оборудование, трасса труб, сроки и цена; ничего скрытого. III, установка: чистая работа и официальные документы. Аккуратный монтаж с доступом для обслуживания, сертификат и boletín выдаёт авторизованный установщик. IV, забота: плановое обслуживание. Чистка и профилактическая диагностика по календарю, чтобы система никогда не напоминала о своём существовании.</p>
+
+<p>Эта последняя фраза — моя любимая на всём сайте. Она точно описывает, чего любой хочет от своего кондиционера: забыть о нём.</p>
+
+<p>За шагами оборудование стало сетью воздуховодов с потолочными диффузорами — скрытой частью центральной системы, которую большинство клиентов никогда не видит.</p>
+
+<p><img src="/images/journal/100-days-day-14/07-method.webp" alt="Раздел метода в светлой теме: Cuatro pasos. Sin sorpresas., четыре колонки — Diagnóstico en casa, Presupuesto cerrado, Obra limpia papeles oficiales и Mantenimiento planificado." />
+<em>Визит, предложение, установка и забота — четыре шага от первого звонка до многолетнего обслуживания.</em></p>
+
+<h2 id="подписано-сертифицировано-гарантировано">подписано, сертифицировано, гарантировано</h2>
+
+<p>В ремесле доверие обычно строят логотипами. Этот раздел использует факты, под заголовком firmado, certificado, garantizado — подписано, сертифицировано, гарантировано.</p>
+
+<p>Пять строк, у каждой маленькая иконка. Авторизованный установщик RITE, допущенный правительством Андалусии по Регламенту тепловых установок в зданиях. Официальные сертификаты и boletines: после каждой работы остаются документы, которые попросят страховая, сообщество собственников или покупатель. Официальная гарантия на каждую установку: оборудование и работа покрыты; если что-то сломается, приедут снова. Официальный партнёр крупных торговых сетей: им доверяют установку от имени больших сетей по всему побережью. И аварии 24 часа: срочный ремонт и техническая диагностика по всему Коста-дель-Соль в любой день года.</p>
+
+<p>Вторую строку я показал бы клиенту. Многие узнают, что им нужен сертификат на установку, только когда продают жильё или обращаются в страховую. Сказать это прямо и сразу — полезно и к тому же тихая причина выбрать зарегистрированного установщика, а не самую дешёвую смету.</p>
+
+<p>За списком оборудование теперь — потолочная кассета с вращающейся турбиной.</p>
+
+<p><img src="/images/journal/100-days-day-14/08-guarantees.webp" alt="Раздел гарантий: Firmado, certificado, garantizado, пять строк от Instalador autorizado RITE до Averías las 24 horas." />
+<em>Пять гарантий, написанных фактами, а не логотипами.</em></p>
+
+<h2 id="расскажите-как-дышит-ваш-дом">расскажите, как дышит ваш дом</h2>
+
+<p>Страница заканчивается разделом контактов: cuéntanos cómo respira tu casa — расскажите, как дышит ваш дом.</p>
+
+<p>Слева телефон крупно, 617 594 066, и две кнопки — WhatsApp и почта. Под ними снова имя: Мигель Марин Мартин, авторизованный установщик, Эстепона и Марбелья.</p>
+
+<p>Справа короткая форма: имя, город, услуга из того же списка из двенадцати и сообщение. Кнопка — enviar por WhatsApp, отправить в WhatsApp. Нажмите — и WhatsApp откроется с уже написанным сообщением для Coolclima: ваше имя, город, нужная услуга и то, что вы набрали. На сайте ничего не сохраняется и ничего не проходит через сервер. Под кнопкой: ответ в тот же день — на испанском, английском или немецком.</p>
+
+<p>В ремесле, где большинство заказов начинается с фото протекающего блока или странного шума, WhatsApp — правильный канал. Форма лишь следит, чтобы в первом сообщении было то, что нужно технику для толкового ответа.</p>
+
+<p>На телефоне сначала идут контакты, а под ними форма, и за ними течёт тот же воздух.</p>
+
+<p><img src="/images/journal/100-days-day-14/09-contact.webp" alt="Раздел контактов на компьютере и телефоне в светлой теме: Cuéntanos cómo respira tu casa, телефон, кнопки WhatsApp и почты и форма с именем, городом, услугой и сообщением." />
+<em>Телефон, WhatsApp, почта и короткая форма, которая сама пишет первое сообщение.</em></p>
+
+<h2 id="детали">детали</h2>
+
+<p>Шрифтов три, и у каждого своя работа. Instrument Serif, высокая и узкая, — для заголовков и меню, она даёт сайту спокойный журнальный тон. Inter Tight — для основного текста. И JetBrains Mono, моноширинный, — для мелких технических меток: координат, часов, номеров разделов и диапазона RITE. Именно там технические детали получают дизайнерскую обработку: они выглядят как пометки на инженерном чертеже. Все три загружаются с моего собственного сайта, как и 3D-библиотека, так что, открывая страницу, никто не передаёт свой адрес Google или публичному CDN.</p>
+
+<p>Оборудование — это пять реальных машин, нарисованных линиями: настенный сплит, наружный блок, потолочная кассета, настенный термостат и сеть воздуховодов. При прокрутке линии одной машины перетекают в следующую, а воздух следует за ними. Машины — не украшение. Это то, что Coolclima действительно устанавливает.</p>
+
+<p>На телефонах линий и воздушных потоков меньше, чтобы страница шла плавно. Для тех, кто попросил устройство уменьшить анимацию, вентиляторы, жалюзи и воздух движутся с малой долей обычной скорости. Если устройство вообще не умеет рисовать 3D, страница показывает глубокий синий градиент и работает так же.</p>
+
+<h2 id="что-это-за-сайт-и-что-дальше">что это за сайт и что дальше</h2>
+
+<p>Факты на сайте — от Coolclima: услуги и цены, метод, гарантии, регистрация RITE, имя техника, телефон, почта и языки.</p>
+
+<p>Новое — это структура: одна страница, которая ведёт от обещания к цене, к доказательствам и к телефону; тёмная и светлая темы, обе спроектированные; оборудование в трёх измерениях вместо стоковых фото; термостат, который учит диапазону комфорта, давая его почувствовать; и форма, которая превращается в сообщение в WhatsApp.</p>
+
+<p>Цифр по звонкам и заказам у меня нет, и выдумывать их я не буду. Чтобы довести сайт до конца, нужны практические шаги: уведомление о конфиденциальности и политика cookie для формы и ссылки на WhatsApp; несколько настоящих фотографий готовых установок рядом с линейными рисунками; и отдельная страница для каждой основной услуги, чтобы тот, кто ищет чистку азотом в Марбелье или мульти-сплит в Эстепоне, попадал прямо на нужный ответ.</p>
+
+<h2 id="четырнадцать-готово">четырнадцать готово</h2>
+
+<p>Некоторые бизнесы думают, что им нужен скучный сайт, потому что их ремесло техническое. Всё наоборот. Чем техничнее работа, тем больше помогает ясный, хорошо сделанный сайт, потому что клиент не может оценить саму работу. Он может оценить только то, как вы её объясняете, как берёте за неё деньги и как к нему относитесь. Сайт — первое место, где он видит все три вещи.</p>
+
+<p>Если у вас ремесло — кондиционеры, сантехника, электрика, бассейны или солнечные панели, — показывайте цены, где можете, и пишите «по расчёту», где не можете. Назовите человека, который приедет. Опишите сертификаты и гарантии простыми словами. Сделайте телефон самым лёгким для поиска. И если получится, дайте людям на странице что-то одно, что объяснит вашу работу без единого слова.</p>
+
+<p>Я веб-дизайнер из Эстепоны на Коста-дель-Соль, проектирую и делаю сайты для бизнеса в Испании и за её пределами. Если это похоже на ваш бизнес, напишите мне через <a href="https://wellyington.github.io/ru/">основной сайт</a>. Расскажите, чем вы занимаетесь и где, и я отвечу понятным языком. Сайт <a href="https://wellyington.github.io/challenge/day14/">здесь</a>, а нынешний сайт Coolclima — <a href="https://coolclima.es/">здесь</a>. Четырнадцать готово, осталось восемьдесят шесть.</p>
+
+      <p class="fin" aria-label="Конец записи">конец.</p>
+    </div>
+  </div><div class="rail entry-tags">
+    <span class="label">рубрики</span>
+    <ul class="chips"><li>100 дней</li><li>кейс</li><li>кондиционеры</li><li>климатическое оборудование</li><li>эстепона</li></ul>
+  </div><nav class="rail pager" aria-label="ещё записи."><a class="pager-cell rollable" href="/journal/ru/articles/brend-v-dvizhenii/">
+      <span class="label">← предыдущая</span>
+      <span class="pager-title">бренд в движении<span class="dot">.</span></span>
+    </a><span class="pager-cell pager-cell--next pager-cell--empty"><span class="label">последняя запись.</span></span></nav>
+</article><section class="section section--last" aria-labelledby="more-title">
+  <div class="rail section-head">
+    <span class="label">Читайте дальше</span>
+    <h2 id="more-title" class="h-section">ещё записи.</h2>
+  </div>
+  <div class="rail">
+    <ul class="cards"><li class="card"><a href="/journal/ru/articles/brend-v-dvizhenii/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-13/10-landscape.webp" alt="Обложка кейса концепции сайта Damorph: Design Challenge Day 13, компьютер с надписью The next best version of your brand рядом с 3D-формой из красных линий и телефон с полноэкранным красным меню." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 015</span>
+</div>
+<span class="label">100 дней · 29.11.26</span><span class="card-title">бренд в движении<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/ru/articles/tselyi-den-u-morya/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-12/13-landscape.webp" alt="Обложка кейса концепции сайта Nube Estepona: Design Challenge Day 12, Closer to the sky, компьютер с логотипом Nube над мягким небом и морем и телефон с полноэкранным меню." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 014</span>
+</div>
+<span class="label">100 дней · 28.11.26</span><span class="card-title">целый день у моря<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/ru/articles/vsyo-na-svoikh-mestakh/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-11/13-landscape.webp" alt="Обложка кейса концепции сайта Elevate Admin Studio: Design Challenge Day 11, компьютер с надписью Virtual assistant support for busy business owners рядом с фигурой из тонких линий и телефон с полноэкранным тёмно-синим меню." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 013</span>
+</div>
+<span class="label">100 дней · 27.11.26</span><span class="card-title">всё на своих местах<span class="dot">.</span></span></a></li></ul>
+  </div>
+</section>
+  </main>
+
+  <footer class="foot"><div class="foot-banner">
+    <img src="/images/footer-city.webp" alt="" loading="lazy" decoding="async">
+    <p class="label">Независимый дизайн · Пишу открыто</p>
+  </div><nav class="foot-nav" aria-label="Footer"><a href="/journal/ru/" class="rollable"><span class="roll"><span>журнал</span><span aria-hidden="true">журнал</span></span>
+    </a><a href="/journal/ru/archive/" class="rollable"><span class="roll"><span>архив</span><span aria-hidden="true">архив</span></span>
+    </a><a href="/journal/ru/about/" class="rollable"><span class="roll"><span>обо мне</span><span aria-hidden="true">обо мне</span></span>
+    </a><a href="https://wellyington.github.io/ru/" target="_blank" rel="noopener" class="rollable"><span class="roll"><span>основной сайт</span><span aria-hidden="true">основной сайт</span></span>
+    </a></nav>
+
+  <div class="rail rail--light">
+    <div class="foot-cols">
+      <div class="foot-col">
+        <p class="label">в других местах</p>
+        <ul class="foot-social"><li><a href="https://x.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>X</span><span aria-hidden="true">X</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://instagram.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>Instagram</span><span aria-hidden="true">Instagram</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://www.linkedin.com/in/wellyington/" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="/journal/ru/feed.xml" class="rollable"><span class="roll"><span>RSS</span><span aria-hidden="true">RSS</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-col--right">
+        <p class="label">напишите мне</p>
+        <a class="foot-mail" href="mailto:welly.almeida@gmail.com">welly.almeida@gmail.com</a>
+        <p class="foot-small">Я читаю все ответы. Каждый.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="wordmark-xl" aria-hidden="true">Wellyington</p><nav class="foot-legal" aria-label="Правовая информация">
+    <a href="/ru/privacy/">Конфиденциальность</a>
+    <a href="/ru/cookies/">Cookies</a>
+    <a href="/ru/terms/">Правовая информация</a>
+    <a href="#" data-cookie-settings>Настройки cookies</a>
+  </nav>
+
+  <div class="foot-colophon">
+    <span>© 2026 Wellyington</span>
+    <span>Набрано Space Grotesk · Собрано на Jekyll</span>
+    <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
+  </div>
+</footer>
+
+
+  <div class="hover-peek" aria-hidden="true" data-peek><img alt=""></div>
+  <script src="/journal/assets/js/journal.js" defer></script>
+</body>
+</html>

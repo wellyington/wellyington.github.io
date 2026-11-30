@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17484d">
+<script>
+  /* Set the theme before first paint — no flash. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("journal-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/journal/assets/css/journal.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="describedby" type="text/markdown" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Wellyington — Journal" href="/journal/en/feed.xml">
+<link rel="alternate" hreflang="en" href="https://wellyington.github.io/journal/en/articles/designing-the-air/">
+<link rel="alternate" hreflang="x-default" href="https://wellyington.github.io/journal/en/articles/designing-the-air/">
+<link rel="alternate" hreflang="es" href="https://wellyington.github.io/journal/es/articles/disenar-el-aire/">
+<link rel="alternate" hreflang="pt-BR" href="https://wellyington.github.io/journal/pt/articles/projetar-o-ar/">
+<link rel="alternate" hreflang="ru" href="https://wellyington.github.io/journal/ru/articles/proektirovat-vozdukh/">
+<script src="/js/consent.js" data-ga="G-4XBY16BPLY" data-bg="rgb(var(--fg))" data-fg="rgb(var(--bg))" defer></script>
+<title>Air Conditioning Company Website: Coolclima, Estepona · Wellyington</title>
+<meta name="description" content="A one-page website for Coolclima, an authorised RITE air-conditioning and heating installer in Estepona and Marbella: 3D wireframe equipment, a live thermost...">
+<meta name="keywords" content="air conditioning company website design, HVAC installer website, air conditioning installer in Estepona, air conditioning in Marbella and the Costa del Sol, authorised RITE installer website, website with light and dark theme, interactive thermostat on a website, 3D wireframe website with Three.js, web designer in Estepona, 100 days 100 websites challenge">
+<meta name="author" content="Wellyington">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://wellyington.github.io/journal/en/articles/designing-the-air/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wellyington — Journal">
+<meta property="og:title" content="Air Conditioning Company Website: Coolclima, Estepona">
+<meta property="og:description" content="A one-page website for Coolclima, an authorised RITE air-conditioning and heating installer in Estepona and Marbella: 3D wireframe equipment, a live thermost...">
+<meta property="og:url" content="https://wellyington.github.io/journal/en/articles/designing-the-air/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:image" content="https://wellyington.github.io/images/journal/100-days-day-14/10-landscape.webp">
+<meta property="og:image:alt" content="Case study cover of the Coolclima website: Design Challenge Day 14, El aire, bien hecho, a desktop showing a wireframe air-conditioning unit drawn in blue lines, and a phone with the full-screen menu.">
+<meta property="article:published_time" content="2026-11-30T21:00:00+01:00">
+<meta property="article:modified_time" content="2026-11-30T21:00:00+01:00">
+<meta property="article:author" content="https://wellyington.github.io/">
+<meta property="article:section" content="100 Days">
+<meta property="article:tag" content="air conditioning company website design">
+<meta property="article:tag" content="HVAC installer website">
+<meta property="article:tag" content="air conditioning installer in Estepona">
+<meta property="article:tag" content="air conditioning in Marbella and the Costa del Sol">
+<meta property="article:tag" content="authorised RITE installer website">
+<meta property="article:tag" content="website with light and dark theme">
+<meta property="article:tag" content="interactive thermostat on a website">
+<meta property="article:tag" content="3D wireframe website with Three.js">
+<meta property="article:tag" content="web designer in Estepona">
+<meta property="article:tag" content="100 days 100 websites challenge">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Air Conditioning Company Website: Coolclima, Estepona">
+<meta name="twitter:description" content="A one-page website for Coolclima, an authorised RITE air-conditioning and heating installer in Estepona and Marbella: 3D wireframe equipment, a live thermost...">
+<meta name="twitter:image" content="https://wellyington.github.io/images/journal/100-days-day-14/10-landscape.webp">
+<meta name="twitter:image:alt" content="Case study cover of the Coolclima website: Design Challenge Day 14, El aire, bien hecho, a desktop showing a wireframe air-conditioning unit drawn in blue lines, and a phone with the full-screen menu.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://wellyington.github.io/journal/en/articles/designing-the-air/#article",
+      "url": "https://wellyington.github.io/journal/en/articles/designing-the-air/",
+      "mainEntityOfPage": "https://wellyington.github.io/journal/en/articles/designing-the-air/",
+      "headline": "Air Conditioning Company Website: Coolclima, Estepona",
+      "alternativeHeadline": "designing the air",
+      "description": "A one-page website for Coolclima, an authorised RITE air-conditioning and heating installer in Estepona and Marbella: 3D wireframe equipment, a live thermost...",
+      "inLanguage": "en",
+      "datePublished": "2026-11-30T21:00:00+01:00",
+      "dateModified": "2026-11-30T21:00:00+01:00",
+      "articleSection": "100 Days",
+      "keywords": "air conditioning company website design, HVAC installer website, air conditioning installer in Estepona, air conditioning in Marbella and the Costa del Sol, authorised RITE installer website, website with light and dark theme, interactive thermostat on a website, 3D wireframe website with Three.js, web designer in Estepona, 100 days 100 websites challenge",
+      "image": { "@type": "ImageObject", "url": "https://wellyington.github.io/images/journal/100-days-day-14/10-landscape.webp", "caption": "Case study cover of the Coolclima website: Design Challenge Day 14, El aire, bien hecho, a desktop showing a wireframe air-conditioning unit drawn in blue lines, and a phone with the full-screen menu." },
+      "about": {
+        "@type": "HVACBusiness",
+        "name": "Coolclima", "url": "https://coolclima.es/", "address": { "@type": "PostalAddress", "addressLocality": "Estepona", "addressCountry": "ES" }
+      },
+      "isPartOf": { "@type": "CreativeWorkSeries", "name": "100 Days", "url": "https://wellyington.github.io/journal/en/" },
+      "author": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" },
+      "publisher": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Journal", "item": "https://wellyington.github.io/journal/en/" },
+        { "@type": "ListItem", "position": 2, "name": "designing the air", "item": "https://wellyington.github.io/journal/en/articles/designing-the-air/" }
+      ]
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body class="layout-article">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="bar" data-header>
+  <a href="/journal/en/" class="bar-cell bar-brand" aria-label="Wellyington Journal">
+    <span class="wordmark">Wellyington</span>
+    <span class="wordmark-dot" aria-hidden="true"></span>
+    <span class="bar-kicker">/ journal</span>
+  </a>
+
+  <div class="bar-cell bar-ticker">
+    <p class="sr-only">Local times and what I'm working on.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" data-marquee><span class="tick tick--home">
+          <span>Estepona</span>
+          <span class="mono" data-clock="Europe/Madrid">--:--:--</span>
+          <span class="dim">CET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>London</span>
+          <span class="mono" data-clock="Europe/London">--:--:--</span>
+          <span class="dim">GMT</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>New York</span>
+          <span class="mono" data-clock="America/New_York">--:--:--</span>
+          <span class="dim">ET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>Dubai</span>
+          <span class="mono" data-clock="Asia/Dubai">--:--:--</span>
+          <span class="dim">GST</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Now writing</span><span>notes on shipping small</span></span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Now listening</span><span>Wellyington — studio drafts</span></span>
+        <span class="tick-sep">/</span></div>
+    </div>
+  </div>
+
+  <nav class="bar-cell lang-switch" aria-label="Language">
+    <a href="/journal/en/articles/designing-the-air/" hreflang="en" lang="en" data-set-lang="en" aria-current="true" title="English">EN</a><a href="/journal/es/articles/disenar-el-aire/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/projetar-o-ar/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/proektirovat-vozdukh/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a>
+  </nav>
+
+  <button type="button" class="bar-cell theme-toggle" data-theme-toggle aria-pressed="false"
+          aria-label="Switch to dark theme" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme">
+    <span class="roll label"><span class="theme-word" data-light="Light" data-dark="Dark"></span><span class="theme-word" data-light="Light" data-dark="Dark" aria-hidden="true"></span></span>
+    <span class="theme-square" aria-hidden="true"><span></span></span>
+  </button><span class="progress" aria-hidden="true"><span data-progress></span></span></header>
+
+<button type="button" class="menu-btn" data-menu-btn aria-label="Open menu" data-label-open="Open menu" data-label-close="Close menu" aria-expanded="false" aria-controls="menu">
+  <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+</button>
+
+  <div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Navigation" aria-hidden="true" inert data-menu>
+  <div class="menu-grid">
+    <nav aria-label="Navigation">
+      <p class="label">Navigation</p>
+      <ul class="menu-links"><li>
+          <a href="/journal/en/" class="rollable">
+            <span class="roll"><span>journal.</span><span aria-hidden="true">journal.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/en/archive/" class="rollable">
+            <span class="roll"><span>archive.</span><span aria-hidden="true">archive.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/en/about/" class="rollable">
+            <span class="roll"><span>about.</span><span aria-hidden="true">about.</span></span>
+          </a>
+        </li><li>
+          <a href="https://wellyington.github.io/" target="_blank" rel="noopener" class="rollable">
+            <span class="roll"><span>main site.</span><span aria-hidden="true">main site.</span></span>
+          </a>
+        </li></ul>
+    </nav>
+
+    <div class="menu-latest">
+      <p class="label">Latest entries</p><ol><li>
+          <a href="/journal/en/articles/designing-the-air/" class="menu-entry">
+            <span class="mono dim">No. 016</span>
+            <span>designing the air<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/en/articles/a-brand-that-keeps-moving/" class="menu-entry">
+            <span class="mono dim">No. 015</span>
+            <span>a brand that keeps moving<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/en/articles/a-whole-day-by-the-sea/" class="menu-entry">
+            <span class="mono dim">No. 014</span>
+            <span>a whole day by the sea<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/en/articles/everything-in-its-place/" class="menu-entry">
+            <span class="mono dim">No. 013</span>
+            <span>everything in its place<span class="dot">.</span></span>
+          </a>
+        </li></ol></div>
+  </div>
+
+  <div class="menu-foot">
+    <nav class="lang-switch lang-switch--menu" aria-label="Language"><a href="/journal/en/articles/designing-the-air/" hreflang="en" lang="en" data-set-lang="en" aria-current="true" title="English">EN</a><a href="/journal/es/articles/disenar-el-aire/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/projetar-o-ar/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/proektirovat-vozdukh/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a></nav>
+    <a class="label rollable" href="/journal/en/feed.xml"><span class="roll"><span>RSS feed →</span><span aria-hidden="true">RSS feed →</span></span></a>
+  </div>
+</div>
+
+
+  <main id="main" tabindex="-1">
+    <article class="entry">
+
+  <div class="rail entry-bar">
+    <a href="/journal/en/" class="entry-cell entry-back rollable"><span class="roll"><span>← journal</span><span aria-hidden="true">← journal</span></span></a>
+    <span class="entry-cell mono">No. 016</span>
+    <span class="entry-cell label">100 Days</span>
+    <time class="entry-cell" datetime="2026-11-30T21:00:00+01:00">30 November 2026</time>
+    <span class="entry-cell">15 min read</span>
+  </div>
+
+  <header class="rail entry-head">
+    <h1 class="entry-title">designing the air<span class="dot">.</span></h1><p class="entry-lede">Day fourteen of a hundred: a one-page website for Coolclima, an air-conditioning and heating installer in Estepona, with wireframe machines drawn in light, a thermostat you can drag, prices on the page and a light and a dark theme.</p></header>
+
+  <div class="rail entry-cover">
+    <div class="cover cover--lg"><img src="https://wellyington.github.io/images/journal/100-days-day-14/10-landscape.webp" alt="Case study cover of the Coolclima website: Design Challenge Day 14, El aire, bien hecho, a desktop showing a wireframe air-conditioning unit drawn in blue lines, and a phone with the full-screen menu." fetchpriority="high" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>No. 016</span>
+</div>
+<p class="caption label">Day fourteen. A website for Coolclima in Estepona.</p></div>
+
+  <div class="rail entry-grid">
+    <aside class="entry-aside" aria-label="on this page.">
+      <div class="entry-aside-inner">
+        <nav class="toc" data-toc hidden>
+          <p class="label">on this page.</p>
+          <ol data-toc-list></ol>
+        </nav>
+        <div class="share">
+          <p class="label">share.</p>
+          <button type="button" class="share-btn rollable" data-copy-link data-copied="copied."><span class="roll"><span>copy link</span><span aria-hidden="true">copy link</span></span></button>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://x.com/intent/post?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fen%2Farticles%2Fdesigning-the-air%2F&text=designing+the+air"><span class="roll"><span>post on X</span><span aria-hidden="true">post on X</span></span></a>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fen%2Farticles%2Fdesigning-the-air%2F"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="prose" data-prose>
+      <p>On 30 November I posted the fourteenth note of this run, the challenge Ramiah Trask set: a hundred days, a hundred businesses, a hundred websites. Day one was a family builder in the Marina Alta. <a href="https://wellyington.github.io/journal/en/articles/built-before-the-yes/">That page is here.</a> Day two was a theatre in Málaga. <a href="https://wellyington.github.io/journal/en/articles/room-for-a-whole-season/">That one is here.</a> Day three was a family restaurant in Estepona. <a href="https://wellyington.github.io/journal/en/articles/a-seat-at-the-long-table/">That one is here.</a> Day four was a private property practice in Málaga. <a href="https://wellyington.github.io/journal/en/articles/judgement-over-volume/">That one is here.</a> Day five was a tasting-menu restaurant in Motril. <a href="https://wellyington.github.io/journal/en/articles/as-careful-as-the-kitchen/">That one is here.</a> Day six was a rotisserie chicken house in Estepona. <a href="https://wellyington.github.io/journal/en/articles/from-the-counter-to-the-ticket/">That one is here.</a> Day seven was a family-run hotel in Kavos, Corfu. <a href="https://wellyington.github.io/journal/en/articles/the-same-pool-after-dark/">That one is here.</a> Day eight was three houses in Málaga’s old town. <a href="https://wellyington.github.io/journal/en/articles/three-houses-one-front-door/">That one is here.</a> Day nine was a model agency in Marbella and London. <a href="https://wellyington.github.io/journal/en/articles/let-the-photographs-talk/">That one is here.</a> Day ten was a Pilates studio in Marbella. <a href="https://wellyington.github.io/journal/en/articles/quality-over-trends/">That one is here.</a> Day eleven was a virtual assistant in Leeds. <a href="https://wellyington.github.io/journal/en/articles/everything-in-its-place/">That one is here.</a> Day twelve was a beach club in Estepona. <a href="https://wellyington.github.io/journal/en/articles/a-whole-day-by-the-sea/">That one is here.</a> Day thirteen was a creative agency in Riyadh and Fujairah. <a href="https://wellyington.github.io/journal/en/articles/a-brand-that-keeps-moving/">That one is here.</a></p>
+
+<p>Today is back in Estepona. Coolclima installs, maintains and repairs air conditioning, heating and ventilation in homes, villas and businesses across the Costa del Sol, from Estepona and Marbella outwards. It is an authorised RITE installer, registered with the Junta de Andalucía, it handles breakdowns 24 hours a day, and its work is signed off by a named technician, Miguel Marín Martín. Its current site is at <a href="https://coolclima.es/">coolclima.es</a>.</p>
+
+<p>The site is here: <a href="https://wellyington.github.io/challenge/day14/">Coolclima, day fourteen</a>.</p>
+
+<h2 id="a-catalogue-from-2009">a catalogue from 2009</h2>
+
+<p>Look up air-conditioning companies in almost any town and you will find the same website. A stock photograph of a white wall unit, a family on a sofa looking pleased, a list of brand logos, a phone number in red. Many of them look as if they were built around 2009 and never touched again.</p>
+
+<p>That look sends a message, even if nobody means it to. It says this is a commodity: one installer is the same as another, so pick the cheapest. For a company like Coolclima, that is exactly the wrong message. What it sells is not the machine, which you could buy anywhere. It is the work around it: measuring the rooms, choosing the right power, running the pipes cleanly, issuing the official certificates, and coming back when something fails.</p>
+
+<p>So the brief was to give a technical trade a site that looks as considered as the work. No stock photographs and no catalogue. Instead, the equipment itself, drawn as fine blue lines in three dimensions, and the air it moves, drawn as streams of light. Two full themes, dark and light. And the plain, useful information that people actually look for: what it costs, what the guarantees are, and how to get someone out.</p>
+
+<p><img src="/images/journal/100-days-day-14/01-cover.webp" alt="Design Challenge Day 14: Coolclima, el aire bien hecho. A desktop and a phone showing El aire, bien hecho beside a wireframe air-conditioning unit drawn in blue lines." />
+<em>Day fourteen: a one-page site for climate control in Estepona, Marbella and the Costa del Sol.</em></p>
+
+<h2 id="the-air-done-right">the air, done right</h2>
+
+<p>The page opens with a short loading screen, calibrando el aire, calibrating the air, with a temperature counting up from 16 degrees. Then the first screen appears.</p>
+
+<p>The headline is in a tall, narrow serif: el aire, bien hecho, the air, done right, with the second line in italic and sky blue. Under it, one sentence: Coolclima designs, installs and maintains the climate of homes, villas and businesses across the Costa del Sol; authorised RITE installer; emergencies 24 hours a day. Two buttons: ask for a quote, and choose your climate.</p>
+
+<p>Behind the text, on the right, floats a wall-mounted split unit, the kind you would find in any bedroom on the coast, drawn entirely in thin lines. Its louver swings slowly, and air pours out of it as streaks of light that drift down the screen.</p>
+
+<p>Around the edges are small details in a monospaced font, the kind you would find on a technical drawing: the coordinates of Estepona, 36.42° N, 5.14° W; the three trades, air conditioning, heating, ventilation; and a clock showing the time in Estepona right now, ticking by the second. They are small and quiet, but they set the tone. This is a company that measures things.</p>
+
+<h2 id="two-climates-one-site">two climates, one site</h2>
+
+<p>The header has a small button with a moon or a sun on it. Press it and the whole site changes from dark to light, or back.</p>
+
+<p>The dark theme is a deep navy, the colour of a summer night on the coast, with the lines glowing sky blue. The light theme is a pale ice blue, closer to a cool morning, with the lines drawn in a darker blue so they still stand out. It is not just a background swap: the text, the buttons, the 3D equipment and the airflow all have their own colours in each theme, so both versions are designed rather than one being an inverted copy of the other.</p>
+
+<p>The site remembers the choice. Come back tomorrow and it opens in the theme you left it in. Even the colour of the browser bar on a phone changes to match.</p>
+
+<p>I like this feature for an air-conditioning company in particular. It is a small, playful demonstration of the idea at the heart of the business: you choose the climate you want, and it is there.</p>
+
+<p><img src="/images/journal/100-days-day-14/02-themes.webp" alt="The same first screen in both themes, on a desktop and a phone: dark navy on the left, labelled Oscuro, and pale ice blue on the right, labelled Claro." />
+<em>The same page in both themes: Oscuro, a deep navy, and Claro, a pale ice blue.</em></p>
+
+<h2 id="a-menu-with-the-phone-number-in-it">a menu with the phone number in it</h2>
+
+<p>On a large screen the header holds the logo, four numbered links, Servicios, Tu clima, Método and Contacto, a small ES and EN switch, a sky-blue button with the 24-hour phone number, the theme button and a menu button.</p>
+
+<p>The menu button is on every screen size. It opens a full-screen panel in deep teal, the same in both themes, with five numbered lines in the serif: Inicio, Servicios, Tu clima, Método, Contacto. Underneath, the things people need in a hurry: the 24-hour emergency number, the email address and the links to Instagram and Facebook, then the language switch.</p>
+
+<p>On a phone the header shrinks to the logo, a phone button, the theme button and the menu. The phone button stays there on every screen, because when the air conditioning fails in August, that is the only button that matters.</p>
+
+<p>The language switch changes the page between Spanish and English without reloading: the headlines, the services, the thermostat, the method and the form. On the coast, many of the people with villas and air conditioning to look after read English more easily than Spanish, and an installer who explains things in their language has a head start.</p>
+
+<p><img src="/images/journal/100-days-day-14/03-menu.webp" alt="The menu open on two phones, in the dark and light themes: Inicio, Servicios, Tu clima, Método and Contacto, with the 24-hour number, the email and the social links underneath." />
+<em>The full-screen menu, with the 24-hour number and the email under the links.</em></p>
+
+<h2 id="we-dont-sell-machines">we don’t sell machines</h2>
+
+<p>The second section is a manifesto, and it is short. In large serif type: no vendemos aparatos. We don’t sell machines. We design the air in your home: how it comes in, how it circulates, how it is renewed. Every installation with an official certificate. Every technician with a name.</p>
+
+<p>The words light up one by one as you scroll, and the key ones, air and renewed, are set in sky-blue italic. Under it, a small signature block: M, Miguel Marín Martín, técnico instalador autorizado, authorised installer technician.</p>
+
+<p>Behind the text, the wall unit has turned into the outdoor condenser, the box that sits on a terrace or a roof, with its big fan spinning. Below the manifesto, four figures in a strip: 24 hours for breakdowns and repairs, split installation from €250, nitrogen cleaning from €95, and RITE, Junta de Andalucía.</p>
+
+<p>This section does the job the stock photograph of the happy family usually tries to do, and does it better. It tells you who will turn up, what the company believes, and three facts you can hold it to.</p>
+
+<p><img src="/images/journal/100-days-day-14/04-manifesto.webp" alt="The manifesto section in the dark theme: No vendemos aparatos, diseñamos el aire de tu casa, with the signature of Miguel Marín Martín and a wireframe of an outdoor unit behind." />
+<em>No vendemos aparatos: the manifesto, signed by the technician.</em></p>
+
+<h2 id="twelve-ways-to-breathe-better">twelve ways to breathe better</h2>
+
+<p>The services section is headed doce formas de respirar mejor, twelve ways to breathe better, with one line beside it: from a split in the bedroom to the centralised system of a hotel; clear prices where possible, official paperwork always.</p>
+
+<p>Then twelve rows, each with a number, a name, a one-line description and a price. Split installation, from €250. Ducted and cassette systems. Multi-split, one outdoor unit and several rooms, with the power calculated room by room. RITE maintenance. Nitrogen cleaning, from €95. Gas recharge and leak detection. Ventilation. Heating. Water heaters. Electrical installations for the equipment. Shops and hotels, with maintenance planned around each zone’s hours. And 24-hour breakdowns.</p>
+
+<p>Where there is no fixed price, the row says a medida, made to measure, rather than leaving a blank or hiding the column. That small phrase matters. It tells the visitor that the price depends on the job, not that the company would rather not say.</p>
+
+<p>Point at a row on a computer and it fills with colour, with the name turning italic.</p>
+
+<p><img src="/images/journal/100-days-day-14/05-services.webp" alt="The services section: Doce formas de respirar mejor, with rows for Instalación split from €250, Conductos y cassette, Multi-split, Mantenimiento RITE and Limpieza con nitrógeno from €95." />
+<em>Twelve services, with a price where there is one and a medida where there isn’t.</em></p>
+
+<h2 id="move-the-air-feel-it">move the air, feel it</h2>
+
+<p>This is the part of the site people play with. The section is called tu clima, your climate, and its heading is mueve el aire, siéntelo: move the air, feel it.</p>
+
+<p>On the left, a big temperature reading and a mode. On the right, a slider marked from 16 to 30 degrees, and four presets: verano, summer, 25°; invierno, winter, 21°; noche fresca, cool night, 18°; and agosto, August, 29°.</p>
+
+<p>Drag the slider and three things happen. The number changes. The mode changes, with a line explaining it: at the cold end, frío máximo, compressor at full power, fan at maximum, icy air; then fresco, gentle cooling, ideal for sleeping in July; then confort, the band RITE recommends, where the unit barely works; then templado, the heat pump in gentle mode for winter nights; and at the top, calor máximo, the heat pump at full power. And behind the section, the equipment, now a wall thermostat drawn in lines, turns its needle to follow you, while all the air on the page speeds up or slows down. Push it to either end and the streams rush; leave it at 25 and they barely move.</p>
+
+<p>Under the slider, one technical line in small capitals: the RITE comfort range for occupied spaces is 23 to 25 °C in summer and 21 to 23 °C in winter.</p>
+
+<p>It is a toy, and it is also an argument. Without a single sentence of sales copy, it shows that the right temperature is the one where the machine hardly has to work, which is cheaper to run, quieter and better for the equipment. That is the advice a good installer gives you in person.</p>
+
+<p><img src="/images/journal/100-days-day-14/06-climate.webp" alt="The Tu clima section: a large reading of 25 °C in Confort mode, a slider from 16 to 30 degrees and presets for Verano 25°, Invierno 21°, Noche fresca 18° and Agosto 29°, over a wireframe thermostat." />
+<em>A thermostat you can drag. At 25 °C, Confort: the band RITE recommends.</em></p>
+
+<h2 id="four-steps-no-surprises">four steps, no surprises</h2>
+
+<p>The method section, in the light theme here, sets out the job from start to finish under the heading cuatro pasos, sin sorpresas, four steps, no surprises.</p>
+
+<p>I, visit: a diagnosis at home. The rooms, their orientation and how they are used are measured, and the power is calculated room by room, not by eye. II, proposal: a closed quote. One clear document with the equipment, the pipe route, the timings and the price; nothing hidden. III, installation: a clean job with official papers. A tidy installation with access left for maintenance, and the certificate and boletín issued by an authorised installer. IV, care: planned maintenance. Cleaning and preventive checks on a calendar, so that the system never reminds you it exists.</p>
+
+<p>That last line is my favourite on the whole site. It describes perfectly what anyone wants from their air conditioning: to forget about it.</p>
+
+<p>Behind the steps, the equipment has become a network of ducts with ceiling diffusers, the hidden part of a centralised system that most clients never see.</p>
+
+<p><img src="/images/journal/100-days-day-14/07-method.webp" alt="The method section in the light theme: Cuatro pasos. Sin sorpresas., with four columns, Diagnóstico en casa, Presupuesto cerrado, Obra limpia papeles oficiales and Mantenimiento planificado." />
+<em>Visit, proposal, installation and care: four steps from the first call to years of maintenance.</em></p>
+
+<h2 id="signed-certified-guaranteed">signed, certified, guaranteed</h2>
+
+<p>Trust in a trade is usually built with logos. This section uses facts instead, under the heading firmado, certificado, garantizado: signed, certified, guaranteed.</p>
+
+<p>Five lines, each with a small icon. Authorised RITE installer, qualified by the Junta de Andalucía under the Regulation on Thermal Installations in Buildings. Official certificates and boletines: every job leaves the paperwork that the insurer, the community of owners or a buyer will ask for. Official guarantee on every installation: equipment and labour covered; if something fails, they come back. Official partner of large retailers: trusted to install on behalf of big chains along the coast. And 24-hour breakdowns: urgent repairs and technical diagnosis across the Costa del Sol, any day of the year.</p>
+
+<p>The second line is the one I would point a client to. Many people only find out that they need an installation certificate when they sell a property or make an insurance claim. Saying it plainly, up front, is both useful and a quiet reason to choose a registered installer over the cheapest quote.</p>
+
+<p>Behind the list, the equipment is now a ceiling cassette, its turbo fan turning.</p>
+
+<p><img src="/images/journal/100-days-day-14/08-guarantees.webp" alt="The guarantees section: Firmado, certificado, garantizado, with five lines from Instalador autorizado RITE to Averías las 24 horas." />
+<em>Five guarantees, written as facts rather than logos.</em></p>
+
+<h2 id="tell-us-how-your-home-breathes">tell us how your home breathes</h2>
+
+<p>The page ends with the contact section: cuéntanos cómo respira tu casa, tell us how your home breathes.</p>
+
+<p>On the left, the phone number in large type, 617 594 066, and two buttons, WhatsApp and email. Under them, the name again: Miguel Marín Martín, authorised installer, Estepona and Marbella.</p>
+
+<p>On the right, a short form: name, town, the service, chosen from the same list of twelve, and a message. The button is enviar por WhatsApp, send by WhatsApp. Press it and WhatsApp opens with a message to Coolclima already written: your name, your town, the service you need and what you typed. Nothing is stored on the website and nothing goes through a server. Under the button: reply the same day, in Spanish, English or German.</p>
+
+<p>For a trade where most jobs start with a photo of a dripping unit or a strange noise, WhatsApp is the right channel. The form just makes sure the first message has what the technician needs to reply properly.</p>
+
+<p>On a phone, the contact details come first and the form underneath, with the same air flowing behind it.</p>
+
+<p><img src="/images/journal/100-days-day-14/09-contact.webp" alt="The contact section on a desktop and a phone in the light theme: Cuéntanos cómo respira tu casa, the phone number, WhatsApp and email buttons, and a form for name, town, service and message." />
+<em>A phone number, WhatsApp, email, and a short form that writes the first message for you.</em></p>
+
+<h2 id="the-details">the details</h2>
+
+<p>There are three fonts, each with a job. Instrument Serif, tall and narrow, for the headlines and the menu, which gives the site its calm, editorial feel. Inter Tight for the reading text. And JetBrains Mono, a monospaced font, for the small technical labels: the coordinates, the clock, the section numbers and the RITE range. That last one is where the technical details get their design treatment; they look like annotations on an engineer’s drawing. All three are served from my own site, as is the 3D library, so loading the page sends nobody’s address to Google or a public CDN.</p>
+
+<p>The equipment is five real machines, drawn as wireframes: the wall split, the outdoor condenser, the ceiling cassette, the wall thermostat and the duct network. As you scroll, the lines of one machine bend into the next, and the air follows. The machines are not decoration. They are what Coolclima actually installs.</p>
+
+<p>On phones there are fewer lines and fewer streams of air, so the page stays smooth. For visitors who have asked their device to reduce motion, the fans, the louvers and the air move at a fraction of their normal speed. If a device cannot draw 3D at all, the page falls back to a deep blue gradient and works just the same.</p>
+
+<h2 id="what-the-site-is-and-what-comes-next">what the site is, and what comes next</h2>
+
+<p>The facts on the site come from Coolclima: the services and the prices, the method, the guarantees, the RITE registration, the technician’s name, the phone number, the email and the languages.</p>
+
+<p>What is new is the structure: one page that goes from the promise to the price to the proof to the phone number; a dark and a light theme that are both designed; the equipment drawn in three dimensions instead of stock photography; a thermostat that teaches the comfort range by letting you feel it; and a form that turns into a WhatsApp message.</p>
+
+<p>I have no figures for calls or bookings, and I will not make any up. Turning the site into a finished one would take the practical steps: a privacy notice and cookie policy for the form and the WhatsApp link; a few real photographs of finished installations, to sit alongside the wireframes; and a page for each of the main services, so that someone searching for nitrogen cleaning in Marbella or a multi-split in Estepona lands on exactly the right answer.</p>
+
+<h2 id="fourteen-down">fourteen down</h2>
+
+<p>Some businesses think they need a dull website because their trade is technical. It is the other way round. The more technical the work, the more a clear, well-made site helps, because the client cannot judge the work itself. They can only judge how you explain it, how you price it and how you look after them. The website is the first place they see all three.</p>
+
+<p>If you run a trade, whether air conditioning, plumbing, electrics, pools or solar, show your prices where you can and say “made to measure” where you can’t. Name the person who will turn up. Put the certificates and guarantees in plain words. Make the phone number the easiest thing to find. And if you can, give people one thing on the page that makes them understand what you do without reading a word.</p>
+
+<p>I am a web designer based in Estepona, on the Costa del Sol, and I design and build websites for businesses in Spain and beyond. If that sounds like your business, write to me from <a href="https://wellyington.github.io/">the main site</a>. Tell me what you do and where, and I will reply in plain language. The site is <a href="https://wellyington.github.io/challenge/day14/">here</a>, and Coolclima’s current site is <a href="https://coolclima.es/">here</a>. Fourteen down, eighty-six to go.</p>
+
+      <p class="fin" aria-label="End of entry">fin.</p>
+    </div>
+  </div><div class="rail entry-tags">
+    <span class="label">filed under</span>
+    <ul class="chips"><li>100 days</li><li>case study</li><li>air conditioning</li><li>hvac</li><li>estepona</li></ul>
+  </div><nav class="rail pager" aria-label="more entries."><a class="pager-cell rollable" href="/journal/en/articles/a-brand-that-keeps-moving/">
+      <span class="label">← previous</span>
+      <span class="pager-title">a brand that keeps moving<span class="dot">.</span></span>
+    </a><span class="pager-cell pager-cell--next pager-cell--empty"><span class="label">latest entry.</span></span></nav>
+</article><section class="section section--last" aria-labelledby="more-title">
+  <div class="rail section-head">
+    <span class="label">Keep reading</span>
+    <h2 id="more-title" class="h-section">more entries.</h2>
+  </div>
+  <div class="rail">
+    <ul class="cards"><li class="card"><a href="/journal/en/articles/a-brand-that-keeps-moving/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-13/10-landscape.webp" alt="Case study cover of the Damorph website concept: Design Challenge Day 13, a desktop showing The next best version of your brand beside a red 3D line form, and a phone with the full-screen red menu." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>No. 015</span>
+</div>
+<span class="label">100 Days · 29.11.26</span><span class="card-title">a brand that keeps moving<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/en/articles/a-whole-day-by-the-sea/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-12/13-landscape.webp" alt="Case study cover of the Nube Estepona website concept: Design Challenge Day 12, Closer to the sky, a desktop showing the Nube logo over a soft sky and sea, and a phone with the full-screen menu." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>No. 014</span>
+</div>
+<span class="label">100 Days · 28.11.26</span><span class="card-title">a whole day by the sea<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/en/articles/everything-in-its-place/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-11/13-landscape.webp" alt="Case study cover of the Elevate Admin Studio website concept: Design Challenge Day 11, a desktop showing Virtual assistant support for busy business owners beside a line-drawn shape, and a phone with the full-screen navy menu." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>No. 013</span>
+</div>
+<span class="label">100 Days · 27.11.26</span><span class="card-title">everything in its place<span class="dot">.</span></span></a></li></ul>
+  </div>
+</section>
+  </main>
+
+  <footer class="foot"><div class="foot-banner">
+    <img src="/images/footer-city.webp" alt="" loading="lazy" decoding="async">
+    <p class="label">Independent by design · Written in public</p>
+  </div><nav class="foot-nav" aria-label="Footer"><a href="/journal/en/" class="rollable"><span class="roll"><span>journal</span><span aria-hidden="true">journal</span></span>
+    </a><a href="/journal/en/archive/" class="rollable"><span class="roll"><span>archive</span><span aria-hidden="true">archive</span></span>
+    </a><a href="/journal/en/about/" class="rollable"><span class="roll"><span>about</span><span aria-hidden="true">about</span></span>
+    </a><a href="https://wellyington.github.io/" target="_blank" rel="noopener" class="rollable"><span class="roll"><span>main site</span><span aria-hidden="true">main site</span></span>
+    </a></nav>
+
+  <div class="rail rail--light">
+    <div class="foot-cols">
+      <div class="foot-col">
+        <p class="label">elsewhere</p>
+        <ul class="foot-social"><li><a href="https://x.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>X</span><span aria-hidden="true">X</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://instagram.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>Instagram</span><span aria-hidden="true">Instagram</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://www.linkedin.com/in/wellyington/" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="/journal/en/feed.xml" class="rollable"><span class="roll"><span>RSS</span><span aria-hidden="true">RSS</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-col--right">
+        <p class="label">write back</p>
+        <a class="foot-mail" href="mailto:welly.almeida@gmail.com">welly.almeida@gmail.com</a>
+        <p class="foot-small">Replies are read. Every one.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="wordmark-xl" aria-hidden="true">Wellyington</p><nav class="foot-legal" aria-label="Legal">
+    <a href="/privacy/">Privacy</a>
+    <a href="/cookies/">Cookies</a>
+    <a href="/legal/">Legal notice</a>
+    <a href="#" data-cookie-settings>Cookie settings</a>
+  </nav>
+
+  <div class="foot-colophon">
+    <span>© 2026 Wellyington</span>
+    <span>Set in Space Grotesk · Built with Jekyll</span>
+    <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
+  </div>
+</footer>
+
+
+  <div class="hover-peek" aria-hidden="true" data-peek><img alt=""></div>
+  <script src="/journal/assets/js/journal.js" defer></script>
+</body>
+</html>
