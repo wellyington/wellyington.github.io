@@ -423,7 +423,7 @@ track.innerHTML=W.map((p,i)=>{
   const media=c.img?`<img src="${esc(c.img)}" width="${+c.w||1600}" height="${+c.h||1000}" alt="${esc(c.alt||p.title)}" loading="${i<3?'eager':'lazy'}" decoding="async">`
     :`<div class="pat">${window.DAMORPH_PATTERN?window.DAMORPH_PATTERN(c.pattern):''}</div>`;
   const vid=p.preview?`<video muted loop playsinline preload="none" data-src="${esc(p.preview)}" aria-hidden="true"></video>`:'';
-  return `<a class="wc" role="listitem" href="work.html#${esc(p.slug)}"><div class="wm">${media}${vid}${p.sample?'<span class="tag-s">Sample</span>':''}${p.preview||(p.hero&&p.hero.video)?`<span class="tag-v" aria-label="Includes film">${play}</span>`:''}</div>
+  return `<a class="wc" role="listitem" href="work.html#${esc(p.slug)}"><div class="wm">${media}${vid}${p.sample?'<span class="tag-s">Sample</span>':''}${p.preview||(p.hero&&p.hero.video)||(p.blocks||[]).some(b=>b.type==='video')?`<span class="tag-v" aria-label="Includes film">${play}</span>`:''}</div>
   <div class="wt"><div class="meta"><span>${esc(p.client)}</span><span>${esc([p.year,...(p.tags||[])].filter(Boolean).join(' · '))}</span></div><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p><span class="go">View case</span></div></a>`;
 }).join('')+`<div class="wc wend" role="listitem"><p class="k">Next</p><h3>Your brand, next.</h3><a class="btn" href="#contact">Start a project</a></div>`;
 const cards=[...track.querySelectorAll('.wc')],N=W.length;
@@ -454,15 +454,13 @@ function tick(){
 }
 requestAnimationFrame(tick);
 /* film previews */
-function vplay(c,on){const v=c.querySelector('video');if(!v)return;if(on){if(!v.src)v.src=v.dataset.src;v.play().then(()=>c.classList.add('playing')).catch(()=>{})}else{v.pause();c.classList.remove('playing')}}
+function vplay(c,on){const v=c.querySelector('video');if(!v||v.dataset.err)return;if(on){if(!v.src){v.addEventListener('error',()=>{v.dataset.err=1;c.classList.remove('playing')},{once:true});v.src=v.dataset.src}v.play().then(()=>c.classList.add('playing')).catch(()=>{})}else{v.pause();c.classList.remove('playing')}}
 cards.forEach(c=>{c.addEventListener('mouseenter',()=>H&&vplay(c,true));c.addEventListener('mouseleave',()=>H&&vplay(c,false))});
 /* touch: swipe, autoplay right-to-left, centred film plays */
 let idle=0;const touched=()=>{idle=performance.now()};
 ['pointerdown','touchstart','wheel','keydown'].forEach(ev=>wrap.addEventListener(ev,touched,{passive:true}));
 let visible=false;new IntersectionObserver(es=>{visible=es[0].isIntersecting},{threshold:.4}).observe(wrap);
 wrap.addEventListener('scroll',()=>{if(H)return;const x=wrap.scrollLeft,w=cards[0].offsetWidth+parseFloat(getComputedStyle(track).columnGap||0);setAct(Math.round(x/w))},{passive:true});
-const vio=new IntersectionObserver(es=>es.forEach(e=>{if(!H)vplay(e.target,e.intersectionRatio>.7&&!reduce)}),{root:wrap,threshold:[0,.7]});
-cards.forEach(c=>c.querySelector('video')&&vio.observe(c));
 function go(i){
   i=Math.max(0,Math.min(N,i));
   if(H){const c=cards[i],span=sec.offsetHeight-innerHeight;const x=Math.min(maxX,Math.max(0,c.offsetLeft-(innerWidth-c.offsetWidth)/2));scrollTo({top:sec.offsetTop+(maxX?x/maxX*span:0),behavior:'smooth'})}

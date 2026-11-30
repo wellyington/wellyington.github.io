@@ -68,7 +68,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 /* hero */
 .c-hero{position:relative;min-height:100svh;display:grid;align-content:end;padding:120px var(--pad) calc(44px + var(--sab));overflow:hidden;isolation:isolate}
 .c-hero .hm{position:absolute;inset:0;z-index:-2;animation:settle 2.4s cubic-bezier(.2,.8,.2,1) both}
-.c-hero .hm img,.c-hero .hm video{width:100%;height:100%;object-fit:cover;display:block}
+.c-hero .hm img,.c-hero .hm video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.c-hero .hm .hv{opacity:0;transition:opacity 1.2s}.c-hero .hm .hv.on{opacity:1}
+.ext{margin-left:12px;color:var(--ink)}
+.verr{position:absolute;left:16px;bottom:12px;margin:0;font-size:13px;color:#fff;background:rgba(0,0,0,.6);padding:6px 10px}
 .c-hero .hm .pat{position:absolute;inset:0;color:var(--coral);opacity:.55}
 .c-hero .hm .pat svg{width:100%;height:100%}
 .c-hero .hm .pat *{vector-effect:non-scaling-stroke}
@@ -207,7 +210,8 @@ function block(b){
     let data='';
     if(b.youtube)data=`data-yt="${ytId(b.youtube)}"`;else if(b.vimeo)data=`data-vm="${ytId(b.vimeo)}"`;else data=`data-src="${esc(b.src)}"`;
     const poster=b.poster?`<img src="${esc(b.poster)}" alt="" loading="lazy">`:(b.youtube?`<img src="https://i.ytimg.com/vi/${ytId(b.youtube)}/hqdefault.jpg" alt="" loading="lazy">`:'');
-    return `<figure class="b-media ${size} rv"><div class="vbox" ${data}>${poster}<button class="vplay" type="button" aria-label="Play film"><span><i>${playIcon}</i>Play film</span></button></div>${cap}</figure>`;
+    const ext=b.youtube?`<a class="ext" href="https://www.youtube.com/watch?v=${ytId(b.youtube)}" target="_blank" rel="noopener">Watch on YouTube</a>`:b.vimeo?`<a class="ext" href="https://vimeo.com/${ytId(b.vimeo)}" target="_blank" rel="noopener">Watch on Vimeo</a>`:'';
+    return `<figure class="b-media ${size} rv"><div class="vbox" ${data}>${poster}<button class="vplay" type="button" aria-label="Play film"><span><i>${playIcon}</i>Play film</span></button></div><figcaption>${esc(b.caption||'')}${ext}</figcaption></figure>`;
   }
   if(b.type==='placeholder'){
     return `<div class="ph-box rv">${esc(b.label||'Media')}</div>`;
@@ -223,9 +227,9 @@ function render(){
   document.title=`${p.title} — Damorph`;
   const c=p.cover||{};
   let hm='';
-  if(p.hero&&p.hero.video)hm=`<video autoplay muted loop playsinline poster="${esc(p.hero.poster||c.img||'')}" src="${esc(p.hero.video)}"></video>`;
-  else if(c.img)hm=img(c).replace(' loading="lazy"',' fetchpriority="high"');
-  else hm=pat(c.pattern);
+  if(c.img)hm=img(c).replace(' loading="lazy"',' fetchpriority="high"');
+  if(p.hero&&p.hero.video)hm+=`<video class="hv" autoplay muted loop playsinline src="${esc(p.hero.video)}"></video>`;
+  if(!hm)hm=pat(c.pattern);
   const sub=[p.client&&`<b>${esc(p.client)}</b>`,p.year&&esc(p.year),(p.tags||[]).map(esc).join(' · ')].filter(Boolean).map(x=>`<span>${x}</span>`).join('');
   const facts=(p.facts||[]).filter(f=>f&&f[1]).map(f=>`<div><dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join('');
   const nc=nx.cover||{};
@@ -240,15 +244,17 @@ function render(){
   <div class="back"><a class="btn ghost" href="index.html#work">All work</a><a class="btn" href="index.html#contact">Start a project</a></div>`;
   scrollTo({top:0,behavior:'instant'});
   reveal();
+  const hv=document.querySelector('.c-hero .hv');
+  if(hv){hv.addEventListener('playing',()=>hv.classList.add('on'),{once:true});hv.addEventListener('error',()=>{hv.remove();const t=document.getElementById('heroToggle');if(t)t.remove()},{once:true})}
   const t=document.getElementById('heroToggle');
-  if(t){const v=document.querySelector('.c-hero video');t.onclick=()=>{if(v.paused){v.play();t.setAttribute('aria-label','Pause film');t.innerHTML='<svg viewBox="0 0 16 16"><path d="M5 3v10M11 3v10"/></svg>'}else{v.pause();t.setAttribute('aria-label','Play film');t.innerHTML='<svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg>'}}}
+  if(t){const v=document.querySelector('.c-hero video');if(!v){t.remove()}else t.onclick=()=>{if(v.paused){v.play();t.setAttribute('aria-label','Pause film');t.innerHTML='<svg viewBox="0 0 16 16"><path d="M5 3v10M11 3v10"/></svg>'}else{v.pause();t.setAttribute('aria-label','Play film');t.innerHTML='<svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg>'}}}
 }
 document.getElementById('case').addEventListener('click',e=>{
   const b=e.target.closest('.vplay');if(!b)return;
   const box=b.parentElement;let el;
   if(box.dataset.yt){el=document.createElement('iframe');el.src=`https://www.youtube-nocookie.com/embed/${box.dataset.yt}?autoplay=1&rel=0`;el.allow='autoplay; fullscreen; picture-in-picture';el.allowFullscreen=true;el.title='Film'}
   else if(box.dataset.vm){el=document.createElement('iframe');el.src=`https://player.vimeo.com/video/${box.dataset.vm}?autoplay=1`;el.allow='autoplay; fullscreen; picture-in-picture';el.allowFullscreen=true;el.title='Film'}
-  else{el=document.createElement('video');el.src=box.dataset.src;el.controls=true;el.playsInline=true;el.autoplay=true}
+  else{el=document.createElement('video');el.src=box.dataset.src;el.controls=true;el.playsInline=true;el.autoplay=true;el.addEventListener('error',()=>{const m=document.createElement('p');m.className='verr';m.textContent='This film could not be loaded.';box.appendChild(m)},{once:true})}
   box.innerHTML='';box.appendChild(el);if(el.play)el.play().catch(()=>{});
 });
 let io;
