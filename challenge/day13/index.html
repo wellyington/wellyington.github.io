@@ -6,6 +6,7 @@
 <title>Damorph — Creative Agency</title>
 <meta name="description" content="Damorph is a creative agency in Riyadh and Fujairah: branding, communication, content, digital and traditional media, and AI. We transform your brand to the next best version.">
 <meta name="theme-color" content="#200000">
+<script src="i18n.js"></script>
 <link rel="canonical" href="https://wellyington.github.io/challenge/day13/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
@@ -268,6 +269,30 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   .cue::after,.logo .ll{animation:none;clip-path:none}
   .menu,.menu-open .menu,.menu nav a,.menu-open .menu nav a,.m-foot,.burger span,.menu-open .burger span{transition-duration:.01s!important;transition-delay:0s!important}
 }
+
+/* language switch + right-to-left */
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-display:swap;font-weight:700;src:url(/challenge/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+.lang{min-height:40px;padding:0 14px;border:1px solid var(--hair);background:transparent;color:var(--ink);font:500 13px "IBM Plex Sans Arabic","Montserrat",sans-serif;cursor:pointer;transition:border-color .3s,color .3s;margin-left:8px}
+.lang:hover{border-color:var(--ink)}
+.lang[lang=en]{font-family:"Montserrat",sans-serif}
+[dir=rtl] body{font-family:"IBM Plex Sans Arabic","Montserrat",system-ui,sans-serif}
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3,[dir=rtl] .row h3,[dir=rtl] .wt h3,[dir=rtl] .menu nav a{letter-spacing:0;font-weight:700;line-height:1.25}
+[dir=rtl] .lang{margin-left:0;margin-right:8px}
+[dir=rtl] .links{margin-left:0;margin-right:auto}
+[dir=rtl] .links a::after{transform-origin:right}
+[dir=rtl] .stage-m{margin-left:0;margin-right:auto}
+[dir=rtl] .hud{right:auto;left:var(--pad)}
+[dir=rtl] .cue{left:auto;right:var(--pad)}
+[dir=rtl] .hero-ar{display:none}
+.menu .alt-en{display:none;font-family:"Montserrat",sans-serif;font-weight:400;font-size:14px;text-transform:none}
+[dir=rtl] .menu .alt-en{display:inline}[dir=rtl] .menu .alt-ar{display:none}
+[dir=rtl] .studio a,[dir=rtl] .big-mail,[dir=rtl] .m-foot a{direction:ltr;unicode-bidi:isolate}
+[dir=rtl] .studio h3 [lang=ar]{display:none}
+[dir=rtl] .row:hover h3{transform:translateX(-10px)}
+[dir=rtl] .track-wrap,[dir=rtl] .w-ctrl{direction:ltr}
+[dir=rtl] .wc{direction:rtl;text-align:right}
+@media (min-width:901px){[dir=rtl] .sec{padding-right:var(--pad);padding-left:calc(var(--pad) + 96px)}[dir=rtl] .work.h{padding:0}}
+@media (max-width:900px){.lang{margin-left:auto}[dir=rtl] .lang{margin-left:0;margin-right:auto}.stage-m{display:none!important}}
 </style>
 </head>
 <body>
@@ -278,18 +303,19 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 <header class="bar" id="bar">
   <a class="mark" href="#top" aria-label="Damorph, home"><svg class="logo" viewBox="70.0 29.2 369.0 119.0" role="img" aria-label="Damorph"><use class="li" href="#lg-ink"/><use class="ll" href="#lg-line"/></svg></a>
   <nav class="links" aria-label="Main">
-    <a href="#why">Why Morph</a><a href="#disciplines">Disciplines</a><a href="#work">Work</a><a href="#contact">Contact</a>
+    <a href="#why" data-t="navWhy">Why Morph</a><a href="#disciplines" data-t="navDisc">Disciplines</a><a href="#work" data-t="navWork">Work</a><a href="#contact" data-t="navContact">Contact</a>
   </nav>
+  <button class="lang" type="button" lang="ar">عربي</button>
   <span class="stage-m" id="stageM" aria-hidden="true">Ribbon</span>
   <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
 </header>
 
 <div class="menu" id="menu" aria-hidden="true">
   <nav aria-label="Mobile">
-    <a href="#why">Why Morph <span lang="ar">لماذا دامورف</span></a>
-    <a href="#disciplines">Disciplines <span lang="ar">خدماتنا</span></a>
-    <a href="#work">Work <span lang="ar">أعمالنا</span></a>
-    <a href="#contact">Contact <span lang="ar">تواصل معنا</span></a>
+    <a href="#why"><span data-t="navWhy">Why Morph</span> <span class="alt alt-ar" lang="ar">لماذا دامورف</span><span class="alt alt-en" lang="en">Why Morph</span></a>
+    <a href="#disciplines"><span data-t="navDisc">Disciplines</span> <span class="alt alt-ar" lang="ar">خدماتنا</span><span class="alt alt-en" lang="en">Disciplines</span></a>
+    <a href="#work"><span data-t="navWork">Work</span> <span class="alt alt-ar" lang="ar">أعمالنا</span><span class="alt alt-en" lang="en">Work</span></a>
+    <a href="#contact"><span data-t="navContact">Contact</span> <span class="alt alt-ar" lang="ar">تواصل معنا</span><span class="alt alt-en" lang="en">Contact</span></a>
   </nav>
   <div class="m-foot"><a href="mailto:hello@damorph.com">hello@damorph.com</a><span>Riyadh · Fujairah</span></div>
 </div>
@@ -300,30 +326,30 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 
 <main>
   <section class="sec hero" id="top">
-    <div class="cue">Scroll to morph</div>
-    <p class="k rv">Creative agency — Riyadh &amp; Fujairah</p>
-    <h1 class="rv">The next best version of your <em>brand.</em></h1>
-    <span class="ar rv" lang="ar" dir="rtl">نُحوِّل علامتك التجارية إلى أفضل نسخةٍ منها</span>
+    <div class="cue" data-t="cue">Scroll to morph</div>
+    <p class="k rv"><span data-t="heroK">Creative agency — Riyadh &amp; Fujairah</span></p>
+    <h1 class="rv" data-t="heroH">The next best version of your <em>brand.</em></h1>
+    <span class="ar rv hero-ar" lang="ar" dir="rtl">نُحوِّل علامتك التجارية إلى أفضل نسخةٍ منها</span>
     <div class="hero-row rv">
-      <p class="lede">Full-service agency for <strong>branding, content, digital, traditional and AI</strong>. Built in the GCC.</p>
-      <div class="cta"><a class="btn" href="#contact">Start a project</a><a class="btn ghost" href="#work">See the work</a></div>
+      <p class="lede" data-t="heroL">Full-service agency for <strong>branding, content, digital, traditional and AI</strong>. Built in the GCC.</p>
+      <div class="cta"><a class="btn" href="#contact" data-t="ctaStart">Start a project</a><a class="btn ghost" href="#work" data-t="ctaWork">See the work</a></div>
     </div>
   </section>
 
   <section class="sec manifesto" id="why">
-    <p class="k rv">Why Morph</p>
-    <h2 class="rv">Evolution isn’t just staying <span style="white-space:nowrap">relevant—it’s</span> about inspiring change.</h2>
+    <p class="k rv"><span data-t="whyK">Why Morph</span></p>
+    <h2 class="rv" data-t="whyH">Evolution isn’t just staying <span style="white-space:nowrap">relevant—it’s</span> about inspiring change.</h2>
     <div class="pillars">
-      <div class="rv"><h3>One roof</h3><p>Strategy to media, one team.</p></div>
-      <div class="rv"><h3>Built in the Gulf</h3><p>Riyadh and Fujairah studios.</p></div>
-      <div class="rv"><h3>AI-accelerated</h3><p>AI content and video, human craft.</p></div>
+      <div class="rv"><h3 data-t="p1h">One roof</h3><p data-t="p1">Strategy to media, one team.</p></div>
+      <div class="rv"><h3 data-t="p2h">Built in the Gulf</h3><p data-t="p2">Riyadh and Fujairah studios.</p></div>
+      <div class="rv"><h3 data-t="p3h">AI-accelerated</h3><p data-t="p3">AI content and video, human craft.</p></div>
     </div>
   </section>
 
   <section class="sec" id="disciplines">
     <div class="disc-head">
-      <p class="k rv">Disciplines</p>
-      <h2 class="rv">Six disciplines. One shape-shifting team.</h2>
+      <p class="k rv"><span data-t="discK">Disciplines</span></p>
+      <h2 class="rv" data-t="discH">Six disciplines. One shape-shifting team.</h2>
     </div>
     <ul class="disc" id="disc"></ul>
   </section>
@@ -331,7 +357,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   <section class="sec work" id="work">
     <div class="pin" id="pin">
       <div class="work-head">
-        <div><p class="k rv">Selected work</p><h2 class="rv">Brands we have moved.</h2></div>
+        <div><p class="k rv"><span data-t="workK">Selected work</span></p><h2 class="rv" data-t="workH">Brands we have moved.</h2></div>
         <div class="w-ctrl">
           <span class="w-count" id="wCount" aria-live="polite">1 / 10</span>
           <span class="w-bar" aria-hidden="true"><i id="wBar"></i></span>
@@ -344,30 +370,30 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   </section>
 
   <section class="sec contact" id="contact">
-    <p class="k rv">Contact</p>
-    <h2 class="rv">Let’s morph.</h2>
+    <p class="k rv"><span data-t="contactK">Contact</span></p>
+    <h2 class="rv" data-t="contactH">Let’s morph.</h2>
     <div class="c-grid">
       <form class="brief rv" id="brief" novalidate>
-        <fieldset><legend>What should we transform?</legend><div class="chips" id="chips"></div></fieldset>
+        <fieldset><legend data-t="briefQ">What should we transform?</legend><div class="chips" id="chips"></div></fieldset>
         <div class="f2">
-          <label>Name<input id="fName" autocomplete="name"></label>
-          <label>Company<input id="fCo" autocomplete="organization"></label>
+          <label><span data-t="fName">Name</span><input id="fName" autocomplete="name"></label>
+          <label><span data-t="fCo">Company</span><input id="fCo" autocomplete="organization"></label>
         </div>
-        <label>Message<textarea id="fMsg" rows="2"></textarea></label>
+        <label><span data-t="fMsg">Message</span><textarea id="fMsg" rows="2"></textarea></label>
         <div class="send">
-          <a class="btn" id="sendMail" href="mailto:hello@damorph.com">Email the brief</a>
-          <a class="btn ghost" id="sendWa" href="https://wa.me/966508554828" target="_blank" rel="noopener">Send on WhatsApp</a>
+          <a class="btn" id="sendMail" href="mailto:hello@damorph.com" data-t="sendMail">Email the brief</a>
+          <a class="btn ghost" id="sendWa" href="https://wa.me/966508554828" target="_blank" rel="noopener" data-t="sendWa">Send on WhatsApp</a>
         </div>
       </form>
       <div class="studios rv">
         <div class="studio"><a class="big-mail" href="mailto:hello@damorph.com">hello@damorph.com</a></div>
         <div class="studio">
-          <h3>Riyadh <span lang="ar">الرياض</span></h3>
+          <h3><span data-t="riyadh">Riyadh</span> <span lang="ar">الرياض</span></h3>
           <p>8292 Anas Ibn Malik, Al Malka</p>
           <a href="tel:+966508554828">+966 50 855 4828</a>
         </div>
         <div class="studio">
-          <h3>Fujairah <span lang="ar">الفجيرة</span></h3>
+          <h3><span data-t="fujairah">Fujairah</span> <span lang="ar">الفجيرة</span></h3>
           <p>Creative Zone, Fujairah</p>
           <a href="tel:+971551145198">+971 55 114 5198</a>
         </div>
@@ -379,7 +405,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 
 <footer>
   <svg class="logo-f" viewBox="70.0 29.2 369.0 119.0" role="img" aria-label="Damorph"><use class="li" href="#lg-ink"/><use class="ll" href="#lg-line"/></svg>
-  <span>© 2026 Damorph</span>
+  <span data-t="copy">© 2026 Damorph</span>
   <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
 </footer>
 
@@ -399,7 +425,7 @@ const DISC=[
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const discEl=document.getElementById('disc');
-discEl.innerHTML=DISC.map(([n,caps],i)=>`<li data-i="${i}"><button class="row" type="button" aria-expanded="false" aria-controls="cap${i}"><h3>${esc(n)}</h3><span class="pm" aria-hidden="true"></span></button><div class="caps" id="cap${i}"><div><ul>${caps.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div></div></li>`).join('');
+discEl.innerHTML=DISC.map(([n,caps],i)=>`<li data-i="${i}"><button class="row" type="button" aria-expanded="false" aria-controls="cap${i}"><h3 data-t="d_${esc(n)}">${esc(n)}</h3><span class="pm" aria-hidden="true"></span></button><div class="caps" id="cap${i}"><div><ul>${caps.map(c=>`<li dir="auto">${esc(c)}</li>`).join('')}</ul></div></div></li>`).join('');
 
 
 /* ---------- discipline accordion ---------- */
@@ -424,8 +450,8 @@ track.innerHTML=W.map((p,i)=>{
     :`<div class="pat">${window.DAMORPH_PATTERN?window.DAMORPH_PATTERN(c.pattern):''}</div>`;
   const vid=p.preview?`<video muted loop playsinline preload="none" data-src="${esc(p.preview)}" aria-hidden="true"></video>`:'';
   return `<a class="wc" role="listitem" href="work.html#${esc(p.slug)}"><div class="wm">${media}${vid}${p.sample?'<span class="tag-s">Sample</span>':''}${p.preview||(p.hero&&p.hero.video)||(p.blocks||[]).some(b=>b.type==='video')?`<span class="tag-v" aria-label="Includes film">${play}</span>`:''}</div>
-  <div class="wt"><div class="meta"><span>${esc(p.client)}</span><span>${esc([p.year,...(p.tags||[])].filter(Boolean).join(' · '))}</span></div><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p><span class="go">View case</span></div></a>`;
-}).join('')+`<div class="wc wend" role="listitem"><p class="k">Next</p><h3>Your brand, next.</h3><a class="btn" href="#contact">Start a project</a></div>`;
+  <div class="wt"><div class="meta" dir="auto"><span>${esc(p.client)}</span><span>${esc([p.year,...(p.tags||[])].filter(Boolean).join(' · '))}</span></div><h3 dir="auto">${esc(p.title)}</h3><p dir="auto">${esc(p.summary)}</p><span class="go" data-t="viewCase">View case</span></div></a>`;
+}).join('')+`<div class="wc wend" role="listitem"><p class="k"><span data-t="nextK">Next</span></p><h3 data-t="nextH">Your brand, next.</h3><a class="btn" href="#contact" data-t="ctaStart">Start a project</a></div>`;
 const cards=[...track.querySelectorAll('.wc')],N=W.length;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mq=matchMedia('(min-width: 901px) and (hover: hover) and (pointer: fine)');
@@ -475,11 +501,11 @@ setAct(0);
 
 /* ---------- brief builder ---------- */
 const chips=document.getElementById('chips');
-chips.innerHTML=DISC.map(([n])=>`<button type="button" class="chip" aria-pressed="false">${esc(n)}</button>`).join('');
+chips.innerHTML=DISC.map(([n])=>`<button type="button" class="chip" aria-pressed="false" data-v="${esc(n)}"><span data-t="d_${esc(n)}">${esc(n)}</span></button>`).join('');
 const fN=document.getElementById('fName'),fC=document.getElementById('fCo'),fM=document.getElementById('fMsg');
 const mail=document.getElementById('sendMail'),wa=document.getElementById('sendWa');
 function build(){
-  const sel=[...chips.querySelectorAll('[aria-pressed=true]')].map(b=>b.textContent);
+  const sel=[...chips.querySelectorAll('[aria-pressed=true]')].map(b=>b.dataset.v);
   const body=`Hello Damorph,\n\n${fM.value||''}\n\nDisciplines: ${sel.join(', ')||'Not sure yet'}\nName: ${fN.value}\nCompany: ${fC.value}`;
   const subj=`New brief${fC.value?' — '+fC.value:''}`;
   mail.href=`mailto:hello@damorph.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
@@ -638,7 +664,7 @@ function frame(now){
   // object placement, responsive
   const portrait=innerWidth<900;
   const L=(n)=>ca[n]+(cb[n]-ca[n])*G;
-  const ox=portrait?0:L(3);
+  const ox=portrait?0:L(3)*(document.documentElement.dir==='rtl'?-1:1);
   const oy=portrait?L(5):L(4);
   mat.opacity=portrait?L(8):L(7);
   const asp=cam.aspect,fit=portrait?Math.min(1,asp*1.25+.12):1;
