@@ -96,21 +96,30 @@ jobs:
             grep -q '"@type": "BlogPosting"' "$f" || { echo "::error::$f has no BlogPosting data"; exit 1; }
           done
           # Sitemap: well-formed XML, one <url> per article, page and language
-          # home, each with its language alternates. No raw Liquid.
+          # home, each with exactly loc, lastmod, changefreq and priority in
+          # that order, and valid values. No raw Liquid.
           python3 - <<'PY'
-          import glob, sys, xml.etree.ElementTree as ET
-          ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9", "x": "http://www.w3.org/1999/xhtml"}
+          import glob, re, sys, xml.etree.ElementTree as ET
+          S = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
           raw = open("journal/sitemap.xml", encoding="utf-8").read()
           if "{%" in raw or "{{" in raw: sys.exit("::error::journal sitemap contains raw Liquid")
-          urls = ET.fromstring(raw).findall("s:url", ns)
-          locs = {u.find("s:loc", ns).text for u in urls}
+          urls = ET.fromstring(raw).findall(S + "url")
+          locs = {u.find(S + "loc").text for u in urls}
           base = "https://wellyington.github.io/"
           want = {base + f[:-len("index.html")] for f in glob.glob("journal/*/**/index.html", recursive=True)}
           missing = sorted(want - locs)
           if missing: sys.exit("::error::journal sitemap is missing " + ", ".join(missing))
-          bad = [u.find("s:loc", ns).text for u in urls if len(u.findall("x:link", ns)) < 2]
-          if bad: sys.exit("::error::no language alternates for " + ", ".join(bad))
-          print(f"journal sitemap: {len(urls)} URLs, all with alternates")
+          order = ["loc", "lastmod", "changefreq", "priority"]
+          freqs = {"always", "hourly", "daily", "weekly", "monthly", "yearly", "never"}
+          bad = []
+          for u in urls:
+              tags = [c.tag[len(S):] for c in u]
+              v = {c.tag[len(S):]: (c.text or "").strip() for c in u}
+              ok = (tags == order and re.fullmatch(r"\d{4}-\d{2}-\d{2}", v["lastmod"])
+                    and v["changefreq"] in freqs and 0 <= float(v["priority"]) <= 1)
+              if not ok: bad.append(v.get("loc", "?"))
+          if bad: sys.exit("::error::non-standard sitemap entries: " + ", ".join(bad))
+          print(f"journal sitemap: {len(urls)} URLs, all with loc, lastmod, changefreq and priority")
           PY
           echo "Built pages:" && find journal -name '*.html' | sort
 

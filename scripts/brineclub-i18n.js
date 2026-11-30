@@ -164,23 +164,6 @@ function switcher(fromPath, locale) {
   return '<nav class="lang-switch" aria-label="' + esc(locale.langLabel) + '">' + inner + "</nav>";
 }
 
-function brineclubSitemap() {
-  const alternates = HREFLANGS.map(function (pair) {
-    return '    <xhtml:link rel="alternate" hreflang="' + pair[0] + '" href="' + pair[1] + '"/>';
-  }).join("\n");
-  return PAGES.map(function (page) {
-    return (
-      "  <url>\n" +
-      "    <loc>" + page.url + "</loc>\n" +
-      alternates + "\n" +
-      "    <lastmod>2026-11-14</lastmod>\n" +
-      "    <changefreq>monthly</changefreq>\n" +
-      "    <priority>0.8</priority>\n" +
-      "  </url>"
-    );
-  }).join("\n");
-}
-
 const DIAL_CODES = [
   ["+44", "United Kingdom", "Reino Unido", "Reino Unido", "Великобритания", "英国", "UK"],
   ["+34", "Spain", "España", "Espanha", "Испания", "西班牙", "ES"],
@@ -259,6 +242,6 @@ function buildBrineclub() {
   console.log("Built Brine Club pages: en, es, pt, ru, zh.");
 }
 
-module.exports = { brineclubSitemap, HREFLANGS, PAGES, buildBrineclub, phoneOptions };
+module.exports = { HREFLANGS, PAGES, buildBrineclub, phoneOptions };
 
 if (require.main === module) buildBrineclub();

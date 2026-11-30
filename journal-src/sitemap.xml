@@ -6,14 +6,19 @@ sitemap: false
 {%- comment -%}
   Journal sitemap, served at /journal/sitemap.xml.
   Replaces the jekyll-sitemap output (the plugin skips its own file when
-  this one exists). Every HTML page in each language, with:
+  this one exists). Every HTML page in each language, as a plain
+  <url> entry in the standard order: loc, lastmod, changefreq, priority.
     lastmod     article: last_modified_at or date
-                home / archive: the newest article in that language
-    alternates  the same page in the other languages, found by `ref`
-  Pages with `sitemap: false` (the /journal/ language redirect) are left out.
+                any other page: its last_modified_at, else the newest
+                article in that language
+    changefreq  home and archive daily, articles monthly, about yearly
+    priority    home 1.0, archive 0.8, articles 0.7, about 0.5
+  Language versions are declared with hreflang links in each page's
+  <head>, so they are not repeated here. Pages with `sitemap: false`
+  (the /journal/ language redirect) are left out.
 {%- endcomment -%}
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 {%- for lang in site.languages -%}
   {%- assign pfx = lang | append: "/" -%}
   {%- assign lang_dir = lang | append: "/articles/" -%}
@@ -23,34 +28,30 @@ sitemap: false
     {%- assign p_pfx = p.path | slice: 0, 3 -%}
     {%- if p_pfx != pfx or p.sitemap == false -%}{%- continue -%}{%- endif -%}
     {%- assign last = p.url | slice: -1, 1 -%}
-    {%- if last != "/" -%}{%- continue -%}{%- endif %}
+    {%- if last != "/" -%}{%- continue -%}{%- endif -%}
+    {%- if p.last_modified_at -%}
+      {%- assign mod = p.last_modified_at -%}
+    {%- elsif p.date -%}
+      {%- assign mod = p.date -%}
+    {%- elsif newest -%}
+      {%- assign mod = newest.date -%}
+    {%- else -%}
+      {%- assign mod = site.time -%}
+    {%- endif -%}
+    {%- if p.ref == "home" -%}
+      {%- assign freq = "daily" -%}{%- assign prio = "1.0" -%}
+    {%- elsif p.ref == "archive" -%}
+      {%- assign freq = "daily" -%}{%- assign prio = "0.8" -%}
+    {%- elsif p.ref == "about" -%}
+      {%- assign freq = "yearly" -%}{%- assign prio = "0.5" -%}
+    {%- else -%}
+      {%- assign freq = "monthly" -%}{%- assign prio = "0.7" -%}
+    {%- endif %}
   <url>
     <loc>{{ p.url | absolute_url }}</loc>
-    {%- if p.last_modified_at %}
-    <lastmod>{{ p.last_modified_at | date_to_xmlschema }}</lastmod>
-    {%- elsif p.date %}
-    <lastmod>{{ p.date | date_to_xmlschema }}</lastmod>
-    {%- elsif p.ref == "home" or p.ref == "archive" %}
-    {%- if newest %}
-    <lastmod>{{ newest.date | date_to_xmlschema }}</lastmod>
-    {%- endif -%}
-    {%- endif -%}
-    {%- if p.ref -%}
-      {%- for code in site.languages -%}
-        {%- assign cpfx = code | append: "/" -%}
-        {%- for q in site.pages -%}
-          {%- assign q_pfx = q.path | slice: 0, 3 -%}
-          {%- if q.ref == p.ref and q_pfx == cpfx -%}
-            {%- assign A = site.data.languages[code] %}
-    <xhtml:link rel="alternate" hreflang="{{ A.hreflang | default: code }}" href="{{ q.url | absolute_url }}"/>
-            {%- if code == site.default_lang %}
-    <xhtml:link rel="alternate" hreflang="x-default" href="{{ q.url | absolute_url }}"/>
-            {%- endif -%}
-            {%- break -%}
-          {%- endif -%}
-        {%- endfor -%}
-      {%- endfor -%}
-    {%- endif %}
+    <lastmod>{{ mod | date: "%Y-%m-%d" }}</lastmod>
+    <changefreq>{{ freq }}</changefreq>
+    <priority>{{ prio }}</priority>
   </url>
   {%- endfor -%}
 {%- endfor %}
