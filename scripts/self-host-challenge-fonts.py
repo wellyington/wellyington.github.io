@@ -42,6 +42,7 @@ FAMILIES = {
     "Montserrat Variable": ("@fontsource-variable/montserrat", ["wght", "wght-italic"]),
     "IBM Plex Sans Arabic": ("@fontsource/ibm-plex-sans-arabic", ["300", "400", "500"]),
     "JetBrains Mono": ("@fontsource/jetbrains-mono", ["400", "500"]),
+    "Archivo": ("@fontsource-variable/archivo", ["standard"]),
 }
 
 # families whose page text needs a subset beyond latin; they keep only these
@@ -74,6 +75,7 @@ PAGES = {
     12: {"Cormorant Garamond": ["300", "400", "500", "300-italic", "400-italic"], "Jost": ["300", "400", "500"]},
     13: {"Montserrat Variable": ["wght", "wght-italic"], "IBM Plex Sans Arabic": ["300", "400", "500"]},
     14: {"Instrument Serif": ["400", "400-italic"], "Inter Tight": ["wght"], "JetBrains Mono": ["400", "500"]},
+    15: {"Archivo": ["standard"], "JetBrains Mono": ["400", "600"]},
 }
 
 BLOCK = re.compile(r"/\*\s*([^*]+?)\s*\*/\s*(@font-face\s*\{[^}]*\})", re.S)
@@ -89,7 +91,7 @@ def faces(modules, family, css_name):
         # labels read "<family>-<subset>-<weight>-<style>"; match the subset
         # just before the weight, since a family name can contain "arabic"
         subset = next((s for s in sorted(wanted, key=len, reverse=True)
-                       if re.search(r"-%s-(?:\d|wght|opsz)" % re.escape(s), label)), None)
+                       if re.search(r"-%s-(?:\d|wght|opsz|standard)" % re.escape(s), label)), None)
         if subset is None:
             continue
         src = re.search(r"url\(\./files/([^)]+\.woff2)\)", block).group(1)
