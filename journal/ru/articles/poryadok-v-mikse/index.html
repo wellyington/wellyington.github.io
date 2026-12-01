@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17484d">
+<script>
+  /* Set the theme before first paint — no flash. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("journal-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/journal/assets/css/journal.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="describedby" type="text/markdown" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Wellyington — Журнал" href="/journal/ru/feed.xml">
+<link rel="alternate" hreflang="en" href="https://wellyington.github.io/journal/en/articles/order-in-the-mix/">
+<link rel="alternate" hreflang="x-default" href="https://wellyington.github.io/journal/en/articles/order-in-the-mix/">
+<link rel="alternate" hreflang="es" href="https://wellyington.github.io/journal/es/articles/orden-en-la-mezcla/">
+<link rel="alternate" hreflang="pt-BR" href="https://wellyington.github.io/journal/pt/articles/ordem-na-mixagem/">
+<link rel="alternate" hreflang="ru" href="https://wellyington.github.io/journal/ru/articles/poryadok-v-mikse/">
+<script src="/js/consent.js" data-ga="G-4XBY16BPLY" data-bg="rgb(var(--fg))" data-fg="rgb(var(--bg))" defer></script>
+<title>Дизайн сайта для диджея: DISC.ORDER, Малага · Wellyington</title>
+<meta name="description" content="Одностраничный сайт для DISC.ORDER, диджея из Малаги, играющего progressive house, melodic techno и trance: живая 3D-диджейская будка, радиошоу и миксы, гале...">
+<meta name="keywords" content="дизайн сайта для диджея, сайт для диджея в Малаге, диджей progressive house в Малаге, сайт диджея melodic techno и trance, пресс-кит и букинг для диджея, сайт артиста вместо Linktree, сайт с 3D-диджейской будкой на Three.js, сайт для радиошоу и подкаста, веб-дизайнер на Коста-дель-Соль, челлендж 100 дней 100 сайтов">
+<meta name="author" content="Wellyington">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://wellyington.github.io/journal/ru/articles/poryadok-v-mikse/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wellyington — Журнал">
+<meta property="og:title" content="Дизайн сайта для диджея: DISC.ORDER, Малага">
+<meta property="og:description" content="Одностраничный сайт для DISC.ORDER, диджея из Малаги, играющего progressive house, melodic techno и trance: живая 3D-диджейская будка, радиошоу и миксы, гале...">
+<meta property="og:url" content="https://wellyington.github.io/journal/ru/articles/poryadok-v-mikse/">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:image" content="https://wellyington.github.io/images/journal/100-days-day-15/10-landscape.webp">
+<meta property="og:image:alt" content="Обложка кейса сайта DISC.ORDER: Design Challenge Day 15, компьютер с 3D-диджейской будкой перед толпой и LED-экраном с его портретом и телефон с полноэкранным меню.">
+<meta property="article:published_time" content="2026-12-01T21:00:00+01:00">
+<meta property="article:modified_time" content="2026-12-01T21:00:00+01:00">
+<meta property="article:author" content="https://wellyington.github.io/">
+<meta property="article:section" content="100 дней">
+<meta property="article:tag" content="дизайн сайта для диджея">
+<meta property="article:tag" content="сайт для диджея в Малаге">
+<meta property="article:tag" content="диджей progressive house в Малаге">
+<meta property="article:tag" content="сайт диджея melodic techno и trance">
+<meta property="article:tag" content="пресс-кит и букинг для диджея">
+<meta property="article:tag" content="сайт артиста вместо Linktree">
+<meta property="article:tag" content="сайт с 3D-диджейской будкой на Three.js">
+<meta property="article:tag" content="сайт для радиошоу и подкаста">
+<meta property="article:tag" content="веб-дизайнер на Коста-дель-Соль">
+<meta property="article:tag" content="челлендж 100 дней 100 сайтов">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Дизайн сайта для диджея: DISC.ORDER, Малага">
+<meta name="twitter:description" content="Одностраничный сайт для DISC.ORDER, диджея из Малаги, играющего progressive house, melodic techno и trance: живая 3D-диджейская будка, радиошоу и миксы, гале...">
+<meta name="twitter:image" content="https://wellyington.github.io/images/journal/100-days-day-15/10-landscape.webp">
+<meta name="twitter:image:alt" content="Обложка кейса сайта DISC.ORDER: Design Challenge Day 15, компьютер с 3D-диджейской будкой перед толпой и LED-экраном с его портретом и телефон с полноэкранным меню.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://wellyington.github.io/journal/ru/articles/poryadok-v-mikse/#article",
+      "url": "https://wellyington.github.io/journal/ru/articles/poryadok-v-mikse/",
+      "mainEntityOfPage": "https://wellyington.github.io/journal/ru/articles/poryadok-v-mikse/",
+      "headline": "Дизайн сайта для диджея: DISC.ORDER, Малага",
+      "alternativeHeadline": "порядок в миксе",
+      "description": "Одностраничный сайт для DISC.ORDER, диджея из Малаги, играющего progressive house, melodic techno и trance: живая 3D-диджейская будка, радиошоу и миксы, гале...",
+      "inLanguage": "ru",
+      "datePublished": "2026-12-01T21:00:00+01:00",
+      "dateModified": "2026-12-01T21:00:00+01:00",
+      "articleSection": "100 дней",
+      "keywords": "дизайн сайта для диджея, сайт для диджея в Малаге, диджей progressive house в Малаге, сайт диджея melodic techno и trance, пресс-кит и букинг для диджея, сайт артиста вместо Linktree, сайт с 3D-диджейской будкой на Three.js, сайт для радиошоу и подкаста, веб-дизайнер на Коста-дель-Соль, челлендж 100 дней 100 сайтов",
+      "image": { "@type": "ImageObject", "url": "https://wellyington.github.io/images/journal/100-days-day-15/10-landscape.webp", "caption": "Обложка кейса сайта DISC.ORDER: Design Challenge Day 15, компьютер с 3D-диджейской будкой перед толпой и LED-экраном с его портретом и телефон с полноэкранным меню." },
+      "about": {
+        "@type": "MusicGroup",
+        "name": "DISC.ORDER", "url": "https://www.instagram.com/discorder.oficial/", "address": { "@type": "PostalAddress", "addressLocality": "Málaga", "addressCountry": "ES" }
+      },
+      "isPartOf": { "@type": "CreativeWorkSeries", "name": "100 дней", "url": "https://wellyington.github.io/journal/ru/" },
+      "author": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" },
+      "publisher": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Журнал", "item": "https://wellyington.github.io/journal/ru/" },
+        { "@type": "ListItem", "position": 2, "name": "порядок в миксе", "item": "https://wellyington.github.io/journal/ru/articles/poryadok-v-mikse/" }
+      ]
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body class="layout-article">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <div class="grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="bar" data-header>
+  <a href="/journal/ru/" class="bar-cell bar-brand" aria-label="Wellyington Журнал">
+    <span class="wordmark">Wellyington</span>
+    <span class="wordmark-dot" aria-hidden="true"></span>
+    <span class="bar-kicker">/ журнал</span>
+  </a>
+
+  <div class="bar-cell bar-ticker">
+    <p class="sr-only">Местное время и над чем я сейчас работаю.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" data-marquee><span class="tick tick--home">
+          <span>Estepona</span>
+          <span class="mono" data-clock="Europe/Madrid">--:--:--</span>
+          <span class="dim">CET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>London</span>
+          <span class="mono" data-clock="Europe/London">--:--:--</span>
+          <span class="dim">GMT</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>New York</span>
+          <span class="mono" data-clock="America/New_York">--:--:--</span>
+          <span class="dim">ET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>Dubai</span>
+          <span class="mono" data-clock="Asia/Dubai">--:--:--</span>
+          <span class="dim">GST</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Пишу</span><span>заметки о маленьких запусках</span></span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Слушаю</span><span>Wellyington — студийные черновики</span></span>
+        <span class="tick-sep">/</span></div>
+    </div>
+  </div>
+
+  <nav class="bar-cell lang-switch" aria-label="Язык">
+    <a href="/journal/en/articles/order-in-the-mix/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/orden-en-la-mezcla/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/ordem-na-mixagem/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/poryadok-v-mikse/" hreflang="ru" lang="ru" data-set-lang="ru" aria-current="true" title="Русский">RU</a>
+  </nav>
+
+  <button type="button" class="bar-cell theme-toggle" data-theme-toggle aria-pressed="false"
+          aria-label="Включить тёмную тему" data-label-dark="Включить тёмную тему" data-label-light="Включить светлую тему">
+    <span class="roll label"><span class="theme-word" data-light="Светлая" data-dark="Тёмная"></span><span class="theme-word" data-light="Светлая" data-dark="Тёмная" aria-hidden="true"></span></span>
+    <span class="theme-square" aria-hidden="true"><span></span></span>
+  </button><span class="progress" aria-hidden="true"><span data-progress></span></span></header>
+
+<button type="button" class="menu-btn" data-menu-btn aria-label="Открыть меню" data-label-open="Открыть меню" data-label-close="Закрыть меню" aria-expanded="false" aria-controls="menu">
+  <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+</button>
+
+  <div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Навигация" aria-hidden="true" inert data-menu>
+  <div class="menu-grid">
+    <nav aria-label="Навигация">
+      <p class="label">Навигация</p>
+      <ul class="menu-links"><li>
+          <a href="/journal/ru/" class="rollable">
+            <span class="roll"><span>журнал.</span><span aria-hidden="true">журнал.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/archive/" class="rollable">
+            <span class="roll"><span>архив.</span><span aria-hidden="true">архив.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/about/" class="rollable">
+            <span class="roll"><span>обо мне.</span><span aria-hidden="true">обо мне.</span></span>
+          </a>
+        </li><li>
+          <a href="https://wellyington.github.io/ru/" target="_blank" rel="noopener" class="rollable">
+            <span class="roll"><span>основной сайт.</span><span aria-hidden="true">основной сайт.</span></span>
+          </a>
+        </li></ul>
+    </nav>
+
+    <div class="menu-latest">
+      <p class="label">Последние записи</p><ol><li>
+          <a href="/journal/ru/articles/poryadok-v-mikse/" class="menu-entry">
+            <span class="mono dim">№ 017</span>
+            <span>порядок в миксе<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/articles/proektirovat-vozdukh/" class="menu-entry">
+            <span class="mono dim">№ 016</span>
+            <span>проектировать воздух<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/articles/brend-v-dvizhenii/" class="menu-entry">
+            <span class="mono dim">№ 015</span>
+            <span>бренд в движении<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/articles/tselyi-den-u-morya/" class="menu-entry">
+            <span class="mono dim">№ 014</span>
+            <span>целый день у моря<span class="dot">.</span></span>
+          </a>
+        </li></ol></div>
+  </div>
+
+  <div class="menu-foot">
+    <nav class="lang-switch lang-switch--menu" aria-label="Язык"><a href="/journal/en/articles/order-in-the-mix/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/orden-en-la-mezcla/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/ordem-na-mixagem/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/poryadok-v-mikse/" hreflang="ru" lang="ru" data-set-lang="ru" aria-current="true" title="Русский">RU</a></nav>
+    <a class="label rollable" href="/journal/ru/feed.xml"><span class="roll"><span>RSS-лента →</span><span aria-hidden="true">RSS-лента →</span></span></a>
+  </div>
+</div>
+
+
+  <main id="main" tabindex="-1">
+    <article class="entry">
+
+  <div class="rail entry-bar">
+    <a href="/journal/ru/" class="entry-cell entry-back rollable"><span class="roll"><span>← журнал</span><span aria-hidden="true">← журнал</span></span></a>
+    <span class="entry-cell mono">№ 017</span>
+    <span class="entry-cell label">100 дней</span>
+    <time class="entry-cell" datetime="2026-12-01T21:00:00+01:00">1 декабря 2026</time>
+    <span class="entry-cell">10 мин чтения</span>
+  </div>
+
+  <header class="rail entry-head">
+    <h1 class="entry-title">порядок в миксе<span class="dot">.</span></h1><p class="entry-lede">День пятнадцатый из ста: первый сайт DISC.ORDER, диджея из Малаги и моего друга, — 3D-будка, играющая на 124 BPM, его радиошоу, галерея, пресс-кит и форма букинга. Не очередная страница ссылок с логотипом.</p></header>
+
+  <div class="rail entry-cover">
+    <div class="cover cover--lg"><img src="https://wellyington.github.io/images/journal/100-days-day-15/10-landscape.webp" alt="Обложка кейса сайта DISC.ORDER: Design Challenge Day 15, компьютер с 3D-диджейской будкой перед толпой и LED-экраном с его портретом и телефон с полноэкранным меню." fetchpriority="high" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 017</span>
+</div>
+<p class="caption label">День пятнадцатый. Сайт для DISC.ORDER в Малаге.</p></div>
+
+  <div class="rail entry-grid">
+    <aside class="entry-aside" aria-label="на этой странице.">
+      <div class="entry-aside-inner">
+        <nav class="toc" data-toc hidden>
+          <p class="label">на этой странице.</p>
+          <ol data-toc-list></ol>
+        </nav>
+        <div class="share">
+          <p class="label">поделиться.</p>
+          <button type="button" class="share-btn rollable" data-copy-link data-copied="скопировано."><span class="roll"><span>скопировать ссылку</span><span aria-hidden="true">скопировать ссылку</span></span></button>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://x.com/intent/post?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fru%2Farticles%2Fporyadok-v-mikse%2F&text=%D0%BF%D0%BE%D1%80%D1%8F%D0%B4%D0%BE%D0%BA+%D0%B2+%D0%BC%D0%B8%D0%BA%D1%81%D0%B5"><span class="roll"><span>опубликовать в X</span><span aria-hidden="true">опубликовать в X</span></span></a>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fru%2Farticles%2Fporyadok-v-mikse%2F"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="prose" data-prose>
+      <p>1 декабря я опубликовал пятнадцатую заметку этой серии — челленджа, который придумал Рамайя Траск: сто дней, сто бизнесов, сто сайтов. День первый — семейная строительная компания с Марина-Альты. <a href="https://wellyington.github.io/journal/ru/articles/sait-do-slova-da/">Эта страница здесь.</a> День второй — театр в Малаге. <a href="https://wellyington.github.io/journal/ru/articles/mesto-dlya-tselogo-sezona/">Она здесь.</a> День третий — семейный ресторан в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/mesto-za-dlinnym-stolom/">Она здесь.</a> День четвёртый — частная консалтинговая компания по недвижимости в Малаге. <a href="https://wellyington.github.io/journal/ru/articles/suzhdenie-vazhnee-obema/">Она здесь.</a> День пятый — ресторан дегустационных меню в Мотриле. <a href="https://wellyington.github.io/journal/ru/articles/tak-zhe-tshchatelno-kak-na-kukhne/">Она здесь.</a> День шестой — заведение с курицей-гриль в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/ot-prilavka-do-cheka/">Она здесь.</a> День седьмой — семейный отель в Кавосе на Корфу. <a href="https://wellyington.github.io/journal/ru/articles/tot-zhe-bassein-nochyu/">Она здесь.</a> День восьмой — три дома в историческом центре Малаги. <a href="https://wellyington.github.io/journal/ru/articles/tri-doma-odna-dver/">Она здесь.</a> День девятый — модельное агентство из Марбельи и Лондона. <a href="https://wellyington.github.io/journal/ru/articles/pust-govoryat-fotografii/">Она здесь.</a> День десятый — студия пилатеса в Марбелье. <a href="https://wellyington.github.io/journal/ru/articles/kachestvo-vazhnee-mody/">Она здесь.</a> День одиннадцатый — виртуальный ассистент из Лидса. <a href="https://wellyington.github.io/journal/ru/articles/vsyo-na-svoikh-mestakh/">Она здесь.</a> День двенадцатый — бич-клуб в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/tselyi-den-u-morya/">Она здесь.</a> День тринадцатый — креативное агентство из Эр-Рияда и Фуджейры. <a href="https://wellyington.github.io/journal/ru/articles/brend-v-dvizhenii/">Она здесь.</a> День четырнадцатый — установщик кондиционеров в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/proektirovat-vozdukh/">Она здесь.</a></p>
+
+<p>Сегодня — личное. DISC.ORDER — диджей и селектор из Малаги, а ещё мой друг. Он играет progressive house, melodic techno и trance — длинные, медленно разгоняющиеся сеты, которые начинаются с напряжения и оставляют разрядку на потом. Он ведёт Feelings Club Radioshow, где уже 58 выпусков, и только что запустил новую серию — Progressive Therapy. До сих пор у него не было сайта. Всё жило в его Instagram, <a href="https://www.instagram.com/discorder.oficial/">@discorder.oficial</a>, и на странице ссылок.</p>
+
+<p>Сайт здесь: <a href="https://wellyington.github.io/challenge/day15/">DISC.ORDER, день пятнадцатый</a>.</p>
+
+<h2 id="друг-и-первый-сайт">друг и первый сайт</h2>
+
+<p>Делать что-то для друга — другое дело. Ты знаешь человека, а не только бриф, и знаешь, как много для него значит музыка. С одной стороны, это проще: понимаешь, каким сайт должен ощущаться. С другой — сложнее: очень хочется сделать всё правильно.</p>
+
+<p>Я и сам пишу и выпускаю музыку, так что знаю эту проблему изнутри. Почти все диджеи и продюсеры живут в соцсетях и на одной странице ссылок: фото профиля, логотип и стопка кнопок на SoundCloud, Instagram и последний микс. Это работает — ссылки куда-то ведут. Но о музыке это не говорит ничего. Все страницы ссылок похожи друг на друга, и промоутер, пролистав за вечер десяток, не отличит одного артиста от другого.</p>
+
+<p>Поэтому задачу я поставил себе простую. Не очередной Linktree с прилепленным логотипом. Настоящая платформа артиста: сеты, история, фотографии, пресс-кит и способ его забукать — всё в одном месте и сделано так, чтобы выглядеть так же хорошо, как звучит музыка.</p>
+
+<p><img src="/images/journal/100-days-day-15/01-cover.webp" alt="Design Challenge Day 15: DISC.ORDER, Малага. Компьютер и телефон с 3D-диджейской будкой перед толпой и LED-экраном и крупной надписью DISC.ORDER." />
+<em>День пятнадцатый: одностраничный сайт диджея из Малаги — progressive house, melodic techno и trance.</em></p>
+
+<h2 id="прямо-из-будки">прямо из будки</h2>
+
+<p>Первый экран — это клуб. Он нарисован в 3D прямо в браузере: диджей за пультом, видимый из-за спин публики, перед ним море танцующих силуэтов, за ним — огромный LED-экран. На экране его портрет, разбитый на горизонтальные линии, которые рябят, как сигнал, а сквозь него проходят терракотовые полосы.</p>
+
+<p>И всё движется в такт. Всё на первом экране идёт на 124 ударах в минуту. Диджей кивает на каждую бочку и работает с микшером обеими руками. Толпа пульсирует в ритм. Каждые шестнадцать тактов последние четыре нарастают до пика: экран глючит сильнее, а через такт диджей поднимает руку. Потом всё спадает, и цикл начинается заново.</p>
+
+<p>Вокруг сцены — детали, которые ищет букер. В углу маленький красный квадрат и строка live from the booth, 124 BPM. С другой стороны — координаты Малаги. Под сценой три жанра — progressive house, melodic techno и trance — и город. Две кнопки: последние сеты и забукать DISC.ORDER. Справа — now playing: Progressive Therapy, выпуск 001. А затем его имя, очень крупно, с терракотовой точкой между DISC и ORDER.</p>
+
+<p>Мне хотелось, чтобы первые секунды отвечали на единственный вопрос, который важен на сайте диджея: каково это, когда он играет? Не словами — слова о музыке никто не читает. Движением и ритмом, как это делает короткий клип из сета в Instagram.</p>
+
+<h2 id="меню-как-треклист">меню как треклист</h2>
+
+<p>Шапка — одна строка: DISC.ORDER слева и шесть ссылок справа — sets, about, gallery, dates, press и booking, последняя в рамке. Это страница в том порядке, в каком она нужна промоутеру.</p>
+
+<p>Ниже 900 пикселей ссылки превращаются в кнопку MENU. Нажмёшь — выезжает полноэкранная панель полуночно-синего цвета, шесть разделов пронумерованы от 01 до 06 высокими жирными прописными, в углу кнопка CLOSE. Это читается как треклист, и мне показалось, что так и надо.</p>
+
+<p>На одностраничном сайте навигация порой недолетает или перелетает. Здесь каждая ссылка приземляется точно на свой раздел, сразу под шапкой, так что первым вы всегда видите заголовок. Мелочь, но с телефоном в тёмном клубе это разница между тем, чтобы найти форму букинга, и тем, чтобы сдаться.</p>
+
+<p><img src="/images/journal/100-days-day-15/02-menu.webp" alt="Полноэкранное меню на телефоне: разделы Sets, About, Gallery, Dates, Press и Booking под номерами от 01 до 06 и кнопка CLOSE в углу." />
+<em>Меню на телефоне: шесть разделов, пронумерованных как треклист.</em></p>
+
+<h2 id="музыка-которая-говорит-с-душой">музыка, которая говорит с душой</h2>
+
+<p>После будки — пауза. Полноэкранный портрет: он за пультом, в наушниках, взгляд на микшер, всё в полуночно-синем. Поверх — крупными белыми прописными его фраза: music that speaks to the soul, музыка, которая говорит с душой. В углу мелко та же мысль по-испански: donde la música habla al alma.</p>
+
+<p>Одна эта фотография делает для него больше, чем любой текст. Она показывает человека, сосредоточенность, место — террасу над холмами — и настроение музыки. На странице ссылок это была бы миниатюра в кружке. Здесь она заполняет весь экран.</p>
+
+<p><img src="/images/journal/100-days-day-15/03-portrait.webp" alt="Раздел селектора: полноэкранный портрет DISC.ORDER за пультом в синих тонах и надпись Music that speaks to the soul крупными белыми прописными." />
+<em>Музыка, которая говорит с душой, поверх портрета во весь экран.</em></p>
+
+<h2 id="радиошоу-и-миксы">радиошоу и миксы</h2>
+
+<p>Раздел сетов — сердце страницы, потому что главное — музыка. Он называется radio shows and mixes, второе слово нарисовано только контуром — типографский приём, который проходит через весь сайт.</p>
+
+<p>Слева — большой кадр, где он за пультом, и терракотовая кнопка воспроизведения: watch the set, Feelings Club Radioshow, выпуск 057. Видео загружается с YouTube только когда кто-то нажимает play, так что просто открыв страницу, ничей браузер с YouTube не связывается. Ниже — две карточки двух серий: Progressive Therapy, новая, описанная как иммерсивный progressive house — напряжение, мелодические пики, гипнотичные басовые линии; и Feelings Club Radioshow, 58 выпусков, где эмоция становится музыкой.</p>
+
+<p>Справа — восемь недавних выпусков, каждый на своей строке: номер, серия, короткая пометка вроде mixed by DISC.ORDER, video set, extended session или guest mix, и длительность — 01:01:04 у первого Progressive Therapy, 01:46:59 у расширенной сессии. Под каждым названием бежит маленькая волновая форма. Каждая строка ведёт прямо на выпуск в iVoox, где выходят шоу. И затем четыре кнопки наружу: iVoox, YouTube, Instagram и Linktree.</p>
+
+<p>Этот список делает то, чего не может страница ссылок. Промоутер за пять секунд видит, что за этим диджеем 58 выпусков часовых миксов, а это говорит о преданности делу больше любой биографии.</p>
+
+<p><img src="/images/journal/100-days-day-15/04-sets.webp" alt="Раздел Sets: Radio Shows &amp; Mixes, кадр DISC.ORDER за пультом с кнопкой воспроизведения Feelings Club Radioshow Ep. 057, две карточки серий и список из восьми выпусков с волновыми формами и длительностью." />
+<em>Видеосет, две серии и восемь недавних выпусков, каждый со ссылкой на iVoox.</em></p>
+
+<h2 id="порядок-в-хаосе">порядок в хаосе</h2>
+
+<p>Раздел о нём берёт заголовок из его имени: order in the chaos, порядок в хаосе. Текст короткий и написан так, чтобы его можно было прочитать вслух. DISC.ORDER — диджей и селектор из Малаги, который строит долгие эмоциональные путешествия через progressive house, melodic techno и trance. От закатов под открытым небом над Коста-дель-Соль до берега Малаги его сеты движутся медленно и осознанно: сначала напряжение, потом разрядка. Имя говорит всё: беспорядок на танцполе, порядок в миксе.</p>
+
+<p>Затем факты: он ведёт Feelings Club Radioshow, где уже больше пятидесяти выпусков с гостевыми миксами от друзей по сцене, и только что запустил Progressive Therapy — новую серию часовых прогрессивных сессий. Ряд меток: progressive house, melodic techno, trance, open air, club. И три цифры в полосе: 58 радиовыпусков, 60 минут — средняя длина путешествия, и MLG — домашняя база.</p>
+
+<p>Рядом с текстом — две фотографии бок о бок: одна в холодном синем на террасе, другая в тёплом оранжевом на закате за клавишами. Вместе это два цвета сайта.</p>
+
+<p><img src="/images/journal/100-days-day-15/05-about.webp" alt="Раздел About: Order in the chaos, короткая биография, метки жанров, цифры 58 radio episodes, 60′ avg. journey и MLG home base и две фотографии — синяя и оранжевая." />
+<em>Порядок в хаосе: короткая биография и три цифры.</em></p>
+
+<h2 id="за-пультом">за пультом</h2>
+
+<p>Галерея — четыре фотографии, не больше: сессия на берегу в Малаге, с морем и городом за спиной; сет в золотой час в чёрно-белом; живые клавиши на закате; и сет над холмами. У каждой — маленькая подпись моноширинным шрифтом, как этикетка на конверте пластинки.</p>
+
+<p>Фотографии появляются вертикальными полосами, будто сигнал собирается заново, — та же идея разбитых линий, что и на LED-экране в будке.</p>
+
+<p>Четыре — правильное число. Достаточно, чтобы показать диапазон — открытый воздух и закаты, цвет и чёрно-белое, пульт и клавиши, — и достаточно мало, чтобы каждая была сильной.</p>
+
+<p><img src="/images/journal/100-days-day-15/06-gallery.webp" alt="Раздел Gallery: Behind the decks, четыре фотографии: сессия на берегу, чёрно-белый сет в золотой час, живые клавиши на закате и сет над холмами." />
+<em>Четыре фотографии: берег, золотой час, живые клавиши и над холмами.</em></p>
+
+<h2 id="ближайшие-даты-и-пресс-кит">ближайшие даты и пресс-кит</h2>
+
+<p>Дальше два практических раздела, и оба честны в том, что есть.</p>
+
+<p>Next dates не притворяется, что у него есть календарь. Там сказано, что новые даты сначала объявляются в Instagram, со ссылкой подписаться на @discorder.oficial. Ниже три карточки объясняют, какие выступления он играет: клубные ночи — пиковое время и закрытие, расширенные сеты progressive и melodic techno, собранные под зал; open air — закат и терраса, медленно разгоняющиеся путешествия для золотого часа, крыш и видов на горы; и частные и брендовые события — вечеринки на виллах, запуски и форматы silent disco по всему Коста-дель-Соль. Пустой календарь выглядит хуже, чем его отсутствие. Рассказать промоутеру, какие ночи он играет, полезнее, чем список прошедших дат.</p>
+
+<p>Пресс-кит — четыре плитки. Две фотографии для прямой загрузки — чёрно-белый портрет и цветной снимок на берегу, обе в JPG. И две вещи по запросу — биография на английском и испанском и технический райдер, обе ведут к форме букинга. Промоутер, собирающий флаер в полночь, получает фото в один клик, не написав никому заранее.</p>
+
+<p><img src="/images/journal/100-days-day-15/07-dates-press.webp" alt="Разделы Next dates и Press kit: три карточки — клубные ночи, open air и кураторские события, и четыре плитки пресс-кита — две фотографии для загрузки и биография и технический райдер по запросу." />
+<em>Ближайшие даты — сначала в Instagram, и пресс-кит с фотографиями для загрузки.</em></p>
+
+<h2 id="забукать-discorder">забукать DISC.ORDER</h2>
+
+<p>Раздел букинга — то, к чему вело всё остальное. Заголовок: book DISC.ORDER, имя контуром. Одна строка: клубы, фестивали, open air и частные мероприятия — в Малаге, по всей Испании и за рубежом. Затем три прямые ссылки: сообщение в Instagram, Linktree и подкаст на iVoox.</p>
+
+<p>Рядом — форма букинга: имя, email, тип мероприятия на выбор — клубная ночь, фестиваль, open air или терраса, частное мероприятие, бренд или корпоратив, радио или гостевой микс; затем дата, площадка и город и сообщение. Публичной почты нет, потому что он принимает букинги через сообщения в Instagram. Поэтому, когда вы нажимаете send request, форма аккуратно составляет запрос — тип мероприятия, ваше имя, email, дата, площадка и сообщение, — копирует его и даёт ссылку, которая открывает личное сообщение ему в Instagram. Вставляете и отправляете.</p>
+
+<p>Это небольшое инженерное решение, которое уважает то, как он на самом деле работает, вместо того чтобы заставлять его заводить почтовый ящик, который он не будет проверять. А если он захочет получать запросы на почту, это изменение одной строки.</p>
+
+<p><img src="/images/journal/100-days-day-15/08-booking.webp" alt="Раздел Booking на компьютере и телефоне: Book DISC.ORDER, ссылки на Instagram DM, Linktree и iVoox и форма с именем, email, типом мероприятия, датой, площадкой и сообщением." />
+<em>Форма букинга, которая составляет запрос и передаёт его в Instagram.</em></p>
+
+<h2 id="финал">финал</h2>
+
+<p>Страница заканчивается его именем во всю ширину экрана — DISC.ORDER жирными белыми прописными с терракотовой точкой. Под ним одна тонкая строка: год и Малага, четыре ссылки — Instagram, iVoox, YouTube и Linktree — и подпись автора.</p>
+
+<p>Страница ссылок заканчивается, когда кончаются кнопки. Эта заканчивается как сет: имя, крупно, в последний раз.</p>
+
+<p><img src="/images/journal/100-days-day-15/09-close.webp" alt="Финал страницы: DISC.ORDER во всю ширину жирными белыми прописными с терракотовой точкой над тонким подвалом с годом, Малагой, четырьмя ссылками и подписью." />
+<em>Страница заканчивается его именем во всю ширину.</em></p>
+
+<h2 id="детали">детали</h2>
+
+<p>Палитра сочетает два семейства цветов. Полночь — гамма глубоких синих от почти чёрного до бледно-ледяного — несёт ночь, клуб и фотографии. Терракота, тёплый красно-оранжевый, используется скупо: точка в имени, кнопка воспроизведения, главные кнопки и цветные полосы на LED-экране. Это тёплый свет малагского заката на фоне синевы зала.</p>
+
+<p>Типографика смешивает три голоса: жирные узкие прописные для заголовков, часто с одним словом, нарисованным только контуром; чистый гротеск для текста; и моноширинный шрифт для мелких меток, подписей и номеров выпусков, как надписи на яблоке пластинки. Скруглённых углов нет нигде.</p>
+
+<p>Шрифты и 3D-библиотека загружаются с моего собственного сайта, так что, открывая страницу, никто не сообщает Google или публичному CDN, кто заходит. На телефонах будка рисуется в меньшем разрешении, чтобы всё шло плавно, и перестаёт рисоваться, как только уходит с экрана, — чтобы беречь батарею. Для тех, кто попросил устройство уменьшить анимацию, будка замирает на одном кадре, а страница прокручивается без сглаживания.</p>
+
+<h2 id="что-это-за-сайт-и-что-дальше">что это за сайт и что дальше</h2>
+
+<p>Всё на сайте — от DISC.ORDER: выпуски и их длительность, серии, биография, фотографии, типы выступлений и то, как он принимает букинги.</p>
+
+<p>Новое в том, что всё живёт в одном месте и построено вокруг музыки: будка, которая движется в его темпе, страница, которая читается как сет — от интро до финала, — и форма букинга, которая подстроена под то, как он работает.</p>
+
+<p>Цифр по букингам у меня нет, и выдумывать их я не буду. Чтобы довести сайт до конца, нужны практические шаги: собственный домен, чтобы адрес на флаерах был его именем; испанская версия рядом с английской; короткое уведомление о конфиденциальности для формы букинга; и способ самому добавлять каждый новый выпуск, чтобы список никогда не отставал от его Instagram.</p>
+
+<h2 id="пятнадцать-готово">пятнадцать готово</h2>
+
+<p>Пятнадцать дней, пятнадцать сайтов, ни одного шаблона. Этот значил чуть больше остальных, потому что он для друга и потому что я знаю, сколько работы стоит за его музыкой: часы за каждым миксом и радиошоу, которое идёт уже 58 выпусков.</p>
+
+<p>Если вы диджей, продюсер или любой другой артист, ваша страница ссылок — это не ваш сайт. Это список чужих сайтов. Ваш собственный сайт — единственное место, где вы решаете, как выглядите, что идёт первым и как вас букают. Начните с работы, покажите лучшие фотографии крупно, дайте промоутерам всё нужное в один клик и сделайте так, чтобы забукать вас было так же просто, как отправить сообщение.</p>
+
+<p>Я веб-дизайнер из Эстепоны на Коста-дель-Соль, проектирую и делаю сайты для бизнеса и артистов в Испании и за её пределами. Если это про вас, напишите мне через <a href="https://wellyington.github.io/ru/">основной сайт</a>. Расскажите, чем вы занимаетесь и где, и я отвечу понятным языком. Сайт <a href="https://wellyington.github.io/challenge/day15/">здесь</a>, а его Instagram — <a href="https://www.instagram.com/discorder.oficial/">здесь</a>. Пятнадцать готово, осталось восемьдесят пять.</p>
+
+      <p class="fin" aria-label="Конец записи">конец.</p>
+    </div>
+  </div><div class="rail entry-tags">
+    <span class="label">рубрики</span>
+    <ul class="chips"><li>100 дней</li><li>кейс</li><li>диджей</li><li>музыка</li><li>малага</li></ul>
+  </div><nav class="rail pager" aria-label="ещё записи."><a class="pager-cell rollable" href="/journal/ru/articles/proektirovat-vozdukh/">
+      <span class="label">← предыдущая</span>
+      <span class="pager-title">проектировать воздух<span class="dot">.</span></span>
+    </a><span class="pager-cell pager-cell--next pager-cell--empty"><span class="label">последняя запись.</span></span></nav>
+</article><section class="section section--last" aria-labelledby="more-title">
+  <div class="rail section-head">
+    <span class="label">Читайте дальше</span>
+    <h2 id="more-title" class="h-section">ещё записи.</h2>
+  </div>
+  <div class="rail">
+    <ul class="cards"><li class="card"><a href="/journal/ru/articles/proektirovat-vozdukh/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-14/10-landscape.webp" alt="Обложка кейса сайта Coolclima: Design Challenge Day 14, El aire, bien hecho, компьютер с кондиционером, нарисованным синими линиями, и телефон с полноэкранным меню." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 016</span>
+</div>
+<span class="label">100 дней · 30.11.26</span><span class="card-title">проектировать воздух<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/ru/articles/brend-v-dvizhenii/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-13/10-landscape.webp" alt="Обложка кейса концепции сайта Damorph: Design Challenge Day 13, компьютер с надписью The next best version of your brand рядом с 3D-формой из красных линий и телефон с полноэкранным красным меню." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 015</span>
+</div>
+<span class="label">100 дней · 29.11.26</span><span class="card-title">бренд в движении<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/ru/articles/tselyi-den-u-morya/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-12/13-landscape.webp" alt="Обложка кейса концепции сайта Nube Estepona: Design Challenge Day 12, Closer to the sky, компьютер с логотипом Nube над мягким небом и морем и телефон с полноэкранным меню." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 014</span>
+</div>
+<span class="label">100 дней · 28.11.26</span><span class="card-title">целый день у моря<span class="dot">.</span></span></a></li></ul>
+  </div>
+</section>
+  </main>
+
+  <footer class="foot"><div class="foot-banner">
+    <img src="/images/footer-city.webp" alt="" loading="lazy" decoding="async">
+    <p class="label">Независимый дизайн · Пишу открыто</p>
+  </div><nav class="foot-nav" aria-label="Footer"><a href="/journal/ru/" class="rollable"><span class="roll"><span>журнал</span><span aria-hidden="true">журнал</span></span>
+    </a><a href="/journal/ru/archive/" class="rollable"><span class="roll"><span>архив</span><span aria-hidden="true">архив</span></span>
+    </a><a href="/journal/ru/about/" class="rollable"><span class="roll"><span>обо мне</span><span aria-hidden="true">обо мне</span></span>
+    </a><a href="https://wellyington.github.io/ru/" target="_blank" rel="noopener" class="rollable"><span class="roll"><span>основной сайт</span><span aria-hidden="true">основной сайт</span></span>
+    </a></nav>
+
+  <div class="rail rail--light">
+    <div class="foot-cols">
+      <div class="foot-col">
+        <p class="label">в других местах</p>
+        <ul class="foot-social"><li><a href="https://x.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>X</span><span aria-hidden="true">X</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://instagram.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>Instagram</span><span aria-hidden="true">Instagram</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://www.linkedin.com/in/wellyington/" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="/journal/ru/feed.xml" class="rollable"><span class="roll"><span>RSS</span><span aria-hidden="true">RSS</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-col--right">
+        <p class="label">напишите мне</p>
+        <a class="foot-mail" href="mailto:welly.almeida@gmail.com">welly.almeida@gmail.com</a>
+        <p class="foot-small">Я читаю все ответы. Каждый.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="wordmark-xl" aria-hidden="true">Wellyington</p><nav class="foot-legal" aria-label="Правовая информация">
+    <a href="/ru/privacy/">Конфиденциальность</a>
+    <a href="/ru/cookies/">Cookies</a>
+    <a href="/ru/terms/">Правовая информация</a>
+    <a href="#" data-cookie-settings>Настройки cookies</a>
+  </nav>
+
+  <div class="foot-colophon">
+    <span>© 2026 Wellyington</span>
+    <span>Набрано Space Grotesk · Собрано на Jekyll</span>
+    <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
+  </div>
+</footer>
+
+
+  <div class="hover-peek" aria-hidden="true" data-peek><img alt=""></div>
+  <script src="/journal/assets/js/journal.js" defer></script>
+</body>
+</html>
