@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17484d">
+<script>
+  /* Set the theme before first paint — no flash. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("journal-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/journal/assets/css/journal.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="describedby" type="text/markdown" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Wellyington — Diário" href="/journal/pt/feed.xml">
+<link rel="alternate" hreflang="en" href="https://wellyington.github.io/journal/en/articles/by-weight-by-hand/">
+<link rel="alternate" hreflang="x-default" href="https://wellyington.github.io/journal/en/articles/by-weight-by-hand/">
+<link rel="alternate" hreflang="es" href="https://wellyington.github.io/journal/es/articles/al-peso-a-mano/">
+<link rel="alternate" hreflang="pt-BR" href="https://wellyington.github.io/journal/pt/articles/a-peso-a-mao/">
+<link rel="alternate" hreflang="ru" href="https://wellyington.github.io/journal/ru/articles/na-ves-vruchnuyu/">
+<script src="/js/consent.js" data-ga="G-4XBY16BPLY" data-bg="rgb(var(--fg))" data-fg="rgb(var(--bg))" defer></script>
+<title>Site para boutique de chocolate: Leonidas Ritual, Marbella · Wellyington</title>
+<meta name="description" content="Um site e loja de uma página para a Leonidas Ritual, boutique de chocolate belga no Casco Antiguo de Marbella: chocolate escorrendo em 3D, um praliné por cam...">
+<meta name="keywords" content="design de site para loja de chocolate, site para boutique de chocolate de luxo, bombons belgas em Marbella, pralinés Leonidas no centro histórico de Marbella, loja online para uma boutique de chocolate, montar uma caixa de bombons online, site de chocolate em 3D com Three.js, alternativa ao Shopify para uma boutique, web designer na Costa del Sol, desafio 100 dias 100 sites">
+<meta name="author" content="Wellyington">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://wellyington.github.io/journal/pt/articles/a-peso-a-mao/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wellyington — Diário">
+<meta property="og:title" content="Site para boutique de chocolate: Leonidas Ritual, Marbella">
+<meta property="og:description" content="Um site e loja de uma página para a Leonidas Ritual, boutique de chocolate belga no Casco Antiguo de Marbella: chocolate escorrendo em 3D, um praliné por cam...">
+<meta property="og:url" content="https://wellyington.github.io/journal/pt/articles/a-peso-a-mao/">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:image" content="https://wellyington.github.io/images/journal/100-days-day-16/10-landscape.webp">
+<meta property="og:image:alt" content="Capa do caso do site da Leonidas Ritual: Design Challenge Day 16, um computador com um fio de chocolate caindo numa poça brilhante sob El ritual del chocolate, e um celular com o menu em tela cheia.">
+<meta property="article:published_time" content="2026-12-03T21:00:00+01:00">
+<meta property="article:modified_time" content="2026-12-03T21:00:00+01:00">
+<meta property="article:author" content="https://wellyington.github.io/">
+<meta property="article:section" content="100 dias">
+<meta property="article:tag" content="design de site para loja de chocolate">
+<meta property="article:tag" content="site para boutique de chocolate de luxo">
+<meta property="article:tag" content="bombons belgas em Marbella">
+<meta property="article:tag" content="pralinés Leonidas no centro histórico de Marbella">
+<meta property="article:tag" content="loja online para uma boutique de chocolate">
+<meta property="article:tag" content="montar uma caixa de bombons online">
+<meta property="article:tag" content="site de chocolate em 3D com Three.js">
+<meta property="article:tag" content="alternativa ao Shopify para uma boutique">
+<meta property="article:tag" content="web designer na Costa del Sol">
+<meta property="article:tag" content="desafio 100 dias 100 sites">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Site para boutique de chocolate: Leonidas Ritual, Marbella">
+<meta name="twitter:description" content="Um site e loja de uma página para a Leonidas Ritual, boutique de chocolate belga no Casco Antiguo de Marbella: chocolate escorrendo em 3D, um praliné por cam...">
+<meta name="twitter:image" content="https://wellyington.github.io/images/journal/100-days-day-16/10-landscape.webp">
+<meta name="twitter:image:alt" content="Capa do caso do site da Leonidas Ritual: Design Challenge Day 16, um computador com um fio de chocolate caindo numa poça brilhante sob El ritual del chocolate, e um celular com o menu em tela cheia.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://wellyington.github.io/journal/pt/articles/a-peso-a-mao/#article",
+      "url": "https://wellyington.github.io/journal/pt/articles/a-peso-a-mao/",
+      "mainEntityOfPage": "https://wellyington.github.io/journal/pt/articles/a-peso-a-mao/",
+      "headline": "Site para boutique de chocolate: Leonidas Ritual, Marbella",
+      "alternativeHeadline": "a peso, à mão",
+      "description": "Um site e loja de uma página para a Leonidas Ritual, boutique de chocolate belga no Casco Antiguo de Marbella: chocolate escorrendo em 3D, um praliné por cam...",
+      "inLanguage": "pt-BR",
+      "datePublished": "2026-12-03T21:00:00+01:00",
+      "dateModified": "2026-12-03T21:00:00+01:00",
+      "articleSection": "100 dias",
+      "keywords": "design de site para loja de chocolate, site para boutique de chocolate de luxo, bombons belgas em Marbella, pralinés Leonidas no centro histórico de Marbella, loja online para uma boutique de chocolate, montar uma caixa de bombons online, site de chocolate em 3D com Three.js, alternativa ao Shopify para uma boutique, web designer na Costa del Sol, desafio 100 dias 100 sites",
+      "image": { "@type": "ImageObject", "url": "https://wellyington.github.io/images/journal/100-days-day-16/10-landscape.webp", "caption": "Capa do caso do site da Leonidas Ritual: Design Challenge Day 16, um computador com um fio de chocolate caindo numa poça brilhante sob El ritual del chocolate, e um celular com o menu em tela cheia." },
+      "about": {
+        "@type": "Store",
+        "name": "Leonidas Ritual Marbella", "url": "https://leonidasritual.es/", "address": { "@type": "PostalAddress", "addressLocality": "Marbella", "addressCountry": "ES" }
+      },
+      "isPartOf": { "@type": "CreativeWorkSeries", "name": "100 dias", "url": "https://wellyington.github.io/journal/pt/" },
+      "author": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" },
+      "publisher": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Diário", "item": "https://wellyington.github.io/journal/pt/" },
+        { "@type": "ListItem", "position": 2, "name": "a peso, à mão", "item": "https://wellyington.github.io/journal/pt/articles/a-peso-a-mao/" }
+      ]
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body class="layout-article">
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <div class="grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="bar" data-header>
+  <a href="/journal/pt/" class="bar-cell bar-brand" aria-label="Wellyington Diário">
+    <span class="wordmark">Wellyington</span>
+    <span class="wordmark-dot" aria-hidden="true"></span>
+    <span class="bar-kicker">/ diário</span>
+  </a>
+
+  <div class="bar-cell bar-ticker">
+    <p class="sr-only">Horário local e no que estou trabalhando.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" data-marquee><span class="tick tick--home">
+          <span>Estepona</span>
+          <span class="mono" data-clock="Europe/Madrid">--:--:--</span>
+          <span class="dim">CET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>London</span>
+          <span class="mono" data-clock="Europe/London">--:--:--</span>
+          <span class="dim">GMT</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>New York</span>
+          <span class="mono" data-clock="America/New_York">--:--:--</span>
+          <span class="dim">ET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>Dubai</span>
+          <span class="mono" data-clock="Asia/Dubai">--:--:--</span>
+          <span class="dim">GST</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Escrevendo</span><span>notas sobre lançar pequeno</span></span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Ouvindo</span><span>Wellyington — demos de estúdio</span></span>
+        <span class="tick-sep">/</span></div>
+    </div>
+  </div>
+
+  <nav class="bar-cell lang-switch" aria-label="Idioma">
+    <a href="/journal/en/articles/by-weight-by-hand/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/al-peso-a-mano/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/a-peso-a-mao/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" aria-current="true" title="Português">PT</a><a href="/journal/ru/articles/na-ves-vruchnuyu/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a>
+  </nav>
+
+  <button type="button" class="bar-cell theme-toggle" data-theme-toggle aria-pressed="false"
+          aria-label="Mudar para o tema escuro" data-label-dark="Mudar para o tema escuro" data-label-light="Mudar para o tema claro">
+    <span class="roll label"><span class="theme-word" data-light="Claro" data-dark="Escuro"></span><span class="theme-word" data-light="Claro" data-dark="Escuro" aria-hidden="true"></span></span>
+    <span class="theme-square" aria-hidden="true"><span></span></span>
+  </button><span class="progress" aria-hidden="true"><span data-progress></span></span></header>
+
+<button type="button" class="menu-btn" data-menu-btn aria-label="Abrir menu" data-label-open="Abrir menu" data-label-close="Fechar menu" aria-expanded="false" aria-controls="menu">
+  <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+</button>
+
+  <div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Navegação" aria-hidden="true" inert data-menu>
+  <div class="menu-grid">
+    <nav aria-label="Navegação">
+      <p class="label">Navegação</p>
+      <ul class="menu-links"><li>
+          <a href="/journal/pt/" class="rollable">
+            <span class="roll"><span>diário.</span><span aria-hidden="true">diário.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/pt/archive/" class="rollable">
+            <span class="roll"><span>arquivo.</span><span aria-hidden="true">arquivo.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/pt/about/" class="rollable">
+            <span class="roll"><span>sobre.</span><span aria-hidden="true">sobre.</span></span>
+          </a>
+        </li><li>
+          <a href="https://wellyington.github.io/pt/" target="_blank" rel="noopener" class="rollable">
+            <span class="roll"><span>site principal.</span><span aria-hidden="true">site principal.</span></span>
+          </a>
+        </li></ul>
+    </nav>
+
+    <div class="menu-latest">
+      <p class="label">Últimas entradas</p><ol><li>
+          <a href="/journal/pt/articles/a-peso-a-mao/" class="menu-entry">
+            <span class="mono dim">Nº 018</span>
+            <span>a peso, à mão<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/pt/articles/ordem-na-mixagem/" class="menu-entry">
+            <span class="mono dim">Nº 017</span>
+            <span>ordem na mixagem<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/pt/articles/projetar-o-ar/" class="menu-entry">
+            <span class="mono dim">Nº 016</span>
+            <span>projetar o ar<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/pt/articles/uma-marca-em-movimento/" class="menu-entry">
+            <span class="mono dim">Nº 015</span>
+            <span>uma marca em movimento<span class="dot">.</span></span>
+          </a>
+        </li></ol></div>
+  </div>
+
+  <div class="menu-foot">
+    <nav class="lang-switch lang-switch--menu" aria-label="Idioma"><a href="/journal/en/articles/by-weight-by-hand/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/al-peso-a-mano/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/a-peso-a-mao/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" aria-current="true" title="Português">PT</a><a href="/journal/ru/articles/na-ves-vruchnuyu/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a></nav>
+    <a class="label rollable" href="/journal/pt/feed.xml"><span class="roll"><span>Feed RSS →</span><span aria-hidden="true">Feed RSS →</span></span></a>
+  </div>
+</div>
+
+
+  <main id="main" tabindex="-1">
+    <article class="entry">
+
+  <div class="rail entry-bar">
+    <a href="/journal/pt/" class="entry-cell entry-back rollable"><span class="roll"><span>← diário</span><span aria-hidden="true">← diário</span></span></a>
+    <span class="entry-cell mono">Nº 018</span>
+    <span class="entry-cell label">100 dias</span>
+    <time class="entry-cell" datetime="2026-12-03T21:00:00+01:00">3 de dezembro de 2026</time>
+    <span class="entry-cell">15 min de leitura</span>
+  </div>
+
+  <header class="rail entry-head">
+    <h1 class="entry-title">a peso, à mão<span class="dot">.</span></h1><p class="entry-lede">Dia dezesseis de cem: um site para a Leonidas Ritual, uma boutique de chocolate belga na Calle Ancha, no centro histórico de Marbella, com chocolate escorrendo ao vivo, um praliné que se abre enquanto você rola, um ballotin que você mesmo monta e um carrinho que funciona.</p></header>
+
+  <div class="rail entry-cover">
+    <div class="cover cover--lg"><img src="https://wellyington.github.io/images/journal/100-days-day-16/10-landscape.webp" alt="Capa do caso do site da Leonidas Ritual: Design Challenge Day 16, um computador com um fio de chocolate caindo numa poça brilhante sob El ritual del chocolate, e um celular com o menu em tela cheia." fetchpriority="high" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nº 018</span>
+</div>
+<p class="caption label">Dia dezesseis. Um site para a Leonidas Ritual em Marbella.</p></div>
+
+  <div class="rail entry-grid">
+    <aside class="entry-aside" aria-label="nesta página.">
+      <div class="entry-aside-inner">
+        <nav class="toc" data-toc hidden>
+          <p class="label">nesta página.</p>
+          <ol data-toc-list></ol>
+        </nav>
+        <div class="share">
+          <p class="label">compartilhar.</p>
+          <button type="button" class="share-btn rollable" data-copy-link data-copied="copiado."><span class="roll"><span>copiar link</span><span aria-hidden="true">copiar link</span></span></button>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://x.com/intent/post?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fpt%2Farticles%2Fa-peso-a-mao%2F&text=a+peso%2C+%C3%A0+m%C3%A3o"><span class="roll"><span>publicar no X</span><span aria-hidden="true">publicar no X</span></span></a>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fpt%2Farticles%2Fa-peso-a-mao%2F"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="prose" data-prose>
+      <p>No dia 3 de dezembro publiquei a décima sexta nota desta série, o desafio que Ramiah Trask lançou: cem dias, cem negócios, cem sites. O dia um foi uma construtora familiar da Marina Alta. <a href="https://wellyington.github.io/journal/pt/articles/o-site-antes-do-sim/">Essa página está aqui.</a> O dia dois, um teatro em Málaga. <a href="https://wellyington.github.io/journal/pt/articles/espaco-para-a-temporada-inteira/">Essa está aqui.</a> O dia três, um restaurante familiar em Estepona. <a href="https://wellyington.github.io/journal/pt/articles/um-lugar-na-mesa-comprida/">Essa está aqui.</a> O dia quatro, uma consultoria imobiliária privada em Málaga. <a href="https://wellyington.github.io/journal/pt/articles/criterio-antes-de-volume/">Essa está aqui.</a> O dia cinco, um restaurante de menus degustação em Motril. <a href="https://wellyington.github.io/journal/pt/articles/tao-cuidadoso-quanto-a-cozinha/">Essa está aqui.</a> O dia seis, uma casa de frango assado em Estepona. <a href="https://wellyington.github.io/journal/pt/articles/do-balcao-a-comanda/">Essa está aqui.</a> O dia sete, um hotel familiar em Kavos, Corfu. <a href="https://wellyington.github.io/journal/pt/articles/a-mesma-piscina-a-noite/">Essa está aqui.</a> O dia oito, três casas no centro histórico de Málaga. <a href="https://wellyington.github.io/journal/pt/articles/tres-casas-uma-so-porta/">Essa está aqui.</a> O dia nove, uma agência de modelos de Marbella e Londres. <a href="https://wellyington.github.io/journal/pt/articles/deixe-as-fotos-falarem/">Essa está aqui.</a> O dia dez, um estúdio de Pilates em Marbella. <a href="https://wellyington.github.io/journal/pt/articles/qualidade-acima-de-modismos/">Essa está aqui.</a> O dia onze, uma assistente virtual em Leeds. <a href="https://wellyington.github.io/journal/pt/articles/cada-coisa-no-seu-lugar/">Essa está aqui.</a> O dia doze, um beach club em Estepona. <a href="https://wellyington.github.io/journal/pt/articles/um-dia-inteiro-a-beira-mar/">Essa está aqui.</a> O dia treze, uma agência criativa em Riad e Fujairah. <a href="https://wellyington.github.io/journal/pt/articles/uma-marca-em-movimento/">Essa está aqui.</a> O dia catorze, uma instaladora de ar-condicionado em Estepona. <a href="https://wellyington.github.io/journal/pt/articles/projetar-o-ar/">Essa está aqui.</a> O dia quinze, um DJ de Málaga. <a href="https://wellyington.github.io/journal/pt/articles/ordem-na-mixagem/">Essa está aqui.</a></p>
+
+<p>Hoje é chocolate. A Leonidas Ritual é uma boutique, café e pâtisserie de chocolate belga na Calle Ancha 17, no Casco Antiguo de Marbella, a poucos passos da Plaza de los Naranjos. Vende pralinés Leonidas, uma casa belga que os produz desde 1913, do jeito tradicional: a peso, à mão, um a um, colocados num ballotin na sua frente. Também faz presentes corporativos, tem um clube e atende pedidos de franquia. O site atual está em <a href="https://leonidasritual.es/">leonidasritual.es</a>.</p>
+
+<p>O site está aqui: <a href="https://wellyington.github.io/challenge/day16/">Leonidas Ritual, dia dezesseis</a>.</p>
+
+<h2 id="não-mais-um-template-de-loja">não mais um template de loja</h2>
+
+<p>A maioria das pequenas lojas de comida e presentes que vendem online acaba no mesmo tipo de site: um tema comprado numa plataforma de e-commerce, um carrossel de fotos de produto e uma grade de itens com um botão de adicionar ao carrinho embaixo de cada um. Funciona, e para muitas lojas é a escolha certa. Mas faz toda loja parecer igual às outras, e para um produto como este é um desperdício.</p>
+
+<p>Pralinés belgas não são um produto qualquer. As pessoas os compram como um pequeno luxo, um presente, um ritual. Na boutique, a experiência é metade do produto: o balcão de vidro, a pinça, escolher um deste e dois daquele, ver a caixa ser pesada e amarrada com laço. Uma grade de miniaturas não carrega nada disso.</p>
+
+<p>Então o objetivo era uma flagship digital, e não um catálogo com uma página inicial bonita. Um site tão cuidadoso quanto a boutique da Calle Ancha, e que ainda assim faça o trabalho prático de uma loja: mostrar as caixas com os preços, deixar as pessoas montarem a sua, receber pedidos para retirada ou entrega, e dizer onde fica a porta.</p>
+
+<p><img src="/images/journal/100-days-day-16/01-cover.webp" alt="Design Challenge Day 16: El ritual del chocolate. Um computador e um celular com um fio de chocolate caindo numa poça brilhante, com o título El ritual del chocolate." />
+<em>Dia dezesseis: um site de uma página para a Leonidas Ritual, pralinés belgas no centro histórico.</em></p>
+
+<h2 id="o-ritual-do-chocolate">o ritual do chocolate</h2>
+
+<p>A primeira tela é chocolate escorrendo. Um fio fino de chocolate derretido cai do alto da tela numa poça escura e brilhante, desenhada em 3D ao vivo. A superfície pega a luz em reflexos dourados suaves, as ondas se abrem de onde o fio cai e, de vez em quando, uma gota cai em outro lugar e solta o seu próprio anel. Pequenos flocos de ouro flutuam no ar acima.</p>
+
+<p>O convite no canto é toca el chocolate, toque o chocolate. Passe o mouse pela poça, ou arraste o dedo no celular, e ela ondula onde você toca. É daquelas coisas que as pessoas fazem duas vezes, e depois uma terceira, só para ver mexer.</p>
+
+<p>Sobre a cena, o título numa serifa alta e de alto contraste: el ritual, del chocolate, o ritual do chocolate, com a segunda linha em itálico dourado. Acima, uma linha pequena, maître chocolatier belga desde 1913, com uma faixa curta em preto, amarelo e vermelho. E ao lado, uma frase: pralinés belgas, pesados à mão e servidos um a um no coração do centro histórico de Marbella.</p>
+
+<p>Depois, quando você começa a rolar, o chocolate desacelera e para. A ponta do fio cai na poça, a superfície se acalma e a página segue. É uma pequena narrativa: o chocolate já foi derramado, agora vamos ver o que se faz com ele.</p>
+
+<h2 id="um-menu-numerado-como-um-livro">um menu numerado como um livro</h2>
+
+<p>O cabeçalho fica em quatro coisas: um botão Menú à esquerda, a marca Leonidas no centro e, à direita, um pequeno seletor de espanhol e inglês, um botão Componer para o montador de ballotin e o carrinho com o contador.</p>
+
+<p>O botão de menu está em todos os tamanhos de tela. Ele abre um painel em tela cheia em azul royal profundo, com as sete seções numa grande serifa itálica e numeradas em algarismos romanos: La Maison, Anatomía, Favoritos, Colecciones, Tu ballotin, La boutique, Regalos &amp; Club. Embaixo, a faixa belga de novo, o seletor de idioma e o endereço, o telefone, o e-mail e os links para Instagram e TikTok.</p>
+
+<p>Os algarismos romanos foram uma escolha deliberada. Eles fazem a página parecer um livreto impresso, daqueles que vêm dentro de uma boa caixa de bombons, e se repetem em todos os títulos de seção.</p>
+
+<p>O seletor de idioma troca tudo de uma vez, sem recarregar: cada título, cada produto, o carrinho e o checkout. No centro histórico de Marbella, boa parte de quem passa pela porta é visitante, e deve poder pedir na sua língua com a mesma facilidade dos moradores.</p>
+
+<p><img src="/images/journal/100-days-day-16/02-menu.webp" alt="O menu aberto num celular: La Maison, Anatomía, Favoritos, Colecciones, Tu ballotin, La boutique e Regalos &amp; Club, numerados de I a VII, com o seletor de idioma, o endereço, o telefone, o e-mail e as redes embaixo." />
+<em>O menu em tela cheia, numerado de I a VII, com os dados da boutique embaixo.</em></p>
+
+<h2 id="desde-1913-a-peso-à-mão">desde 1913, a peso, à mão</h2>
+
+<p>A primeira seção passa para um creme quente, como o papel de dentro da caixa. Ela tem uma única frase longa, em tamanho grande: desde 1913, cada praliné Leonidas nasce de um gesto simples: chocolate belga, avelãs torradas, manteiga fresca e o tempo que eles exigem. Em Marbella servimos como sempre se serviu na Bélgica: a peso, à mão, um a um. As últimas palavras vêm em itálico marrom.</p>
+
+<p>Embaixo, três colunas curtas. A peso: ballotins montados ao seu gosto, de um único praliné até um quilo e meio. Feito na Bélgica: receitas da casa, do praliné feuilleté à crème au beurre, feitas na Bélgica. Servido em Marbella: boutique, café e pâtisserie na Calle Ancha, a dois passos da Plaza de los Naranjos.</p>
+
+<p>Essa é toda a história da marca, e basta. Diz ao visitante de onde vem o chocolate, como ele é vendido e aonde ir. Sem linha do tempo, sem parágrafos sobre paixão.</p>
+
+<p><img src="/images/journal/100-days-day-16/03-manifesto.webp" alt="A seção La Maison sobre fundo creme: uma frase longa sobre a Leonidas desde 1913 terminando em al peso, a mano, uno a uno, acima de três colunas, Al peso, Hecho en Bélgica e Servido en Marbella." />
+<em>Desde 1913, a peso, à mão, um a um.</em></p>
+
+<h2 id="um-praliné-quatro-gestos">um praliné, quatro gestos</h2>
+
+<p>A seção seguinte é a minha favorita. Um único praliné, desenhado em 3D, sobre um fundo azul profundo: uma cúpula escura e brilhante com um fio de chocolate ao leite e uma pitada de folha de ouro. Conforme você rola, ele se abre camada por camada, como um desenho explodido no catálogo de um relojoeiro.</p>
+
+<p>São quatro camadas, cada uma com uma pequena etiqueta e uma linha apontando para ela. La coque, a casca: couverture belga temperada, fina e brilhante. El corazón, o coração: uma avelã inteira, torrada devagar. Praliné feuilleté: avelã moída com lâminas crocantes. El pie, a base: uma base selada que guarda o aroma intacto. Uma linha fina de progresso embaixo conta de 01 a 04, e o ano 1913 aparece enorme e apagado no fundo.</p>
+
+<p>Esta seção faz o que nenhuma foto de produto consegue. Mostra o que você está pagando. Depois de ver a avelã no meio e a camada crocante em volta, um praliné a 0,85 € deixa de parecer um doce e passa a parecer uma peça de ofício.</p>
+
+<p><img src="/images/journal/100-days-day-16/04-anatomy.webp" alt="A seção Anatomía: Un praliné, cuatro gestos, com um praliné em 3D separado em quatro camadas, a casca, o coração, o praliné feuilleté e a base, cada uma com etiqueta, sobre fundo azul profundo." />
+<em>Role e o praliné se abre nas suas quatro camadas.</em></p>
+
+<h2 id="os-favoritos">os favoritos</h2>
+
+<p>Depois a loja começa, de novo sobre creme. Los favoritos, os favoritos: as caixas que mais saem da boutique da Calle Ancha, para presentear ou para se dar um mimo.</p>
+
+<p>Quatro produtos, num layout que dá mais espaço ao mais vendido. O número um, marcado como mais vendido, é o ballotin clássico, o ícone da casa: o seu sortimento de pralinés, pesado na hora na caixa de papelão dourado, a partir de 14,58 €, com um botão para montar o seu. O número dois é o coffret de dois andares, duas gavetas de pralinés num estojo vermelho com laço dourado, sob consulta, com um botão que abre um e-mail já com o nome dele no assunto. O número três é a caixa Heritage azul, 40 pralinés na caixa azul com relevo dourado, a 43 €. O número quatro é a lata dourada, uma lata quadrada com 30 pralinés e laço azul, a 36 €. Essas duas vão direto para o carrinho.</p>
+
+<p>Embaixo das quatro, uma faixa azul-marinho faz a pergunta que se ouve em todo balcão de bombons: prefere escolher um a um? E um botão para montar um ballotin.</p>
+
+<p><img src="/images/journal/100-days-day-16/05-favorites.webp" alt="A seção Los favoritos: quatro caixas, o ballotin clássico a partir de 14,58 € marcado como mais vendido, o coffret de dois andares sob consulta, Heritage azul a 43 € e a lata dourada a 36 €, acima de uma faixa azul-marinho que pergunta Prefieres elegir uno a uno." />
+<em>As quatro caixas que mais saem da boutique, com os preços.</em></p>
+
+<h2 id="a-vitrine">a vitrine</h2>
+
+<p>A seção de coleções se chama la vitrina, a vitrine, e funciona como uma: uma fileira de cards que desliza para o lado enquanto você rola para baixo no computador, ou que você percorre com o dedo no celular, com um contador mostrando onde você está.</p>
+
+<p>Cada card tem um número, um praliné renderizado em 3D sobre fundo azul profundo, o preço, um nome e uma linha. Ballotins, a sua seleção a peso a partir de 250 g, sortido, ao leite, amargo, branco, vegano ou sem açúcar, a partir de 14,58 €. Heritage azul, a caixa ícone da casa, 40 pralinés, 43 €. Bijou e Romantic, um porta-joias de 30 pralinés para as ocasiões que ficam na memória, 48 €. Imperial Gold, uma lata dourada com 30 pralinés, 36 €. Uma caixa coração de 16 pralinés, também em 29 e em lata, 33 €. E uma edição de Natal da temporada, a Casinha Belga, 500 g, 40 €.</p>
+
+<p>Os pralinés desses cards não são fotos. São os mesmos modelos 3D do montador de ballotin, renderizados uma vez quando a página carrega. Assim a coleção inteira tem um estilo coerente, com a mesma luz e o mesmo azul, que é como uma boa vitrine fica.</p>
+
+<p><img src="/images/journal/100-days-day-16/06-collections.webp" alt="A seção La vitrina: uma fileira de cards azul profundo com pralinés em 3D, Ballotins a partir de 14,58 €, Heritage azul 43 €, Bijou &amp; Romantic 48 € e Imperial Gold, cada um com uma breve descrição e um botão de adicionar." />
+<em>Uma vitrine que se percorre, com preço de boutique em cada card.</em></p>
+
+<h2 id="monte-a-caixa">monte a caixa</h2>
+
+<p>Esta é a parte do site que a maioria dos templates de loja simplesmente não consegue fazer. A seção se chama tu ballotin, o seu ballotin, e o título é compón la caja, monte a caixa.</p>
+
+<p>À esquerda, uma caixa aberta com doze espaços vazios, desenhada em 3D, com borda dourada. À direita, seis pralinés para escolher, cada um com nome e uma linha: praliné feuilleté, avelã e crocante; ganache noir, chocolate amargo intenso; Manon café, crème au beurre; gianduja, avelã e leite; caramel salé, caramelo e flor de sal; e cœur framboise, um coração de framboesa com creme fondant.</p>
+
+<p>Toque num praliné e ele cai no próximo espaço livre da caixa. Um número grande no canto conta até doze. Toque num praliné que já está na caixa para tirá-lo. Embaixo das opções, três números se atualizam na hora: o peso, o preço aproximado e o número de variedades. Dois links pequenos: surpreenda-me, que enche a caixa ao acaso, e esvaziar. E um botão dourado para adicionar a caixa ao carrinho.</p>
+
+<p>O preço é honesto, e a página explica como funciona: pelo peso de boutique, 14,6 g e 0,85 € por praliné, com retirada na Calle Ancha ou entrega em Marbella. É exatamente como a boutique dá preço a um ballotin no balcão, levado para a tela.</p>
+
+<p>É a função que eu mostraria se alguém perguntasse por que isto não é só um template. Ela pega o ritual da boutique, escolher um deste e dois daquele, e transforma em algo que dá para fazer no celular a caminho de lá.</p>
+
+<p><img src="/images/journal/100-days-day-16/07-ballotin.webp" alt="A seção Tu ballotin: Compón la caja, com uma caixa em 3D de doze espaços sendo preenchida com pralinés, um contador em 9 de 12, seis pralinés para escolher e o peso, o preço e as variedades, com um botão dourado Añadir a la cesta." />
+<em>Encha a caixa praliné a praliné; o peso e o preço se atualizam na hora.</em></p>
+
+<h2 id="um-carrinho-que-funciona">um carrinho que funciona</h2>
+
+<p>Todos os botões de adicionar da página, e o montador de ballotin, levam a um único carrinho, que desliza de lado. Ele lembra o que tem dentro, então o visitante pode fechar a página e voltar mais tarde.</p>
+
+<p>O checkout tem três passos, mostrados no topo: carrinho, dados e pagamento. No carrinho você escolhe como receber o pedido: retirada na boutique da Calle Ancha, grátis, ou entrega em casa em Marbella e arredores, conforme a zona. Depois os seus dados: nome, e-mail, telefone, o endereço de entrega se precisar, uma data e uma faixa de horário, manhã, tarde ou noite, e uma mensagem opcional para o cartão de presente.</p>
+
+<p>O último passo é onde o meio de pagamento vai ser conectado, com cartão, Bizum e Apple Pay. Nesta versão de apresentação, a página diz com clareza: nenhum pagamento foi feito e nenhum pedido foi enviado. Prefiro mostrar o fluxo completo e dizer claramente para onde o dinheiro de verdade vai do que fingir.</p>
+
+<h2 id="calle-ancha-centro-histórico">Calle Ancha, centro histórico</h2>
+
+<p>A seção da boutique é um único número, enorme: 17, o número na Calle Ancha, na mesma serifa alta dos títulos. Embaixo, Calle Ancha, Casco Antiguo.</p>
+
+<p>Ao lado, uma frase: uma boutique, um café e uma pâtisserie na rua mais antiga de Marbella. Entre por um praliné; fique por um chocolate quente. Depois os dados práticos numa tabela limpa: o endereço, Calle Ancha 17, 29601 Marbella; o horário, de segunda a domingo, das 09:00 às 13:00 e das 15:00 às 23:00; o telefone, +34 851 800 934; e o WhatsApp, +34 623 614 206. Dois botões: como chegar, que abre a boutique no Google Maps, e escreva-nos.</p>
+
+<p>Para uma loja num centro histórico, de ruas estreitas e visitantes que se perdem com frequência, o botão de como chegar pode ser o mais usado da página.</p>
+
+<p><img src="/images/journal/100-days-day-16/08-boutique.webp" alt="A seção La boutique: um grande 17 sobre Calle Ancha, Casco Antiguo, ao lado do endereço, do horário de segunda a domingo 09:00–13:00 / 15:00–23:00, do telefone e do WhatsApp, com os botões Cómo llegar e Escríbenos." />
+<em>Número 17 da Calle Ancha: o endereço, o horário e duas formas de contato.</em></p>
+
+<h2 id="presentear-pertencer-empreender">presentear, pertencer, empreender</h2>
+
+<p>A última seção vai além do balcão, sob o título regalar, pertenecer, emprender: presentear, pertencer, empreender.</p>
+
+<p>Três colunas. Presentes corporativos: caixas Heritage, latas e ballotins personalizados para clientes, equipes e eventos, com entrega na Costa del Sol e um link para pedir uma proposta. Club Leonidas Ritual: uma anuidade de 25 € com vantagens na boutique, novidades da temporada antes de todo mundo e pequenas surpresas, com um botão que coloca a assinatura direto no carrinho. E franquia: leve o ritual Leonidas para a sua cidade, mais de um século de ofício belga por trás de cada abertura, com um link que abre um e-mail já com o assunto.</p>
+
+<p>Essas três vão além da venda de balcão: um único pedido corporativo pode valer muitos ballotins avulsos. Dar a elas uma seção própria e clara, com um jeito direto de começar cada conversa, importa mais do que parece.</p>
+
+<p>A página termina com uma frase da casa: pequenos momentos de prazer, em cada caixa.</p>
+
+<p><img src="/images/journal/100-days-day-16/09-services.webp" alt="A seção Más allá de la vitrina em azul royal: Regalar, pertenecer, emprender, com três colunas, Regalos corporativos, Club Leonidas Ritual a 25 € por ano e Franquicia." />
+<em>Presentes corporativos, um clube de 25 € e franquias, cada um com a sua entrada.</em></p>
+
+<h2 id="os-detalhes">os detalhes</h2>
+
+<p>A paleta são três cores da boutique: um azul royal profundo, o da caixa Heritage; um creme quente, como o papel de dentro; e o dourado, para os itálicos, os filetes e os botões principais. Uma faixa fina preta, amarela e vermelha aparece em alguns lugares como um aceno discreto à Bélgica.</p>
+
+<p>Os títulos usam uma serifa didona alta e de alto contraste, com itálico na segunda linha de quase todos, o que dá à página o ar de um rótulo de luxo. O texto de leitura usa uma sem serifa geométrica e limpa, pequena e leve. Não há cantos arredondados em lugar nenhum. As fontes e a biblioteca 3D são servidas do meu próprio site, então abrir a página não entrega o endereço de ninguém ao Google nem a um CDN público.</p>
+
+<p>No computador, o cursor vira um pequeno anel quadrado que cresce sobre tudo o que se pode clicar. No celular, as cenas 3D são desenhadas com menos detalhe para continuar fluidas. Para quem pediu ao aparelho que reduza as animações, o chocolate e as ondas andam a um terço da velocidade.</p>
+
+<h2 id="o-que-é-o-site-e-o-que-vem-depois">o que é o site, e o que vem depois</h2>
+
+<p>Os dados do site vêm da Leonidas Ritual: os produtos e os preços, o preço do ballotin, o endereço, o horário, os telefones, o e-mail, o clube e os serviços.</p>
+
+<p>O que é novo é a experiência: chocolate que se pode tocar, um praliné que se abre para mostrar o que tem dentro, uma vitrine de caixas num estilo coerente, um ballotin que você monta a preço de boutique, um carrinho e um checkout que funcionam, e cada serviço com a sua entrada clara.</p>
+
+<p>Não tenho números de vendas, e não vou inventá-los. Transformar o site numa loja funcionando exigiria os passos práticos: conectar o meio de pagamento e um aviso de pedido para a boutique; as páginas legais para vender online, com entregas, devoluções e alérgenos; e um jeito simples de a equipe atualizar preços e caixas da temporada, para a vitrine estar sempre em dia.</p>
+
+<h2 id="dezesseis-feitos">dezesseis feitos</h2>
+
+<p>Há uma diferença entre uma loja com site e um site que é uma loja. O primeiro é um catálogo. O segundo deixa as pessoas fazerem online o que elas vão fazer na loja. Na Leonidas, isso é escolher pralinés um a um e ver a caixa encher.</p>
+
+<p>Se você tem uma boutique, pergunte-se o que as pessoas realmente gostam de fazer na sua loja, e se o seu site deixa que elas façam um pouco disso. Pode ser escolher, combinar, provar, personalizar ou só olhar de perto. Construa o site em torno dessa única coisa, coloque os preços na página, faça o carrinho simples e o endereço impossível de não ver.</p>
+
+<p>Sou web designer em Estepona, na Costa del Sol, e desenho e construo sites para negócios na Espanha e fora dela. Se isto se parece com o seu negócio, escreva-me pelo <a href="https://wellyington.github.io/pt/">site principal</a>. Conte o que você faz e onde, e eu respondo em linguagem clara. O site está <a href="https://wellyington.github.io/challenge/day16/">aqui</a>, e o site atual da Leonidas Ritual <a href="https://leonidasritual.es/">aqui</a>. Dezesseis feitos, faltam oitenta e quatro.</p>
+
+      <p class="fin" aria-label="Fim da entrada">fim.</p>
+    </div>
+  </div><div class="rail entry-tags">
+    <span class="label">arquivado em</span>
+    <ul class="chips"><li>100 dias</li><li>caso real</li><li>chocolate</li><li>boutique</li><li>marbella</li></ul>
+  </div><nav class="rail pager" aria-label="mais entradas."><a class="pager-cell rollable" href="/journal/pt/articles/ordem-na-mixagem/">
+      <span class="label">← anterior</span>
+      <span class="pager-title">ordem na mixagem<span class="dot">.</span></span>
+    </a><span class="pager-cell pager-cell--next pager-cell--empty"><span class="label">a entrada mais recente.</span></span></nav>
+</article><section class="section section--last" aria-labelledby="more-title">
+  <div class="rail section-head">
+    <span class="label">Continue lendo</span>
+    <h2 id="more-title" class="h-section">mais entradas.</h2>
+  </div>
+  <div class="rail">
+    <ul class="cards"><li class="card"><a href="/journal/pt/articles/ordem-na-mixagem/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-15/10-landscape.webp" alt="Capa do caso do site do DISC.ORDER: Design Challenge Day 15, um computador com uma cabine de DJ em 3D diante de uma pista e um painel de LED com o retrato dele, e um celular com o menu em tela cheia." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nº 017</span>
+</div>
+<span class="label">100 dias · 01.12.26</span><span class="card-title">ordem na mixagem<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/pt/articles/projetar-o-ar/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-14/10-landscape.webp" alt="Capa do caso do site da Coolclima: Design Challenge Day 14, El aire, bien hecho, um computador com um aparelho de ar-condicionado desenhado em linhas azuis, e um celular com o menu em tela cheia." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nº 016</span>
+</div>
+<span class="label">100 dias · 30.11.26</span><span class="card-title">projetar o ar<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/pt/articles/uma-marca-em-movimento/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-13/10-landscape.webp" alt="Capa do caso do conceito de site da Damorph: Design Challenge Day 13, um computador com The next best version of your brand ao lado de uma forma 3D de linhas vermelhas, e um celular com o menu vermelho em tela cheia." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nº 015</span>
+</div>
+<span class="label">100 dias · 29.11.26</span><span class="card-title">uma marca em movimento<span class="dot">.</span></span></a></li></ul>
+  </div>
+</section>
+  </main>
+
+  <footer class="foot"><div class="foot-banner">
+    <img src="/images/footer-city.webp" alt="" loading="lazy" decoding="async">
+    <p class="label">Independente por design · Escrito em público</p>
+  </div><nav class="foot-nav" aria-label="Footer"><a href="/journal/pt/" class="rollable"><span class="roll"><span>diário</span><span aria-hidden="true">diário</span></span>
+    </a><a href="/journal/pt/archive/" class="rollable"><span class="roll"><span>arquivo</span><span aria-hidden="true">arquivo</span></span>
+    </a><a href="/journal/pt/about/" class="rollable"><span class="roll"><span>sobre</span><span aria-hidden="true">sobre</span></span>
+    </a><a href="https://wellyington.github.io/pt/" target="_blank" rel="noopener" class="rollable"><span class="roll"><span>site principal</span><span aria-hidden="true">site principal</span></span>
+    </a></nav>
+
+  <div class="rail rail--light">
+    <div class="foot-cols">
+      <div class="foot-col">
+        <p class="label">em outros lugares</p>
+        <ul class="foot-social"><li><a href="https://x.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>X</span><span aria-hidden="true">X</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://instagram.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>Instagram</span><span aria-hidden="true">Instagram</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://www.linkedin.com/in/wellyington/" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="/journal/pt/feed.xml" class="rollable"><span class="roll"><span>RSS</span><span aria-hidden="true">RSS</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-col--right">
+        <p class="label">escreva para mim</p>
+        <a class="foot-mail" href="mailto:welly.almeida@gmail.com">welly.almeida@gmail.com</a>
+        <p class="foot-small">Eu leio todas as respostas. Todas.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="wordmark-xl" aria-hidden="true">Wellyington</p><nav class="foot-legal" aria-label="Legal">
+    <a href="/pt/privacidade/">Privacidade</a>
+    <a href="/pt/cookies/">Cookies</a>
+    <a href="/pt/termos/">Aviso legal</a>
+    <a href="#" data-cookie-settings>Configurar cookies</a>
+  </nav>
+
+  <div class="foot-colophon">
+    <span>© 2026 Wellyington</span>
+    <span>Composto em Space Grotesk · Feito com Jekyll</span>
+    <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
+  </div>
+</footer>
+
+
+  <div class="hover-peek" aria-hidden="true" data-peek><img alt=""></div>
+  <script src="/journal/assets/js/journal.js" defer></script>
+</body>
+</html>

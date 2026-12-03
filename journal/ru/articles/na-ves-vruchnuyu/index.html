@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17484d">
+<script>
+  /* Set the theme before first paint — no flash. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("journal-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/journal/assets/css/journal.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="describedby" type="text/markdown" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Wellyington — Журнал" href="/journal/ru/feed.xml">
+<link rel="alternate" hreflang="en" href="https://wellyington.github.io/journal/en/articles/by-weight-by-hand/">
+<link rel="alternate" hreflang="x-default" href="https://wellyington.github.io/journal/en/articles/by-weight-by-hand/">
+<link rel="alternate" hreflang="es" href="https://wellyington.github.io/journal/es/articles/al-peso-a-mano/">
+<link rel="alternate" hreflang="pt-BR" href="https://wellyington.github.io/journal/pt/articles/a-peso-a-mao/">
+<link rel="alternate" hreflang="ru" href="https://wellyington.github.io/journal/ru/articles/na-ves-vruchnuyu/">
+<script src="/js/consent.js" data-ga="G-4XBY16BPLY" data-bg="rgb(var(--fg))" data-fg="rgb(var(--bg))" defer></script>
+<title>Сайт для шоколадного бутика: Leonidas Ritual, Марбелья · Wellyington</title>
+<meta name="description" content="Одностраничный сайт и магазин для Leonidas Ritual, бутика бельгийского шоколада в старом городе Марбельи: 3D-поток шоколада, пралине в разрезе, коробки с цен...">
+<meta name="keywords" content="дизайн сайта для шоколадного магазина, сайт для люксового шоколадного бутика, бельгийские конфеты в Марбелье, пралине Leonidas в старом городе Марбельи, интернет-магазин для шоколадного бутика, собрать коробку конфет онлайн, 3D-сайт о шоколаде на Three.js, альтернатива Shopify для бутика, веб-дизайнер на Коста-дель-Соль, челлендж 100 дней 100 сайтов">
+<meta name="author" content="Wellyington">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://wellyington.github.io/journal/ru/articles/na-ves-vruchnuyu/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wellyington — Журнал">
+<meta property="og:title" content="Сайт для шоколадного бутика: Leonidas Ritual, Марбелья">
+<meta property="og:description" content="Одностраничный сайт и магазин для Leonidas Ritual, бутика бельгийского шоколада в старом городе Марбельи: 3D-поток шоколада, пралине в разрезе, коробки с цен...">
+<meta property="og:url" content="https://wellyington.github.io/journal/ru/articles/na-ves-vruchnuyu/">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:image" content="https://wellyington.github.io/images/journal/100-days-day-16/10-landscape.webp">
+<meta property="og:image:alt" content="Обложка кейса сайта Leonidas Ritual: Design Challenge Day 16, компьютер со струйкой шоколада, падающей в блестящую лужицу, под надписью El ritual del chocolate и телефон с полноэкранным меню.">
+<meta property="article:published_time" content="2026-12-03T21:00:00+01:00">
+<meta property="article:modified_time" content="2026-12-03T21:00:00+01:00">
+<meta property="article:author" content="https://wellyington.github.io/">
+<meta property="article:section" content="100 дней">
+<meta property="article:tag" content="дизайн сайта для шоколадного магазина">
+<meta property="article:tag" content="сайт для люксового шоколадного бутика">
+<meta property="article:tag" content="бельгийские конфеты в Марбелье">
+<meta property="article:tag" content="пралине Leonidas в старом городе Марбельи">
+<meta property="article:tag" content="интернет-магазин для шоколадного бутика">
+<meta property="article:tag" content="собрать коробку конфет онлайн">
+<meta property="article:tag" content="3D-сайт о шоколаде на Three.js">
+<meta property="article:tag" content="альтернатива Shopify для бутика">
+<meta property="article:tag" content="веб-дизайнер на Коста-дель-Соль">
+<meta property="article:tag" content="челлендж 100 дней 100 сайтов">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Сайт для шоколадного бутика: Leonidas Ritual, Марбелья">
+<meta name="twitter:description" content="Одностраничный сайт и магазин для Leonidas Ritual, бутика бельгийского шоколада в старом городе Марбельи: 3D-поток шоколада, пралине в разрезе, коробки с цен...">
+<meta name="twitter:image" content="https://wellyington.github.io/images/journal/100-days-day-16/10-landscape.webp">
+<meta name="twitter:image:alt" content="Обложка кейса сайта Leonidas Ritual: Design Challenge Day 16, компьютер со струйкой шоколада, падающей в блестящую лужицу, под надписью El ritual del chocolate и телефон с полноэкранным меню.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://wellyington.github.io/journal/ru/articles/na-ves-vruchnuyu/#article",
+      "url": "https://wellyington.github.io/journal/ru/articles/na-ves-vruchnuyu/",
+      "mainEntityOfPage": "https://wellyington.github.io/journal/ru/articles/na-ves-vruchnuyu/",
+      "headline": "Сайт для шоколадного бутика: Leonidas Ritual, Марбелья",
+      "alternativeHeadline": "на вес, вручную",
+      "description": "Одностраничный сайт и магазин для Leonidas Ritual, бутика бельгийского шоколада в старом городе Марбельи: 3D-поток шоколада, пралине в разрезе, коробки с цен...",
+      "inLanguage": "ru",
+      "datePublished": "2026-12-03T21:00:00+01:00",
+      "dateModified": "2026-12-03T21:00:00+01:00",
+      "articleSection": "100 дней",
+      "keywords": "дизайн сайта для шоколадного магазина, сайт для люксового шоколадного бутика, бельгийские конфеты в Марбелье, пралине Leonidas в старом городе Марбельи, интернет-магазин для шоколадного бутика, собрать коробку конфет онлайн, 3D-сайт о шоколаде на Three.js, альтернатива Shopify для бутика, веб-дизайнер на Коста-дель-Соль, челлендж 100 дней 100 сайтов",
+      "image": { "@type": "ImageObject", "url": "https://wellyington.github.io/images/journal/100-days-day-16/10-landscape.webp", "caption": "Обложка кейса сайта Leonidas Ritual: Design Challenge Day 16, компьютер со струйкой шоколада, падающей в блестящую лужицу, под надписью El ritual del chocolate и телефон с полноэкранным меню." },
+      "about": {
+        "@type": "Store",
+        "name": "Leonidas Ritual Marbella", "url": "https://leonidasritual.es/", "address": { "@type": "PostalAddress", "addressLocality": "Marbella", "addressCountry": "ES" }
+      },
+      "isPartOf": { "@type": "CreativeWorkSeries", "name": "100 дней", "url": "https://wellyington.github.io/journal/ru/" },
+      "author": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" },
+      "publisher": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Журнал", "item": "https://wellyington.github.io/journal/ru/" },
+        { "@type": "ListItem", "position": 2, "name": "на вес, вручную", "item": "https://wellyington.github.io/journal/ru/articles/na-ves-vruchnuyu/" }
+      ]
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body class="layout-article">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <div class="grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="bar" data-header>
+  <a href="/journal/ru/" class="bar-cell bar-brand" aria-label="Wellyington Журнал">
+    <span class="wordmark">Wellyington</span>
+    <span class="wordmark-dot" aria-hidden="true"></span>
+    <span class="bar-kicker">/ журнал</span>
+  </a>
+
+  <div class="bar-cell bar-ticker">
+    <p class="sr-only">Местное время и над чем я сейчас работаю.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" data-marquee><span class="tick tick--home">
+          <span>Estepona</span>
+          <span class="mono" data-clock="Europe/Madrid">--:--:--</span>
+          <span class="dim">CET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>London</span>
+          <span class="mono" data-clock="Europe/London">--:--:--</span>
+          <span class="dim">GMT</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>New York</span>
+          <span class="mono" data-clock="America/New_York">--:--:--</span>
+          <span class="dim">ET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>Dubai</span>
+          <span class="mono" data-clock="Asia/Dubai">--:--:--</span>
+          <span class="dim">GST</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Пишу</span><span>заметки о маленьких запусках</span></span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Слушаю</span><span>Wellyington — студийные черновики</span></span>
+        <span class="tick-sep">/</span></div>
+    </div>
+  </div>
+
+  <nav class="bar-cell lang-switch" aria-label="Язык">
+    <a href="/journal/en/articles/by-weight-by-hand/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/al-peso-a-mano/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/a-peso-a-mao/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/na-ves-vruchnuyu/" hreflang="ru" lang="ru" data-set-lang="ru" aria-current="true" title="Русский">RU</a>
+  </nav>
+
+  <button type="button" class="bar-cell theme-toggle" data-theme-toggle aria-pressed="false"
+          aria-label="Включить тёмную тему" data-label-dark="Включить тёмную тему" data-label-light="Включить светлую тему">
+    <span class="roll label"><span class="theme-word" data-light="Светлая" data-dark="Тёмная"></span><span class="theme-word" data-light="Светлая" data-dark="Тёмная" aria-hidden="true"></span></span>
+    <span class="theme-square" aria-hidden="true"><span></span></span>
+  </button><span class="progress" aria-hidden="true"><span data-progress></span></span></header>
+
+<button type="button" class="menu-btn" data-menu-btn aria-label="Открыть меню" data-label-open="Открыть меню" data-label-close="Закрыть меню" aria-expanded="false" aria-controls="menu">
+  <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+</button>
+
+  <div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Навигация" aria-hidden="true" inert data-menu>
+  <div class="menu-grid">
+    <nav aria-label="Навигация">
+      <p class="label">Навигация</p>
+      <ul class="menu-links"><li>
+          <a href="/journal/ru/" class="rollable">
+            <span class="roll"><span>журнал.</span><span aria-hidden="true">журнал.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/archive/" class="rollable">
+            <span class="roll"><span>архив.</span><span aria-hidden="true">архив.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/about/" class="rollable">
+            <span class="roll"><span>обо мне.</span><span aria-hidden="true">обо мне.</span></span>
+          </a>
+        </li><li>
+          <a href="https://wellyington.github.io/ru/" target="_blank" rel="noopener" class="rollable">
+            <span class="roll"><span>основной сайт.</span><span aria-hidden="true">основной сайт.</span></span>
+          </a>
+        </li></ul>
+    </nav>
+
+    <div class="menu-latest">
+      <p class="label">Последние записи</p><ol><li>
+          <a href="/journal/ru/articles/na-ves-vruchnuyu/" class="menu-entry">
+            <span class="mono dim">№ 018</span>
+            <span>на вес, вручную<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/articles/poryadok-v-mikse/" class="menu-entry">
+            <span class="mono dim">№ 017</span>
+            <span>порядок в миксе<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/articles/proektirovat-vozdukh/" class="menu-entry">
+            <span class="mono dim">№ 016</span>
+            <span>проектировать воздух<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/articles/brend-v-dvizhenii/" class="menu-entry">
+            <span class="mono dim">№ 015</span>
+            <span>бренд в движении<span class="dot">.</span></span>
+          </a>
+        </li></ol></div>
+  </div>
+
+  <div class="menu-foot">
+    <nav class="lang-switch lang-switch--menu" aria-label="Язык"><a href="/journal/en/articles/by-weight-by-hand/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/al-peso-a-mano/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/a-peso-a-mao/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/na-ves-vruchnuyu/" hreflang="ru" lang="ru" data-set-lang="ru" aria-current="true" title="Русский">RU</a></nav>
+    <a class="label rollable" href="/journal/ru/feed.xml"><span class="roll"><span>RSS-лента →</span><span aria-hidden="true">RSS-лента →</span></span></a>
+  </div>
+</div>
+
+
+  <main id="main" tabindex="-1">
+    <article class="entry">
+
+  <div class="rail entry-bar">
+    <a href="/journal/ru/" class="entry-cell entry-back rollable"><span class="roll"><span>← журнал</span><span aria-hidden="true">← журнал</span></span></a>
+    <span class="entry-cell mono">№ 018</span>
+    <span class="entry-cell label">100 дней</span>
+    <time class="entry-cell" datetime="2026-12-03T21:00:00+01:00">3 декабря 2026</time>
+    <span class="entry-cell">12 мин чтения</span>
+  </div>
+
+  <header class="rail entry-head">
+    <h1 class="entry-title">на вес, вручную<span class="dot">.</span></h1><p class="entry-lede">День шестнадцатый из ста: сайт для Leonidas Ritual, бутика бельгийского шоколада на Калье-Анча в старом городе Марбельи, — живой поток шоколада, пралине, которое раскрывается при прокрутке, баллотен, который вы собираете сами, и работающая корзина.</p></header>
+
+  <div class="rail entry-cover">
+    <div class="cover cover--lg"><img src="https://wellyington.github.io/images/journal/100-days-day-16/10-landscape.webp" alt="Обложка кейса сайта Leonidas Ritual: Design Challenge Day 16, компьютер со струйкой шоколада, падающей в блестящую лужицу, под надписью El ritual del chocolate и телефон с полноэкранным меню." fetchpriority="high" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 018</span>
+</div>
+<p class="caption label">День шестнадцатый. Сайт для Leonidas Ritual в Марбелье.</p></div>
+
+  <div class="rail entry-grid">
+    <aside class="entry-aside" aria-label="на этой странице.">
+      <div class="entry-aside-inner">
+        <nav class="toc" data-toc hidden>
+          <p class="label">на этой странице.</p>
+          <ol data-toc-list></ol>
+        </nav>
+        <div class="share">
+          <p class="label">поделиться.</p>
+          <button type="button" class="share-btn rollable" data-copy-link data-copied="скопировано."><span class="roll"><span>скопировать ссылку</span><span aria-hidden="true">скопировать ссылку</span></span></button>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://x.com/intent/post?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fru%2Farticles%2Fna-ves-vruchnuyu%2F&text=%D0%BD%D0%B0+%D0%B2%D0%B5%D1%81%2C+%D0%B2%D1%80%D1%83%D1%87%D0%BD%D1%83%D1%8E"><span class="roll"><span>опубликовать в X</span><span aria-hidden="true">опубликовать в X</span></span></a>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fru%2Farticles%2Fna-ves-vruchnuyu%2F"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="prose" data-prose>
+      <p>3 декабря я опубликовал шестнадцатую заметку этой серии — челленджа, который придумал Рамайя Траск: сто дней, сто бизнесов, сто сайтов. День первый — семейная строительная компания с Марина-Альты. <a href="https://wellyington.github.io/journal/ru/articles/sait-do-slova-da/">Эта страница здесь.</a> День второй — театр в Малаге. <a href="https://wellyington.github.io/journal/ru/articles/mesto-dlya-tselogo-sezona/">Она здесь.</a> День третий — семейный ресторан в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/mesto-za-dlinnym-stolom/">Она здесь.</a> День четвёртый — частная консалтинговая компания по недвижимости в Малаге. <a href="https://wellyington.github.io/journal/ru/articles/suzhdenie-vazhnee-obema/">Она здесь.</a> День пятый — ресторан дегустационных меню в Мотриле. <a href="https://wellyington.github.io/journal/ru/articles/tak-zhe-tshchatelno-kak-na-kukhne/">Она здесь.</a> День шестой — заведение с курицей-гриль в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/ot-prilavka-do-cheka/">Она здесь.</a> День седьмой — семейный отель в Кавосе на Корфу. <a href="https://wellyington.github.io/journal/ru/articles/tot-zhe-bassein-nochyu/">Она здесь.</a> День восьмой — три дома в историческом центре Малаги. <a href="https://wellyington.github.io/journal/ru/articles/tri-doma-odna-dver/">Она здесь.</a> День девятый — модельное агентство из Марбельи и Лондона. <a href="https://wellyington.github.io/journal/ru/articles/pust-govoryat-fotografii/">Она здесь.</a> День десятый — студия пилатеса в Марбелье. <a href="https://wellyington.github.io/journal/ru/articles/kachestvo-vazhnee-mody/">Она здесь.</a> День одиннадцатый — виртуальный ассистент из Лидса. <a href="https://wellyington.github.io/journal/ru/articles/vsyo-na-svoikh-mestakh/">Она здесь.</a> День двенадцатый — бич-клуб в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/tselyi-den-u-morya/">Она здесь.</a> День тринадцатый — креативное агентство из Эр-Рияда и Фуджейры. <a href="https://wellyington.github.io/journal/ru/articles/brend-v-dvizhenii/">Она здесь.</a> День четырнадцатый — установщик кондиционеров в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/proektirovat-vozdukh/">Она здесь.</a> День пятнадцатый — диджей из Малаги. <a href="https://wellyington.github.io/journal/ru/articles/poryadok-v-mikse/">Она здесь.</a></p>
+
+<p>Сегодня — шоколад. Leonidas Ritual — бутик, кафе и кондитерская бельгийского шоколада на Калье-Анча, 17, в старом городе Марбельи, в нескольких шагах от площади Пласа-де-лос-Наранхос. Здесь продают пралине Leonidas — бельгийского дома, который делает их с 1913 года, по-старому: на вес, вручную, по одной, укладывая в баллотен прямо у вас на глазах. Ещё здесь делают корпоративные подарки, есть клуб, и можно обсудить франшизу. Нынешний сайт — <a href="https://leonidasritual.es/">leonidasritual.es</a>.</p>
+
+<p>Сайт здесь: <a href="https://wellyington.github.io/challenge/day16/">Leonidas Ritual, день шестнадцатый</a>.</p>
+
+<h2 id="не-очередной-шаблон-магазина">не очередной шаблон магазина</h2>
+
+<p>Большинство маленьких магазинов еды и подарков, продающих онлайн, оказываются на одинаковых сайтах: тема, купленная на платформе интернет-торговли, слайдер фотографий товаров и сетка позиций с кнопкой «в корзину» под каждой. Это работает, и для многих магазинов это правильный выбор. Но все магазины становятся похожи друг на друга, а для такого продукта это расточительство.</p>
+
+<p>Бельгийские пралине — не ширпотреб. Их покупают как маленькую роскошь, подарок, ритуал. В бутике впечатление — половина продукта: стеклянная витрина, щипцы, выбрать одну такую и две вон тех, смотреть, как коробку взвешивают и перевязывают лентой. Сетка миниатюр ничего этого не передаёт.</p>
+
+<p>Поэтому целью был цифровой флагман, а не каталог с красивой главной. Сайт, сделанный так же тщательно, как бутик на Калье-Анча, и при этом выполняющий практическую работу магазина: показать коробки с ценами, дать собрать свою, принять заказ на самовывоз или доставку и сказать, где дверь.</p>
+
+<p><img src="/images/journal/100-days-day-16/01-cover.webp" alt="Design Challenge Day 16: El ritual del chocolate. Компьютер и телефон со струйкой шоколада, падающей в блестящую лужицу, и заголовком El ritual del chocolate." />
+<em>День шестнадцатый: одностраничный сайт Leonidas Ritual — бельгийские пралине в старом городе.</em></p>
+
+<h2 id="ритуал-шоколада">ритуал шоколада</h2>
+
+<p>Первый экран — поток. Тонкая струйка растопленного шоколада падает сверху в тёмную блестящую лужицу, нарисованную в 3D в реальном времени. Поверхность ловит свет мягкими золотыми бликами, от места падения расходятся круги, а время от времени капля падает в другом месте и пускает своё кольцо. В воздухе над ней плывут крошечные золотые хлопья.</p>
+
+<p>Приглашение в углу — toca el chocolate, коснитесь шоколада. Проведите мышью по лужице или пальцем на телефоне — и она пойдёт рябью там, где вы коснулись. Это из тех вещей, которые люди делают дважды, а потом и в третий раз — просто посмотреть, как оно движется.</p>
+
+<p>Поверх сцены — заголовок высокой контрастной антиквой: el ritual, del chocolate, ритуал шоколада, вторая строка — золотым курсивом. Над ним маленькая строка: бельгийский мэтр-шоколатье с 1913 года, с короткой полоской чёрного, жёлтого и красного. А рядом одна фраза: бельгийские пралине, взвешенные вручную и поданные по одной в самом сердце старого города Марбельи.</p>
+
+<p>Затем, когда вы начинаете прокручивать, поток замедляется и останавливается. Хвост струйки падает в лужицу, поверхность успокаивается, и страница идёт дальше. Маленькая история: шоколад налит — теперь посмотрим, что из него делают.</p>
+
+<h2 id="меню-пронумерованное-как-книга">меню, пронумерованное как книга</h2>
+
+<p>В шапке четыре вещи: кнопка Menú слева, логотип Leonidas по центру и справа маленький переключатель испанского и английского, кнопка Componer для конструктора баллотена и корзина со счётчиком.</p>
+
+<p>Кнопка меню есть на экране любого размера. Она открывает полноэкранную панель глубокого королевского синего с семью разделами крупной курсивной антиквой, пронумерованными римскими цифрами: La Maison, Anatomía, Favoritos, Colecciones, Tu ballotin, La boutique, Regalos &amp; Club. Ниже снова бельгийская полоска, переключатель языка, адрес, телефон, почта и ссылки на Instagram и TikTok.</p>
+
+<p>Римские цифры — сознательный выбор. С ними страница ощущается как печатная книжечка, вроде тех, что кладут в хорошую коробку конфет, и они повторяются в заголовке каждого раздела.</p>
+
+<p>Переключатель языка меняет всё сразу, без перезагрузки: каждый заголовок, каждый товар, корзину и оформление заказа. В старом городе Марбельи заметная часть тех, кто проходит мимо двери, — приезжие, и они должны заказывать на своём языке так же легко, как местные.</p>
+
+<p><img src="/images/journal/100-days-day-16/02-menu.webp" alt="Открытое меню на телефоне: La Maison, Anatomía, Favoritos, Colecciones, Tu ballotin, La boutique и Regalos &amp; Club под номерами от I до VII, ниже переключатель языка, адрес, телефон, почта и соцсети." />
+<em>Полноэкранное меню с номерами от I до VII и данными бутика под ними.</em></p>
+
+<h2 id="с-1913-года-на-вес-вручную">с 1913 года, на вес, вручную</h2>
+
+<p>Первый раздел переходит в тёплый кремовый, как бумага внутри коробки. В нём одна длинная фраза крупным кеглем: с 1913 года каждое пралине Leonidas рождается из простого жеста — бельгийский шоколад, обжаренный фундук, свежее сливочное масло и время, которого они требуют. В Марбелье мы подаём его так, как всегда подавали в Бельгии: на вес, вручную, по одной. Последние слова — коричневым курсивом.</p>
+
+<p>Ниже три короткие колонки. На вес: баллотены по вашему вкусу — от одной конфеты до полутора килограммов. Сделано в Бельгии: рецепты дома, от praliné feuilleté до crème au beurre, изготовленные в Бельгии. Подаётся в Марбелье: бутик, кафе и кондитерская на Калье-Анча, в двух шагах от Пласа-де-лос-Наранхос.</p>
+
+<p>Это вся история бренда, и этого достаточно. Она говорит, откуда шоколад, как его продают и куда идти. Без хронологий и абзацев о страсти.</p>
+
+<p><img src="/images/journal/100-days-day-16/03-manifesto.webp" alt="Раздел La Maison на кремовом фоне: длинная фраза о Leonidas с 1913 года, заканчивающаяся словами al peso, a mano, uno a uno, над тремя колонками Al peso, Hecho en Bélgica и Servido en Marbella." />
+<em>С 1913 года — на вес, вручную, по одной.</em></p>
+
+<h2 id="одно-пралине-четыре-жеста">одно пралине, четыре жеста</h2>
+
+<p>Следующий раздел — мой любимый. Одно пралине, нарисованное в 3D, на глубоком синем фоне: блестящий тёмный купол с росчерком молочного шоколада и крупицей сусального золота. При прокрутке оно раскрывается слой за слоем, как разнесённый чертёж в каталоге часовщика.</p>
+
+<p>Слоёв четыре, у каждого маленькая подпись и линия-указатель. La coque, оболочка: темперированный бельгийский кувертюр, тонкий и глянцевый. El corazón, сердце: целый фундук, медленно обжаренный. Praliné feuilleté: молотый фундук с хрустящими вафельными хлопьями. El pie, основание: запечатанное дно, которое сохраняет аромат. Тонкая линия прогресса внизу отсчитывает от 01 до 04, а на фоне огромно и бледно стоит год 1913.</p>
+
+<p>Этот раздел делает то, чего не сделает ни одна фотография товара. Он показывает, за что вы платите. Увидев фундук внутри и хрустящий слой вокруг, начинаешь воспринимать пралине за 0,85 € не как сладость, а как изделие мастера.</p>
+
+<p><img src="/images/journal/100-days-day-16/04-anatomy.webp" alt="Раздел Anatomía: Un praliné, cuatro gestos — 3D-пралине, разделённое на четыре слоя: оболочку, сердце, praliné feuilleté и основание, каждый с подписью, на глубоком синем фоне." />
+<em>При прокрутке пралине раскрывается на четыре слоя.</em></p>
+
+<h2 id="любимые">любимые</h2>
+
+<p>Затем начинается магазин, снова на кремовом. Los favoritos, любимые: коробки, которые чаще всего уходят из бутика на Калье-Анча — в подарок или себе в удовольствие.</p>
+
+<p>Четыре товара в раскладке, где самому продаваемому отдано больше места. Номер один с пометкой «бестселлер» — классический баллотен, символ дома: ваш ассортимент пралине, взвешенный на месте, в золотой картонной коробке, от 14,58 €, с кнопкой собрать свой. Номер два — двухъярусный кофрет, два ящичка пралине в красном футляре с золотой лентой, по запросу, с кнопкой, которая открывает письмо с его названием в теме. Номер три — синяя коробка Heritage, 40 пралине в синей коробке с золотым тиснением, за 43 €. Номер четыре — золотая жестяная коробка, квадратная, с 30 пралине и синей лентой, за 36 €. Эти две можно сразу положить в корзину.</p>
+
+<p>Под четырьмя — тёмно-синяя полоса с вопросом, который звучит у любого прилавка с конфетами: хотите выбрать по одной? И кнопка собрать баллотен.</p>
+
+<p><img src="/images/journal/100-days-day-16/05-favorites.webp" alt="Раздел Los favoritos: четыре коробки — классический баллотен от 14,58 € с пометкой «бестселлер», двухъярусный кофрет по запросу, Heritage azul за 43 € и золотая жестяная коробка за 36 € — над тёмно-синей полосой с вопросом ¿Prefieres elegir uno a uno?" />
+<em>Четыре коробки, которые чаще всего уходят из бутика, с ценами.</em></p>
+
+<h2 id="витрина">витрина</h2>
+
+<p>Раздел коллекций называется la vitrina, витрина, и работает как витрина: ряд карточек, который на компьютере едет вбок, пока вы прокручиваете вниз, а на телефоне листается пальцем, со счётчиком, показывающим, где вы.</p>
+
+<p>На каждой карточке — номер, отрендеренное в 3D пралине на глубоком синем фоне, цена, название и строка. Баллотены — ваш выбор на вес от 250 г, ассорти, молочный, тёмный, белый, веганский или без сахара, от 14,58 €. Heritage azul — фирменная коробка дома, 40 пралине, 43 €. Bijou и Romantic — шкатулка с 30 пралине для памятных случаев, 48 €. Imperial Gold — золотая жестяная коробка с 30 пралине, 36 €. Коробка-сердце на 16 пралине, также на 29 и в жестяной коробке, 33 €. И сезонное рождественское издание — Бельгийский домик, 500 г, 40 €.</p>
+
+<p>Пралине на этих карточках — не фотографии. Это те же 3D-модели, что и в конструкторе баллотена, отрендеренные один раз при загрузке страницы. Так вся коллекция выдержана в одном стиле, с одним светом и одним синим, — так и выглядит хорошая витрина.</p>
+
+<p><img src="/images/journal/100-days-day-16/06-collections.webp" alt="Раздел La vitrina: ряд глубоко-синих карточек с 3D-пралине — Ballotins от 14,58 €, Heritage azul 43 €, Bijou &amp; Romantic 48 € и Imperial Gold, у каждой короткое описание и кнопка добавить." />
+<em>Витрина, которую можно листать, с ценой бутика на каждой карточке.</em></p>
+
+<h2 id="соберите-коробку">соберите коробку</h2>
+
+<p>Это та часть сайта, которую большинство шаблонов магазинов просто не умеет. Раздел называется tu ballotin, ваш баллотен, а заголовок — compón la caja, соберите коробку.</p>
+
+<p>Слева — открытая коробка с двенадцатью пустыми ячейками, нарисованная в 3D, с золотым бортиком. Справа — шесть пралине на выбор, у каждого название и строка: praliné feuilleté — фундук и хруст; ganache noir — насыщенный тёмный шоколад; Manon café — crème au beurre; джандуя — фундук и молоко; caramel salé — карамель и морская соль; и cœur framboise — малиновое сердце с помадной начинкой.</p>
+
+<p>Нажмите на пралине — и оно ляжет в следующую свободную ячейку. Крупная цифра в углу считает до двенадцати. Нажмите на пралине в коробке — и оно вернётся обратно. Под выбором на ходу обновляются три числа: вес, примерная цена и число сортов. Две маленькие ссылки: «удивите меня», которая заполняет коробку случайно, и «очистить». И золотая кнопка, чтобы положить коробку в корзину.</p>
+
+<p>Цена честная, и страница объясняет, как она считается: по весу бутика, 14,6 г и 0,85 € за пралине, самовывоз на Калье-Анча или доставка по Марбелье. Ровно так бутик считает баллотен у прилавка — только на экране.</p>
+
+<p>Это та функция, которую я показал бы, если бы меня спросили, чем это отличается от шаблона. Она берёт ритуал бутика — выбрать одну такую и две вон тех — и превращает его в то, что можно сделать с телефона по дороге туда.</p>
+
+<p><img src="/images/journal/100-days-day-16/07-ballotin.webp" alt="Раздел Tu ballotin: Compón la caja — 3D-коробка на двенадцать ячеек, заполняемая пралине, счётчик 9 из 12, шесть пралине на выбор, вес, цена и число сортов и золотая кнопка Añadir a la cesta." />
+<em>Заполняйте коробку по одной конфете — вес и цена обновляются на ходу.</em></p>
+
+<h2 id="корзина-которая-работает">корзина, которая работает</h2>
+
+<p>Все кнопки «добавить» на странице и конструктор баллотена ведут в одну корзину, которая выезжает сбоку. Она помнит содержимое, так что можно закрыть страницу и вернуться позже.</p>
+
+<p>У оформления три шага, они показаны вверху: корзина, данные и оплата. В корзине вы выбираете, как получить заказ: самовывоз из бутика на Калье-Анча бесплатно или доставка на дом по Марбелье и окрестностям, по зоне. Затем ваши данные: имя, email, телефон, адрес доставки, если нужен, дата и временное окно — утро, день или вечер — и необязательное послание для подарочной открытки.</p>
+
+<p>На последнем шаге будет подключена платёжная система — карта, Bizum и Apple Pay. В этой презентационной версии страница говорит прямо: оплата не списана, и заказ не отправлен. Я предпочитаю показать весь путь и честно сказать, где будут настоящие деньги, чем изображать их.</p>
+
+<h2 id="калье-анча-старый-город">Калье-Анча, старый город</h2>
+
+<p>Раздел бутика — одно число, очень крупно: 17, номер дома на Калье-Анча, той же высокой антиквой, что и заголовки. Под ним — Calle Ancha, Casco Antiguo.</p>
+
+<p>Рядом одна фраза: бутик, кафе и кондитерская на самой старой улице Марбельи. Зайдите за пралине — останьтесь на горячий шоколад. Затем практическое в аккуратной таблице: адрес — Calle Ancha 17, 29601 Marbella; часы — с понедельника по воскресенье, с 09:00 до 13:00 и с 15:00 до 23:00; телефон — +34 851 800 934; WhatsApp — +34 623 614 206. Две кнопки: «как добраться», которая открывает бутик в Google Maps, и «напишите нам».</p>
+
+<p>Для магазина в старом городе, где улицы узкие, а приезжие часто теряются, кнопка «как добраться» может оказаться самой востребованной на странице.</p>
+
+<p><img src="/images/journal/100-days-day-16/08-boutique.webp" alt="Раздел La boutique: крупное 17 над Calle Ancha, Casco Antiguo, рядом адрес, часы с понедельника по воскресенье 09:00–13:00 / 15:00–23:00, телефон и WhatsApp и кнопки Cómo llegar и Escríbenos." />
+<em>Калье-Анча, 17: адрес, часы и два способа связаться.</em></p>
+
+<h2 id="дарить-принадлежать-создавать">дарить, принадлежать, создавать</h2>
+
+<p>Последний раздел выходит за пределы прилавка, под заголовком regalar, pertenecer, emprender — дарить, принадлежать, создавать.</p>
+
+<p>Три колонки. Корпоративные подарки: коробки Heritage, жестяные коробки и персонализированные баллотены для клиентов, команд и мероприятий, с доставкой по Коста-дель-Соль и ссылкой, чтобы запросить предложение. Club Leonidas Ritual: годовое членство за 25 € с привилегиями в бутике, ранним доступом к сезонным коллекциям и маленькими сюрпризами, с кнопкой, которая сразу кладёт членство в корзину. И франшиза: привезите ритуал Leonidas в свой город — более века бельгийского мастерства за каждым открытием, со ссылкой, которая открывает письмо с готовой темой.</p>
+
+<p>Эти три направления выходят за рамки продаж у прилавка: один корпоративный заказ может стоить многих отдельных баллотенов. Дать им свой понятный раздел с прямым способом начать каждый разговор важнее, чем кажется.</p>
+
+<p>Страница заканчивается фразой дома: маленькие мгновения удовольствия — в каждой коробке.</p>
+
+<p><img src="/images/journal/100-days-day-16/09-services.webp" alt="Раздел Más allá de la vitrina в королевском синем: Regalar, pertenecer, emprender, три колонки — Regalos corporativos, Club Leonidas Ritual за 25 € в год и Franquicia." />
+<em>Корпоративные подарки, клуб за 25 € и франшиза — у каждого свой вход.</em></p>
+
+<h2 id="детали">детали</h2>
+
+<p>В палитре три цвета бутика: глубокий королевский синий, как у коробки Heritage; тёплый кремовый, как подкладочная бумага; и золото — для курсивов, линеек и главных кнопок. Тонкая чёрно-жёлто-красная полоска появляется в нескольких местах как тихий кивок Бельгии.</p>
+
+<p>Заголовки набраны высокой контрастной антиквой-дидоной, с курсивом во второй строке почти каждого, что придаёт странице вид люксовой этикетки. Основной текст — чистый геометрический гротеск, мелкий и лёгкий. Скруглённых углов нет нигде. Шрифты и 3D-библиотека загружаются с моего собственного сайта, так что, открывая страницу, никто не передаёт свой адрес Google или публичному CDN.</p>
+
+<p>На компьютере курсор превращается в маленькое квадратное кольцо, которое растёт над всем, что можно нажать. На телефонах 3D-сцены рисуются с меньшей детализацией, чтобы всё шло плавно. Для тех, кто попросил устройство уменьшить анимацию, поток и рябь движутся примерно втрое медленнее.</p>
+
+<h2 id="что-это-за-сайт-и-что-дальше">что это за сайт и что дальше</h2>
+
+<p>Факты на сайте — от Leonidas Ritual: товары и цены, расчёт баллотена, адрес, часы работы, телефоны, почта, клуб и услуги.</p>
+
+<p>Новое — это опыт: поток, которого можно коснуться, пралине, которое раскрывается и показывает, что внутри, витрина коробок в едином стиле, баллотен, который вы собираете сами по цене бутика, работающие корзина и оформление заказа и у каждой услуги свой понятный вход.</p>
+
+<p>Цифр по продажам у меня нет, и выдумывать их я не буду. Чтобы превратить сайт в работающий магазин, нужны практические шаги: подключить платёжную систему и уведомления о заказах для бутика; юридические страницы для онлайн-продаж — доставка, возвраты и аллергены; и простой способ для команды самой обновлять цены и сезонные коробки, чтобы витрина всегда была актуальной.</p>
+
+<h2 id="шестнадцать-готово">шестнадцать готово</h2>
+
+<p>Есть разница между магазином с сайтом и сайтом, который и есть магазин. Первое — каталог. Второе позволяет людям делать онлайн то, ради чего они приходят в магазин. В Leonidas это выбирать пралине по одной и смотреть, как наполняется коробка.</p>
+
+<p>Если у вас бутик, спросите себя, что людям по-настоящему нравится делать в вашем магазине и позволяет ли ваш сайт делать хоть что-то из этого. Выбирать, сочетать, пробовать, персонализировать или просто рассматривать вблизи. Постройте сайт вокруг этого одного, поставьте цены на страницу, сделайте корзину простой, а адрес — таким, чтобы его невозможно было пропустить.</p>
+
+<p>Я веб-дизайнер из Эстепоны на Коста-дель-Соль, проектирую и делаю сайты для бизнеса в Испании и за её пределами. Если это похоже на ваш бизнес, напишите мне через <a href="https://wellyington.github.io/ru/">основной сайт</a>. Расскажите, чем вы занимаетесь и где, и я отвечу понятным языком. Сайт <a href="https://wellyington.github.io/challenge/day16/">здесь</a>, а нынешний сайт Leonidas Ritual — <a href="https://leonidasritual.es/">здесь</a>. Шестнадцать готово, осталось восемьдесят четыре.</p>
+
+      <p class="fin" aria-label="Конец записи">конец.</p>
+    </div>
+  </div><div class="rail entry-tags">
+    <span class="label">рубрики</span>
+    <ul class="chips"><li>100 дней</li><li>кейс</li><li>шоколад</li><li>бутик</li><li>марбелья</li></ul>
+  </div><nav class="rail pager" aria-label="ещё записи."><a class="pager-cell rollable" href="/journal/ru/articles/poryadok-v-mikse/">
+      <span class="label">← предыдущая</span>
+      <span class="pager-title">порядок в миксе<span class="dot">.</span></span>
+    </a><span class="pager-cell pager-cell--next pager-cell--empty"><span class="label">последняя запись.</span></span></nav>
+</article><section class="section section--last" aria-labelledby="more-title">
+  <div class="rail section-head">
+    <span class="label">Читайте дальше</span>
+    <h2 id="more-title" class="h-section">ещё записи.</h2>
+  </div>
+  <div class="rail">
+    <ul class="cards"><li class="card"><a href="/journal/ru/articles/poryadok-v-mikse/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-15/10-landscape.webp" alt="Обложка кейса сайта DISC.ORDER: Design Challenge Day 15, компьютер с 3D-диджейской будкой перед толпой и LED-экраном с его портретом и телефон с полноэкранным меню." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 017</span>
+</div>
+<span class="label">100 дней · 01.12.26</span><span class="card-title">порядок в миксе<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/ru/articles/proektirovat-vozdukh/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-14/10-landscape.webp" alt="Обложка кейса сайта Coolclima: Design Challenge Day 14, El aire, bien hecho, компьютер с кондиционером, нарисованным синими линиями, и телефон с полноэкранным меню." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 016</span>
+</div>
+<span class="label">100 дней · 30.11.26</span><span class="card-title">проектировать воздух<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/ru/articles/brend-v-dvizhenii/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-13/10-landscape.webp" alt="Обложка кейса концепции сайта Damorph: Design Challenge Day 13, компьютер с надписью The next best version of your brand рядом с 3D-формой из красных линий и телефон с полноэкранным красным меню." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 015</span>
+</div>
+<span class="label">100 дней · 29.11.26</span><span class="card-title">бренд в движении<span class="dot">.</span></span></a></li></ul>
+  </div>
+</section>
+  </main>
+
+  <footer class="foot"><div class="foot-banner">
+    <img src="/images/footer-city.webp" alt="" loading="lazy" decoding="async">
+    <p class="label">Независимый дизайн · Пишу открыто</p>
+  </div><nav class="foot-nav" aria-label="Footer"><a href="/journal/ru/" class="rollable"><span class="roll"><span>журнал</span><span aria-hidden="true">журнал</span></span>
+    </a><a href="/journal/ru/archive/" class="rollable"><span class="roll"><span>архив</span><span aria-hidden="true">архив</span></span>
+    </a><a href="/journal/ru/about/" class="rollable"><span class="roll"><span>обо мне</span><span aria-hidden="true">обо мне</span></span>
+    </a><a href="https://wellyington.github.io/ru/" target="_blank" rel="noopener" class="rollable"><span class="roll"><span>основной сайт</span><span aria-hidden="true">основной сайт</span></span>
+    </a></nav>
+
+  <div class="rail rail--light">
+    <div class="foot-cols">
+      <div class="foot-col">
+        <p class="label">в других местах</p>
+        <ul class="foot-social"><li><a href="https://x.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>X</span><span aria-hidden="true">X</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://instagram.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>Instagram</span><span aria-hidden="true">Instagram</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://www.linkedin.com/in/wellyington/" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="/journal/ru/feed.xml" class="rollable"><span class="roll"><span>RSS</span><span aria-hidden="true">RSS</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-col--right">
+        <p class="label">напишите мне</p>
+        <a class="foot-mail" href="mailto:welly.almeida@gmail.com">welly.almeida@gmail.com</a>
+        <p class="foot-small">Я читаю все ответы. Каждый.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="wordmark-xl" aria-hidden="true">Wellyington</p><nav class="foot-legal" aria-label="Правовая информация">
+    <a href="/ru/privacy/">Конфиденциальность</a>
+    <a href="/ru/cookies/">Cookies</a>
+    <a href="/ru/terms/">Правовая информация</a>
+    <a href="#" data-cookie-settings>Настройки cookies</a>
+  </nav>
+
+  <div class="foot-colophon">
+    <span>© 2026 Wellyington</span>
+    <span>Набрано Space Grotesk · Собрано на Jekyll</span>
+    <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
+  </div>
+</footer>
+
+
+  <div class="hover-peek" aria-hidden="true" data-peek><img alt=""></div>
+  <script src="/journal/assets/js/journal.js" defer></script>
+</body>
+</html>
