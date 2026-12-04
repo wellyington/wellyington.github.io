@@ -27,14 +27,14 @@ SUBSETS = ("latin", "latin-ext")
 FAMILIES = {
     "Outfit": ("@fontsource/outfit", ["300", "400", "500", "600"]),
     "Plus Jakarta Sans": ("@fontsource/plus-jakarta-sans", ["400", "500", "600"]),
-    "Montserrat": ("@fontsource/montserrat", ["300", "400", "500", "600"]),
+    "Montserrat": ("@fontsource/montserrat", ["300", "400", "500", "600", "500-italic"]),
     "Instrument Serif": ("@fontsource/instrument-serif", ["400", "400-italic"]),
     "Hanken Grotesk": ("@fontsource/hanken-grotesk", ["400", "500", "600"]),
     "Cormorant Garamond": ("@fontsource/cormorant-garamond", ["300", "400", "500", "300-italic", "400-italic", "500-italic"]),
     "Jost": ("@fontsource/jost", ["300", "400", "500", "600"]),
     "Manrope": ("@fontsource/manrope", ["400", "500", "600", "700"]),
     "Bricolage Grotesque": ("@fontsource-variable/bricolage-grotesque", ["opsz"]),
-    "Inter": ("@fontsource/inter", ["400", "500", "600"]),
+    "Inter": ("@fontsource/inter", ["400", "500", "600", "700"]),
     "Space Mono": ("@fontsource/space-mono", ["400", "700"]),
     "DM Serif Display": ("@fontsource/dm-serif-display", ["400", "400-italic"]),
     "Caveat": ("@fontsource/caveat", ["600", "700"]),
@@ -79,6 +79,7 @@ PAGES = {
     14: {"Instrument Serif": ["400", "400-italic"], "Inter Tight": ["wght"], "JetBrains Mono": ["400", "500"]},
     15: {"Archivo": ["standard"], "JetBrains Mono": ["400", "600"]},
     16: {"Bodoni Moda Variable": ["opsz", "opsz-italic"], "Jost": ["400", "500"]},
+    17: {"Montserrat": ["500", "600", "500-italic"], "Inter": ["400", "500", "600", "700"]},
 }
 
 BLOCK = re.compile(r"/\*\s*([^*]+?)\s*\*/\s*(@font-face\s*\{[^}]*\})", re.S)
