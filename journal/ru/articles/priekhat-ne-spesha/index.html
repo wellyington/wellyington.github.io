@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17484d">
+<script>
+  /* Set the theme before first paint — no flash. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("journal-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/journal/assets/css/journal.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="describedby" type="text/markdown" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Wellyington — Журнал" href="/journal/ru/feed.xml">
+<link rel="alternate" hreflang="en" href="https://wellyington.github.io/journal/en/articles/arrive-unhurried/">
+<link rel="alternate" hreflang="x-default" href="https://wellyington.github.io/journal/en/articles/arrive-unhurried/">
+<link rel="alternate" hreflang="es" href="https://wellyington.github.io/journal/es/articles/llegar-sin-prisa/">
+<link rel="alternate" hreflang="pt-BR" href="https://wellyington.github.io/journal/pt/articles/chegar-sem-pressa/">
+<link rel="alternate" hreflang="ru" href="https://wellyington.github.io/journal/ru/articles/priekhat-ne-spesha/">
+<script src="/js/consent.js" data-ga="G-4XBY16BPLY" data-bg="rgb(var(--fg))" data-fg="rgb(var(--bg))" defer></script>
+<title>Сайт службы личного водителя: Marbella VIP Ride, Коста-дель-Соль · Wellyington</title>
+<meta name="description" content="Одностраничный сайт для Marbella VIP Ride, службы личного водителя в Марбелье: 3D Mercedes-Maybach в каждом разделе, восемь услуг, автопарк с тарифами из аэр...">
+<meta name="keywords" content="дизайн сайта службы личного водителя, сайт для личного водителя в Марбелье, трансфер с водителем из аэропорта Малаги в Марбелью, сайт премиальных трансферов с фиксированными ценами, Mercedes-Maybach с водителем на Коста-дель-Соль, сайт с 3D-автомобилем на Three.js, форма бронирования, которая открывает WhatsApp, дизайн премиального сайта в чёрном и золотом, веб-дизайнер на Коста-дель-Соль, челлендж 100 дней 100 сайтов">
+<meta name="author" content="Wellyington">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://wellyington.github.io/journal/ru/articles/priekhat-ne-spesha/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wellyington — Журнал">
+<meta property="og:title" content="Сайт службы личного водителя: Marbella VIP Ride, Коста-дель-Соль">
+<meta property="og:description" content="Одностраничный сайт для Marbella VIP Ride, службы личного водителя в Марбелье: 3D Mercedes-Maybach в каждом разделе, восемь услуг, автопарк с тарифами из аэр...">
+<meta property="og:url" content="https://wellyington.github.io/journal/ru/articles/priekhat-ne-spesha/">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:image" content="https://wellyington.github.io/images/journal/100-days-day-18/10-landscape.webp">
+<meta property="og:image:alt" content="Обложка кейса сайта Marbella VIP Ride: Design Challenge Day 18, компьютер с чёрным Mercedes-Maybach с включёнными фарами над золотыми линиями под заголовком Arrive unhurried и телефон с полноэкранным меню.">
+<meta property="article:published_time" content="2026-12-05T22:00:00+01:00">
+<meta property="article:modified_time" content="2026-12-05T22:00:00+01:00">
+<meta property="article:author" content="https://wellyington.github.io/">
+<meta property="article:section" content="100 дней">
+<meta property="article:tag" content="дизайн сайта службы личного водителя">
+<meta property="article:tag" content="сайт для личного водителя в Марбелье">
+<meta property="article:tag" content="трансфер с водителем из аэропорта Малаги в Марбелью">
+<meta property="article:tag" content="сайт премиальных трансферов с фиксированными ценами">
+<meta property="article:tag" content="Mercedes-Maybach с водителем на Коста-дель-Соль">
+<meta property="article:tag" content="сайт с 3D-автомобилем на Three.js">
+<meta property="article:tag" content="форма бронирования, которая открывает WhatsApp">
+<meta property="article:tag" content="дизайн премиального сайта в чёрном и золотом">
+<meta property="article:tag" content="веб-дизайнер на Коста-дель-Соль">
+<meta property="article:tag" content="челлендж 100 дней 100 сайтов">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Сайт службы личного водителя: Marbella VIP Ride, Коста-дель-Соль">
+<meta name="twitter:description" content="Одностраничный сайт для Marbella VIP Ride, службы личного водителя в Марбелье: 3D Mercedes-Maybach в каждом разделе, восемь услуг, автопарк с тарифами из аэр...">
+<meta name="twitter:image" content="https://wellyington.github.io/images/journal/100-days-day-18/10-landscape.webp">
+<meta name="twitter:image:alt" content="Обложка кейса сайта Marbella VIP Ride: Design Challenge Day 18, компьютер с чёрным Mercedes-Maybach с включёнными фарами над золотыми линиями под заголовком Arrive unhurried и телефон с полноэкранным меню.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://wellyington.github.io/journal/ru/articles/priekhat-ne-spesha/#article",
+      "url": "https://wellyington.github.io/journal/ru/articles/priekhat-ne-spesha/",
+      "mainEntityOfPage": "https://wellyington.github.io/journal/ru/articles/priekhat-ne-spesha/",
+      "headline": "Сайт службы личного водителя: Marbella VIP Ride, Коста-дель-Соль",
+      "alternativeHeadline": "приехать не спеша",
+      "description": "Одностраничный сайт для Marbella VIP Ride, службы личного водителя в Марбелье: 3D Mercedes-Maybach в каждом разделе, восемь услуг, автопарк с тарифами из аэр...",
+      "inLanguage": "ru",
+      "datePublished": "2026-12-05T22:00:00+01:00",
+      "dateModified": "2026-12-05T22:00:00+01:00",
+      "articleSection": "100 дней",
+      "keywords": "дизайн сайта службы личного водителя, сайт для личного водителя в Марбелье, трансфер с водителем из аэропорта Малаги в Марбелью, сайт премиальных трансферов с фиксированными ценами, Mercedes-Maybach с водителем на Коста-дель-Соль, сайт с 3D-автомобилем на Three.js, форма бронирования, которая открывает WhatsApp, дизайн премиального сайта в чёрном и золотом, веб-дизайнер на Коста-дель-Соль, челлендж 100 дней 100 сайтов",
+      "image": { "@type": "ImageObject", "url": "https://wellyington.github.io/images/journal/100-days-day-18/10-landscape.webp", "caption": "Обложка кейса сайта Marbella VIP Ride: Design Challenge Day 18, компьютер с чёрным Mercedes-Maybach с включёнными фарами над золотыми линиями под заголовком Arrive unhurried и телефон с полноэкранным меню." },
+      "about": {
+        "@type": "LocalBusiness",
+        "name": "Marbella VIP Ride", "url": "https://marbellavipchauffeur.com/", "address": { "@type": "PostalAddress", "addressLocality": "Marbella", "addressCountry": "ES" }
+      },
+      "isPartOf": { "@type": "CreativeWorkSeries", "name": "100 дней", "url": "https://wellyington.github.io/journal/ru/" },
+      "author": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" },
+      "publisher": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Журнал", "item": "https://wellyington.github.io/journal/ru/" },
+        { "@type": "ListItem", "position": 2, "name": "приехать не спеша", "item": "https://wellyington.github.io/journal/ru/articles/priekhat-ne-spesha/" }
+      ]
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body class="layout-article">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <div class="grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="bar" data-header>
+  <a href="/journal/ru/" class="bar-cell bar-brand" aria-label="Wellyington Журнал">
+    <span class="wordmark">Wellyington</span>
+    <span class="wordmark-dot" aria-hidden="true"></span>
+    <span class="bar-kicker">/ журнал</span>
+  </a>
+
+  <div class="bar-cell bar-ticker">
+    <p class="sr-only">Местное время и над чем я сейчас работаю.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" data-marquee><span class="tick tick--home">
+          <span>Estepona</span>
+          <span class="mono" data-clock="Europe/Madrid">--:--:--</span>
+          <span class="dim">CET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>London</span>
+          <span class="mono" data-clock="Europe/London">--:--:--</span>
+          <span class="dim">GMT</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>New York</span>
+          <span class="mono" data-clock="America/New_York">--:--:--</span>
+          <span class="dim">ET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>Dubai</span>
+          <span class="mono" data-clock="Asia/Dubai">--:--:--</span>
+          <span class="dim">GST</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Пишу</span><span>заметки о маленьких запусках</span></span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Слушаю</span><span>Wellyington — студийные черновики</span></span>
+        <span class="tick-sep">/</span></div>
+    </div>
+  </div>
+
+  <nav class="bar-cell lang-switch" aria-label="Язык">
+    <a href="/journal/en/articles/arrive-unhurried/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/llegar-sin-prisa/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/chegar-sem-pressa/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/priekhat-ne-spesha/" hreflang="ru" lang="ru" data-set-lang="ru" aria-current="true" title="Русский">RU</a>
+  </nav>
+
+  <button type="button" class="bar-cell theme-toggle" data-theme-toggle aria-pressed="false"
+          aria-label="Включить тёмную тему" data-label-dark="Включить тёмную тему" data-label-light="Включить светлую тему">
+    <span class="roll label"><span class="theme-word" data-light="Светлая" data-dark="Тёмная"></span><span class="theme-word" data-light="Светлая" data-dark="Тёмная" aria-hidden="true"></span></span>
+    <span class="theme-square" aria-hidden="true"><span></span></span>
+  </button><span class="progress" aria-hidden="true"><span data-progress></span></span></header>
+
+<button type="button" class="menu-btn" data-menu-btn aria-label="Открыть меню" data-label-open="Открыть меню" data-label-close="Закрыть меню" aria-expanded="false" aria-controls="menu">
+  <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+</button>
+
+  <div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Навигация" aria-hidden="true" inert data-menu>
+  <div class="menu-grid">
+    <nav aria-label="Навигация">
+      <p class="label">Навигация</p>
+      <ul class="menu-links"><li>
+          <a href="/journal/ru/" class="rollable">
+            <span class="roll"><span>журнал.</span><span aria-hidden="true">журнал.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/archive/" class="rollable">
+            <span class="roll"><span>архив.</span><span aria-hidden="true">архив.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/about/" class="rollable">
+            <span class="roll"><span>обо мне.</span><span aria-hidden="true">обо мне.</span></span>
+          </a>
+        </li><li>
+          <a href="https://wellyington.github.io/ru/" target="_blank" rel="noopener" class="rollable">
+            <span class="roll"><span>основной сайт.</span><span aria-hidden="true">основной сайт.</span></span>
+          </a>
+        </li></ul>
+    </nav>
+
+    <div class="menu-latest">
+      <p class="label">Последние записи</p><ol><li>
+          <a href="/journal/ru/articles/priekhat-ne-spesha/" class="menu-entry">
+            <span class="mono dim">№ 020</span>
+            <span>приехать не спеша<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/articles/pravilnyi-adres/" class="menu-entry">
+            <span class="mono dim">№ 019</span>
+            <span>правильный адрес<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/articles/na-ves-vruchnuyu/" class="menu-entry">
+            <span class="mono dim">№ 018</span>
+            <span>на вес, вручную<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/articles/poryadok-v-mikse/" class="menu-entry">
+            <span class="mono dim">№ 017</span>
+            <span>порядок в миксе<span class="dot">.</span></span>
+          </a>
+        </li></ol></div>
+  </div>
+
+  <div class="menu-foot">
+    <nav class="lang-switch lang-switch--menu" aria-label="Язык"><a href="/journal/en/articles/arrive-unhurried/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/llegar-sin-prisa/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/chegar-sem-pressa/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/priekhat-ne-spesha/" hreflang="ru" lang="ru" data-set-lang="ru" aria-current="true" title="Русский">RU</a></nav>
+    <a class="label rollable" href="/journal/ru/feed.xml"><span class="roll"><span>RSS-лента →</span><span aria-hidden="true">RSS-лента →</span></span></a>
+  </div>
+</div>
+
+
+  <main id="main" tabindex="-1">
+    <article class="entry">
+
+  <div class="rail entry-bar">
+    <a href="/journal/ru/" class="entry-cell entry-back rollable"><span class="roll"><span>← журнал</span><span aria-hidden="true">← журнал</span></span></a>
+    <span class="entry-cell mono">№ 020</span>
+    <span class="entry-cell label">100 дней</span>
+    <time class="entry-cell" datetime="2026-12-05T22:00:00+01:00">5 декабря 2026</time>
+    <span class="entry-cell">12 мин чтения</span>
+  </div>
+
+  <header class="rail entry-head">
+    <h1 class="entry-title">приехать не спеша<span class="dot">.</span></h1><p class="entry-lede">День восемнадцатый из ста: сайт для Marbella VIP Ride, службы личного водителя на Коста-дель-Соль, — 3D Mercedes-Maybach, который сопровождает вас по странице, три машины с тарифами, карта от Тарифы до Гранады и бронирование, которое приходит в WhatsApp готовым к отправке.</p></header>
+
+  <div class="rail entry-cover">
+    <div class="cover cover--lg"><img src="https://wellyington.github.io/images/journal/100-days-day-18/10-landscape.webp" alt="Обложка кейса сайта Marbella VIP Ride: Design Challenge Day 18, компьютер с чёрным Mercedes-Maybach с включёнными фарами над золотыми линиями под заголовком Arrive unhurried и телефон с полноэкранным меню." fetchpriority="high" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 020</span>
+</div>
+<p class="caption label">День восемнадцатый. Сайт для Marbella VIP Ride на Коста-дель-Соль.</p></div>
+
+  <div class="rail entry-grid">
+    <aside class="entry-aside" aria-label="на этой странице.">
+      <div class="entry-aside-inner">
+        <nav class="toc" data-toc hidden>
+          <p class="label">на этой странице.</p>
+          <ol data-toc-list></ol>
+        </nav>
+        <div class="share">
+          <p class="label">поделиться.</p>
+          <button type="button" class="share-btn rollable" data-copy-link data-copied="скопировано."><span class="roll"><span>скопировать ссылку</span><span aria-hidden="true">скопировать ссылку</span></span></button>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://x.com/intent/post?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fru%2Farticles%2Fpriekhat-ne-spesha%2F&text=%D0%BF%D1%80%D0%B8%D0%B5%D1%85%D0%B0%D1%82%D1%8C+%D0%BD%D0%B5+%D1%81%D0%BF%D0%B5%D1%88%D0%B0"><span class="roll"><span>опубликовать в X</span><span aria-hidden="true">опубликовать в X</span></span></a>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fru%2Farticles%2Fpriekhat-ne-spesha%2F"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="prose" data-prose>
+      <p>5 декабря я опубликовал восемнадцатую заметку этой серии — челленджа, который придумал Рамайя Траск: сто дней, сто бизнесов, сто сайтов. День первый — семейная строительная компания с Марина-Альты. <a href="https://wellyington.github.io/journal/ru/articles/sait-do-slova-da/">Эта страница здесь.</a> День второй — театр в Малаге. <a href="https://wellyington.github.io/journal/ru/articles/mesto-dlya-tselogo-sezona/">Она здесь.</a> День третий — семейный ресторан в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/mesto-za-dlinnym-stolom/">Она здесь.</a> День четвёртый — частная консалтинговая компания по недвижимости в Малаге. <a href="https://wellyington.github.io/journal/ru/articles/suzhdenie-vazhnee-obema/">Она здесь.</a> День пятый — ресторан дегустационных меню в Мотриле. <a href="https://wellyington.github.io/journal/ru/articles/tak-zhe-tshchatelno-kak-na-kukhne/">Она здесь.</a> День шестой — заведение с курицей-гриль в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/ot-prilavka-do-cheka/">Она здесь.</a> День седьмой — семейный отель в Кавосе на Корфу. <a href="https://wellyington.github.io/journal/ru/articles/tot-zhe-bassein-nochyu/">Она здесь.</a> День восьмой — три дома в историческом центре Малаги. <a href="https://wellyington.github.io/journal/ru/articles/tri-doma-odna-dver/">Она здесь.</a> День девятый — модельное агентство из Марбельи и Лондона. <a href="https://wellyington.github.io/journal/ru/articles/pust-govoryat-fotografii/">Она здесь.</a> День десятый — студия пилатеса в Марбелье. <a href="https://wellyington.github.io/journal/ru/articles/kachestvo-vazhnee-mody/">Она здесь.</a> День одиннадцатый — виртуальный ассистент из Лидса. <a href="https://wellyington.github.io/journal/ru/articles/vsyo-na-svoikh-mestakh/">Она здесь.</a> День двенадцатый — бич-клуб в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/tselyi-den-u-morya/">Она здесь.</a> День тринадцатый — креативное агентство из Эр-Рияда и Фуджейры. <a href="https://wellyington.github.io/journal/ru/articles/brend-v-dvizhenii/">Она здесь.</a> День четырнадцатый — установщик кондиционеров в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/proektirovat-vozdukh/">Она здесь.</a> День пятнадцатый — диджей из Малаги. <a href="https://wellyington.github.io/journal/ru/articles/poryadok-v-mikse/">Она здесь.</a> День шестнадцатый — бутик бельгийского шоколада в Марбелье. <a href="https://wellyington.github.io/journal/ru/articles/na-ves-vruchnuyu/">Она здесь.</a> День семнадцатый — агентство недвижимости из Сан-Жозе-дус-Пиньяйса в Бразилии. <a href="https://wellyington.github.io/journal/ru/articles/pravilnyi-adres/">Она здесь.</a></p>
+
+<p>Сегодня — совсем рядом с домом. Marbella VIP Ride — служба личного водителя из Марбельи. У неё Mercedes-Maybach VIP Van, Mercedes S-класса и Mercedes V-класса, и работает она круглые сутки: трансферы из аэропорта Малаги, машина с водителем на часы, однодневные поездки, вечерние выезды, свадьбы, трансферы на виллы и дальние поездки по Андалусии и дальше. Заказы приходят в WhatsApp. Нынешний сайт — <a href="https://marbellavipchauffeur.com/">marbellavipchauffeur.com</a>.</p>
+
+<p>Сайт здесь: <a href="https://wellyington.github.io/challenge/day18/">Marbella VIP Ride, день восемнадцатый</a>.</p>
+
+<h2 id="чёрная-машина-и-стоковое-фото">чёрная машина и стоковое фото</h2>
+
+<p>Сайты служб с водителем обычно собраны из одних и тех же трёх частей. Стоковое фото чёрного седана у аэропорта или мужчины в костюме, придерживающего дверь. Список услуг, у каждой своя иконка. И длинная форма на пятнадцать полей, которая заканчивается словами «мы с вами свяжемся». Большинство из них могли бы принадлежать любой компании в любом городе, а на Коста-дель-Соль таких компаний очень много.</p>
+
+<p>Для такой службы это проблема, потому что клиент на самом деле покупает не поездку из точки А в точку Б. Это сделает и такси. Платит он за ощущение, что его ждут: имя на табличке в зале прилёта, машина, в которой уже прохладно, человек, который знает дорогу в Бенаавис в два часа ночи, и цена, согласованная до того, как кто-то сел в машину. Сайт, похожий на все остальные, ничего из этого не говорит.</p>
+
+<p>Поэтому задачу я себе поставил простую на словах и трудную на деле. Одна машина, всегда на экране, показанная как предмет, которым она и является. Тёмная страница с золотом в нужных местах, без скруглённых углов, без всего, что напоминает шаблон. И каждый раздел отвечает на вопрос, который у клиента действительно есть: кто меня встретит, что вы делаете, какая машина, куда вы ездите, сколько стоит и как заказать.</p>
+
+<p><img src="/images/journal/100-days-day-18/01-cover.webp" alt="Design Challenge Day 18: Arrive unhurried. Компьютер и телефон с чёрным Mercedes-Maybach на тёмной сцене с золотыми линиями под заголовком и двумя кнопками, Reserve и WhatsApp." />
+<em>День восемнадцатый: одностраничный сайт для личного водителя в Марбелье, Пуэрто-Банусе и на Коста-дель-Соль.</em></p>
+
+<h2 id="приехать-не-спеша">приехать не спеша</h2>
+
+<p>Страница открывается чёрным экраном и маленькой строкой: готовим вашу машину — и счётчиком, который доходит до ста, пока грузится модель. Затем загорается свет. Mercedes-Maybach стоит на чёрном лакированном полу, включаются фары и бросают перед собой пятно света, а под машиной начинают бежать золотые линии, как разметка на ночном шоссе. Машина стоит на месте, но колёса крутятся и дорога течёт, так что она выглядит едущей, ни разу не покидая кадра.</p>
+
+<p>Дорога ускоряется, когда вы прокручиваете быстрее, и успокаивается, когда вы останавливаетесь. На компьютере камера немного следует за мышью, и машина будто поворачивается к вам. Медленный ключевой свет обходит сцену по кругу и протягивает блик по краске.</p>
+
+<p>Поверх всего — заголовок: arrive unhurried, приезжайте не спеша, второе слово золотым курсивом. Под ним одна фраза: Mercedes-Maybach и S-класс с водителем по Марбелье, Пуэрто-Банусу и побережью — от зала прилёта до последнего столика вечера. Две кнопки: забронировать и WhatsApp. А в углу — координаты Марбельи, 36°30′ с. ш. и 4°53′ з. д., такая мелкая деталь, какую гравируют на хороших часах.</p>
+
+<p>Я хотел, чтобы первый экран делал то, что обещает служба. Ничто не спешит. Машина на месте раньше вас.</p>
+
+<h2 id="семь-остановок">семь остановок</h2>
+
+<p>На компьютере в шапке — логотип, пять разделов, маленькая зелёная точка с «24/7» и номером телефона и кнопка бронирования. Шапка прячется, когда вы листаете вниз, чтобы весь экран достался машине, и возвращается, как только вы прокручиваете вверх или подводите мышь к верхнему краю.</p>
+
+<p>Ниже 980 пикселей ссылки сворачиваются в кнопку меню. Она открывает полноэкранную чёрную панель, которая опускается примерно за девять десятых секунды, как занавес, с семью пронумерованными остановками крупным антиквенным шрифтом: прибытие, встреча, услуги, автопарк, побережье, тарифы и бронирование. Внизу — номер WhatsApp, аккаунт в Instagram и три места: Марбелья, Пуэрто-Банус, Коста-дель-Соль.</p>
+
+<p>Нажмите любую остановку или любую ссылку на странице — и страница не прыгает. Она едет туда, плавно разгоняясь и тормозя, а камера тем временем обходит машину к следующему ракурсу. У правого края экрана тонкая шкала показывает номер и название раздела, в котором вы находитесь, и золотая линия заполняется по мере движения вниз.</p>
+
+<p><img src="/images/journal/100-days-day-18/02-menu.webp" alt="Открытое меню на телефоне: Arrival, The Welcome, Services, The Fleet, The Coast, Rates и Reserve с номерами от 00 до 06, внизу номер WhatsApp, аккаунт в Instagram и Marbella, Puerto Banús, Costa del Sol." />
+<em>Полноэкранное меню: семь остановок, от прибытия до бронирования.</em></p>
+
+<h2 id="ваш-водитель-уже-на-месте">ваш водитель уже на месте</h2>
+
+<p>Первый раздел — о моменте, который для клиента службы с водителем важнее всего, — о прилёте. Камера поворачивается к боку машины, и заголовок говорит: your chauffeur is already there, ваш водитель уже на месте.</p>
+
+<p>Текст описывает сцену без украшений. Вы выходите из зоны прилёта в Малаге и видите своё имя, своего водителя и уже открытую дверь. Багаж взяли на себя, в салоне нужная температура, и остаётся решить лишь одно — где начнётся вечер.</p>
+
+<p>Затем три короткие строки в таблице. Встреча — внутри зала прилёта аэропорта Малаги. Круглосуточно, семь дней в неделю: ранние рейсы, поздние ужины, любое время. Конфиденциальность: профессиональные водители, говорящие на нескольких языках.</p>
+
+<p>Вот и весь раздел. Клиенту, который только что провёл три часа в самолёте, не нужна миссия компании. Ему нужно знать, что его будут ждать.</p>
+
+<p><img src="/images/journal/100-days-day-18/03-welcome.webp" alt="Раздел The Welcome на компьютере: Your chauffeur is already there, текст о прилёте и таблица с Meet &amp; greet, 24/7 и Discretion рядом с Maybach, показанным сбоку." />
+<em>Встреча в зале прилёта Малаги, в любое время.</em></p>
+
+<h2 id="одна-машина-на-любой-случай">одна машина на любой случай</h2>
+
+<p>Раздел услуг приближает камеру к передней части машины, к решётке и фарам, и перечисляет восемь услуг как оглавление с маленькими римскими цифрами. Открыта всегда одна; нажмите на другую — она откроется, а первая закроется.</p>
+
+<p>Трансферы из аэропорта: из Малаги в Марбелью, Пуэрто-Банус, Эстепону или Бенаавис и обратно, со встречей в зале прилёта. Водитель на час: машина с водителем почасово для встреч, шопинга или просмотров вилл — и моя любимая строка на всей странице, the car waits so you don’t, машина ждёт, чтобы не ждали вы. Частные однодневные поездки в Ронду, Гранаду, Севилью или Гибралтар с маршрутом, построенным вокруг вас. Вечера и ночная жизнь: ужин, Пуэрто-Банус, клубы — высадят у двери и заберут, когда будете готовы, как бы поздно это ни было. Свадьбы и мероприятия, согласованные до минуты. Трансферы между отелями, виллами, марин и гольф-клубами. Группы и семьи — в V-классе или Maybach VIP Van. И дальние поездки: Севилья, Гранада, Гибралтар, даже Португалия, от двери до двери, по запросу.</p>
+
+<p>Оглавление здесь работает лучше, чем сетка из восьми карточек. Его быстро просмотреть, каждое описание остаётся коротким, а машине рядом хватает места.</p>
+
+<p><img src="/images/journal/100-days-day-18/04-services.webp" alt="Раздел Services: One car. Every occasion. Оглавление из восьми услуг, от Airport transfers до Long distance, первая открыта, рядом крупный план решётки и фар Maybach." />
+<em>Восемь услуг в оглавлении, по одной за раз.</em></p>
+
+<h2 id="три-машины-выбранные-с-заботой">три машины, выбранные с заботой</h2>
+
+<p>Раздел автопарка отводит камеру назад и показывает машину целиком сбоку, и здесь её можно взять в руки. На компьютере маленькая строка говорит: потяните машину, чтобы осмотреть её, — и это работает: зажмите и тяните в сторону, камера обходит машину, а когда отпустите, медленно успокаивается. На телефоне, где перетаскивание мешало бы прокрутке, машина просто слегка покачивается сама.</p>
+
+<p>Ниже — три карточки, по одной на машину, у каждой класс, название, одна фраза и две цены. Signature: Maybach VIP Van, частная гостиная на колёсах — капитанские кресла, приватность и место, чтобы вытянуться, — €325 из аэропорта и €155 в час. Executive: Mercedes S-класса, эталонный седан, тихий, собранный, уверенный без лишнего шума, — от €250 из аэропорта и €140 в час. Group: Mercedes V-класса, роскошное пространство для семей, сумок для гольфа и длинных списков багажа, — €160 из аэропорта и €95 в час.</p>
+
+<p>Каждая карточка заканчивается словами «забронировать эту машину». Нажмите — и страница опустится к форме, где эта машина уже выбрана. Строка под заголовком говорит то, что верно для всех трёх: каждая машина — с водителем.</p>
+
+<p><img src="/images/journal/100-days-day-18/05-fleet.webp" alt="Раздел The Fleet: Three cars. Chosen with care. Maybach сбоку над тремя карточками — Maybach VIP Van, Mercedes S-класса и Mercedes V-класса, у каждой тариф из аэропорта и почасовой и ссылка Reserve this car." />
+<em>Три машины, у каждой опубликованный тариф из аэропорта и почасовой.</em></p>
+
+<h2 id="от-тарифы-до-гранады">от тарифы до гранады</h2>
+
+<p>Этот раздел мне было интереснее всего делать. Когда вы в него входите, камера поднимается вертикально над машиной и смотрит на неё с большой высоты. Машина уменьшается, пока не становится булавкой на карте, в центре пульсирующего золотого кольца над Марбельей. Проступает бледный контур побережья, и от Марбельи изгибаются золотые маршруты к каждому направлению: Пуэрто-Банус, Бенаавис, Эстепона, Манильва, Сотогранде, Гибралтар, Тарифа, Ронда, Малага и её аэропорт, Гранада и Севилья.</p>
+
+<p>Подсвечивается один маршрут за раз, по нему бежит маленький огонёк, и страница сама переходит от одного к другому. Наведите курсор или нажмите на направление в списке — и загорится его маршрут. Места, которые оказываются за краем экрана, сохраняют свою подпись, прижатую к краю карты.</p>
+
+<p>Рядом с картой — заголовок: from Tarifa to Granada, от Тарифы до Гранады. Марбелья — дом; вся Андалусия в пределах досягаемости. Затем список расстояний по дороге от Марбельи, помеченных как приблизительные: Пуэрто-Банус 7 км, Бенаавис 15, Эстепона 30, Манильва 45, аэропорт Малаги 50, Сотогранде 55, Малага и Ронда 60, Гибралтар 75, Тарифа 115, Гранада 175, Севилья 205, а Португалия и Алгарве — по запросу.</p>
+
+<p>Список городов сам по себе говорит: «мы обслуживаем этот район». Карта с машиной в центре это показывает, а расстояния помогают клиенту понять, что на самом деле значит однодневная поездка или дальний трансфер.</p>
+
+<p><img src="/images/journal/100-days-day-18/06-coast.webp" alt="Раздел The Coast: From Tarifa to Granada. Список расстояний от Марбельи рядом с картой сверху и золотыми маршрутами из Марбельи в Пуэрто-Банус, Бенаавис, Эстепону, Манильву, Сотогранде, Ронду, аэропорт Малаги, Малагу, Гранаду, Севилью, Гибралтар и Тарифу." />
+<em>Машина становится булавкой на карте, с маршрутом к каждому направлению.</em></p>
+
+<h2 id="фиксированно-понятно-за-машину">фиксированно, понятно, за машину</h2>
+
+<p>Затем камера возвращается к полу и обходит машину сзади — к тарифам. Заголовок говорит ровно то, что даёт таблица: fixed, clear, per vehicle — фиксированно, понятно, за машину.</p>
+
+<p>Три колонки для трёх машин, четыре строки. Аэропорт — Марбелья: €160 на V-классе, €250 на S-классе, €325 на Maybach Van. Аэропорт — Пуэрто-Банус: €160, €265 и €325. Аэропорт — Эстепона или Бенаавис: €160, €275 и €325. Час: €95, €140 и €155. Под таблицей одна строка: частные однодневные поездки от €1 350; другие маршруты, мероприятия и абонементы — по запросу; все цены в евро, за машину.</p>
+
+<p>Многие службы с водителем предпочитают не показывать цены, и я понимаю почему. Но для клиента, который приземляется в Малаге, цена, видимая до того, как он напишет, — повод написать. И «за машину» тоже важно: семья из шести человек в V-классе знает, что цена — за машину, а не за каждого.</p>
+
+<p><img src="/images/journal/100-days-day-18/07-rates.webp" alt="Раздел Rates: Fixed, clear, per vehicle. Таблица тарифов из аэропорта и почасовых для V-класса, S-класса и Maybach Van рядом с Maybach сзади с горящими задними фонарями." />
+<em>Все тарифы в одной таблице, за машину, в евро.</em></p>
+
+<h2 id="скажите-куда--мы-будем-там">скажите куда — мы будем там</h2>
+
+<p>Раздел бронирования в последний раз разворачивает машину к вам, лицом. Заголовок: tell us where. We’ll be there. Скажите куда — мы будем там.</p>
+
+<p>Форма спрашивает только то, что нужно знать водителю. Услуга: трансфер из аэропорта, водитель на час, частная поездка, вечер, свадьба или мероприятие, дальняя поездка. Машина: одна из трёх или «посоветуйте» — для тех, кто предпочитает довериться знающим. Дата и время, причём прошедшую дату выбрать нельзя. Место подачи, с подсказкой добавить номер рейса. Пункт назначения. Имя. Число пассажиров.</p>
+
+<p>Затем одна золотая кнопка: отправить запрос через WhatsApp. Форма проверяет, что дата, время и место подачи заполнены, и открывает WhatsApp с уже написанным аккуратным сообщением: здравствуйте, Marbella VIP Ride, я хотел бы забронировать, — а дальше услуга, машина, дата полностью со временем, место подачи, пункт назначения, число пассажиров и имя. Клиенту остаётся нажать «отправить». Строка под кнопкой говорит, что будет дальше: мы отвечаем круглосуточно.</p>
+
+<p>Для этого бизнеса это правильный финал. Его клиенты уже пользуются WhatsApp, компания уже отвечает там, а запрос, который приходит полным, экономит три сообщения туда и обратно. Кроме того, круглая кнопка WhatsApp плавает в углу экрана по всей странице и уходит в сторону, когда вы доходите до формы или открываете меню, чтобы никогда не закрывать ни то, ни другое.</p>
+
+<p><img src="/images/journal/100-days-day-18/08-reserve.webp" alt="Раздел Reserve: Tell us where. We'll be there. Форма бронирования с услугой, машиной, датой, временем, местом подачи, пунктом назначения, именем и числом пассажиров и золотой кнопкой Send request via WhatsApp рядом с Maybach анфас." />
+<em>Короткая форма, которая открывает WhatsApp с готовым запросом.</em></p>
+
+<h2 id="подвал">подвал</h2>
+
+<p>Страница заканчивается логотипом клиента, увеличенным и подсвеченным золотом: минивэн, нарисованный одной линией, Marbella крупными прописными, VIP Ride между двумя линейками и Costa del Sol под ними. Затем три колонки. Контакты: WhatsApp +34 678 681 112, круглосуточно, семь дней в неделю. Подписаться: Instagram @marbella_vip_ride. Где работаем: Марбелья, Пуэрто-Банус, Эстепона, Бенаавис, Малага и Коста-дель-Соль. Внизу — год и подпись автора.</p>
+
+<p><img src="/images/journal/100-days-day-18/09-footer.webp" alt="Подвал: золотой логотип Marbella VIP Ride — минивэн, нарисованный линией, над Marbella, VIP Ride, Costa del Sol, — над колонками контактов, Instagram и районов работы." />
+<em>Логотип, номер, аккаунт и побережье.</em></p>
+
+<h2 id="детали">детали</h2>
+
+<p>Палитра почти целиком чёрная: глубокий тёплый чёрный для сцены, мягкий цвет слоновой кости для текста и золото из логотипа клиента для акцентов, свечения фар, линий дороги и маршрутов на карте. Скруглённых углов нет нигде. Карточки, кнопки и поля — все прямоугольные, и от этого страница ощущается сшитой на заказ, а не просто дружелюбной.</p>
+
+<p>Заголовки набраны Cormorant Garamond — лёгкой контрастной антиквой, которая хорошо держит золотые курсивные слова в каждом заголовке. Мелкие подписи и текст — Jost, чистый геометрический гротеск, в подписях широко разреженный прописными. Оба шрифта загружаются с самого сайта, а не из Google, так что, открывая страницу, никто не передаёт свой адрес третьей стороне. 3D-машина — единственный тяжёлый файл, и он загружается один раз за счётчиком на первом экране.</p>
+
+<p>У каждого раздела свой ракурс камеры — от вида в три четверти на первом экране до карты сверху и вида анфас у формы, — и камера плавно скользит между ними при прокрутке. На телефоне в вертикальном положении машина живёт в верхней части экрана, а текст — под ней, так что они никогда не спорят. Если устройство не справляется с плавной анимацией, страница незаметно снижает собственное качество: сначала убирает отражение на полу, потом чёткость — прежде чем дело дойдёт до рывков. Для тех, кто попросил устройство уменьшить движение, дорога перестаёт бежать, колёса — крутиться, камера сразу переключается на каждый ракурс, а ссылки прыгают вместо того, чтобы ехать.</p>
+
+<h2 id="что-это-за-сайт-и-что-дальше">что это за сайт и что дальше</h2>
+
+<p>Факты на странице принадлежат Marbella VIP Ride: три машины, услуги, тарифы, районы, номер WhatsApp и аккаунт в Instagram. Логотип — собственный логотип клиента, увеличенный для страницы.</p>
+
+<p>Новое — подача: одна машина, показанная как экспонат в каждом разделе, камера, которая рассказывает историю по мере прокрутки, побережье картой, а не списком, открытые цены и бронирование, которое приходит в WhatsApp уже полным.</p>
+
+<p>Цифр по бронированиям и обращениям у меня нет, и выдумывать их я не буду. Чтобы довести сайт до конца, нужны практические шаги: сверить с клиентом каждый тариф и каждое расстояние до публикации, испанская версия рядом с английской для местных клиентов и организаторов мероприятий, отдельная страница для каждого основного маршрута, чтобы её находили те, кто ищет трансфер из аэропорта Малаги в Марбелью, и юридическая информация с политикой конфиденциальности, которые нужны сайту компании в Испании.</p>
+
+<h2 id="восемнадцать-готово">восемнадцать готово</h2>
+
+<p>Премиальный транспорт — один из тех уголков интернета, где все говорят «премиум» и почти никто этого не показывает. То же стоковое фото, те же иконки, та же длинная форма. Но работа водителя состоит из мелких и точных вещей: быть на месте раньше клиента, знать дорогу, назвать цену и сдержать её, ответить в три часа ночи. Сайт может показать всё это, если построен вокруг этого.</p>
+
+<p>Если у вас служба водителей или трансферов, поставьте на страницу свою машину, а не фото чужой. Скажите, кто встречает клиента и где. Опубликуйте тарифы или хотя бы цену, с которой они начинаются. Покажите, куда вы ездите. И дайте людям бронировать в приложении, которым они уже пользуются, с уже написанным сообщением.</p>
+
+<p>Я веб-дизайнер из Эстепоны на Коста-дель-Соль, проектирую и делаю сайты для бизнеса в Испании и других странах. Если это похоже на ваш бизнес, напишите мне через <a href="https://wellyington.github.io/ru/">основной сайт</a>. Расскажите, чем вы занимаетесь и где, и я отвечу понятным языком. Сайт <a href="https://wellyington.github.io/challenge/day18/">здесь</a>, а нынешний сайт Marbella VIP Ride — <a href="https://marbellavipchauffeur.com/">здесь</a>. Восемнадцать готово, осталось восемьдесят два.</p>
+
+      <p class="fin" aria-label="Конец записи">конец.</p>
+    </div>
+  </div><div class="rail entry-tags">
+    <span class="label">рубрики</span>
+    <ul class="chips"><li>100 дней</li><li>кейс</li><li>личный водитель</li><li>марбелья</li><li>коста-дель-соль</li></ul>
+  </div><nav class="rail pager" aria-label="ещё записи."><a class="pager-cell rollable" href="/journal/ru/articles/pravilnyi-adres/">
+      <span class="label">← предыдущая</span>
+      <span class="pager-title">правильный адрес<span class="dot">.</span></span>
+    </a><span class="pager-cell pager-cell--next pager-cell--empty"><span class="label">последняя запись.</span></span></nav>
+</article><section class="section section--last" aria-labelledby="more-title">
+  <div class="rail section-head">
+    <span class="label">Читайте дальше</span>
+    <h2 id="more-title" class="h-section">ещё записи.</h2>
+  </div>
+  <div class="rail">
+    <ul class="cards"><li class="card"><a href="/journal/ru/articles/pravilnyi-adres/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-17/10-landscape.webp" alt="Обложка кейса сайта Marcco Imóveis: Design Challenge Day 17, компьютер с нарисованным ночным городом с горящими окнами, араукариями и жёлтым ипе под заголовком O endereço certo começa com confiança и телефон с полноэкранным меню." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 019</span>
+</div>
+<span class="label">100 дней · 05.12.26</span><span class="card-title">правильный адрес<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/ru/articles/na-ves-vruchnuyu/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-16/10-landscape.webp" alt="Обложка кейса сайта Leonidas Ritual: Design Challenge Day 16, компьютер со струйкой шоколада, падающей в блестящую лужицу, под надписью El ritual del chocolate и телефон с полноэкранным меню." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 018</span>
+</div>
+<span class="label">100 дней · 03.12.26</span><span class="card-title">на вес, вручную<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/ru/articles/poryadok-v-mikse/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-15/10-landscape.webp" alt="Обложка кейса сайта DISC.ORDER: Design Challenge Day 15, компьютер с 3D-диджейской будкой перед толпой и LED-экраном с его портретом и телефон с полноэкранным меню." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 017</span>
+</div>
+<span class="label">100 дней · 01.12.26</span><span class="card-title">порядок в миксе<span class="dot">.</span></span></a></li></ul>
+  </div>
+</section>
+  </main>
+
+  <footer class="foot"><div class="foot-banner">
+    <img src="/images/footer-city.webp" alt="" loading="lazy" decoding="async">
+    <p class="label">Независимый дизайн · Пишу открыто</p>
+  </div><nav class="foot-nav" aria-label="Footer"><a href="/journal/ru/" class="rollable"><span class="roll"><span>журнал</span><span aria-hidden="true">журнал</span></span>
+    </a><a href="/journal/ru/archive/" class="rollable"><span class="roll"><span>архив</span><span aria-hidden="true">архив</span></span>
+    </a><a href="/journal/ru/about/" class="rollable"><span class="roll"><span>обо мне</span><span aria-hidden="true">обо мне</span></span>
+    </a><a href="https://wellyington.github.io/ru/" target="_blank" rel="noopener" class="rollable"><span class="roll"><span>основной сайт</span><span aria-hidden="true">основной сайт</span></span>
+    </a></nav>
+
+  <div class="rail rail--light">
+    <div class="foot-cols">
+      <div class="foot-col">
+        <p class="label">в других местах</p>
+        <ul class="foot-social"><li><a href="https://x.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>X</span><span aria-hidden="true">X</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://instagram.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>Instagram</span><span aria-hidden="true">Instagram</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://www.linkedin.com/in/wellyington/" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="/journal/ru/feed.xml" class="rollable"><span class="roll"><span>RSS</span><span aria-hidden="true">RSS</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-col--right">
+        <p class="label">напишите мне</p>
+        <a class="foot-mail" href="mailto:welly.almeida@gmail.com">welly.almeida@gmail.com</a>
+        <p class="foot-small">Я читаю все ответы. Каждый.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="wordmark-xl" aria-hidden="true">Wellyington</p><nav class="foot-legal" aria-label="Правовая информация">
+    <a href="/ru/privacy/">Конфиденциальность</a>
+    <a href="/ru/cookies/">Cookies</a>
+    <a href="/ru/terms/">Правовая информация</a>
+    <a href="#" data-cookie-settings>Настройки cookies</a>
+  </nav>
+
+  <div class="foot-colophon">
+    <span>© 2026 Wellyington</span>
+    <span>Набрано Space Grotesk · Собрано на Jekyll</span>
+    <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
+  </div>
+</footer>
+
+
+  <div class="hover-peek" aria-hidden="true" data-peek><img alt=""></div>
+  <script src="/journal/assets/js/journal.js" defer></script>
+</body>
+</html>

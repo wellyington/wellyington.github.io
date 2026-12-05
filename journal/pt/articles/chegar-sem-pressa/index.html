@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17484d">
+<script>
+  /* Set the theme before first paint — no flash. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("journal-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/journal/assets/css/journal.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="describedby" type="text/markdown" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Wellyington — Diário" href="/journal/pt/feed.xml">
+<link rel="alternate" hreflang="en" href="https://wellyington.github.io/journal/en/articles/arrive-unhurried/">
+<link rel="alternate" hreflang="x-default" href="https://wellyington.github.io/journal/en/articles/arrive-unhurried/">
+<link rel="alternate" hreflang="es" href="https://wellyington.github.io/journal/es/articles/llegar-sin-prisa/">
+<link rel="alternate" hreflang="pt-BR" href="https://wellyington.github.io/journal/pt/articles/chegar-sem-pressa/">
+<link rel="alternate" hreflang="ru" href="https://wellyington.github.io/journal/ru/articles/priekhat-ne-spesha/">
+<script src="/js/consent.js" data-ga="G-4XBY16BPLY" data-bg="rgb(var(--fg))" data-fg="rgb(var(--bg))" defer></script>
+<title>Site para motorista particular: Marbella VIP Ride, Costa del Sol · Wellyington</title>
+<meta name="description" content="Um site de uma página para a Marbella VIP Ride, serviço de motorista particular em Marbella: um Mercedes-Maybach em 3D em cada seção, oito serviços, frota co...">
+<meta name="keywords" content="design de site para serviço de motorista particular, site para motorista particular em Marbella, motorista do aeroporto de Málaga para Marbella, site de transfers de luxo com preços fixos, motorista com Mercedes-Maybach na Costa del Sol, site com carro em 3D feito com Three.js, formulário de reserva que abre o WhatsApp, design de site de luxo em preto e dourado, web designer na Costa del Sol, desafio 100 dias 100 sites">
+<meta name="author" content="Wellyington">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://wellyington.github.io/journal/pt/articles/chegar-sem-pressa/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wellyington — Diário">
+<meta property="og:title" content="Site para motorista particular: Marbella VIP Ride, Costa del Sol">
+<meta property="og:description" content="Um site de uma página para a Marbella VIP Ride, serviço de motorista particular em Marbella: um Mercedes-Maybach em 3D em cada seção, oito serviços, frota co...">
+<meta property="og:url" content="https://wellyington.github.io/journal/pt/articles/chegar-sem-pressa/">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:image" content="https://wellyington.github.io/images/journal/100-days-day-18/10-landscape.webp">
+<meta property="og:image:alt" content="Capa do caso do site da Marbella VIP Ride: Design Challenge Day 18, um computador com um Mercedes-Maybach preto de faróis acesos sobre linhas douradas sob Arrive unhurried, e um celular com o menu em tela cheia.">
+<meta property="article:published_time" content="2026-12-05T22:00:00+01:00">
+<meta property="article:modified_time" content="2026-12-05T22:00:00+01:00">
+<meta property="article:author" content="https://wellyington.github.io/">
+<meta property="article:section" content="100 dias">
+<meta property="article:tag" content="design de site para serviço de motorista particular">
+<meta property="article:tag" content="site para motorista particular em Marbella">
+<meta property="article:tag" content="motorista do aeroporto de Málaga para Marbella">
+<meta property="article:tag" content="site de transfers de luxo com preços fixos">
+<meta property="article:tag" content="motorista com Mercedes-Maybach na Costa del Sol">
+<meta property="article:tag" content="site com carro em 3D feito com Three.js">
+<meta property="article:tag" content="formulário de reserva que abre o WhatsApp">
+<meta property="article:tag" content="design de site de luxo em preto e dourado">
+<meta property="article:tag" content="web designer na Costa del Sol">
+<meta property="article:tag" content="desafio 100 dias 100 sites">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Site para motorista particular: Marbella VIP Ride, Costa del Sol">
+<meta name="twitter:description" content="Um site de uma página para a Marbella VIP Ride, serviço de motorista particular em Marbella: um Mercedes-Maybach em 3D em cada seção, oito serviços, frota co...">
+<meta name="twitter:image" content="https://wellyington.github.io/images/journal/100-days-day-18/10-landscape.webp">
+<meta name="twitter:image:alt" content="Capa do caso do site da Marbella VIP Ride: Design Challenge Day 18, um computador com um Mercedes-Maybach preto de faróis acesos sobre linhas douradas sob Arrive unhurried, e um celular com o menu em tela cheia.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://wellyington.github.io/journal/pt/articles/chegar-sem-pressa/#article",
+      "url": "https://wellyington.github.io/journal/pt/articles/chegar-sem-pressa/",
+      "mainEntityOfPage": "https://wellyington.github.io/journal/pt/articles/chegar-sem-pressa/",
+      "headline": "Site para motorista particular: Marbella VIP Ride, Costa del Sol",
+      "alternativeHeadline": "chegar sem pressa",
+      "description": "Um site de uma página para a Marbella VIP Ride, serviço de motorista particular em Marbella: um Mercedes-Maybach em 3D em cada seção, oito serviços, frota co...",
+      "inLanguage": "pt-BR",
+      "datePublished": "2026-12-05T22:00:00+01:00",
+      "dateModified": "2026-12-05T22:00:00+01:00",
+      "articleSection": "100 dias",
+      "keywords": "design de site para serviço de motorista particular, site para motorista particular em Marbella, motorista do aeroporto de Málaga para Marbella, site de transfers de luxo com preços fixos, motorista com Mercedes-Maybach na Costa del Sol, site com carro em 3D feito com Three.js, formulário de reserva que abre o WhatsApp, design de site de luxo em preto e dourado, web designer na Costa del Sol, desafio 100 dias 100 sites",
+      "image": { "@type": "ImageObject", "url": "https://wellyington.github.io/images/journal/100-days-day-18/10-landscape.webp", "caption": "Capa do caso do site da Marbella VIP Ride: Design Challenge Day 18, um computador com um Mercedes-Maybach preto de faróis acesos sobre linhas douradas sob Arrive unhurried, e um celular com o menu em tela cheia." },
+      "about": {
+        "@type": "LocalBusiness",
+        "name": "Marbella VIP Ride", "url": "https://marbellavipchauffeur.com/", "address": { "@type": "PostalAddress", "addressLocality": "Marbella", "addressCountry": "ES" }
+      },
+      "isPartOf": { "@type": "CreativeWorkSeries", "name": "100 dias", "url": "https://wellyington.github.io/journal/pt/" },
+      "author": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" },
+      "publisher": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Diário", "item": "https://wellyington.github.io/journal/pt/" },
+        { "@type": "ListItem", "position": 2, "name": "chegar sem pressa", "item": "https://wellyington.github.io/journal/pt/articles/chegar-sem-pressa/" }
+      ]
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body class="layout-article">
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <div class="grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="bar" data-header>
+  <a href="/journal/pt/" class="bar-cell bar-brand" aria-label="Wellyington Diário">
+    <span class="wordmark">Wellyington</span>
+    <span class="wordmark-dot" aria-hidden="true"></span>
+    <span class="bar-kicker">/ diário</span>
+  </a>
+
+  <div class="bar-cell bar-ticker">
+    <p class="sr-only">Horário local e no que estou trabalhando.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" data-marquee><span class="tick tick--home">
+          <span>Estepona</span>
+          <span class="mono" data-clock="Europe/Madrid">--:--:--</span>
+          <span class="dim">CET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>London</span>
+          <span class="mono" data-clock="Europe/London">--:--:--</span>
+          <span class="dim">GMT</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>New York</span>
+          <span class="mono" data-clock="America/New_York">--:--:--</span>
+          <span class="dim">ET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>Dubai</span>
+          <span class="mono" data-clock="Asia/Dubai">--:--:--</span>
+          <span class="dim">GST</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Escrevendo</span><span>notas sobre lançar pequeno</span></span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Ouvindo</span><span>Wellyington — demos de estúdio</span></span>
+        <span class="tick-sep">/</span></div>
+    </div>
+  </div>
+
+  <nav class="bar-cell lang-switch" aria-label="Idioma">
+    <a href="/journal/en/articles/arrive-unhurried/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/llegar-sin-prisa/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/chegar-sem-pressa/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" aria-current="true" title="Português">PT</a><a href="/journal/ru/articles/priekhat-ne-spesha/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a>
+  </nav>
+
+  <button type="button" class="bar-cell theme-toggle" data-theme-toggle aria-pressed="false"
+          aria-label="Mudar para o tema escuro" data-label-dark="Mudar para o tema escuro" data-label-light="Mudar para o tema claro">
+    <span class="roll label"><span class="theme-word" data-light="Claro" data-dark="Escuro"></span><span class="theme-word" data-light="Claro" data-dark="Escuro" aria-hidden="true"></span></span>
+    <span class="theme-square" aria-hidden="true"><span></span></span>
+  </button><span class="progress" aria-hidden="true"><span data-progress></span></span></header>
+
+<button type="button" class="menu-btn" data-menu-btn aria-label="Abrir menu" data-label-open="Abrir menu" data-label-close="Fechar menu" aria-expanded="false" aria-controls="menu">
+  <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+</button>
+
+  <div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Navegação" aria-hidden="true" inert data-menu>
+  <div class="menu-grid">
+    <nav aria-label="Navegação">
+      <p class="label">Navegação</p>
+      <ul class="menu-links"><li>
+          <a href="/journal/pt/" class="rollable">
+            <span class="roll"><span>diário.</span><span aria-hidden="true">diário.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/pt/archive/" class="rollable">
+            <span class="roll"><span>arquivo.</span><span aria-hidden="true">arquivo.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/pt/about/" class="rollable">
+            <span class="roll"><span>sobre.</span><span aria-hidden="true">sobre.</span></span>
+          </a>
+        </li><li>
+          <a href="https://wellyington.github.io/pt/" target="_blank" rel="noopener" class="rollable">
+            <span class="roll"><span>site principal.</span><span aria-hidden="true">site principal.</span></span>
+          </a>
+        </li></ul>
+    </nav>
+
+    <div class="menu-latest">
+      <p class="label">Últimas entradas</p><ol><li>
+          <a href="/journal/pt/articles/chegar-sem-pressa/" class="menu-entry">
+            <span class="mono dim">Nº 020</span>
+            <span>chegar sem pressa<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/pt/articles/o-endereco-certo/" class="menu-entry">
+            <span class="mono dim">Nº 019</span>
+            <span>o endereço certo<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/pt/articles/a-peso-a-mao/" class="menu-entry">
+            <span class="mono dim">Nº 018</span>
+            <span>a peso, à mão<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/pt/articles/ordem-na-mixagem/" class="menu-entry">
+            <span class="mono dim">Nº 017</span>
+            <span>ordem na mixagem<span class="dot">.</span></span>
+          </a>
+        </li></ol></div>
+  </div>
+
+  <div class="menu-foot">
+    <nav class="lang-switch lang-switch--menu" aria-label="Idioma"><a href="/journal/en/articles/arrive-unhurried/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/llegar-sin-prisa/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/chegar-sem-pressa/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" aria-current="true" title="Português">PT</a><a href="/journal/ru/articles/priekhat-ne-spesha/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a></nav>
+    <a class="label rollable" href="/journal/pt/feed.xml"><span class="roll"><span>Feed RSS →</span><span aria-hidden="true">Feed RSS →</span></span></a>
+  </div>
+</div>
+
+
+  <main id="main" tabindex="-1">
+    <article class="entry">
+
+  <div class="rail entry-bar">
+    <a href="/journal/pt/" class="entry-cell entry-back rollable"><span class="roll"><span>← diário</span><span aria-hidden="true">← diário</span></span></a>
+    <span class="entry-cell mono">Nº 020</span>
+    <span class="entry-cell label">100 dias</span>
+    <time class="entry-cell" datetime="2026-12-05T22:00:00+01:00">5 de dezembro de 2026</time>
+    <span class="entry-cell">15 min de leitura</span>
+  </div>
+
+  <header class="rail entry-head">
+    <h1 class="entry-title">chegar sem pressa<span class="dot">.</span></h1><p class="entry-lede">Dia dezoito de cem: um site para a Marbella VIP Ride, um serviço de motorista particular na Costa del Sol, com um Mercedes-Maybach em 3D que acompanha você pela página, três carros com as suas tarifas, um mapa de Tarifa a Granada e uma reserva que chega ao WhatsApp pronta para enviar.</p></header>
+
+  <div class="rail entry-cover">
+    <div class="cover cover--lg"><img src="https://wellyington.github.io/images/journal/100-days-day-18/10-landscape.webp" alt="Capa do caso do site da Marbella VIP Ride: Design Challenge Day 18, um computador com um Mercedes-Maybach preto de faróis acesos sobre linhas douradas sob Arrive unhurried, e um celular com o menu em tela cheia." fetchpriority="high" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nº 020</span>
+</div>
+<p class="caption label">Dia dezoito. Um site para a Marbella VIP Ride na Costa del Sol.</p></div>
+
+  <div class="rail entry-grid">
+    <aside class="entry-aside" aria-label="nesta página.">
+      <div class="entry-aside-inner">
+        <nav class="toc" data-toc hidden>
+          <p class="label">nesta página.</p>
+          <ol data-toc-list></ol>
+        </nav>
+        <div class="share">
+          <p class="label">compartilhar.</p>
+          <button type="button" class="share-btn rollable" data-copy-link data-copied="copiado."><span class="roll"><span>copiar link</span><span aria-hidden="true">copiar link</span></span></button>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://x.com/intent/post?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fpt%2Farticles%2Fchegar-sem-pressa%2F&text=chegar+sem+pressa"><span class="roll"><span>publicar no X</span><span aria-hidden="true">publicar no X</span></span></a>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fpt%2Farticles%2Fchegar-sem-pressa%2F"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="prose" data-prose>
+      <p>No dia 5 de dezembro publiquei a décima oitava nota desta série, o desafio que Ramiah Trask lançou: cem dias, cem negócios, cem sites. O dia um foi uma construtora familiar da Marina Alta. <a href="https://wellyington.github.io/journal/pt/articles/o-site-antes-do-sim/">Essa página está aqui.</a> O dia dois, um teatro em Málaga. <a href="https://wellyington.github.io/journal/pt/articles/espaco-para-a-temporada-inteira/">Essa está aqui.</a> O dia três, um restaurante familiar em Estepona. <a href="https://wellyington.github.io/journal/pt/articles/um-lugar-na-mesa-comprida/">Essa está aqui.</a> O dia quatro, uma consultoria imobiliária privada em Málaga. <a href="https://wellyington.github.io/journal/pt/articles/criterio-antes-de-volume/">Essa está aqui.</a> O dia cinco, um restaurante de menus degustação em Motril. <a href="https://wellyington.github.io/journal/pt/articles/tao-cuidadoso-quanto-a-cozinha/">Essa está aqui.</a> O dia seis, uma casa de frango assado em Estepona. <a href="https://wellyington.github.io/journal/pt/articles/do-balcao-a-comanda/">Essa está aqui.</a> O dia sete, um hotel familiar em Kavos, Corfu. <a href="https://wellyington.github.io/journal/pt/articles/a-mesma-piscina-a-noite/">Essa está aqui.</a> O dia oito, três casas no centro histórico de Málaga. <a href="https://wellyington.github.io/journal/pt/articles/tres-casas-uma-so-porta/">Essa está aqui.</a> O dia nove, uma agência de modelos de Marbella e Londres. <a href="https://wellyington.github.io/journal/pt/articles/deixe-as-fotos-falarem/">Essa está aqui.</a> O dia dez, um estúdio de Pilates em Marbella. <a href="https://wellyington.github.io/journal/pt/articles/qualidade-acima-de-modismos/">Essa está aqui.</a> O dia onze, uma assistente virtual em Leeds. <a href="https://wellyington.github.io/journal/pt/articles/cada-coisa-no-seu-lugar/">Essa está aqui.</a> O dia doze, um beach club em Estepona. <a href="https://wellyington.github.io/journal/pt/articles/um-dia-inteiro-a-beira-mar/">Essa está aqui.</a> O dia treze, uma agência criativa em Riad e Fujairah. <a href="https://wellyington.github.io/journal/pt/articles/uma-marca-em-movimento/">Essa está aqui.</a> O dia catorze, uma instaladora de ar-condicionado em Estepona. <a href="https://wellyington.github.io/journal/pt/articles/projetar-o-ar/">Essa está aqui.</a> O dia quinze, um DJ de Málaga. <a href="https://wellyington.github.io/journal/pt/articles/ordem-na-mixagem/">Essa está aqui.</a> O dia dezesseis, uma boutique de chocolate belga em Marbella. <a href="https://wellyington.github.io/journal/pt/articles/a-peso-a-mao/">Essa está aqui.</a> O dia dezessete, uma imobiliária de São José dos Pinhais, no Paraná. <a href="https://wellyington.github.io/journal/pt/articles/o-endereco-certo/">Essa está aqui.</a></p>
+
+<p>Hoje ficamos perto de casa. A Marbella VIP Ride é um serviço de motorista particular com base em Marbella. Trabalha com um Mercedes-Maybach VIP Van, um Mercedes Classe S e um Mercedes Classe V, e atende a qualquer hora: transfers do aeroporto de Málaga, carro por hora, passeios de um dia, noites fora, casamentos, transfers para villas e viagens longas pela Andaluzia e além. As reservas chegam pelo WhatsApp. O site atual está em <a href="https://marbellavipchauffeur.com/">marbellavipchauffeur.com</a>.</p>
+
+<p>O site está aqui: <a href="https://wellyington.github.io/challenge/day18/">Marbella VIP Ride, dia dezoito</a>.</p>
+
+<h2 id="um-carro-preto-e-uma-foto-de-banco-de-imagens">um carro preto e uma foto de banco de imagens</h2>
+
+<p>Sites de motorista particular costumam ser feitos com as mesmas três peças. Uma foto de banco de imagens de um sedã preto na frente de um aeroporto, ou de um homem de terno segurando a porta. Uma lista de serviços com um ícone cada. E um formulário comprido de quinze campos que termina em “entraremos em contato”. A maioria poderia ser de qualquer empresa em qualquer cidade, e na Costa del Sol há empresas demais.</p>
+
+<p>Isso é um problema para um serviço como este, porque o que o cliente compra não é, de verdade, uma corrida de A a B. Isso um táxi faz. O que ele paga é a sensação de estar sendo esperado: o nome numa placa no saguão de desembarque, um carro que já está fresco, alguém que conhece a estrada para Benahavís às duas da manhã e um preço combinado antes de alguém entrar. Um site igual a todos os outros não diz nada disso.</p>
+
+<p>Então o briefing que me dei foi fácil de dizer e difícil de fazer. Um carro só, sempre na tela, apresentado como o objeto que é. Uma página escura com dourado nos lugares certos, sem cantos arredondados, nada com cara de template. E cada seção respondendo a uma pergunta que o cliente realmente tem: quem me recebe, o que vocês fazem, qual carro, para onde vão, quanto custa e como reservo.</p>
+
+<p><img src="/images/journal/100-days-day-18/01-cover.webp" alt="Design Challenge Day 18: Arrive unhurried. Um computador e um celular com um Mercedes-Maybach preto num palco escuro com linhas douradas, sob o título e dois botões, Reserve e WhatsApp." />
+<em>Dia dezoito: um site de uma página para um motorista particular em Marbella, Puerto Banús e na Costa del Sol.</em></p>
+
+<h2 id="chegar-sem-pressa">chegar sem pressa</h2>
+
+<p>A página abre numa tela preta com uma linha pequena: preparando o seu carro, e um contador que vai até cem enquanto o modelo carrega. Depois as luzes acendem. Um Mercedes-Maybach repousa sobre um piso preto laqueado, os faróis acendem e jogam uma poça de luz à frente, e linhas douradas começam a passar por baixo dele como as marcas de uma estrada à noite. O carro não sai do lugar, mas as rodas giram e a estrada corre, então ele parece estar em movimento sem nunca sair do quadro.</p>
+
+<p>A estrada acelera quando você rola mais rápido e se acalma quando você para. No computador, a câmera acompanha um pouco o mouse, e o carro parece virar na sua direção. Uma luz lenta dá a volta na cena e arrasta um brilho pela pintura.</p>
+
+<p>Por cima de tudo, o título: arrive unhurried, chegue sem pressa, com a segunda palavra em itálico dourado. Uma frase embaixo: Mercedes-Maybach e Classe S com motorista por Marbella, Puerto Banús e a costa, do saguão de desembarque à última mesa da noite. Dois botões, reservar e WhatsApp. E num canto, as coordenadas de Marbella, 36°30′N e 4°53′O, o tipo de detalhe pequeno que vem gravado num bom relógio.</p>
+
+<p>Eu queria que a primeira tela fizesse o que o serviço promete. Nada tem pressa. O carro chega antes de você.</p>
+
+<h2 id="sete-paradas">sete paradas</h2>
+
+<p>No computador, o cabeçalho traz o logotipo, cinco seções, um pequeno ponto verde com “24/7” e o telefone, e um botão de reservar. O cabeçalho se esconde quando você rola para baixo, para deixar a tela inteira para o carro, e volta assim que você sobe ou leva o mouse ao topo.</p>
+
+<p>Abaixo de 980 pixels, os links se recolhem num botão de menu. Ele abre um painel preto em tela cheia que desce em cerca de nove décimos de segundo, como uma cortina, com sete paradas numeradas numa serifada grande: chegada, a recepção, serviços, a frota, a costa, tarifas e reservar. No rodapé do menu, o número de WhatsApp, a conta do Instagram e três lugares: Marbella, Puerto Banús, Costa del Sol.</p>
+
+<p>Toque em qualquer parada, ou em qualquer link da página, e a página não pula. Ela viaja até lá, acelerando e freando com suavidade, enquanto a câmera contorna o carro até o próximo plano. Na borda direita, um trilho fino mostra o número e o nome da seção em que você está, e uma linha dourada vai se enchendo conforme você desce.</p>
+
+<p><img src="/images/journal/100-days-day-18/02-menu.webp" alt="O menu aberto num celular: Arrival, The Welcome, Services, The Fleet, The Coast, Rates e Reserve, numerados de 00 a 06, com o número de WhatsApp, a conta do Instagram e Marbella, Puerto Banús, Costa del Sol embaixo." />
+<em>O menu em tela cheia: sete paradas, da chegada à reserva.</em></p>
+
+<h2 id="o-seu-motorista-já-está-lá">o seu motorista já está lá</h2>
+
+<p>A primeira seção trata do momento que mais importa para o cliente de um motorista: a chegada. A câmera gira até a lateral do carro, e o título diz: your chauffeur is already there, o seu motorista já está lá.</p>
+
+<p>O texto descreve a cena sem enfeites. Você sai do desembarque em Málaga e encontra o seu nome, o seu motorista e a porta já aberta. A bagagem está resolvida, o interior está na temperatura certa, e a única coisa que falta decidir é onde a noite começa.</p>
+
+<p>Depois, três linhas curtas numa tabela. Recepção pessoal, dentro do saguão de desembarque do aeroporto de Málaga. Vinte e quatro horas, sete dias: voos cedo, jantares tarde, qualquer hora. Discrição: motoristas profissionais e multilíngues.</p>
+
+<p>É a seção inteira. Um cliente que acabou de passar três horas num avião não quer uma declaração de missão. Quer saber que vai ter alguém esperando.</p>
+
+<p><img src="/images/journal/100-days-day-18/03-welcome.webp" alt="A seção The Welcome num computador: Your chauffeur is already there, com o texto da chegada e uma tabela com Meet &amp; greet, 24/7 e Discretion, ao lado do Maybach visto de lado." />
+<em>Recepção dentro do saguão de desembarque de Málaga, a qualquer hora.</em></p>
+
+<h2 id="um-carro-cada-ocasião">um carro, cada ocasião</h2>
+
+<p>A seção de serviços aproxima a câmera da frente do carro, sobre a grade e os faróis, e lista oito serviços como um índice, com pequenos números romanos. Só um fica aberto de cada vez; toque em outro e ele abre enquanto o primeiro fecha.</p>
+
+<p>Transfers do aeroporto: de Málaga para Marbella, Puerto Banús, Estepona ou Benahavís, e de volta, com recepção no desembarque. Motorista por hora: carro e motorista por hora para reuniões, compras ou visitas a villas, e a frase de que mais gosto na página inteira, the car waits so you don’t, o carro espera para você não ter que esperar. Passeios particulares a Ronda, Granada, Sevilha ou Gibraltar, com a rota montada em torno de você. Noites e vida noturna: o jantar, Puerto Banús, as baladas, deixado na porta e buscado quando quiser, por mais tarde que seja. Casamentos e eventos, coordenados ao minuto. Transfers entre hotéis, villas, marinas e clubes de golfe. Grupos e famílias no Classe V ou no Maybach VIP Van. E longa distância: Sevilha, Granada, Gibraltar, até Portugal, porta a porta, sob consulta.</p>
+
+<p>Um índice funciona melhor aqui do que uma grade de oito cards. Lê-se rápido, mantém cada descrição curta e deixa o carro respirar ao lado.</p>
+
+<p><img src="/images/journal/100-days-day-18/04-services.webp" alt="A seção Services: One car. Every occasion. Um índice de oito serviços, de Airport transfers a Long distance, com o primeiro aberto, ao lado de uma vista próxima da grade e dos faróis do Maybach." />
+<em>Oito serviços num índice, um aberto de cada vez.</em></p>
+
+<h2 id="três-carros-escolhidos-com-cuidado">três carros, escolhidos com cuidado</h2>
+
+<p>A seção da frota afasta a câmera para mostrar o carro inteiro de lado, e aqui ele vira algo que você pode manusear. No computador, uma linha pequena diz arraste o carro para olhar em volta, e dá: segure, arraste para o lado e a câmera contorna o carro, e ao soltar ela vai se acomodando devagar. No celular, onde arrastar brigaria com a rolagem, o carro apenas se mexe um pouco sozinho.</p>
+
+<p>Embaixo, três cards, um por carro, cada um com uma categoria, um nome, uma frase e dois preços. Signature: o Maybach VIP Van, uma sala particular sobre rodas, com poltronas individuais, privacidade e espaço para se esticar, a €325 do aeroporto e €155 por hora. Executive: o Mercedes Classe S, o sedã de referência, silencioso, sereno, seguro sem alarde, a partir de €250 do aeroporto e €140 por hora. Group: o Mercedes Classe V, espaço de luxo para famílias, sacos de golfe e listas de bagagem mais longas, a €160 do aeroporto e €95 por hora.</p>
+
+<p>Cada card termina com “reservar este carro”. Toque e a página desce até o formulário com aquele carro já escolhido. Uma linha sob o título diz o que vale para os três: todos os carros vêm com motorista.</p>
+
+<p><img src="/images/journal/100-days-day-18/05-fleet.webp" alt="A seção The Fleet: Three cars. Chosen with care. O Maybach visto de lado sobre três cards para o Maybach VIP Van, o Mercedes Classe S e o Mercedes Classe V, cada um com tarifa de aeroporto e por hora e um link Reserve this car." />
+<em>Três carros, cada um com tarifa publicada de aeroporto e por hora.</em></p>
+
+<h2 id="de-tarifa-a-granada">de tarifa a granada</h2>
+
+<p>Esta foi a seção que mais gostei de construir. Ao entrar nela, a câmera sobe na vertical sobre o carro até olhar de muito alto. O carro encolhe até virar o alfinete de um mapa, no centro de um anel dourado que pulsa sobre Marbella. Surge o contorno suave da costa, e rotas douradas saem em curva de Marbella para cada destino: Puerto Banús, Benahavís, Estepona, Manilva, Sotogrande, Gibraltar, Tarifa, Ronda, Málaga e o seu aeroporto, Granada e Sevilha.</p>
+
+<p>Uma rota acende de cada vez, com um pequeno brilho que a percorre, e a página vai passando de uma para outra sozinha. Aponte ou toque num destino da lista e a rota dele acende. Os lugares que ficam fora da tela mantêm a sua etiqueta, presa à borda do mapa.</p>
+
+<p>Ao lado do mapa, o título: from Tarifa to Granada, de Tarifa a Granada. Marbella é a casa; toda a Andaluzia está ao alcance. Depois, uma lista de distâncias por estrada a partir de Marbella, marcadas como aproximadas: Puerto Banús 7 km, Benahavís 15, Estepona 30, Manilva 45, aeroporto de Málaga 50, Sotogrande 55, Málaga e Ronda 60, Gibraltar 75, Tarifa 115, Granada 175, Sevilha 205, e Portugal e o Algarve sob consulta.</p>
+
+<p>Uma lista de cidades sozinha diz “atendemos a região”. Um mapa com o carro no meio mostra isso, e as distâncias ajudam o cliente a ter noção do que um passeio de um dia ou um transfer longo realmente envolve.</p>
+
+<p><img src="/images/journal/100-days-day-18/06-coast.webp" alt="A seção The Coast: From Tarifa to Granada. Uma lista de distâncias a partir de Marbella ao lado de um mapa visto de cima com rotas douradas de Marbella para Puerto Banús, Benahavís, Estepona, Manilva, Sotogrande, Ronda, o aeroporto de Málaga, Málaga, Granada, Sevilha, Gibraltar e Tarifa." />
+<em>O carro vira o alfinete do mapa, com uma rota para cada destino.</em></p>
+
+<h2 id="fixo-claro-por-veículo">fixo, claro, por veículo</h2>
+
+<p>Depois a câmera volta ao chão e contorna o carro até a traseira para as tarifas. O título diz exatamente o que a tabela entrega: fixed, clear, per vehicle, fixo, claro, por veículo.</p>
+
+<p>Três colunas para os três carros, quatro linhas. Aeroporto a Marbella: €160 no Classe V, €250 no Classe S, €325 no Maybach Van. Aeroporto a Puerto Banús: €160, €265 e €325. Aeroporto a Estepona ou Benahavís: €160, €275 e €325. Por hora: €95, €140 e €155. Embaixo da tabela, uma linha: passeios particulares a partir de €1.350; outras rotas, eventos e planos de assinatura sob consulta; todos os preços em euros, por veículo.</p>
+
+<p>Muitas empresas de motorista preferem não mostrar preços, e eu entendo o motivo. Mas para um cliente que pousa em Málaga, um preço que ele vê antes de escrever é um motivo para escrever. O “por veículo” também conta: uma família de seis no Classe V sabe que o preço é pelo carro, não por pessoa.</p>
+
+<p><img src="/images/journal/100-days-day-18/07-rates.webp" alt="A seção Rates: Fixed, clear, per vehicle. Uma tabela com tarifas de aeroporto e por hora para o Classe V, o Classe S e o Maybach Van, ao lado do Maybach visto de trás com as lanternas acesas." />
+<em>Todas as tarifas numa tabela, por veículo, em euros.</em></p>
+
+<h2 id="diga-onde-estaremos-lá">diga onde, estaremos lá</h2>
+
+<p>A seção de reserva vira o carro para você, de frente, pela última vez. O título: tell us where. We’ll be there. Diga onde, estaremos lá.</p>
+
+<p>O formulário pede só o que um motorista precisa saber. Serviço: transfer do aeroporto, motorista por hora, passeio particular, noite, casamento ou evento, ou longa distância. Veículo: um dos três, ou “me aconselhe” para quem prefere deixar com quem entende. Data e hora, sem poder escolher uma data passada. Embarque, com uma dica para incluir o número do voo. Destino. Nome. Passageiros.</p>
+
+<p>Depois, um botão dourado: enviar pedido pelo WhatsApp. O formulário confere se a data, a hora e o local de embarque estão preenchidos e abre o WhatsApp com uma mensagem organizada já escrita: olá Marbella VIP Ride, gostaria de reservar, seguida do serviço, do carro, da data por extenso com a hora, do embarque, do destino, do número de passageiros e do nome. O cliente só precisa apertar enviar. A linha sob o botão diz o que acontece depois: respondemos a qualquer hora.</p>
+
+<p>É o final certo para este negócio. Os clientes já usam o WhatsApp, a empresa já responde por lá, e um pedido que chega completo poupa três mensagens de ida e volta. Além disso, um botão redondo de WhatsApp flutua no canto da tela durante a página inteira e sai da frente quando você chega ao formulário ou abre o menu, para nunca cobrir nenhum dos dois.</p>
+
+<p><img src="/images/journal/100-days-day-18/08-reserve.webp" alt="A seção Reserve: Tell us where. We'll be there. Um formulário de reserva com serviço, veículo, data, hora, embarque, destino, nome e passageiros e um botão dourado Send request via WhatsApp, ao lado do Maybach visto de frente." />
+<em>Um formulário curto que abre o WhatsApp com o pedido pronto para enviar.</em></p>
+
+<h2 id="o-rodapé">o rodapé</h2>
+
+<p>A página termina com o logotipo do cliente, ampliado e aceso em dourado: uma van desenhada numa linha só, Marbella em maiúsculas grandes, VIP Ride entre dois fios e Costa del Sol embaixo. Depois, três colunas. Contato: WhatsApp +34 678 681 112, disponível 24 horas, 7 dias. Siga: Instagram @marbella_vip_ride. Atendemos: Marbella, Puerto Banús, Estepona, Benahavís, Málaga e a Costa del Sol. Embaixo, o ano e o crédito.</p>
+
+<p><img src="/images/journal/100-days-day-18/09-footer.webp" alt="O rodapé: o logotipo da Marbella VIP Ride em dourado, uma van desenhada em linha sobre Marbella, VIP Ride, Costa del Sol, acima de colunas de contato, Instagram e regiões atendidas." />
+<em>O logotipo, o número, a conta e a costa.</em></p>
+
+<h2 id="os-detalhes">os detalhes</h2>
+
+<p>A paleta é quase toda preta: um preto profundo e quente para o palco, um branco-osso suave para o texto, e o dourado do logotipo do cliente para os destaques, o brilho dos faróis, as linhas da estrada e as rotas do mapa. Não há nenhum canto arredondado. Cards, botões e campos são todos quadrados, o que dá à página um ar de alfaiataria, mais do que de simpatia.</p>
+
+<p>Os títulos usam Cormorant Garamond, uma serifada leve e de alto contraste que combina com as palavras douradas em itálico de cada título. As etiquetas pequenas e o texto usam Jost, uma sem serifa geométrica e limpa, bem espaçada em maiúsculas nas etiquetas. As duas são servidas do próprio site, e não do Google, então abrir a página não envia o endereço de ninguém a terceiros. O carro em 3D é o único arquivo pesado, e carrega uma vez atrás do contador da primeira tela.</p>
+
+<p>Cada seção tem a sua própria posição de câmera, da vista de três quartos da primeira tela ao mapa visto de cima e à vista de frente no formulário, e a câmera desliza entre elas conforme você rola. Num celular em pé, o carro fica na parte de cima da tela e o texto embaixo, então os dois nunca disputam espaço. Se o aparelho não consegue manter a animação fluida, a página reduz a própria qualidade sem alarde, primeiro tirando o reflexo do chão e depois a nitidez, antes de chegar a travar. Para quem pediu ao aparelho que reduza o movimento, a estrada para de correr, as rodas param de girar, a câmera corta direto para cada plano e os links pulam em vez de viajar.</p>
+
+<h2 id="o-que-é-o-site-e-o-que-vem-depois">o que é o site, e o que vem depois</h2>
+
+<p>Os dados da página são da Marbella VIP Ride: os três carros, os serviços, as tarifas, as regiões, o número de WhatsApp e a conta do Instagram. O logotipo é o do cliente, ampliado para a página.</p>
+
+<p>O que é novo é a apresentação: um carro apresentado como peça de vitrine em cada seção, uma câmera que conta a história enquanto você rola, a costa como mapa e não como lista, os preços à vista e uma reserva que chega ao WhatsApp já completa.</p>
+
+<p>Não tenho números de reservas nem de contatos, e não vou inventá-los. Terminar o site exigiria os passos práticos: confirmar com o cliente cada tarifa e cada distância antes de publicar, uma versão em espanhol ao lado da inglesa para clientes locais e organizadores de eventos, uma página para cada rota principal, para que quem procura um transfer do aeroporto de Málaga para Marbella a encontre, e o aviso legal e a política de privacidade de que um site de empresa na Espanha precisa.</p>
+
+<h2 id="dezoito-feitos">dezoito feitos</h2>
+
+<p>O transporte de luxo é um daqueles cantos da internet onde todo mundo diz “premium” e quase ninguém mostra. A mesma foto de banco de imagens, os mesmos ícones, o mesmo formulário comprido. Mas o trabalho de um motorista é feito de coisas pequenas e precisas: chegar antes do cliente, conhecer a estrada, dar um preço e cumpri-lo, responder às três da manhã. Um site pode mostrar essas coisas se for construído em torno delas.</p>
+
+<p>Se você tem uma empresa de motorista ou de transfers, coloque o carro na página, não a foto do carro de outra pessoa. Diga quem recebe o cliente e onde. Publique as suas tarifas, ou pelo menos a partir de quanto começam. Mostre para onde você vai. E deixe as pessoas reservarem no aplicativo que elas já usam, com a mensagem já escrita.</p>
+
+<p>Sou web designer em Estepona, na Costa del Sol, e desenho e construo sites para negócios na Espanha e em outros países. Se isto se parece com o seu negócio, escreva-me pelo <a href="https://wellyington.github.io/pt/">site principal</a>. Conte o que você faz e onde, e eu respondo em linguagem clara. O site está <a href="https://wellyington.github.io/challenge/day18/">aqui</a>, e o site atual da Marbella VIP Ride <a href="https://marbellavipchauffeur.com/">aqui</a>. Dezoito feitos, faltam oitenta e dois.</p>
+
+      <p class="fin" aria-label="Fim da entrada">fim.</p>
+    </div>
+  </div><div class="rail entry-tags">
+    <span class="label">arquivado em</span>
+    <ul class="chips"><li>100 dias</li><li>caso real</li><li>motorista particular</li><li>marbella</li><li>costa del sol</li></ul>
+  </div><nav class="rail pager" aria-label="mais entradas."><a class="pager-cell rollable" href="/journal/pt/articles/o-endereco-certo/">
+      <span class="label">← anterior</span>
+      <span class="pager-title">o endereço certo<span class="dot">.</span></span>
+    </a><span class="pager-cell pager-cell--next pager-cell--empty"><span class="label">a entrada mais recente.</span></span></nav>
+</article><section class="section section--last" aria-labelledby="more-title">
+  <div class="rail section-head">
+    <span class="label">Continue lendo</span>
+    <h2 id="more-title" class="h-section">mais entradas.</h2>
+  </div>
+  <div class="rail">
+    <ul class="cards"><li class="card"><a href="/journal/pt/articles/o-endereco-certo/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-17/10-landscape.webp" alt="Capa do caso do site da Marcco Imóveis: Design Challenge Day 17, um computador com uma cidade desenhada à noite com janelas acesas, araucárias e um ipê amarelo sob O endereço certo começa com confiança, e um celular com o menu em tela cheia." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nº 019</span>
+</div>
+<span class="label">100 dias · 05.12.26</span><span class="card-title">o endereço certo<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/pt/articles/a-peso-a-mao/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-16/10-landscape.webp" alt="Capa do caso do site da Leonidas Ritual: Design Challenge Day 16, um computador com um fio de chocolate caindo numa poça brilhante sob El ritual del chocolate, e um celular com o menu em tela cheia." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nº 018</span>
+</div>
+<span class="label">100 dias · 03.12.26</span><span class="card-title">a peso, à mão<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/pt/articles/ordem-na-mixagem/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-15/10-landscape.webp" alt="Capa do caso do site do DISC.ORDER: Design Challenge Day 15, um computador com uma cabine de DJ em 3D diante de uma pista e um painel de LED com o retrato dele, e um celular com o menu em tela cheia." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nº 017</span>
+</div>
+<span class="label">100 dias · 01.12.26</span><span class="card-title">ordem na mixagem<span class="dot">.</span></span></a></li></ul>
+  </div>
+</section>
+  </main>
+
+  <footer class="foot"><div class="foot-banner">
+    <img src="/images/footer-city.webp" alt="" loading="lazy" decoding="async">
+    <p class="label">Independente por design · Escrito em público</p>
+  </div><nav class="foot-nav" aria-label="Footer"><a href="/journal/pt/" class="rollable"><span class="roll"><span>diário</span><span aria-hidden="true">diário</span></span>
+    </a><a href="/journal/pt/archive/" class="rollable"><span class="roll"><span>arquivo</span><span aria-hidden="true">arquivo</span></span>
+    </a><a href="/journal/pt/about/" class="rollable"><span class="roll"><span>sobre</span><span aria-hidden="true">sobre</span></span>
+    </a><a href="https://wellyington.github.io/pt/" target="_blank" rel="noopener" class="rollable"><span class="roll"><span>site principal</span><span aria-hidden="true">site principal</span></span>
+    </a></nav>
+
+  <div class="rail rail--light">
+    <div class="foot-cols">
+      <div class="foot-col">
+        <p class="label">em outros lugares</p>
+        <ul class="foot-social"><li><a href="https://x.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>X</span><span aria-hidden="true">X</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://instagram.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>Instagram</span><span aria-hidden="true">Instagram</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://www.linkedin.com/in/wellyington/" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="/journal/pt/feed.xml" class="rollable"><span class="roll"><span>RSS</span><span aria-hidden="true">RSS</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-col--right">
+        <p class="label">escreva para mim</p>
+        <a class="foot-mail" href="mailto:welly.almeida@gmail.com">welly.almeida@gmail.com</a>
+        <p class="foot-small">Eu leio todas as respostas. Todas.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="wordmark-xl" aria-hidden="true">Wellyington</p><nav class="foot-legal" aria-label="Legal">
+    <a href="/pt/privacidade/">Privacidade</a>
+    <a href="/pt/cookies/">Cookies</a>
+    <a href="/pt/termos/">Aviso legal</a>
+    <a href="#" data-cookie-settings>Configurar cookies</a>
+  </nav>
+
+  <div class="foot-colophon">
+    <span>© 2026 Wellyington</span>
+    <span>Composto em Space Grotesk · Feito com Jekyll</span>
+    <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
+  </div>
+</footer>
+
+
+  <div class="hover-peek" aria-hidden="true" data-peek><img alt=""></div>
+  <script src="/journal/assets/js/journal.js" defer></script>
+</body>
+</html>
