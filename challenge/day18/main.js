@@ -708,29 +708,8 @@ function initUI() {
   /* the fleet cards pre-fill the booking form */
   $$('.car__go').forEach(a => a.addEventListener('click', () => { const sel = $('#bookForm').elements.vehicle; sel.value = a.dataset.vehicle; }));
 
-  /* cursor + magnetic controls, desktop only */
+  /* magnetic controls, desktop only */
   if (!COARSE && matchMedia('(hover:hover)').matches) {
-    document.body.classList.add('has-cursor');
-    const cur = $('.cursor'), label = $('.cursor__label');
-    let mx = -100, my = -100, rx = -100, ry = -100;
-    addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; cur.classList.remove('gone'); }, { passive: true });
-    document.addEventListener('pointerleave', () => cur.classList.add('gone'));
-    addEventListener('pointerdown', () => cur.classList.add('down')); addEventListener('pointerup', () => cur.classList.remove('down'));
-    const step = () => {
-      rx += (mx - rx) * .16; ry += (my - ry) * .16;
-      cur.style.setProperty('--x', mx + 'px'); cur.style.setProperty('--y', my + 'px');
-      cur.style.setProperty('--rx', rx + 'px'); cur.style.setProperty('--ry', ry + 'px');
-      requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-    document.addEventListener('pointerover', e => {
-      const t = e.target;
-      const hot = t.closest('a,button,select,input,.car,.routes li,.index button');
-      const drag = !hot && t.closest('#fleet');
-      cur.classList.toggle('hover', !!hot);
-      cur.classList.toggle('label', !!drag);
-      label.textContent = drag ? 'Drag' : '';
-    });
     $$('.btn,.bar__menu').forEach(el => {
       el.addEventListener('pointermove', e => {
         const r = el.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
