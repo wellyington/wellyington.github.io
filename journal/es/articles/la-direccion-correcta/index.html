@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17484d">
+<script>
+  /* Set the theme before first paint — no flash. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("journal-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/journal/assets/css/journal.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="describedby" type="text/markdown" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Wellyington — Diario" href="/journal/es/feed.xml">
+<link rel="alternate" hreflang="en" href="https://wellyington.github.io/journal/en/articles/the-right-address/">
+<link rel="alternate" hreflang="x-default" href="https://wellyington.github.io/journal/en/articles/the-right-address/">
+<link rel="alternate" hreflang="es" href="https://wellyington.github.io/journal/es/articles/la-direccion-correcta/">
+<link rel="alternate" hreflang="pt-BR" href="https://wellyington.github.io/journal/pt/articles/o-endereco-certo/">
+<link rel="alternate" hreflang="ru" href="https://wellyington.github.io/journal/ru/articles/pravilnyi-adres/">
+<script src="/js/consent.js" data-ga="G-4XBY16BPLY" data-bg="rgb(var(--fg))" data-fg="rgb(var(--bg))" defer></script>
+<title>Web para inmobiliaria: Marcco Imóveis, São José dos Pinhais · Wellyington</title>
+<meta name="description" content="Una web de una página para Marcco Imóveis, inmobiliaria de São José dos Pinhais, Paraná: una ciudad dibujada en tema de día y de noche, un buscador, venta, a...">
+<meta name="keywords" content="diseño web para inmobiliaria, web para una inmobiliaria en Brasil, imobiliária em São José dos Pinhais, web inmobiliaria con buscador y filtros, web inmobiliaria con modo claro y oscuro, inmuebles en venta en São José dos Pinhais y Curitiba, web de inmuebles en venta y alquiler, web inmobiliaria con contacto por WhatsApp, diseñador web en la Costa del Sol, reto 100 días 100 webs">
+<meta name="author" content="Wellyington">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://wellyington.github.io/journal/es/articles/la-direccion-correcta/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wellyington — Diario">
+<meta property="og:title" content="Web para inmobiliaria: Marcco Imóveis, São José dos Pinhais">
+<meta property="og:description" content="Una web de una página para Marcco Imóveis, inmobiliaria de São José dos Pinhais, Paraná: una ciudad dibujada en tema de día y de noche, un buscador, venta, a...">
+<meta property="og:url" content="https://wellyington.github.io/journal/es/articles/la-direccion-correcta/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:image" content="https://wellyington.github.io/images/journal/100-days-day-17/10-landscape.webp">
+<meta property="og:image:alt" content="Portada del caso de la web de Marcco Imóveis: Design Challenge Day 17, un ordenador con una ciudad dibujada de noche con ventanas encendidas, araucarias y un ipê amarillo bajo O endereço certo começa com confiança, y un móvil con el menú a pantalla completa.">
+<meta property="article:published_time" content="2026-12-05T21:00:00+01:00">
+<meta property="article:modified_time" content="2026-12-05T21:00:00+01:00">
+<meta property="article:author" content="https://wellyington.github.io/">
+<meta property="article:section" content="100 días">
+<meta property="article:tag" content="diseño web para inmobiliaria">
+<meta property="article:tag" content="web para una inmobiliaria en Brasil">
+<meta property="article:tag" content="imobiliária em São José dos Pinhais">
+<meta property="article:tag" content="web inmobiliaria con buscador y filtros">
+<meta property="article:tag" content="web inmobiliaria con modo claro y oscuro">
+<meta property="article:tag" content="inmuebles en venta en São José dos Pinhais y Curitiba">
+<meta property="article:tag" content="web de inmuebles en venta y alquiler">
+<meta property="article:tag" content="web inmobiliaria con contacto por WhatsApp">
+<meta property="article:tag" content="diseñador web en la Costa del Sol">
+<meta property="article:tag" content="reto 100 días 100 webs">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Web para inmobiliaria: Marcco Imóveis, São José dos Pinhais">
+<meta name="twitter:description" content="Una web de una página para Marcco Imóveis, inmobiliaria de São José dos Pinhais, Paraná: una ciudad dibujada en tema de día y de noche, un buscador, venta, a...">
+<meta name="twitter:image" content="https://wellyington.github.io/images/journal/100-days-day-17/10-landscape.webp">
+<meta name="twitter:image:alt" content="Portada del caso de la web de Marcco Imóveis: Design Challenge Day 17, un ordenador con una ciudad dibujada de noche con ventanas encendidas, araucarias y un ipê amarillo bajo O endereço certo começa com confiança, y un móvil con el menú a pantalla completa.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://wellyington.github.io/journal/es/articles/la-direccion-correcta/#article",
+      "url": "https://wellyington.github.io/journal/es/articles/la-direccion-correcta/",
+      "mainEntityOfPage": "https://wellyington.github.io/journal/es/articles/la-direccion-correcta/",
+      "headline": "Web para inmobiliaria: Marcco Imóveis, São José dos Pinhais",
+      "alternativeHeadline": "la dirección correcta",
+      "description": "Una web de una página para Marcco Imóveis, inmobiliaria de São José dos Pinhais, Paraná: una ciudad dibujada en tema de día y de noche, un buscador, venta, a...",
+      "inLanguage": "es",
+      "datePublished": "2026-12-05T21:00:00+01:00",
+      "dateModified": "2026-12-05T21:00:00+01:00",
+      "articleSection": "100 días",
+      "keywords": "diseño web para inmobiliaria, web para una inmobiliaria en Brasil, imobiliária em São José dos Pinhais, web inmobiliaria con buscador y filtros, web inmobiliaria con modo claro y oscuro, inmuebles en venta en São José dos Pinhais y Curitiba, web de inmuebles en venta y alquiler, web inmobiliaria con contacto por WhatsApp, diseñador web en la Costa del Sol, reto 100 días 100 webs",
+      "image": { "@type": "ImageObject", "url": "https://wellyington.github.io/images/journal/100-days-day-17/10-landscape.webp", "caption": "Portada del caso de la web de Marcco Imóveis: Design Challenge Day 17, un ordenador con una ciudad dibujada de noche con ventanas encendidas, araucarias y un ipê amarillo bajo O endereço certo começa com confiança, y un móvil con el menú a pantalla completa." },
+      "about": {
+        "@type": "RealEstateAgent",
+        "name": "Marcco Imóveis", "url": "https://marccoimoveis.com.br/", "address": { "@type": "PostalAddress", "addressLocality": "São José dos Pinhais", "addressCountry": "BR" }
+      },
+      "isPartOf": { "@type": "CreativeWorkSeries", "name": "100 días", "url": "https://wellyington.github.io/journal/es/" },
+      "author": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" },
+      "publisher": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Diario", "item": "https://wellyington.github.io/journal/es/" },
+        { "@type": "ListItem", "position": 2, "name": "la dirección correcta", "item": "https://wellyington.github.io/journal/es/articles/la-direccion-correcta/" }
+      ]
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body class="layout-article">
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <div class="grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="bar" data-header>
+  <a href="/journal/es/" class="bar-cell bar-brand" aria-label="Wellyington Diario">
+    <span class="wordmark">Wellyington</span>
+    <span class="wordmark-dot" aria-hidden="true"></span>
+    <span class="bar-kicker">/ diario</span>
+  </a>
+
+  <div class="bar-cell bar-ticker">
+    <p class="sr-only">Hora local y en qué estoy trabajando.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" data-marquee><span class="tick tick--home">
+          <span>Estepona</span>
+          <span class="mono" data-clock="Europe/Madrid">--:--:--</span>
+          <span class="dim">CET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>London</span>
+          <span class="mono" data-clock="Europe/London">--:--:--</span>
+          <span class="dim">GMT</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>New York</span>
+          <span class="mono" data-clock="America/New_York">--:--:--</span>
+          <span class="dim">ET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>Dubai</span>
+          <span class="mono" data-clock="Asia/Dubai">--:--:--</span>
+          <span class="dim">GST</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Escribiendo</span><span>notas sobre lanzar en pequeño</span></span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Escuchando</span><span>Wellyington — maquetas de estudio</span></span>
+        <span class="tick-sep">/</span></div>
+    </div>
+  </div>
+
+  <nav class="bar-cell lang-switch" aria-label="Idioma">
+    <a href="/journal/en/articles/the-right-address/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/la-direccion-correcta/" hreflang="es" lang="es" data-set-lang="es" aria-current="true" title="Español">ES</a><a href="/journal/pt/articles/o-endereco-certo/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/pravilnyi-adres/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a>
+  </nav>
+
+  <button type="button" class="bar-cell theme-toggle" data-theme-toggle aria-pressed="false"
+          aria-label="Cambiar a tema oscuro" data-label-dark="Cambiar a tema oscuro" data-label-light="Cambiar a tema claro">
+    <span class="roll label"><span class="theme-word" data-light="Claro" data-dark="Oscuro"></span><span class="theme-word" data-light="Claro" data-dark="Oscuro" aria-hidden="true"></span></span>
+    <span class="theme-square" aria-hidden="true"><span></span></span>
+  </button><span class="progress" aria-hidden="true"><span data-progress></span></span></header>
+
+<button type="button" class="menu-btn" data-menu-btn aria-label="Abrir menú" data-label-open="Abrir menú" data-label-close="Cerrar menú" aria-expanded="false" aria-controls="menu">
+  <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+</button>
+
+  <div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Navegación" aria-hidden="true" inert data-menu>
+  <div class="menu-grid">
+    <nav aria-label="Navegación">
+      <p class="label">Navegación</p>
+      <ul class="menu-links"><li>
+          <a href="/journal/es/" class="rollable">
+            <span class="roll"><span>diario.</span><span aria-hidden="true">diario.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/es/archive/" class="rollable">
+            <span class="roll"><span>archivo.</span><span aria-hidden="true">archivo.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/es/about/" class="rollable">
+            <span class="roll"><span>sobre mí.</span><span aria-hidden="true">sobre mí.</span></span>
+          </a>
+        </li><li>
+          <a href="https://wellyington.github.io/es/" target="_blank" rel="noopener" class="rollable">
+            <span class="roll"><span>web principal.</span><span aria-hidden="true">web principal.</span></span>
+          </a>
+        </li></ul>
+    </nav>
+
+    <div class="menu-latest">
+      <p class="label">Últimas entradas</p><ol><li>
+          <a href="/journal/es/articles/la-direccion-correcta/" class="menu-entry">
+            <span class="mono dim">N.º 019</span>
+            <span>la dirección correcta<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/es/articles/al-peso-a-mano/" class="menu-entry">
+            <span class="mono dim">N.º 018</span>
+            <span>al peso, a mano<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/es/articles/orden-en-la-mezcla/" class="menu-entry">
+            <span class="mono dim">N.º 017</span>
+            <span>orden en la mezcla<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/es/articles/disenar-el-aire/" class="menu-entry">
+            <span class="mono dim">N.º 016</span>
+            <span>diseñar el aire<span class="dot">.</span></span>
+          </a>
+        </li></ol></div>
+  </div>
+
+  <div class="menu-foot">
+    <nav class="lang-switch lang-switch--menu" aria-label="Idioma"><a href="/journal/en/articles/the-right-address/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/la-direccion-correcta/" hreflang="es" lang="es" data-set-lang="es" aria-current="true" title="Español">ES</a><a href="/journal/pt/articles/o-endereco-certo/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/pravilnyi-adres/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a></nav>
+    <a class="label rollable" href="/journal/es/feed.xml"><span class="roll"><span>Feed RSS →</span><span aria-hidden="true">Feed RSS →</span></span></a>
+  </div>
+</div>
+
+
+  <main id="main" tabindex="-1">
+    <article class="entry">
+
+  <div class="rail entry-bar">
+    <a href="/journal/es/" class="entry-cell entry-back rollable"><span class="roll"><span>← diario</span><span aria-hidden="true">← diario</span></span></a>
+    <span class="entry-cell mono">N.º 019</span>
+    <span class="entry-cell label">100 días</span>
+    <time class="entry-cell" datetime="2026-12-05T21:00:00+01:00">5 de diciembre de 2026</time>
+    <span class="entry-cell">14 min de lectura</span>
+  </div>
+
+  <header class="rail entry-head">
+    <h1 class="entry-title">la dirección correcta<span class="dot">.</span></h1><p class="entry-lede">Día diecisiete de cien: una web para Marcco Imóveis, una inmobiliaria de São José dos Pinhais, en Brasil, con una ciudad que pasa del día a la noche, inmuebles que se pueden filtrar, tres regiones del altiplano al mar y una visita pedida en dos toques.</p></header>
+
+  <div class="rail entry-cover">
+    <div class="cover cover--lg"><img src="https://wellyington.github.io/images/journal/100-days-day-17/10-landscape.webp" alt="Portada del caso de la web de Marcco Imóveis: Design Challenge Day 17, un ordenador con una ciudad dibujada de noche con ventanas encendidas, araucarias y un ipê amarillo bajo O endereço certo começa com confiança, y un móvil con el menú a pantalla completa." fetchpriority="high" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>N.º 019</span>
+</div>
+<p class="caption label">Día diecisiete. Una web para Marcco Imóveis en São José dos Pinhais.</p></div>
+
+  <div class="rail entry-grid">
+    <aside class="entry-aside" aria-label="en esta página.">
+      <div class="entry-aside-inner">
+        <nav class="toc" data-toc hidden>
+          <p class="label">en esta página.</p>
+          <ol data-toc-list></ol>
+        </nav>
+        <div class="share">
+          <p class="label">compartir.</p>
+          <button type="button" class="share-btn rollable" data-copy-link data-copied="copiado."><span class="roll"><span>copiar enlace</span><span aria-hidden="true">copiar enlace</span></span></button>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://x.com/intent/post?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fes%2Farticles%2Fla-direccion-correcta%2F&text=la+direcci%C3%B3n+correcta"><span class="roll"><span>publicar en X</span><span aria-hidden="true">publicar en X</span></span></a>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fes%2Farticles%2Fla-direccion-correcta%2F"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="prose" data-prose>
+      <p>El 5 de diciembre publiqué la decimoséptima nota de esta serie, el reto que planteó Ramiah Trask: cien días, cien negocios, cien webs. El día uno fue un constructor familiar de la Marina Alta. <a href="https://wellyington.github.io/journal/es/articles/la-web-antes-del-si/">Esa página está aquí.</a> El día dos, un teatro de Málaga. <a href="https://wellyington.github.io/journal/es/articles/sitio-para-toda-la-temporada/">Esa está aquí.</a> El día tres, un restaurante familiar de Estepona. <a href="https://wellyington.github.io/journal/es/articles/un-sitio-en-la-mesa-larga/">Esa está aquí.</a> El día cuatro, una consultora inmobiliaria privada de Málaga. <a href="https://wellyington.github.io/journal/es/articles/criterio-antes-que-volumen/">Esa está aquí.</a> El día cinco, un restaurante de menús degustación en Motril. <a href="https://wellyington.github.io/journal/es/articles/tan-cuidada-como-la-cocina/">Esa está aquí.</a> El día seis, un asador de pollos de Estepona. <a href="https://wellyington.github.io/journal/es/articles/del-mostrador-a-la-comanda/">Esa está aquí.</a> El día siete, un hotel familiar en Kavos, Corfú. <a href="https://wellyington.github.io/journal/es/articles/la-misma-piscina-de-noche/">Esa está aquí.</a> El día ocho, tres casas en el centro histórico de Málaga. <a href="https://wellyington.github.io/journal/es/articles/tres-casas-una-sola-puerta/">Esa está aquí.</a> El día nueve, una agencia de modelos de Marbella y Londres. <a href="https://wellyington.github.io/journal/es/articles/que-hablen-las-fotografias/">Esa está aquí.</a> El día diez, un estudio de Pilates de Marbella. <a href="https://wellyington.github.io/journal/es/articles/calidad-antes-que-modas/">Esa está aquí.</a> El día once, una asistente virtual de Leeds. <a href="https://wellyington.github.io/journal/es/articles/cada-cosa-en-su-sitio/">Esa está aquí.</a> El día doce, un beach club de Estepona. <a href="https://wellyington.github.io/journal/es/articles/un-dia-entero-junto-al-mar/">Esa está aquí.</a> El día trece, una agencia creativa de Riad y Fujairah. <a href="https://wellyington.github.io/journal/es/articles/una-marca-en-movimiento/">Esa está aquí.</a> El día catorce, un instalador de aire acondicionado de Estepona. <a href="https://wellyington.github.io/journal/es/articles/disenar-el-aire/">Esa está aquí.</a> El día quince, un DJ de Málaga. <a href="https://wellyington.github.io/journal/es/articles/orden-en-la-mezcla/">Esa está aquí.</a> El día dieciséis, una boutique de chocolate belga en Marbella. <a href="https://wellyington.github.io/journal/es/articles/al-peso-a-mano/">Esa está aquí.</a></p>
+
+<p>Hoy cruzamos el Atlántico. Marcco Imóveis es una inmobiliaria de São José dos Pinhais, en el estado de Paraná, en el sur de Brasil, pegada a Curitiba. Vende y alquila viviendas, terrenos y locales en su propia ciudad, en Curitiba y sus barrios, y en la costa de Paraná y Santa Catarina. Lleva más de ocho años en el sector, tiene oficina en el centro de la ciudad y un registro CRECI, el J-06156, la licencia que necesita toda inmobiliaria brasileña. Su web actual está en <a href="https://marccoimoveis.com.br/">marccoimoveis.com.br</a>.</p>
+
+<p>La web está aquí: <a href="https://wellyington.github.io/challenge/day17/">Marcco Imóveis, día diecisiete</a>.</p>
+
+<h2 id="la-cuadrícula-y-el-botón">la cuadrícula y el botón</h2>
+
+<p>Casi todas las webs inmobiliarias son la misma web. Una gran foto de un salón, una barra de búsqueda, una cuadrícula de fichas con un precio y un número de dormitorios, y un botón de contacto. Muchas agencias usan el mismo software de portal, así que hasta la cuadrícula es idéntica de una ciudad a otra. Quien pase una tarde entre tres webs de agencias tendría difícil decir cuál era cuál.</p>
+
+<p>Eso es un problema para una agencia como Marcco, porque lo que vende de verdad no es el inmueble. El mismo piso suele estar anunciado por varias agencias a la vez. Lo que hace que alguien llame a esta y no a otra es la confianza: que conocen la zona, que contestan, que el precio de la pantalla es real y que alguien ayudará con los papeles. Una plantilla no puede enseñar nada de eso.</p>
+
+<p>Así que el objetivo era mantener las partes de una web inmobiliaria que funcionan, el buscador, los inmuebles, los precios, el contacto, y dar a todo lo demás una identidad propia. Una web que se sienta como una oficina privada y no como un portal, con cada detalle en su sitio, de la primera impresión a la conversación por WhatsApp.</p>
+
+<p><img src="/images/journal/100-days-day-17/01-cover.webp" alt="Design Challenge Day 17: O endereço certo começa com confiança. Un ordenador y un móvil con una ciudad dibujada con torres, araucarias y un ipê amarillo bajo el titular, con un buscador de inmuebles debajo." />
+<em>Día diecisiete: una web de una página para venta y alquiler en São José dos Pinhais, Curitiba y la costa.</em></p>
+
+<h2 id="la-dirección-correcta-empieza-con-confianza">la dirección correcta empieza con confianza</h2>
+
+<p>La primera pantalla es un dibujo del lugar. No una foto de archivo de un sofá, sino una ilustración por capas de São José dos Pinhais: torres altas con filas de ventanas, un grupo de araucarias delante, los pinos con forma de paraguas que crecen en el altiplano de Paraná, y un ipê en flor, el árbol amarillo que reconoce cualquier brasileño. Se lee como el alzado de un arquitecto, algo que encaja con una agencia que trata con edificios.</p>
+
+<p>Encima, el titular: o endereço certo começa com confiança, la dirección correcta empieza con confianza, con la última palabra en naranja y subrayada. Una frase debajo: venta y alquiler de inmuebles en São José dos Pinhais, Curitiba y la costa, con atención cercana y transparencia en cada etapa.</p>
+
+<p>Luego el buscador, como un bloque sólido en la parte baja de la escena. Dos pestañas, comprar o alquilar; tres menús, tipo, región y precio máximo; y un botón naranja. Es lo primero que quiere un visitante serio, así que está justo donde cae la mirada, sin bajar nada.</p>
+
+<p>Bajo el buscador, cuatro datos en fila: más de ocho años en venta y alquiler; once ciudades en Paraná y Santa Catarina; compra y alquiler, residencial, rural y comercial; y la oficina en el centro de São José, con las puertas abiertas. Cuatro razones para quedarse, antes de cualquier texto comercial.</p>
+
+<h2 id="de-día-y-de-noche">de día y de noche</h2>
+
+<p>La cabecera tiene un pequeño botón con un sol o una luna. Al pulsarlo, toda la web cambia de tema, extendiéndose en círculo desde el botón por toda la pantalla.</p>
+
+<p>En el tema claro, la ciudad está de día: un cielo azul suave, una nube blanca, un sol naranja, torres pálidas y los pinos en gris. En el tema oscuro, es la misma ciudad de noche: un cielo negro con estrellas y una luna creciente, las torres en azul marino profundo y las ventanas encendidas en amarillo cálido, como si la gente acabara de llegar a casa. El ipê sigue naranja en los dos.</p>
+
+<p>Es un detalle pequeño con un mensaje claro. Un hogar es un sitio donde se vive a todas horas. Ver la ciudad de noche, con luz en las ventanas, dice más de vivir allí que una foto diurna de una habitación vacía.</p>
+
+<p>La web recuerda la elección, así que quien prefiere la versión oscura la encontrará así la próxima vez.</p>
+
+<p><img src="/images/journal/100-days-day-17/02-themes.webp" alt="La misma portada en los dos temas, en ordenador y móvil: el tema claro, Claro, con cielo de día y sol, y el tema oscuro, Escuro, con cielo nocturno, luna y ventanas encendidas." />
+<em>La misma ciudad, de día y de noche.</em></p>
+
+<h2 id="un-menú-con-la-licencia-dentro">un menú con la licencia dentro</h2>
+
+<p>En el ordenador, la cabecera lleva el logotipo de Marcco, las seis secciones, Imóveis, Regiões, Serviços, Quem somos, Dúvidas y Contato, el botón del tema y un botón de WhatsApp.</p>
+
+<p>Por debajo de 900 píxeles, los enlaces se recogen en un botón de menú. Abre un panel azul marino a pantalla completa, igual en los dos temas, con las seis secciones en letra grande y una breve descripción al lado de cada una: inmuebles, venta y alquiler; regiones, SJP, Curitiba y la costa; servicios, comprar, alquilar, anunciar; quiénes somos, nuestra historia; dudas, preguntas frecuentes; contacto, habla con el equipo. Bajo la lista, un botón naranja para hablar por WhatsApp y, después, el teléfono, el horario, el correo y el número CRECI.</p>
+
+<p>El CRECI merece una mención. En Brasil, toda inmobiliaria debe estar registrada, y los compradores cuidadosos lo comprueban. Poner el número en el menú, en la sección sobre la agencia y en el pie es un detalle pequeño que dice que esto es un negocio serio y con licencia, antes de que nadie tenga que preguntar.</p>
+
+<p><img src="/images/journal/100-days-day-17/03-menu.webp" alt="El menú abierto en dos móviles, en tema claro y oscuro: Imóveis, Regiões, Serviços, Quem somos, Dúvidas y Contato, cada uno con una breve descripción, un botón naranja de WhatsApp y el teléfono, el horario, el correo y el CRECI J-06156." />
+<em>El menú a pantalla completa, con WhatsApp, el teléfono, el horario y el número CRECI.</em></p>
+
+<h2 id="inmuebles-destacados">inmuebles destacados</h2>
+
+<p>La sección de inmuebles se titula imóveis em destaque: una selección de la cartera de la agencia, revisada por el equipo cada semana. Tres pestañas sobre la cuadrícula: venta, alquiler y obra nueva.</p>
+
+<p>Cada inmueble es uno real de la cartera actual de Marcco, con su foto, tipo, nombre, ubicación, precio y superficie. En venta: un piso de alto standing en Meia Praia, Itapema, por R$ 2.490.000; una chácara, una finca con zona verde, en São José dos Pinhais por R$ 2.700.000 y 951 m²; adosados en el Residencial Lotus; un piso en el Aris 390 de Curitiba; un terreno en el condominio cerrado Reserva Amati; y hasta una parcela por R$ 253.400. Los alquileres van desde una oficina en el centro por R$ 1.390 al mes hasta una casa comercial en Aristocrata por R$ 28.000. La obra nueva muestra el precio de salida de la unidad, marcado con “a partir de”, porque los precios de lanzamiento cambian según la planta y la posición, y las preguntas frecuentes lo explican.</p>
+
+<p>El buscador de la primera pantalla filtra esta cuadrícula. Elige un tipo, una región y un precio máximo, y solo quedan los inmuebles que encajan. Si no encaja ninguno, la cuadrícula lo dice y ofrece borrar los filtros. Y la sección de regiones, más abajo, tiene sus propios enlaces que vuelven a la cuadrícula con esa región ya elegida.</p>
+
+<p>Pulsa un inmueble y la página te lleva al formulario de contacto, con el mensaje ya escrito: hola, me interesa este inmueble, ¿podemos agendar una visita? Dos toques entre ver una casa y pedir verla en persona.</p>
+
+<p><img src="/images/journal/100-days-day-17/04-listings.webp" alt="La sección Imóveis em destaque: una cuadrícula de seis inmuebles en venta, de Alto padrão em Meia Praia por R$ 2.490.000 a Royal Village Residence por R$ 549.000, con pestañas para Vendas, Locações y Lançamentos." />
+<em>Inmuebles reales de la cartera actual, con venta, alquiler y obra nueva en pestañas.</em></p>
+
+<h2 id="del-altiplano-al-mar">del altiplano al mar</h2>
+
+<p>La sección de regiones explica dónde trabaja Marcco, bajo el titular do planalto ao mar, del altiplano al mar. Tres columnas.</p>
+
+<p>São José dos Pinhais, la sede: del Centro a Aristocrata, de chácaras en Borda do Campo a promociones en São Pedro y en el Caminho do Vinho, la ruta del vino local. Curitiba y su región: pisos y casas en los barrios más buscados de la capital, Batel, Bigorrilho, Ahú, Jardim Botânico, y en la vecina Pinhais. Y la costa de Paraná y Santa Catarina: viviendas de alto standing frente al mar en Meia Praia y oportunidades de veraneo en Itapema, Porto Belo, Bombinhas y Matinhos.</p>
+
+<p>Cada región enumera sus barrios como pequeñas etiquetas, y cada una termina con un enlace para ver los inmuebles de allí. Para alguien que se muda a la zona, esos nombres de barrio son a menudo lo que está buscando, y verlos aquí le dice que la agencia conoce el terreno.</p>
+
+<p>Después, los servicios: três caminhos, um mesmo cuidado, tres caminos, el mismo cuidado. Comprar: escuchamos lo que te importa, filtramos la cartera y te acompañamos en la visita, la oferta, la financiación y la escritura. Alquilar: residencial y comercial, con contrato claro, inspección documentada y un equipo que atiende durante todo el alquiler. Anunciar: una valoración honesta de tu inmueble, una presentación cuidada y difusión entre compradores e inquilinos cualificados.</p>
+
+<p>Tres frases, cada una describe un proceso y no una promesa. Es el tono de toda la web.</p>
+
+<p><img src="/images/journal/100-days-day-17/05-regions-services.webp" alt="Las secciones Regiões y Serviços: Do planalto ao mar, onde atuamos, con columnas para São José dos Pinhais, Curitiba e região y Litoral PR e SC, y Três caminhos, um mesmo cuidado, con Comprar, Alugar y Anunciar." />
+<em>Tres regiones con sus barrios, y tres servicios.</em></p>
+
+<h2 id="cree-que-puedes-cumplir-tus-sueños">cree que puedes cumplir tus sueños</h2>
+
+<p>La sección sobre la agencia es breve. A un lado, una frase en cursiva: acredite que você pode realizar seus sonhos, cree que puedes cumplir tus sueños. Al otro, el logotipo y la historia: Marcco Imóveis nació de la convicción de que cada cliente puede llegar adonde quiere, con más de ocho años dedicados a la venta y el alquiler, con calidad, transparencia y solidez en cada operación. La oficina está en el centro de São José dos Pinhais; ven a tomar un café y a hablar de tu próxima dirección.</p>
+
+<p>Luego tres datos en una pequeña tabla: CRECI J-06156; horario, de lunes a viernes, de 8:30 a 18:00; y la dirección, Rua Capitão Benjamin Claudino Ferreira, 1680, Centro.</p>
+
+<p>La invitación al café es la frase que más me gusta. En Brasil, comprar una casa sigue siendo una conversación, a menudo larga. Una agencia que te invita a sentarte en lugar de rellenar un formulario está diciendo cómo trabaja.</p>
+
+<p><img src="/images/journal/100-days-day-17/06-history.webp" alt="La sección Nossa história: Acredite que você pode realizar seus sonhos en cursiva, junto al logotipo de Marcco, la historia y una tabla con CRECI J-06156, el horario y la dirección." />
+<em>La historia, la licencia, el horario y la dirección.</em></p>
+
+<h2 id="preguntas-frecuentes">preguntas frecuentes</h2>
+
+<p>Las preguntas frecuentes responden ocho dudas, con una sola abierta cada vez. ¿Dónde trabaja Marcco? ¿Cómo agendo una visita? ¿Ayudáis con la financiación? ¿Qué garantías se aceptan para alquilar? Quiero vender o alquilar mi inmueble, ¿cómo funciona? ¿Pueden cambiar los precios de obra nueva? ¿La web muestra todos los inmuebles disponibles? ¿Cuál es el horario?</p>
+
+<p>Las respuestas son honestas de un modo que genera confianza. Sobre la financiación, explican los pasos y los documentos, pero dicen claramente que las condiciones, los tipos y la aprobación los decide el banco. Sobre las garantías de alquiler, enumeran las opciones habituales, un avalista, un seguro de alquiler o una fianza, pero dicen que el equipo confirma cuáles valen para cada inmueble antes de cualquier compromiso. Sobre la obra nueva, dicen que el precio mostrado es un punto de partida y puede cambiar según la planta, la posición y la tabla de la promotora. Y sobre la cartera, dicen que la web muestra una selección, y que el equipo puede proponer más.</p>
+
+<p>Cada una de esas respuestas quita una duda que de otro modo se convertiría en una llamada, o peor, en un motivo para no llamar. Junto a las preguntas, un botón para preguntar cualquier otra cosa por WhatsApp.</p>
+
+<p><img src="/images/journal/100-days-day-17/07-faq.webp" alt="La sección Perguntas frequentes: ocho preguntas, con la primera, Em quais regiões a Marcco atua?, abierta y respondida, y un botón Tirar dúvida no WhatsApp." />
+<em>Ocho respuestas honestas, una abierta cada vez.</em></p>
+
+<h2 id="encontramos-tu-próxima-dirección">¿encontramos tu próxima dirección?</h2>
+
+<p>La sección de contacto pregunta: vamos encontrar o seu próximo endereço? ¿Encontramos tu próxima dirección?</p>
+
+<p>A la izquierda, todas las formas de contacto en una lista limpia: WhatsApp, +55 41 99115-8877; teléfono, 41 3035-1010; correo, contato@marccoimoveis.com.br; y la oficina en el centro de São José dos Pinhais. A la derecha, un formulario corto: nombre, teléfono, correo, interés, comprar, alquilar o anunciar un inmueble, y un mensaje. Si llegaste pulsando un inmueble, el mensaje ya está escrito.</p>
+
+<p>En esta versión de presentación, el formulario comprueba el nombre y el correo, da las gracias y dice claramente que, en la web publicada, el mensaje irá al correo de la agencia. Prefiero decir eso que fingir que un mensaje se ha enviado a alguna parte.</p>
+
+<p><img src="/images/journal/100-days-day-17/08-contact.webp" alt="La sección Contato: Vamos encontrar o seu próximo endereço?, con WhatsApp, teléfono, correo y dirección a la izquierda y un formulario de nombre, teléfono, correo, interés y mensaje a la derecha." />
+<em>Todas las formas de contacto, y un formulario ya rellenado si vienes de un inmueble.</em></p>
+
+<h2 id="el-pie">el pie</h2>
+
+<p>La página termina en negro. El logotipo y una línea: venta y alquiler de inmuebles en São José dos Pinhais, Curitiba y la costa, desde nuestra sede en el centro de SJP. Un botón naranja de WhatsApp. Luego cuatro columnas: navegar, contacto, visita con la dirección completa y el horario, y síguenos, con Instagram y Facebook. Abajo, el año, otra vez el número CRECI, un enlace para volver arriba y el crédito.</p>
+
+<p><img src="/images/journal/100-days-day-17/09-footer.webp" alt="El pie en negro: el logotipo de Marcco, un botón de WhatsApp y columnas de navegación, contacto, dirección y horario y redes sociales, sobre el número CRECI y el crédito." />
+<em>De la sede en el centro de SJP a la costa.</em></p>
+
+<h2 id="los-detalles">los detalles</h2>
+
+<p>La paleta sale del logotipo del cliente: un azul marino profundo, fondos blancos y gris claro, negro para la tinta y un naranja vivo de acento, usado en el subrayado del titular, el botón de búsqueda, WhatsApp y el marcador de la pregunta abierta. Nada más es naranja, así que el naranja siempre significa “pulsa aquí”.</p>
+
+<p>Los titulares van en Montserrat, la misma tipografía del logotipo, para que la marca y la página hablen con una sola voz. El texto de lectura va en Inter, una palo seco sencilla y muy legible para precios, superficies y respuestas largas. Las dos se sirven desde la propia web y no desde Google, igual que las fotos de los inmuebles, así que abrir la página no envía la dirección de nadie a un tercero.</p>
+
+<p>La web está en portugués, porque es el idioma de todos los compradores e inquilinos a los que atiende. Las secciones suben suavemente al aparecer al bajar; para quien ha pedido a su dispositivo que reduzca las animaciones, el tema cambia al instante en lugar de extenderse por la pantalla.</p>
+
+<h2 id="qué-es-la-web-y-qué-viene-después">qué es la web, y qué viene después</h2>
+
+<p>Los datos de la web vienen de Marcco Imóveis: los inmuebles, precios y fotos de la cartera actual, las regiones y los barrios, los servicios, la historia, el número CRECI, la dirección, el horario y los datos de contacto.</p>
+
+<p>Lo nuevo es la presentación: una ciudad dibujada en lugar de una foto de archivo, un tema de día y otro de noche, un buscador donde cae la mirada, inmuebles con precios honestos y un camino directo a la visita, las regiones explicadas por barrios y respuestas a las preguntas que suelen frenar a la gente antes de llamar.</p>
+
+<p>No tengo cifras de consultas ni de ventas, y no me las voy a inventar. Terminar la web requeriría los pasos prácticos: conectar los inmuebles al sistema de la agencia, para que la cuadrícula se actualice sola; una página para cada inmueble, con la galería y los detalles completos; enviar el formulario al correo de la agencia; y el aviso de privacidad que exige la ley brasileña para un formulario que recoge datos personales.</p>
+
+<h2 id="diecisiete-hechas">diecisiete hechas</h2>
+
+<p>El inmobiliario es uno de los rincones más llenos de plantillas de internet, y por razones comprensibles: los portales funcionan, la cuadrícula funciona, el buscador funciona. Pero cuando todas las agencias usan la misma cuadrícula, la cuadrícula deja de ser una ventaja. Lo que distingue a una agencia es todo lo de alrededor: si se siente local, si los precios son honestos, si responde a las preguntas difíciles, si es fácil de contactar.</p>
+
+<p>Si tienes una agencia, mantén lo que funciona y diseña todo lo demás. Enseña el lugar, no solo el inmueble. Pon la licencia donde se vea. Responde a las preguntas que hacen dudar a la gente. Y haz que el paso de “me gusta este” a “¿puedo verlo?” sea lo más corto posible.</p>
+
+<p>Soy diseñador web en Estepona, en la Costa del Sol, y diseño y construyo webs para negocios de España, Brasil y otros países. Si esto se parece a tu negocio, escríbeme desde <a href="https://wellyington.github.io/es/">la web principal</a>. Cuéntame a qué te dedicas y dónde, y te contestaré en un lenguaje claro. La web está <a href="https://wellyington.github.io/challenge/day17/">aquí</a>, y la web actual de Marcco Imóveis <a href="https://marccoimoveis.com.br/">aquí</a>. Diecisiete hechas, quedan ochenta y tres.</p>
+
+      <p class="fin" aria-label="Fin de la entrada">fin.</p>
+    </div>
+  </div><div class="rail entry-tags">
+    <span class="label">archivado en</span>
+    <ul class="chips"><li>100 días</li><li>caso real</li><li>inmobiliaria</li><li>brasil</li><li>são josé dos pinhais</li></ul>
+  </div><nav class="rail pager" aria-label="más entradas."><a class="pager-cell rollable" href="/journal/es/articles/al-peso-a-mano/">
+      <span class="label">← anterior</span>
+      <span class="pager-title">al peso, a mano<span class="dot">.</span></span>
+    </a><span class="pager-cell pager-cell--next pager-cell--empty"><span class="label">la última entrada.</span></span></nav>
+</article><section class="section section--last" aria-labelledby="more-title">
+  <div class="rail section-head">
+    <span class="label">Sigue leyendo</span>
+    <h2 id="more-title" class="h-section">más entradas.</h2>
+  </div>
+  <div class="rail">
+    <ul class="cards"><li class="card"><a href="/journal/es/articles/al-peso-a-mano/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-16/10-landscape.webp" alt="Portada del caso de la web de Leonidas Ritual: Design Challenge Day 16, un ordenador con un hilo de chocolate cayendo en un charco brillante bajo El ritual del chocolate, y un móvil con el menú a pantalla completa." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>N.º 018</span>
+</div>
+<span class="label">100 días · 03.12.26</span><span class="card-title">al peso, a mano<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/es/articles/orden-en-la-mezcla/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-15/10-landscape.webp" alt="Portada del caso de la web de DISC.ORDER: Design Challenge Day 15, un ordenador con una cabina de DJ en 3D frente a un público y una pantalla LED con su retrato, y un móvil con el menú a pantalla completa." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>N.º 017</span>
+</div>
+<span class="label">100 días · 01.12.26</span><span class="card-title">orden en la mezcla<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/es/articles/disenar-el-aire/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-14/10-landscape.webp" alt="Portada del caso de la web de Coolclima: Design Challenge Day 14, El aire, bien hecho, un ordenador con un equipo de aire acondicionado dibujado en líneas azules, y un móvil con el menú a pantalla completa." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>N.º 016</span>
+</div>
+<span class="label">100 días · 30.11.26</span><span class="card-title">diseñar el aire<span class="dot">.</span></span></a></li></ul>
+  </div>
+</section>
+  </main>
+
+  <footer class="foot"><div class="foot-banner">
+    <img src="/images/footer-city.webp" alt="" loading="lazy" decoding="async">
+    <p class="label">Independiente por diseño · Escrito en público</p>
+  </div><nav class="foot-nav" aria-label="Footer"><a href="/journal/es/" class="rollable"><span class="roll"><span>diario</span><span aria-hidden="true">diario</span></span>
+    </a><a href="/journal/es/archive/" class="rollable"><span class="roll"><span>archivo</span><span aria-hidden="true">archivo</span></span>
+    </a><a href="/journal/es/about/" class="rollable"><span class="roll"><span>sobre mí</span><span aria-hidden="true">sobre mí</span></span>
+    </a><a href="https://wellyington.github.io/es/" target="_blank" rel="noopener" class="rollable"><span class="roll"><span>web principal</span><span aria-hidden="true">web principal</span></span>
+    </a></nav>
+
+  <div class="rail rail--light">
+    <div class="foot-cols">
+      <div class="foot-col">
+        <p class="label">en otros sitios</p>
+        <ul class="foot-social"><li><a href="https://x.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>X</span><span aria-hidden="true">X</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://instagram.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>Instagram</span><span aria-hidden="true">Instagram</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://www.linkedin.com/in/wellyington/" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="/journal/es/feed.xml" class="rollable"><span class="roll"><span>RSS</span><span aria-hidden="true">RSS</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-col--right">
+        <p class="label">escríbeme</p>
+        <a class="foot-mail" href="mailto:welly.almeida@gmail.com">welly.almeida@gmail.com</a>
+        <p class="foot-small">Leo todas las respuestas. Todas.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="wordmark-xl" aria-hidden="true">Wellyington</p><nav class="foot-legal" aria-label="Legal">
+    <a href="/es/privacidad/">Privacidad</a>
+    <a href="/es/cookies/">Cookies</a>
+    <a href="/es/aviso-legal/">Aviso legal</a>
+    <a href="#" data-cookie-settings>Configurar cookies</a>
+  </nav>
+
+  <div class="foot-colophon">
+    <span>© 2026 Wellyington</span>
+    <span>Compuesto en Space Grotesk · Hecho con Jekyll</span>
+    <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
+  </div>
+</footer>
+
+
+  <div class="hover-peek" aria-hidden="true" data-peek><img alt=""></div>
+  <script src="/journal/assets/js/journal.js" defer></script>
+</body>
+</html>

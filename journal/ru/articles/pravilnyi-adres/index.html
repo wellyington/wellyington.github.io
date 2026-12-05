@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17484d">
+<script>
+  /* Set the theme before first paint — no flash. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("journal-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/journal/assets/css/journal.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="describedby" type="text/markdown" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Wellyington — Журнал" href="/journal/ru/feed.xml">
+<link rel="alternate" hreflang="en" href="https://wellyington.github.io/journal/en/articles/the-right-address/">
+<link rel="alternate" hreflang="x-default" href="https://wellyington.github.io/journal/en/articles/the-right-address/">
+<link rel="alternate" hreflang="es" href="https://wellyington.github.io/journal/es/articles/la-direccion-correcta/">
+<link rel="alternate" hreflang="pt-BR" href="https://wellyington.github.io/journal/pt/articles/o-endereco-certo/">
+<link rel="alternate" hreflang="ru" href="https://wellyington.github.io/journal/ru/articles/pravilnyi-adres/">
+<script src="/js/consent.js" data-ga="G-4XBY16BPLY" data-bg="rgb(var(--fg))" data-fg="rgb(var(--bg))" defer></script>
+<title>Сайт агентства недвижимости: Marcco Imóveis, Сан-Жозе-дус-Пиньяйс · Wellyington</title>
+<meta name="description" content="Одностраничный сайт для Marcco Imóveis, агентства недвижимости в Сан-Жозе-дус-Пиньяйсе, штат Парана: нарисованный город в дневной и ночной теме, поиск, прода...">
+<meta name="keywords" content="дизайн сайта агентства недвижимости, сайт для агентства недвижимости в Бразилии, imobiliária em São José dos Pinhais, сайт недвижимости с поиском и фильтрами, сайт агентства со светлой и тёмной темой, недвижимость в Сан-Жозе-дус-Пиньяйсе и Куритибе, сайт объектов на продажу и в аренду, сайт недвижимости со связью через WhatsApp, веб-дизайнер на Коста-дель-Соль, челлендж 100 дней 100 сайтов">
+<meta name="author" content="Wellyington">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://wellyington.github.io/journal/ru/articles/pravilnyi-adres/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wellyington — Журнал">
+<meta property="og:title" content="Сайт агентства недвижимости: Marcco Imóveis, Сан-Жозе-дус-Пиньяйс">
+<meta property="og:description" content="Одностраничный сайт для Marcco Imóveis, агентства недвижимости в Сан-Жозе-дус-Пиньяйсе, штат Парана: нарисованный город в дневной и ночной теме, поиск, прода...">
+<meta property="og:url" content="https://wellyington.github.io/journal/ru/articles/pravilnyi-adres/">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:image" content="https://wellyington.github.io/images/journal/100-days-day-17/10-landscape.webp">
+<meta property="og:image:alt" content="Обложка кейса сайта Marcco Imóveis: Design Challenge Day 17, компьютер с нарисованным ночным городом с горящими окнами, араукариями и жёлтым ипе под заголовком O endereço certo começa com confiança и телефон с полноэкранным меню.">
+<meta property="article:published_time" content="2026-12-05T21:00:00+01:00">
+<meta property="article:modified_time" content="2026-12-05T21:00:00+01:00">
+<meta property="article:author" content="https://wellyington.github.io/">
+<meta property="article:section" content="100 дней">
+<meta property="article:tag" content="дизайн сайта агентства недвижимости">
+<meta property="article:tag" content="сайт для агентства недвижимости в Бразилии">
+<meta property="article:tag" content="imobiliária em São José dos Pinhais">
+<meta property="article:tag" content="сайт недвижимости с поиском и фильтрами">
+<meta property="article:tag" content="сайт агентства со светлой и тёмной темой">
+<meta property="article:tag" content="недвижимость в Сан-Жозе-дус-Пиньяйсе и Куритибе">
+<meta property="article:tag" content="сайт объектов на продажу и в аренду">
+<meta property="article:tag" content="сайт недвижимости со связью через WhatsApp">
+<meta property="article:tag" content="веб-дизайнер на Коста-дель-Соль">
+<meta property="article:tag" content="челлендж 100 дней 100 сайтов">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Сайт агентства недвижимости: Marcco Imóveis, Сан-Жозе-дус-Пиньяйс">
+<meta name="twitter:description" content="Одностраничный сайт для Marcco Imóveis, агентства недвижимости в Сан-Жозе-дус-Пиньяйсе, штат Парана: нарисованный город в дневной и ночной теме, поиск, прода...">
+<meta name="twitter:image" content="https://wellyington.github.io/images/journal/100-days-day-17/10-landscape.webp">
+<meta name="twitter:image:alt" content="Обложка кейса сайта Marcco Imóveis: Design Challenge Day 17, компьютер с нарисованным ночным городом с горящими окнами, араукариями и жёлтым ипе под заголовком O endereço certo começa com confiança и телефон с полноэкранным меню.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://wellyington.github.io/journal/ru/articles/pravilnyi-adres/#article",
+      "url": "https://wellyington.github.io/journal/ru/articles/pravilnyi-adres/",
+      "mainEntityOfPage": "https://wellyington.github.io/journal/ru/articles/pravilnyi-adres/",
+      "headline": "Сайт агентства недвижимости: Marcco Imóveis, Сан-Жозе-дус-Пиньяйс",
+      "alternativeHeadline": "правильный адрес",
+      "description": "Одностраничный сайт для Marcco Imóveis, агентства недвижимости в Сан-Жозе-дус-Пиньяйсе, штат Парана: нарисованный город в дневной и ночной теме, поиск, прода...",
+      "inLanguage": "ru",
+      "datePublished": "2026-12-05T21:00:00+01:00",
+      "dateModified": "2026-12-05T21:00:00+01:00",
+      "articleSection": "100 дней",
+      "keywords": "дизайн сайта агентства недвижимости, сайт для агентства недвижимости в Бразилии, imobiliária em São José dos Pinhais, сайт недвижимости с поиском и фильтрами, сайт агентства со светлой и тёмной темой, недвижимость в Сан-Жозе-дус-Пиньяйсе и Куритибе, сайт объектов на продажу и в аренду, сайт недвижимости со связью через WhatsApp, веб-дизайнер на Коста-дель-Соль, челлендж 100 дней 100 сайтов",
+      "image": { "@type": "ImageObject", "url": "https://wellyington.github.io/images/journal/100-days-day-17/10-landscape.webp", "caption": "Обложка кейса сайта Marcco Imóveis: Design Challenge Day 17, компьютер с нарисованным ночным городом с горящими окнами, араукариями и жёлтым ипе под заголовком O endereço certo começa com confiança и телефон с полноэкранным меню." },
+      "about": {
+        "@type": "RealEstateAgent",
+        "name": "Marcco Imóveis", "url": "https://marccoimoveis.com.br/", "address": { "@type": "PostalAddress", "addressLocality": "São José dos Pinhais", "addressCountry": "BR" }
+      },
+      "isPartOf": { "@type": "CreativeWorkSeries", "name": "100 дней", "url": "https://wellyington.github.io/journal/ru/" },
+      "author": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" },
+      "publisher": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Журнал", "item": "https://wellyington.github.io/journal/ru/" },
+        { "@type": "ListItem", "position": 2, "name": "правильный адрес", "item": "https://wellyington.github.io/journal/ru/articles/pravilnyi-adres/" }
+      ]
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body class="layout-article">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <div class="grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="bar" data-header>
+  <a href="/journal/ru/" class="bar-cell bar-brand" aria-label="Wellyington Журнал">
+    <span class="wordmark">Wellyington</span>
+    <span class="wordmark-dot" aria-hidden="true"></span>
+    <span class="bar-kicker">/ журнал</span>
+  </a>
+
+  <div class="bar-cell bar-ticker">
+    <p class="sr-only">Местное время и над чем я сейчас работаю.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" data-marquee><span class="tick tick--home">
+          <span>Estepona</span>
+          <span class="mono" data-clock="Europe/Madrid">--:--:--</span>
+          <span class="dim">CET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>London</span>
+          <span class="mono" data-clock="Europe/London">--:--:--</span>
+          <span class="dim">GMT</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>New York</span>
+          <span class="mono" data-clock="America/New_York">--:--:--</span>
+          <span class="dim">ET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>Dubai</span>
+          <span class="mono" data-clock="Asia/Dubai">--:--:--</span>
+          <span class="dim">GST</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Пишу</span><span>заметки о маленьких запусках</span></span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Слушаю</span><span>Wellyington — студийные черновики</span></span>
+        <span class="tick-sep">/</span></div>
+    </div>
+  </div>
+
+  <nav class="bar-cell lang-switch" aria-label="Язык">
+    <a href="/journal/en/articles/the-right-address/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/la-direccion-correcta/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/o-endereco-certo/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/pravilnyi-adres/" hreflang="ru" lang="ru" data-set-lang="ru" aria-current="true" title="Русский">RU</a>
+  </nav>
+
+  <button type="button" class="bar-cell theme-toggle" data-theme-toggle aria-pressed="false"
+          aria-label="Включить тёмную тему" data-label-dark="Включить тёмную тему" data-label-light="Включить светлую тему">
+    <span class="roll label"><span class="theme-word" data-light="Светлая" data-dark="Тёмная"></span><span class="theme-word" data-light="Светлая" data-dark="Тёмная" aria-hidden="true"></span></span>
+    <span class="theme-square" aria-hidden="true"><span></span></span>
+  </button><span class="progress" aria-hidden="true"><span data-progress></span></span></header>
+
+<button type="button" class="menu-btn" data-menu-btn aria-label="Открыть меню" data-label-open="Открыть меню" data-label-close="Закрыть меню" aria-expanded="false" aria-controls="menu">
+  <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+</button>
+
+  <div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Навигация" aria-hidden="true" inert data-menu>
+  <div class="menu-grid">
+    <nav aria-label="Навигация">
+      <p class="label">Навигация</p>
+      <ul class="menu-links"><li>
+          <a href="/journal/ru/" class="rollable">
+            <span class="roll"><span>журнал.</span><span aria-hidden="true">журнал.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/archive/" class="rollable">
+            <span class="roll"><span>архив.</span><span aria-hidden="true">архив.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/about/" class="rollable">
+            <span class="roll"><span>обо мне.</span><span aria-hidden="true">обо мне.</span></span>
+          </a>
+        </li><li>
+          <a href="https://wellyington.github.io/ru/" target="_blank" rel="noopener" class="rollable">
+            <span class="roll"><span>основной сайт.</span><span aria-hidden="true">основной сайт.</span></span>
+          </a>
+        </li></ul>
+    </nav>
+
+    <div class="menu-latest">
+      <p class="label">Последние записи</p><ol><li>
+          <a href="/journal/ru/articles/pravilnyi-adres/" class="menu-entry">
+            <span class="mono dim">№ 019</span>
+            <span>правильный адрес<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/articles/na-ves-vruchnuyu/" class="menu-entry">
+            <span class="mono dim">№ 018</span>
+            <span>на вес, вручную<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/articles/poryadok-v-mikse/" class="menu-entry">
+            <span class="mono dim">№ 017</span>
+            <span>порядок в миксе<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/articles/proektirovat-vozdukh/" class="menu-entry">
+            <span class="mono dim">№ 016</span>
+            <span>проектировать воздух<span class="dot">.</span></span>
+          </a>
+        </li></ol></div>
+  </div>
+
+  <div class="menu-foot">
+    <nav class="lang-switch lang-switch--menu" aria-label="Язык"><a href="/journal/en/articles/the-right-address/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/la-direccion-correcta/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/o-endereco-certo/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/pravilnyi-adres/" hreflang="ru" lang="ru" data-set-lang="ru" aria-current="true" title="Русский">RU</a></nav>
+    <a class="label rollable" href="/journal/ru/feed.xml"><span class="roll"><span>RSS-лента →</span><span aria-hidden="true">RSS-лента →</span></span></a>
+  </div>
+</div>
+
+
+  <main id="main" tabindex="-1">
+    <article class="entry">
+
+  <div class="rail entry-bar">
+    <a href="/journal/ru/" class="entry-cell entry-back rollable"><span class="roll"><span>← журнал</span><span aria-hidden="true">← журнал</span></span></a>
+    <span class="entry-cell mono">№ 019</span>
+    <span class="entry-cell label">100 дней</span>
+    <time class="entry-cell" datetime="2026-12-05T21:00:00+01:00">5 декабря 2026</time>
+    <span class="entry-cell">11 мин чтения</span>
+  </div>
+
+  <header class="rail entry-head">
+    <h1 class="entry-title">правильный адрес<span class="dot">.</span></h1><p class="entry-lede">День семнадцатый из ста: сайт для Marcco Imóveis, агентства недвижимости из Сан-Жозе-дус-Пиньяйса в Бразилии, — город, который сменяет день на ночь, объекты с фильтрами, три региона от плато до моря и запрос на просмотр в два касания.</p></header>
+
+  <div class="rail entry-cover">
+    <div class="cover cover--lg"><img src="https://wellyington.github.io/images/journal/100-days-day-17/10-landscape.webp" alt="Обложка кейса сайта Marcco Imóveis: Design Challenge Day 17, компьютер с нарисованным ночным городом с горящими окнами, араукариями и жёлтым ипе под заголовком O endereço certo começa com confiança и телефон с полноэкранным меню." fetchpriority="high" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 019</span>
+</div>
+<p class="caption label">День семнадцатый. Сайт для Marcco Imóveis в Сан-Жозе-дус-Пиньяйсе.</p></div>
+
+  <div class="rail entry-grid">
+    <aside class="entry-aside" aria-label="на этой странице.">
+      <div class="entry-aside-inner">
+        <nav class="toc" data-toc hidden>
+          <p class="label">на этой странице.</p>
+          <ol data-toc-list></ol>
+        </nav>
+        <div class="share">
+          <p class="label">поделиться.</p>
+          <button type="button" class="share-btn rollable" data-copy-link data-copied="скопировано."><span class="roll"><span>скопировать ссылку</span><span aria-hidden="true">скопировать ссылку</span></span></button>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://x.com/intent/post?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fru%2Farticles%2Fpravilnyi-adres%2F&text=%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9+%D0%B0%D0%B4%D1%80%D0%B5%D1%81"><span class="roll"><span>опубликовать в X</span><span aria-hidden="true">опубликовать в X</span></span></a>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fru%2Farticles%2Fpravilnyi-adres%2F"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="prose" data-prose>
+      <p>5 декабря я опубликовал семнадцатую заметку этой серии — челленджа, который придумал Рамайя Траск: сто дней, сто бизнесов, сто сайтов. День первый — семейная строительная компания с Марина-Альты. <a href="https://wellyington.github.io/journal/ru/articles/sait-do-slova-da/">Эта страница здесь.</a> День второй — театр в Малаге. <a href="https://wellyington.github.io/journal/ru/articles/mesto-dlya-tselogo-sezona/">Она здесь.</a> День третий — семейный ресторан в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/mesto-za-dlinnym-stolom/">Она здесь.</a> День четвёртый — частная консалтинговая компания по недвижимости в Малаге. <a href="https://wellyington.github.io/journal/ru/articles/suzhdenie-vazhnee-obema/">Она здесь.</a> День пятый — ресторан дегустационных меню в Мотриле. <a href="https://wellyington.github.io/journal/ru/articles/tak-zhe-tshchatelno-kak-na-kukhne/">Она здесь.</a> День шестой — заведение с курицей-гриль в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/ot-prilavka-do-cheka/">Она здесь.</a> День седьмой — семейный отель в Кавосе на Корфу. <a href="https://wellyington.github.io/journal/ru/articles/tot-zhe-bassein-nochyu/">Она здесь.</a> День восьмой — три дома в историческом центре Малаги. <a href="https://wellyington.github.io/journal/ru/articles/tri-doma-odna-dver/">Она здесь.</a> День девятый — модельное агентство из Марбельи и Лондона. <a href="https://wellyington.github.io/journal/ru/articles/pust-govoryat-fotografii/">Она здесь.</a> День десятый — студия пилатеса в Марбелье. <a href="https://wellyington.github.io/journal/ru/articles/kachestvo-vazhnee-mody/">Она здесь.</a> День одиннадцатый — виртуальный ассистент из Лидса. <a href="https://wellyington.github.io/journal/ru/articles/vsyo-na-svoikh-mestakh/">Она здесь.</a> День двенадцатый — бич-клуб в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/tselyi-den-u-morya/">Она здесь.</a> День тринадцатый — креативное агентство из Эр-Рияда и Фуджейры. <a href="https://wellyington.github.io/journal/ru/articles/brend-v-dvizhenii/">Она здесь.</a> День четырнадцатый — установщик кондиционеров в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/proektirovat-vozdukh/">Она здесь.</a> День пятнадцатый — диджей из Малаги. <a href="https://wellyington.github.io/journal/ru/articles/poryadok-v-mikse/">Она здесь.</a> День шестнадцатый — бутик бельгийского шоколада в Марбелье. <a href="https://wellyington.github.io/journal/ru/articles/na-ves-vruchnuyu/">Она здесь.</a></p>
+
+<p>Сегодня — через Атлантику. Marcco Imóveis — агентство недвижимости из Сан-Жозе-дус-Пиньяйса, в штате Парана на юге Бразилии, вплотную к Куритибе. Оно продаёт и сдаёт в аренду дома, квартиры, участки и коммерческие помещения в своём городе, в Куритибе и её районах и на побережье штатов Парана и Санта-Катарина. У агентства больше восьми лет работы, офис в центре города и регистрация CRECI под номером J-06156 — лицензия, которая нужна каждому бразильскому агентству. Нынешний сайт — <a href="https://marccoimoveis.com.br/">marccoimoveis.com.br</a>.</p>
+
+<p>Сайт здесь: <a href="https://wellyington.github.io/challenge/day17/">Marcco Imóveis, день семнадцатый</a>.</p>
+
+<h2 id="сетка-и-кнопка">сетка и кнопка</h2>
+
+<p>Почти все сайты агентств недвижимости — это один и тот же сайт. Большое фото гостиной, строка поиска, сетка карточек с ценой и числом спален и кнопка «связаться». Многие агентства пользуются одной и той же порталной системой, так что даже сетка одинакова от города к городу. Человек, проведший вечер на сайтах трёх агентств, вряд ли скажет, какой был какой.</p>
+
+<p>Для такого агентства, как Marcco, это проблема, потому что на самом деле оно продаёт не объект. Одна и та же квартира часто выставлена сразу несколькими агентствами. Позвонить именно сюда, а не в другое место, заставляет доверие: что здесь знают район, что отвечают, что цена на экране настоящая и что кто-то поможет с документами. Шаблон ничего из этого показать не может.</p>
+
+<p>Поэтому цель была сохранить те части сайта недвижимости, которые работают, — поиск, объекты, цены, контакты, — и дать всему остальному собственное лицо. Сайт, который ощущается как частный офис, а не портал, где у каждой детали своё место — от первого впечатления до разговора в WhatsApp.</p>
+
+<p><img src="/images/journal/100-days-day-17/01-cover.webp" alt="Design Challenge Day 17: O endereço certo começa com confiança. Компьютер и телефон с нарисованным городом — башни, араукарии и жёлтое ипе — под заголовком и поиском объектов ниже." />
+<em>День семнадцатый: одностраничный сайт о продаже и аренде в Сан-Жозе-дус-Пиньяйсе, Куритибе и на побережье.</em></p>
+
+<h2 id="правильный-адрес-начинается-с-доверия">правильный адрес начинается с доверия</h2>
+
+<p>Первый экран — рисунок самого места. Не стоковое фото дивана, а многослойная иллюстрация Сан-Жозе-дус-Пиньяйса: высокие башни с рядами окон, перед ними группа араукарий — сосен-зонтиков, растущих на плато Параны, — и одно цветущее ипе, жёлтое дерево, которое узнает любой бразилец. Это читается как архитектурный фасад, что подходит агентству, работающему со зданиями.</p>
+
+<p>Поверх — заголовок: o endereço certo começa com confiança, правильный адрес начинается с доверия, последнее слово оранжевое и подчёркнутое. Под ним одна фраза: продажа и аренда недвижимости в Сан-Жозе-дус-Пиньяйсе, Куритибе и на побережье, с внимательным сопровождением и прозрачностью на каждом этапе.</p>
+
+<p>Затем поиск — сплошным блоком в нижней части сцены. Две вкладки, купить или арендовать; три меню — тип, регион и максимальная цена; и оранжевая кнопка. Это первое, что нужно серьёзному посетителю, поэтому поиск стоит ровно там, куда падает взгляд, без прокрутки.</p>
+
+<p>Под поиском — четыре факта в ряд: больше восьми лет в продажах и аренде; одиннадцать городов в Паране и Санта-Катарине; покупка и аренда — жилая, загородная и коммерческая недвижимость; и офис в центре Сан-Жозе с открытыми дверями. Четыре причины остаться ещё до всяких рекламных текстов.</p>
+
+<h2 id="днём-и-ночью">днём и ночью</h2>
+
+<p>В шапке маленькая кнопка с солнцем или луной. Нажмите — и весь сайт меняет тему, кругом расходясь от кнопки по всему экрану.</p>
+
+<p>В светлой теме город днём: мягкое голубое небо, белое облако, оранжевое солнце, светлые башни и серые сосны. В тёмной — тот же город ночью: чёрное небо со звёздами и полумесяцем, башни глубокого тёмно-синего цвета и окна, горящие тёплым жёлтым, будто люди только что вернулись домой. Ипе в обеих темах остаётся оранжевым.</p>
+
+<p>Маленькая деталь с ясным смыслом. Дом — это место, где живут в любое время суток. Город ночью с горящими окнами говорит о жизни там больше, чем дневное фото пустой комнаты.</p>
+
+<p>Сайт запоминает выбор, так что тот, кто предпочитает тёмную версию, и в следующий раз увидит её.</p>
+
+<p><img src="/images/journal/100-days-day-17/02-themes.webp" alt="Один и тот же первый экран в двух темах на компьютере и телефоне: светлая, Claro, с дневным небом и солнцем, и тёмная, Escuro, с ночным небом, луной и горящими окнами." />
+<em>Один город — днём и ночью.</em></p>
+
+<h2 id="меню-с-лицензией-внутри">меню с лицензией внутри</h2>
+
+<p>На компьютере в шапке — логотип Marcco, шесть разделов (Imóveis, Regiões, Serviços, Quem somos, Dúvidas и Contato), кнопка темы и кнопка WhatsApp.</p>
+
+<p>Ниже 900 пикселей ссылки сворачиваются в кнопку меню. Она открывает полноэкранную тёмно-синюю панель, одинаковую в обеих темах, с шестью разделами крупным шрифтом и короткой подписью рядом с каждым: объекты — продажа и аренда; регионы — SJP, Куритиба и побережье; услуги — купить, арендовать, выставить; о нас — наша история; вопросы — частые вопросы; контакты — поговорите с командой. Под списком — оранжевая кнопка написать в WhatsApp, затем телефон, часы работы, почта и номер CRECI.</p>
+
+<p>О CRECI стоит сказать отдельно. В Бразилии каждое агентство обязано быть зарегистрировано, и внимательные покупатели это проверяют. Номер в меню, в разделе об агентстве и в подвале — маленькая деталь, которая говорит: это серьёзный, лицензированный бизнес, ещё до того, как кто-то спросит.</p>
+
+<p><img src="/images/journal/100-days-day-17/03-menu.webp" alt="Открытое меню на двух телефонах, в светлой и тёмной темах: Imóveis, Regiões, Serviços, Quem somos, Dúvidas и Contato, у каждого короткая подпись, оранжевая кнопка WhatsApp, телефон, часы, почта и CRECI J-06156." />
+<em>Полноэкранное меню с WhatsApp, телефоном, часами работы и номером CRECI.</em></p>
+
+<h2 id="избранные-объекты">избранные объекты</h2>
+
+<p>Раздел объектов называется imóveis em destaque, избранные объекты: подборка из портфеля агентства, которую команда пересматривает каждую неделю. Над сеткой три вкладки: продажа, аренда и новостройки.</p>
+
+<p>Каждый объект — настоящий, из текущего портфеля Marcco: фото, тип, название, место, цена и площадь. В продаже — квартира высокого класса в Мейя-Прайя, Итапема, за R$ 2 490 000; шакара, загородное владение с зелёным участком, в Сан-Жозе-дус-Пиньяйсе за R$ 2 700 000 и 951 м²; таунхаусы в Residencial Lotus; квартира в Aris 390 в Куритибе; участок в закрытом посёлке Reserva Amati — и вплоть до участка за R$ 253 400. Аренда — от офисного помещения в центре за R$ 1 390 в месяц до коммерческого дома в Аристократе за R$ 28 000. У новостроек показана стартовая цена квартиры с пометкой «от», потому что цены на этапе запуска меняются в зависимости от этажа и расположения, — и частые вопросы это объясняют.</p>
+
+<p>Поиск на первом экране фильтрует эту сетку. Выберите тип, регион и максимальную цену — и останутся только подходящие объекты. Если ничего не подходит, сетка так и говорит и предлагает сбросить фильтры. А в разделе регионов ниже есть свои ссылки, которые возвращают к сетке с уже выбранным регионом.</p>
+
+<p>Нажмите на объект — и страница переведёт вас к форме связи с уже написанным сообщением: здравствуйте, меня интересует этот объект, можно договориться о просмотре? Два касания от того, чтобы увидеть дом, до просьбы посмотреть его вживую.</p>
+
+<p><img src="/images/journal/100-days-day-17/04-listings.webp" alt="Раздел Imóveis em destaque: сетка из шести объектов на продажу, от Alto padrão em Meia Praia за R$ 2.490.000 до Royal Village Residence за R$ 549.000, с вкладками Vendas, Locações и Lançamentos." />
+<em>Настоящие объекты из текущего портфеля — продажа, аренда и новостройки во вкладках.</em></p>
+
+<h2 id="от-плато-до-моря">от плато до моря</h2>
+
+<p>Раздел регионов объясняет, где работает Marcco, под заголовком do planalto ao mar — от плато до моря. Три колонки.</p>
+
+<p>Сан-Жозе-дус-Пиньяйс, главный офис: от Центра до Аристократы, от шакар в Борда-ду-Кампу до новостроек в Сан-Педру и на Каминью-ду-Винью, местной винной дороге. Куритиба и окрестности: квартиры и дома в самых востребованных районах столицы штата — Батель, Бигорильо, Аху, Жардин-Ботанику — и в соседнем Пиньяйсе. И побережье Параны и Санта-Катарины: жильё высокого класса у моря в Мейя-Прайя и варианты для отпуска в Итапеме, Порту-Белу, Бомбиньясе и Матиньосе.</p>
+
+<p>Каждый регион перечисляет свои районы маленькими метками и заканчивается ссылкой на объекты там. Для того, кто переезжает в эти края, названия районов — часто именно то, что он ищет, а их присутствие здесь показывает, что агентство знает местность.</p>
+
+<p>Дальше — услуги: três caminhos, um mesmo cuidado, три пути, одна и та же забота. Купить: выслушиваем, что для вас важно, фильтруем портфель и сопровождаем просмотр, предложение, ипотеку и оформление сделки. Арендовать: жилая и коммерческая недвижимость, понятный договор, задокументированный осмотр и команда, которая на связи весь срок аренды. Выставить: честная оценка вашего объекта, аккуратная подача и продвижение среди подходящих покупателей и арендаторов.</p>
+
+<p>Три фразы, и каждая описывает процесс, а не обещание. Таков тон всего сайта.</p>
+
+<p><img src="/images/journal/100-days-day-17/05-regions-services.webp" alt="Разделы Regiões и Serviços: Do planalto ao mar, onde atuamos — колонки São José dos Pinhais, Curitiba e região и Litoral PR e SC — и Três caminhos, um mesmo cuidado с Comprar, Alugar и Anunciar." />
+<em>Три региона с их районами и три услуги.</em></p>
+
+<h2 id="верьте-что-можете-осуществить-мечту">верьте, что можете осуществить мечту</h2>
+
+<p>Раздел об агентстве короткий. С одной стороны — строка курсивом: acredite que você pode realizar seus sonhos, верьте, что можете осуществить свою мечту. С другой — логотип и история: Marcco Imóveis родилось из убеждения, что каждый клиент может прийти туда, куда хочет; больше восьми лет в продаже и аренде недвижимости — с качеством, прозрачностью и надёжностью в каждой сделке. Офис — в центре Сан-Жозе-дус-Пиньяйса; приходите на кофе поговорить о вашем следующем адресе.</p>
+
+<p>Затем три факта в маленькой таблице: CRECI J-06156; часы работы — с понедельника по пятницу, с 8:30 до 18:00; и адрес — Rua Capitão Benjamin Claudino Ferreira, 1680, Centro.</p>
+
+<p>Приглашение на кофе — моя любимая строка. В Бразилии покупка жилья по-прежнему разговор, и часто долгий. Агентство, которое зовёт вас присесть, а не заполнить форму, говорит, как оно работает.</p>
+
+<p><img src="/images/journal/100-days-day-17/06-history.webp" alt="Раздел Nossa história: Acredite que você pode realizar seus sonhos курсивом рядом с логотипом Marcco, история и таблица с CRECI J-06156, часами работы и адресом." />
+<em>История, лицензия, часы работы и адрес.</em></p>
+
+<h2 id="частые-вопросы">частые вопросы</h2>
+
+<p>Раздел частых вопросов отвечает на восемь, и открыт всегда только один. Где работает Marcco? Как записаться на просмотр? Помогаете ли вы с ипотекой? Какие гарантии принимаются для аренды? Хочу продать или сдать свой объект — как это устроено? Могут ли меняться цены новостроек? Показывает ли сайт все доступные объекты? Какие часы работы?</p>
+
+<p>Ответы честны так, что вызывают доверие. Про ипотеку объясняют этапы и документы, но ясно говорят, что условия, ставки и одобрение решает банк. Про гарантии аренды перечисляют обычные варианты — поручитель, страхование аренды или залог, — но говорят, что команда подтвердит, какие подходят для конкретного объекта, до любых обязательств. Про новостройки — что показанная цена стартовая и может меняться в зависимости от этажа, расположения и прайса застройщика. А про портфель — что на сайте подборка и команда может предложить больше.</p>
+
+<p>Каждый такой ответ снимает сомнение, которое иначе превратилось бы в звонок или, хуже, в причину не звонить вовсе. Рядом с вопросами — кнопка задать любой другой вопрос в WhatsApp.</p>
+
+<p><img src="/images/journal/100-days-day-17/07-faq.webp" alt="Раздел Perguntas frequentes: восемь вопросов, первый — Em quais regiões a Marcco atua? — открыт с ответом, и кнопка Tirar dúvida no WhatsApp." />
+<em>Восемь честных ответов, по одному за раз.</em></p>
+
+<h2 id="найдём-ваш-следующий-адрес">найдём ваш следующий адрес?</h2>
+
+<p>Раздел контактов спрашивает: vamos encontrar o seu próximo endereço? Найдём ваш следующий адрес?</p>
+
+<p>Слева — все способы связи аккуратным списком: WhatsApp — +55 41 99115-8877; телефон — 41 3035-1010; почта — contato@marccoimoveis.com.br; и офис в центре Сан-Жозе-дус-Пиньяйса. Справа — короткая форма: имя, телефон, почта, интерес (купить, арендовать или выставить объект) и сообщение. Если вы пришли сюда, нажав на объект, сообщение уже написано.</p>
+
+<p>В этой презентационной версии форма проверяет имя и почту, благодарит и прямо говорит, что на опубликованном сайте сообщение уйдёт на почту агентства. Лучше сказать это, чем делать вид, что сообщение куда-то отправлено.</p>
+
+<p><img src="/images/journal/100-days-day-17/08-contact.webp" alt="Раздел Contato: Vamos encontrar o seu próximo endereço? — слева WhatsApp, телефон, почта и адрес, справа форма с именем, телефоном, почтой, интересом и сообщением." />
+<em>Все способы связи и форма, уже заполненная, если вы пришли от объекта.</em></p>
+
+<h2 id="подвал">подвал</h2>
+
+<p>Страница заканчивается чёрным. Логотип и строка: продажа и аренда недвижимости в Сан-Жозе-дус-Пиньяйсе, Куритибе и на побережье — из нашего офиса в центре SJP. Оранжевая кнопка WhatsApp. Затем четыре колонки: навигация, контакты, визит с полным адресом и часами работы и соцсети — Instagram и Facebook. Внизу — год, снова номер CRECI, ссылка наверх и подпись автора.</p>
+
+<p><img src="/images/journal/100-days-day-17/09-footer.webp" alt="Чёрный подвал: логотип Marcco, кнопка WhatsApp и колонки навигации, контактов, адреса с часами работы и соцсетей над номером CRECI и подписью." />
+<em>От офиса в центре SJP до побережья.</em></p>
+
+<h2 id="детали">детали</h2>
+
+<p>Палитра взята из логотипа клиента: глубокий тёмно-синий, белые и светло-серые фоны, чёрный для текста и яркий оранжевый акцент — в подчёркивании заголовка, на кнопке поиска, у WhatsApp и на значке открытого вопроса. Больше ничего оранжевого нет, так что оранжевый всегда значит «нажмите здесь».</p>
+
+<p>Заголовки набраны Montserrat — тем же шрифтом, что и логотип, чтобы бренд и страница говорили одним голосом. Основной текст — Inter, простой и очень разборчивый гротеск для цен, площадей и длинных ответов. Оба шрифта загружаются с самого сайта, а не из Google, как и фотографии объектов, так что, открывая страницу, никто не передаёт свой адрес третьей стороне.</p>
+
+<p>Сайт на португальском, потому что это язык всех покупателей и арендаторов, которых он обслуживает. Разделы мягко поднимаются при прокрутке; для тех, кто попросил устройство уменьшить анимацию, тема меняется мгновенно, а не расходится по экрану.</p>
+
+<h2 id="что-это-за-сайт-и-что-дальше">что это за сайт и что дальше</h2>
+
+<p>Факты на сайте — от Marcco Imóveis: объекты, цены и фотографии из текущего портфеля, регионы и районы, услуги, история, номер CRECI, адрес, часы работы и контакты.</p>
+
+<p>Новое — подача: нарисованный город вместо стокового фото, дневная и ночная темы, поиск там, куда падает взгляд, объекты с честными ценами и прямой путь к просмотру, регионы по районам и ответы на вопросы, которые обычно останавливают людей перед звонком.</p>
+
+<p>Цифр по обращениям и продажам у меня нет, и выдумывать их я не буду. Чтобы довести сайт до конца, нужны практические шаги: подключить объекты к системе агентства, чтобы сетка обновлялась сама; отдельная страница для каждого объекта с полной галереей и подробностями; отправка формы на почту агентства; и уведомление о конфиденциальности, которого требует бразильский закон о персональных данных для формы, собирающей личные данные.</p>
+
+<h2 id="семнадцать-готово">семнадцать готово</h2>
+
+<p>Недвижимость — один из самых шаблонных уголков интернета, и по понятным причинам: порталы работают, сетка работает, поиск работает. Но когда все агентства используют одну и ту же сетку, она перестаёт быть преимуществом. Агентство отличает всё, что вокруг: ощущается ли оно местным, честны ли цены, отвечает ли оно на трудные вопросы, легко ли с ним связаться.</p>
+
+<p>Если у вас агентство, оставьте то, что работает, а всё остальное спроектируйте. Покажите место, а не только объект. Поставьте лицензию на видное место. Ответьте на вопросы, из-за которых люди сомневаются. И сделайте шаг от «мне нравится этот» до «можно посмотреть?» как можно короче.</p>
+
+<p>Я веб-дизайнер из Эстепоны на Коста-дель-Соль, проектирую и делаю сайты для бизнеса в Испании, Бразилии и других странах. Если это похоже на ваш бизнес, напишите мне через <a href="https://wellyington.github.io/ru/">основной сайт</a>. Расскажите, чем вы занимаетесь и где, и я отвечу понятным языком. Сайт <a href="https://wellyington.github.io/challenge/day17/">здесь</a>, а нынешний сайт Marcco Imóveis — <a href="https://marccoimoveis.com.br/">здесь</a>. Семнадцать готово, осталось восемьдесят три.</p>
+
+      <p class="fin" aria-label="Конец записи">конец.</p>
+    </div>
+  </div><div class="rail entry-tags">
+    <span class="label">рубрики</span>
+    <ul class="chips"><li>100 дней</li><li>кейс</li><li>недвижимость</li><li>бразилия</li><li>сан-жозе-дус-пиньяйс</li></ul>
+  </div><nav class="rail pager" aria-label="ещё записи."><a class="pager-cell rollable" href="/journal/ru/articles/na-ves-vruchnuyu/">
+      <span class="label">← предыдущая</span>
+      <span class="pager-title">на вес, вручную<span class="dot">.</span></span>
+    </a><span class="pager-cell pager-cell--next pager-cell--empty"><span class="label">последняя запись.</span></span></nav>
+</article><section class="section section--last" aria-labelledby="more-title">
+  <div class="rail section-head">
+    <span class="label">Читайте дальше</span>
+    <h2 id="more-title" class="h-section">ещё записи.</h2>
+  </div>
+  <div class="rail">
+    <ul class="cards"><li class="card"><a href="/journal/ru/articles/na-ves-vruchnuyu/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-16/10-landscape.webp" alt="Обложка кейса сайта Leonidas Ritual: Design Challenge Day 16, компьютер со струйкой шоколада, падающей в блестящую лужицу, под надписью El ritual del chocolate и телефон с полноэкранным меню." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 018</span>
+</div>
+<span class="label">100 дней · 03.12.26</span><span class="card-title">на вес, вручную<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/ru/articles/poryadok-v-mikse/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-15/10-landscape.webp" alt="Обложка кейса сайта DISC.ORDER: Design Challenge Day 15, компьютер с 3D-диджейской будкой перед толпой и LED-экраном с его портретом и телефон с полноэкранным меню." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 017</span>
+</div>
+<span class="label">100 дней · 01.12.26</span><span class="card-title">порядок в миксе<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/ru/articles/proektirovat-vozdukh/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-14/10-landscape.webp" alt="Обложка кейса сайта Coolclima: Design Challenge Day 14, El aire, bien hecho, компьютер с кондиционером, нарисованным синими линиями, и телефон с полноэкранным меню." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 016</span>
+</div>
+<span class="label">100 дней · 30.11.26</span><span class="card-title">проектировать воздух<span class="dot">.</span></span></a></li></ul>
+  </div>
+</section>
+  </main>
+
+  <footer class="foot"><div class="foot-banner">
+    <img src="/images/footer-city.webp" alt="" loading="lazy" decoding="async">
+    <p class="label">Независимый дизайн · Пишу открыто</p>
+  </div><nav class="foot-nav" aria-label="Footer"><a href="/journal/ru/" class="rollable"><span class="roll"><span>журнал</span><span aria-hidden="true">журнал</span></span>
+    </a><a href="/journal/ru/archive/" class="rollable"><span class="roll"><span>архив</span><span aria-hidden="true">архив</span></span>
+    </a><a href="/journal/ru/about/" class="rollable"><span class="roll"><span>обо мне</span><span aria-hidden="true">обо мне</span></span>
+    </a><a href="https://wellyington.github.io/ru/" target="_blank" rel="noopener" class="rollable"><span class="roll"><span>основной сайт</span><span aria-hidden="true">основной сайт</span></span>
+    </a></nav>
+
+  <div class="rail rail--light">
+    <div class="foot-cols">
+      <div class="foot-col">
+        <p class="label">в других местах</p>
+        <ul class="foot-social"><li><a href="https://x.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>X</span><span aria-hidden="true">X</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://instagram.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>Instagram</span><span aria-hidden="true">Instagram</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://www.linkedin.com/in/wellyington/" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="/journal/ru/feed.xml" class="rollable"><span class="roll"><span>RSS</span><span aria-hidden="true">RSS</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-col--right">
+        <p class="label">напишите мне</p>
+        <a class="foot-mail" href="mailto:welly.almeida@gmail.com">welly.almeida@gmail.com</a>
+        <p class="foot-small">Я читаю все ответы. Каждый.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="wordmark-xl" aria-hidden="true">Wellyington</p><nav class="foot-legal" aria-label="Правовая информация">
+    <a href="/ru/privacy/">Конфиденциальность</a>
+    <a href="/ru/cookies/">Cookies</a>
+    <a href="/ru/terms/">Правовая информация</a>
+    <a href="#" data-cookie-settings>Настройки cookies</a>
+  </nav>
+
+  <div class="foot-colophon">
+    <span>© 2026 Wellyington</span>
+    <span>Набрано Space Grotesk · Собрано на Jekyll</span>
+    <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
+  </div>
+</footer>
+
+
+  <div class="hover-peek" aria-hidden="true" data-peek><img alt=""></div>
+  <script src="/journal/assets/js/journal.js" defer></script>
+</body>
+</html>
