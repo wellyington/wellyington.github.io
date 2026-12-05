@@ -321,6 +321,18 @@ body.menu-open .bar{transform:none}
   animation:grain 1.2s steps(6) infinite}
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-6%,-2%)}80%{transform:translate(5%,4%)}100%{transform:translate(0,0)}}
 
+/* pointer: a small gold diamond (fine pointers only) */
+.cursor{display:none}
+@media (hover:hover) and (pointer:fine){
+  body.has-cursor,body.has-cursor a,body.has-cursor button,body.has-cursor select,body.has-cursor .car,body.has-cursor .routes li{cursor:none}
+  body.has-cursor #fleet{cursor:none!important}
+  .cursor{display:block;position:fixed;left:0;top:0;z-index:200;pointer-events:none;transform:translate3d(var(--x,-100px),var(--y,-100px),0);transition:opacity .3s;mix-blend-mode:difference}
+  .cursor__dot{position:absolute;left:-4px;top:-4px;width:8px;height:8px;background:#f4dd9a;transform:rotate(45deg) scale(var(--s,1));transition:transform .45s var(--ease),background .3s}
+  .cursor.hover .cursor__dot{--s:1.7}
+  .cursor.down .cursor__dot{--s:.7}
+  .cursor.text,.cursor.gone{opacity:0}
+}
+
 /* word reveal for titles */
 .title .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .1em .12em 0;margin:0 -.1em -.12em 0}
 .title .w>span{display:inline-block;transform:translateY(108%);transition:transform 1.25s var(--ease);transition-delay:calc(var(--i) * 55ms)}

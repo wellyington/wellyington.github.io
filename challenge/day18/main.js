@@ -592,10 +592,10 @@ function adaptQuality(dt) {
 /* ───────────── interaction with the stage ───────────── */
 if (!COARSE) addEventListener('pointermove', e => { pointer.x = e.clientX / innerWidth * 2 - 1; pointer.y = e.clientY / innerHeight * 2 - 1; }, { passive: true });
 const fleetEl = $('#fleet');
-fleetEl.addEventListener('pointerdown', e => { if (COARSE || e.target.closest('.car,a,button')) return; dragging = true; dragX = e.clientX; fleetEl.setPointerCapture(e.pointerId); fleetEl.style.cursor = 'grabbing'; });
+fleetEl.addEventListener('pointerdown', e => { if (COARSE || e.target.closest('.car,a,button')) return; dragging = true; dragX = e.clientX; fleetEl.setPointerCapture(e.pointerId); });
 fleetEl.addEventListener('pointermove', e => { if (!dragging) return; dragAz += (e.clientX - dragX) * .35; dragX = e.clientX; });
-['pointerup', 'pointercancel'].forEach(ev => fleetEl.addEventListener(ev, () => { dragging = false; fleetEl.style.cursor = ''; }));
-if (!COARSE) fleetEl.style.cursor = 'grab';
+['pointerup', 'pointercancel'].forEach(ev => fleetEl.addEventListener(ev, () => { dragging = false; }));
+
 
 $$('#routeList li').forEach(li => {
   li.addEventListener('mouseenter', () => setHot(li.dataset.dest));
@@ -710,6 +710,16 @@ function initUI() {
 
   /* magnetic controls, desktop only */
   if (!COARSE && matchMedia('(hover:hover)').matches) {
+    document.body.classList.add('has-cursor');
+    const cur = $('.cursor');
+    addEventListener('pointermove', e => { cur.style.setProperty('--x', e.clientX + 'px'); cur.style.setProperty('--y', e.clientY + 'px'); cur.classList.remove('gone'); }, { passive: true });
+    document.addEventListener('pointerleave', () => cur.classList.add('gone'));
+    addEventListener('pointerdown', () => cur.classList.add('down')); addEventListener('pointerup', () => cur.classList.remove('down'));
+    document.addEventListener('pointerover', e => {
+      const t = e.target;
+      cur.classList.toggle('text', !!t.closest('input'));
+      cur.classList.toggle('hover', !!t.closest('a,button,select,.car,.routes li,.index button'));
+    });
     $$('.btn,.bar__menu').forEach(el => {
       el.addEventListener('pointermove', e => {
         const r = el.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
