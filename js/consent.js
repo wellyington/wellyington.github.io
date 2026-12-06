@@ -11,7 +11,7 @@
     the banner asks again. Any element with [data-cookie-settings] reopens it,
     so the visitor can change their mind at any time; rejecting after
     accepting deletes the _ga cookies.
-  - Text follows <html lang>: en, es, pt, ru, zh (anything else: English).
+  - Text follows <html lang>: en, es, pt, ru, de, zh (anything else: English).
 
   Use
     <script src="/js/consent.js" data-ga="G-XXXXXXX" defer></script>
@@ -62,6 +62,15 @@
       reject: "Отклонить",
       policy: "Политика cookies",
       href: "/ru/cookies/",
+    },
+    de: {
+      label: "Cookie-Auswahl",
+      title: "Cookies",
+      body: "Ich würde gern Google Analytics nutzen, um Besuche zu zählen und zu sehen, welche Seiten gelesen werden. Es setzt Cookies und läuft deshalb nur, wenn Sie zustimmen. Ihre Wahl von Design und Sprache wird in jedem Fall auf Ihrem Gerät gespeichert und verlässt es nie.",
+      accept: "Statistik akzeptieren",
+      reject: "Ablehnen",
+      policy: "Cookie-Richtlinie",
+      href: "/de/cookies/",
     },
     zh: {
       label: "Cookie 选择",
