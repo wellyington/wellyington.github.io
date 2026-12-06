@@ -44,6 +44,7 @@ FAMILIES = {
     "JetBrains Mono": ("@fontsource/jetbrains-mono", ["400", "500"]),
     "Archivo": ("@fontsource-variable/archivo", ["standard"]),
     "Bodoni Moda Variable": ("@fontsource-variable/bodoni-moda", ["opsz", "opsz-italic"]),
+    "Geist": ("@fontsource/geist", ["300", "400", "500", "600"]),
 }
 
 # families whose page text needs a subset beyond latin; they keep only these
@@ -81,6 +82,7 @@ PAGES = {
     16: {"Bodoni Moda Variable": ["opsz", "opsz-italic"], "Jost": ["400", "500"]},
     17: {"Montserrat": ["500", "600", "500-italic"], "Inter": ["400", "500", "600", "700"]},
     18: {"Cormorant Garamond": ["300", "400", "500", "300-italic", "400-italic"], "Jost": ["300", "400", "500"]},
+    19: {"Instrument Serif": ["400", "400-italic"], "Geist": ["300", "400", "500", "600"]},
 }
 
 BLOCK = re.compile(r"/\*\s*([^*]+?)\s*\*/\s*(@font-face\s*\{[^}]*\})", re.S)
