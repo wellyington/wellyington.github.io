@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17484d">
+<script>
+  /* Set the theme before first paint — no flash. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("journal-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/journal/assets/css/journal.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="describedby" type="text/markdown" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Wellyington — Журнал" href="/journal/ru/feed.xml">
+<link rel="alternate" hreflang="en" href="https://wellyington.github.io/journal/en/articles/a-lot-of-wild/">
+<link rel="alternate" hreflang="x-default" href="https://wellyington.github.io/journal/en/articles/a-lot-of-wild/">
+<link rel="alternate" hreflang="es" href="https://wellyington.github.io/journal/es/articles/mucho-de-salvaje/">
+<link rel="alternate" hreflang="pt-BR" href="https://wellyington.github.io/journal/pt/articles/muito-de-selvagem/">
+<link rel="alternate" hreflang="ru" href="https://wellyington.github.io/journal/ru/articles/mnogo-dikosti/">
+<script src="/js/consent.js" data-ga="G-4XBY16BPLY" data-bg="rgb(var(--fg))" data-fg="rgb(var(--bg))" defer></script>
+<title>Сайт для бутика: Wild Doll Co., одежда в стиле вестерн на заказ · Wellyington</title>
+<meta name="description" content="Одностраничная витрина для Wild Doll Co., бутика одежды и подарков в стиле вестерн на заказ: покупки по категориям, футболки в четырёх кроях от $15, индивиду...">
+<meta name="keywords" content="дизайн сайта для небольшого бутика, сайт магазина одежды в стиле вестерн на заказ, онлайн-витрина для одежды под заказ, интернет-магазин футболок и свитшотов с принтами на заказ, корзина, которая отправляет заказ по SMS, форма заказа, которая сама пишет сообщение, интернет-магазин без оплаты на сайте, мобильный сайт бутика с частыми вопросами, веб-дизайнер на Коста-дель-Соль, челлендж 100 дней 100 сайтов">
+<meta name="author" content="Wellyington">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://wellyington.github.io/journal/ru/articles/mnogo-dikosti/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wellyington — Журнал">
+<meta property="og:title" content="Сайт для бутика: Wild Doll Co., одежда в стиле вестерн на заказ">
+<meta property="og:description" content="Одностраничная витрина для Wild Doll Co., бутика одежды и подарков в стиле вестерн на заказ: покупки по категориям, футболки в четырёх кроях от $15, индивиду...">
+<meta property="og:url" content="https://wellyington.github.io/journal/ru/articles/mnogo-dikosti/">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:image" content="https://wellyington.github.io/images/journal/100-days-day-19/10-landscape.webp">
+<meta property="og:image:alt" content="Обложка кейса сайта Wild Doll Co.: Design Challenge Day 19, компьютер с заголовком A little western. A lot of wild. рядом с фото двух женщин в ковбойских шляпах и свитшотах Wild Doll Co. под вывеской бутика и телефон с полноэкранным меню.">
+<meta property="article:published_time" content="2026-12-06T13:00:00+01:00">
+<meta property="article:modified_time" content="2026-12-06T13:00:00+01:00">
+<meta property="article:author" content="https://wellyington.github.io/">
+<meta property="article:section" content="100 дней">
+<meta property="article:tag" content="дизайн сайта для небольшого бутика">
+<meta property="article:tag" content="сайт магазина одежды в стиле вестерн на заказ">
+<meta property="article:tag" content="онлайн-витрина для одежды под заказ">
+<meta property="article:tag" content="интернет-магазин футболок и свитшотов с принтами на заказ">
+<meta property="article:tag" content="корзина, которая отправляет заказ по SMS">
+<meta property="article:tag" content="форма заказа, которая сама пишет сообщение">
+<meta property="article:tag" content="интернет-магазин без оплаты на сайте">
+<meta property="article:tag" content="мобильный сайт бутика с частыми вопросами">
+<meta property="article:tag" content="веб-дизайнер на Коста-дель-Соль">
+<meta property="article:tag" content="челлендж 100 дней 100 сайтов">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Сайт для бутика: Wild Doll Co., одежда в стиле вестерн на заказ">
+<meta name="twitter:description" content="Одностраничная витрина для Wild Doll Co., бутика одежды и подарков в стиле вестерн на заказ: покупки по категориям, футболки в четырёх кроях от $15, индивиду...">
+<meta name="twitter:image" content="https://wellyington.github.io/images/journal/100-days-day-19/10-landscape.webp">
+<meta name="twitter:image:alt" content="Обложка кейса сайта Wild Doll Co.: Design Challenge Day 19, компьютер с заголовком A little western. A lot of wild. рядом с фото двух женщин в ковбойских шляпах и свитшотах Wild Doll Co. под вывеской бутика и телефон с полноэкранным меню.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://wellyington.github.io/journal/ru/articles/mnogo-dikosti/#article",
+      "url": "https://wellyington.github.io/journal/ru/articles/mnogo-dikosti/",
+      "mainEntityOfPage": "https://wellyington.github.io/journal/ru/articles/mnogo-dikosti/",
+      "headline": "Сайт для бутика: Wild Doll Co., одежда в стиле вестерн на заказ",
+      "alternativeHeadline": "много дикости",
+      "description": "Одностраничная витрина для Wild Doll Co., бутика одежды и подарков в стиле вестерн на заказ: покупки по категориям, футболки в четырёх кроях от $15, индивиду...",
+      "inLanguage": "ru",
+      "datePublished": "2026-12-06T13:00:00+01:00",
+      "dateModified": "2026-12-06T13:00:00+01:00",
+      "articleSection": "100 дней",
+      "keywords": "дизайн сайта для небольшого бутика, сайт магазина одежды в стиле вестерн на заказ, онлайн-витрина для одежды под заказ, интернет-магазин футболок и свитшотов с принтами на заказ, корзина, которая отправляет заказ по SMS, форма заказа, которая сама пишет сообщение, интернет-магазин без оплаты на сайте, мобильный сайт бутика с частыми вопросами, веб-дизайнер на Коста-дель-Соль, челлендж 100 дней 100 сайтов",
+      "image": { "@type": "ImageObject", "url": "https://wellyington.github.io/images/journal/100-days-day-19/10-landscape.webp", "caption": "Обложка кейса сайта Wild Doll Co.: Design Challenge Day 19, компьютер с заголовком A little western. A lot of wild. рядом с фото двух женщин в ковбойских шляпах и свитшотах Wild Doll Co. под вывеской бутика и телефон с полноэкранным меню." },
+      "about": {
+        "@type": "ClothingStore",
+        "name": "Wild Doll Co.", "url": "https://shopwilddoll.netlify.app/"
+      },
+      "isPartOf": { "@type": "CreativeWorkSeries", "name": "100 дней", "url": "https://wellyington.github.io/journal/ru/" },
+      "author": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" },
+      "publisher": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Журнал", "item": "https://wellyington.github.io/journal/ru/" },
+        { "@type": "ListItem", "position": 2, "name": "много дикости", "item": "https://wellyington.github.io/journal/ru/articles/mnogo-dikosti/" }
+      ]
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body class="layout-article">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <div class="grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="bar" data-header>
+  <a href="/journal/ru/" class="bar-cell bar-brand" aria-label="Wellyington Журнал">
+    <span class="wordmark">Wellyington</span>
+    <span class="wordmark-dot" aria-hidden="true"></span>
+    <span class="bar-kicker">/ журнал</span>
+  </a>
+
+  <div class="bar-cell bar-ticker">
+    <p class="sr-only">Местное время и над чем я сейчас работаю.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" data-marquee><span class="tick tick--home">
+          <span>Estepona</span>
+          <span class="mono" data-clock="Europe/Madrid">--:--:--</span>
+          <span class="dim">CET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>London</span>
+          <span class="mono" data-clock="Europe/London">--:--:--</span>
+          <span class="dim">GMT</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>New York</span>
+          <span class="mono" data-clock="America/New_York">--:--:--</span>
+          <span class="dim">ET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>Dubai</span>
+          <span class="mono" data-clock="Asia/Dubai">--:--:--</span>
+          <span class="dim">GST</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Пишу</span><span>заметки о маленьких запусках</span></span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Слушаю</span><span>Wellyington — студийные черновики</span></span>
+        <span class="tick-sep">/</span></div>
+    </div>
+  </div>
+
+  <nav class="bar-cell lang-switch" aria-label="Язык">
+    <a href="/journal/en/articles/a-lot-of-wild/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/mucho-de-salvaje/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/muito-de-selvagem/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/mnogo-dikosti/" hreflang="ru" lang="ru" data-set-lang="ru" aria-current="true" title="Русский">RU</a>
+  </nav>
+
+  <button type="button" class="bar-cell theme-toggle" data-theme-toggle aria-pressed="false"
+          aria-label="Включить тёмную тему" data-label-dark="Включить тёмную тему" data-label-light="Включить светлую тему">
+    <span class="roll label"><span class="theme-word" data-light="Светлая" data-dark="Тёмная"></span><span class="theme-word" data-light="Светлая" data-dark="Тёмная" aria-hidden="true"></span></span>
+    <span class="theme-square" aria-hidden="true"><span></span></span>
+  </button><span class="progress" aria-hidden="true"><span data-progress></span></span></header>
+
+<button type="button" class="menu-btn" data-menu-btn aria-label="Открыть меню" data-label-open="Открыть меню" data-label-close="Закрыть меню" aria-expanded="false" aria-controls="menu">
+  <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+</button>
+
+  <div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Навигация" aria-hidden="true" inert data-menu>
+  <div class="menu-grid">
+    <nav aria-label="Навигация">
+      <p class="label">Навигация</p>
+      <ul class="menu-links"><li>
+          <a href="/journal/ru/" class="rollable">
+            <span class="roll"><span>журнал.</span><span aria-hidden="true">журнал.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/archive/" class="rollable">
+            <span class="roll"><span>архив.</span><span aria-hidden="true">архив.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/about/" class="rollable">
+            <span class="roll"><span>обо мне.</span><span aria-hidden="true">обо мне.</span></span>
+          </a>
+        </li><li>
+          <a href="https://wellyington.github.io/ru/" target="_blank" rel="noopener" class="rollable">
+            <span class="roll"><span>основной сайт.</span><span aria-hidden="true">основной сайт.</span></span>
+          </a>
+        </li></ul>
+    </nav>
+
+    <div class="menu-latest">
+      <p class="label">Последние записи</p><ol><li>
+          <a href="/journal/ru/articles/mnogo-dikosti/" class="menu-entry">
+            <span class="mono dim">№ 021</span>
+            <span>много дикости<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/articles/priekhat-ne-spesha/" class="menu-entry">
+            <span class="mono dim">№ 020</span>
+            <span>приехать не спеша<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/articles/pravilnyi-adres/" class="menu-entry">
+            <span class="mono dim">№ 019</span>
+            <span>правильный адрес<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/articles/na-ves-vruchnuyu/" class="menu-entry">
+            <span class="mono dim">№ 018</span>
+            <span>на вес, вручную<span class="dot">.</span></span>
+          </a>
+        </li></ol></div>
+  </div>
+
+  <div class="menu-foot">
+    <nav class="lang-switch lang-switch--menu" aria-label="Язык"><a href="/journal/en/articles/a-lot-of-wild/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/mucho-de-salvaje/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/muito-de-selvagem/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/mnogo-dikosti/" hreflang="ru" lang="ru" data-set-lang="ru" aria-current="true" title="Русский">RU</a></nav>
+    <a class="label rollable" href="/journal/ru/feed.xml"><span class="roll"><span>RSS-лента →</span><span aria-hidden="true">RSS-лента →</span></span></a>
+  </div>
+</div>
+
+
+  <main id="main" tabindex="-1">
+    <article class="entry">
+
+  <div class="rail entry-bar">
+    <a href="/journal/ru/" class="entry-cell entry-back rollable"><span class="roll"><span>← журнал</span><span aria-hidden="true">← журнал</span></span></a>
+    <span class="entry-cell mono">№ 021</span>
+    <span class="entry-cell label">100 дней</span>
+    <time class="entry-cell" datetime="2026-12-06T13:00:00+01:00">6 декабря 2026</time>
+    <span class="entry-cell">13 мин чтения</span>
+  </div>
+
+  <header class="rail entry-head">
+    <h1 class="entry-title">много дикости<span class="dot">.</span></h1><p class="entry-lede">День девятнадцатый из ста: витрина для Wild Doll Co., маленького магазина, который на заказ делает футболки, свитшоты, украшения, брелоки, шляпы и подарки в ковбойском стиле, — четыре кроя у каждого принта, форма, которая сама пишет сообщение, корзина, которая отправляется по SMS, и девять честных ответов.</p></header>
+
+  <div class="rail entry-cover">
+    <div class="cover cover--lg"><img src="https://wellyington.github.io/images/journal/100-days-day-19/10-landscape.webp" alt="Обложка кейса сайта Wild Doll Co.: Design Challenge Day 19, компьютер с заголовком A little western. A lot of wild. рядом с фото двух женщин в ковбойских шляпах и свитшотах Wild Doll Co. под вывеской бутика и телефон с полноэкранным меню." fetchpriority="high" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 021</span>
+</div>
+<p class="caption label">День девятнадцатый. Витрина для Wild Doll Co.</p></div>
+
+  <div class="rail entry-grid">
+    <aside class="entry-aside" aria-label="на этой странице.">
+      <div class="entry-aside-inner">
+        <nav class="toc" data-toc hidden>
+          <p class="label">на этой странице.</p>
+          <ol data-toc-list></ol>
+        </nav>
+        <div class="share">
+          <p class="label">поделиться.</p>
+          <button type="button" class="share-btn rollable" data-copy-link data-copied="скопировано."><span class="roll"><span>скопировать ссылку</span><span aria-hidden="true">скопировать ссылку</span></span></button>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://x.com/intent/post?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fru%2Farticles%2Fmnogo-dikosti%2F&text=%D0%BC%D0%BD%D0%BE%D0%B3%D0%BE+%D0%B4%D0%B8%D0%BA%D0%BE%D1%81%D1%82%D0%B8"><span class="roll"><span>опубликовать в X</span><span aria-hidden="true">опубликовать в X</span></span></a>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fru%2Farticles%2Fmnogo-dikosti%2F"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="prose" data-prose>
+      <p>6 декабря я опубликовал девятнадцатую заметку этой серии — челленджа, который придумал Рамайя Траск: сто дней, сто бизнесов, сто сайтов. День первый — семейная строительная компания с Марина-Альты. <a href="https://wellyington.github.io/journal/ru/articles/sait-do-slova-da/">Эта страница здесь.</a> День второй — театр в Малаге. <a href="https://wellyington.github.io/journal/ru/articles/mesto-dlya-tselogo-sezona/">Она здесь.</a> День третий — семейный ресторан в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/mesto-za-dlinnym-stolom/">Она здесь.</a> День четвёртый — частная консалтинговая компания по недвижимости в Малаге. <a href="https://wellyington.github.io/journal/ru/articles/suzhdenie-vazhnee-obema/">Она здесь.</a> День пятый — ресторан дегустационных меню в Мотриле. <a href="https://wellyington.github.io/journal/ru/articles/tak-zhe-tshchatelno-kak-na-kukhne/">Она здесь.</a> День шестой — заведение с курицей-гриль в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/ot-prilavka-do-cheka/">Она здесь.</a> День седьмой — семейный отель в Кавосе на Корфу. <a href="https://wellyington.github.io/journal/ru/articles/tot-zhe-bassein-nochyu/">Она здесь.</a> День восьмой — три дома в историческом центре Малаги. <a href="https://wellyington.github.io/journal/ru/articles/tri-doma-odna-dver/">Она здесь.</a> День девятый — модельное агентство из Марбельи и Лондона. <a href="https://wellyington.github.io/journal/ru/articles/pust-govoryat-fotografii/">Она здесь.</a> День десятый — студия пилатеса в Марбелье. <a href="https://wellyington.github.io/journal/ru/articles/kachestvo-vazhnee-mody/">Она здесь.</a> День одиннадцатый — виртуальный ассистент из Лидса. <a href="https://wellyington.github.io/journal/ru/articles/vsyo-na-svoikh-mestakh/">Она здесь.</a> День двенадцатый — бич-клуб в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/tselyi-den-u-morya/">Она здесь.</a> День тринадцатый — креативное агентство из Эр-Рияда и Фуджейры. <a href="https://wellyington.github.io/journal/ru/articles/brend-v-dvizhenii/">Она здесь.</a> День четырнадцатый — установщик кондиционеров в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/proektirovat-vozdukh/">Она здесь.</a> День пятнадцатый — диджей из Малаги. <a href="https://wellyington.github.io/journal/ru/articles/poryadok-v-mikse/">Она здесь.</a> День шестнадцатый — бутик бельгийского шоколада в Марбелье. <a href="https://wellyington.github.io/journal/ru/articles/na-ves-vruchnuyu/">Она здесь.</a> День семнадцатый — агентство недвижимости из Сан-Жозе-дус-Пиньяйса в Бразилии. <a href="https://wellyington.github.io/journal/ru/articles/pravilnyi-adres/">Она здесь.</a> День восемнадцатый — служба личного водителя в Марбелье. <a href="https://wellyington.github.io/journal/ru/articles/priekhat-ne-spesha/">Она здесь.</a></p>
+
+<p>Сегодня — далеко на запад. Wild Doll Co. — маленький магазин, который ведут две женщины, влюблённые в ковбойский стиль и личные детали. Они делают футболки и свитшоты с принтами на заказ, украшения, брелоки, шляпы и подарки — всё под заказ, и большинство заказов начинается с SMS. Нынешний сайт — <a href="https://shopwilddoll.netlify.app/">shopwilddoll.netlify.app</a>.</p>
+
+<p>Сайт здесь: <a href="https://wellyington.github.io/challenge/day19/">Wild Doll Co., день девятнадцатый</a>.</p>
+
+<h2 id="пост-сообщение-и-догадка">пост, сообщение и догадка</h2>
+
+<p>Маленькие магазины вроде этого обычно продают одним из двух способов. Либо выкладывают фото в Facebook и ждут комментариев «сколько стоит?», либо платят за шаблон магазина, рассчитанный на компанию со складом, платёжной системой и отделом возвратов. Первый способ душевный, но медленный: каждый заказ превращается в десять сообщений про крой, размер, цвет и цену. Второй быстро запускается, но не подходит бизнесу, потому что здесь ничего нет на складе. Каждую вещь делают после того, как её кто-то попросил.</p>
+
+<p>Поэтому вопрос для этого сайта был не «как добавить оплату». Он был в том, как сохранить то, на чём держится магазин, — живого человека, который отвечает живому покупателю, — и убрать из этого гадание. Покупатель должен видеть каждый принт, выбирать крой и видеть, как меняется цена, складывать вещи в корзину, а потом отправлять одно понятное сообщение, где точно сказано, чего он хочет. Магазин отвечает, подтверждает и дальше ведёт заказ сам.</p>
+
+<p>Получается витрина, которая продаёт, но на условиях самого магазина. И выглядеть она должна была соответственно: розовый и чернильный, антиква с характером, прямые углы везде и ничего, что напоминало бы магазин шаблонов.</p>
+
+<p><img src="/images/journal/100-days-day-19/01-cover.webp" alt="Design Challenge Day 19: A little western. A lot of wild. Компьютер и телефон с заголовком Wild Doll Co. рядом с фото двух женщин в ковбойских шляпах и свитшотах Wild Doll Co. под вывеской бутика." />
+<em>День девятнадцатый: одностраничный магазин ковбойских вещей на заказ.</em></p>
+
+<h2 id="немного-вестерна-много-дикости">немного вестерна, много дикости</h2>
+
+<p>Когда вы открываете страницу впервые, логотип магазина проявляется на кремовом экране с тонкой линией и счётчиком, который доходит до ста. При следующих заходах в той же сессии ожидание короче — одно и то же знакомство дважды никому не нужно.</p>
+
+<p>Потом экран поднимается, и заголовок вырастает строка за строкой: a little western. A lot of wild. Немного вестерна, много дикости. Слова «western» и «wild» набраны фиолетовым курсивом. Ниже одна фраза, в которой всё, что делает магазин: футболки, свитшоты, украшения, брелоки, шляпы и подарки, придуманные и сделанные на заказ двумя женщинами, у которых слабость к сапогам, бантам и небольшим шалостям. Две кнопки: смотреть подборку и сделать на заказ. И три маленьких факта: футболки от $15, четыре кроя и «1:1» — на заказ.</p>
+
+<p>Справа — лучшее, что у магазина уже было: фото двух женщин в ковбойских шляпах, в их собственных Bow Sweatshirts, под нарисованной от руки вывеской Wild Doll Co. Boutique. На фото — подпись: коллекция бутика, Bow Sweatshirts, и кнопка «заказать свой». Круглая печать с инициалами магазина, WD, приколота к краю снимка. На компьютере фото медленно смещается при прокрутке, будто оно лежит чуть глубже страницы.</p>
+
+<p>На телефоне макет перестраивается, а не сжимается. Фото занимает весь экран, а заголовок лежит поверх, белым и розовым, так что первое, что человек видит на телефоне, — две женщины и название магазина.</p>
+
+<p>Над шапкой тонкая чернильная полоса говорит о главном для такого магазина: одежда и подарки в стиле вестерн на заказ и заказ по SMS на номер 540-392-1007. Под первым экраном — четыре коротких обещания в ряд: на заказ, каждая вещь сделана именно для вас; свой дизайн — имена, даты, ваша идея; заказ по SMS — отвечает живой человек; и особые находки — не нашли, мы найдём.</p>
+
+<h2 id="шесть-ссылок-и-корзина">шесть ссылок и корзина</h2>
+
+<p>На компьютере в шапке — логотип, пять разделов, чернильная кнопка «заказать» и корзина со счётчиком. Шапка уходит, когда вы листаете вниз, и возвращается, как только прокручиваете вверх, а тонкая линия по самому верху экрана — от лавандового к розовому и небесно-голубому — показывает, как далеко вы прошли по странице.</p>
+
+<p>Ниже 900 пикселей ссылки сворачиваются в кнопку меню. Она открывает полноэкранный чернильный ящик, который опускается примерно за шесть десятых секунды, — шесть разделов крупной антиквой с номерами справа: магазин, подборка, на заказ, наша история, заказ и вопросы. Внизу — заказ по SMS на 540-392-1007 и почта магазина.</p>
+
+<p>На телефоне корзина тоже остаётся в шапке, рядом с меню. А когда вы проходите первый экран, внизу появляется тонкая панель с двумя кнопками — магазин и корзина с числом вещей. Она уходит с дороги у формы заказа и в подвале, где только мешала бы.</p>
+
+<p><img src="/images/journal/100-days-day-19/02-menu.webp" alt="Открытое меню на телефоне: Shop, The Edit, Custom, Our Story, Order и FAQ с номерами от 01 до 06, внизу заказ по SMS и почта магазина." />
+<em>Полноэкранный ящик, внизу — заказ по SMS.</em></p>
+
+<h2 id="покупки-по-категориям">покупки по категориям</h2>
+
+<p>Раздел магазина — это список, а не сетка. Пять строк, у каждой маленькая иконка, номер, название крупной антиквой, строка описания и цена или слово: футболки и слои — футболки, лонгсливы, свитшоты и водолазки с фирменными принтами, от $15; украшения — вещи с капелькой блеска и большой дозой характера; брелоки — маленькие подарки, которые легко персонализировать и трудно потерять; шляпы на заказ — опишите образ, и мы его соберём; и Рождество — сезонные вещи и подарки для всех из вашего списка.</p>
+
+<p>Футболки и слои ведут к текущим принтам. Остальные четыре говорят «по запросу» или «сезонное», потому что цена зависит от того, что вы попросите, и сайт не делает вид, что это не так. Нажмите на одну из них — страница опустится к форме заказа с уже выбранной категорией, и покупателю останется добавить детали.</p>
+
+<p>Список здесь работает лучше сетки картинок. Выбирать нужно из пяти вещей, каждой нужна одна фраза, а вся строка — одна большая цель для пальца.</p>
+
+<p><img src="/images/journal/100-days-day-19/03-shop.webp" alt="Раздел The Shop: Shop by category. Пять строк — Shirts &amp; Layers от $15, Jewelry, Keychains и Custom Hats по запросу, Christmas сезонное, у каждой иконка, описание и стрелка." />
+<em>Пять категорий, каждая — в одном касании от формы заказа.</em></p>
+
+<h2 id="футболки-этого-сезона">футболки этого сезона</h2>
+
+<p>Подборка — то место, где сайт начинает ощущаться магазином. Раздел становится небесно-голубым и показывает принты этого сезона: Western Boots Tee — кремовая футболка с ковбойскими сапогами в клетку, леопард и коровий принт; Thanks Pumpkin Tee — шалфейная, с узорными буквами «Thanks» и тыквой; и Thankful Bow Tee — розовая, с лоскутными буквами «Thankful» и розовым бантом.</p>
+
+<p>Каждый принт бывает в четырёх кроях, и прайс стоит прямо над карточками: футболка $15, лонгслив $20, свитшот $25, водолазка $35. На каждой карточке четыре маленькие кнопки выбирают крой, и название кроя и цена меняются при нажатии. Выберите размер от XS до 3XL, нажмите «в корзину» — и корзина откроется с этой вещью внутри.</p>
+
+<p>Под каждой карточкой есть ещё одна ссылка: изменить цвет или надпись. Она ведёт к форме заказа, где этот принт, этот крой и этот размер уже заполнены, — останется добавить нужный цвет или слова.</p>
+
+<p>Строка под сеткой сохраняет честность: изображения — превью, и магазин подтвердит вещь, размер, цвет, цену и наличие до того, как что-то будет сделано.</p>
+
+<p><img src="/images/journal/100-days-day-19/04-edit.webp" alt="Раздел The Edit на небесно-голубом фоне: This season's tees. Три карточки — Western Boots Tee, Thanks Pumpkin Tee и Thankful Bow Tee, каждая от $15, с кнопками четырёх кроев, выбором размера, Add to bag и Personalise colour or wording." />
+<em>Три принта, по четыре кроя, и цена, которая меняется по мере выбора.</em></p>
+
+<h2 id="ваша-идея-их-руки">ваша идея, их руки</h2>
+
+<p>Раздел заказов затемняет страницу — чернила с розовым — и делится надвое. Слева индивидуальные заказы: ваш дизайн, чтобы носить. Имена, даты, цвета команды, рисунок, набросанный на салфетке, — всё превращается в футболку, свитшот, шляпу или подарок в единственном экземпляре. Ниже — список: футболки и свитшоты, шляпы на заказ, украшения и брелоки, подарки к любому случаю.</p>
+
+<p>Справа особые заказы: не можете найти? Мы найдём. Для того, чего нет в магазине, покупатель говорит, что ищет, магазин находит, а покупатель одобряет до того, как магазин это купит.</p>
+
+<p>Под обеими колонками — три шага с крупными курсивными цифрами. Первый: расскажите нам — пришлите по SMS или почте вещь, крой, размер и цвет или воспользуйтесь формой, которая сама напишет сообщение. Второй: мы подтверждаем — магазин отвечает, подтверждая детали, цену и наличие, прежде чем что-то сделать, без сюрпризов. Третий: мы делаем — вещь сделана на заказ, и дальше она ваша: носить, дарить или хвастаться.</p>
+
+<p>Эти три шага — вся бизнес-модель, записанная так, что покупатель может по ней пройти. И они отвечают на вопрос, который почти никто не задаёт вслух: что будет после того, как я нажму «отправить»?</p>
+
+<p><img src="/images/journal/100-days-day-19/05-custom.webp" alt="Раздел Custom на чернильном фоне: Custom &amp; special orders. Your design, made to wear со списком рядом с Can't find it? We will., ниже три шага — Tell us, We confirm и We make it." />
+<em>Индивидуальные заказы, особые находки и три шага от идеи до вещи на вас.</em></p>
+
+<h2 id="две-женщины-одна-дикая-идея">две женщины, одна дикая идея</h2>
+
+<p>История короткая, что подходит магазину, который маленький намеренно. Слева — строка, которая всё подытоживает: на заказ, чтобы носить, немного вестерна, много дикости. Справа два абзаца. Wild Doll Co. — маленький магазин, который ведут две женщины, влюблённые в ковбойский стиль и личные детали. Они маленькие намеренно: каждый заказ — разговор, каждая вещь делается для реального человека, а если вы не можете найти то, что ищете, они пойдут искать сами.</p>
+
+<p>Затем три числа, и ни одно не выдумано: две женщины, четыре кроя на принт и один к одному — на заказ.</p>
+
+<p>Мне нравится, что цифры здесь такие, за которые маленький магазин может отвечать. Никаких «тысяч довольных клиентов». Только то, чем магазин является.</p>
+
+<p><img src="/images/journal/100-days-day-19/06-story.webp" alt="Раздел Our Story: Two women, one wild idea. Выделенная цитата Made to order, made to wear, a little western, a lot of wild рядом с двумя абзацами и тремя числами — 2 women, 4 cuts per design и 1:1 made to order." />
+<em>Маленький магазин — намеренно.</em></p>
+
+<h2 id="соберите-свой-заказ">соберите свой заказ</h2>
+
+<p>Раздел заказа — сердце сайта, и большая часть работы ушла именно сюда. Слева форма: вещь, крой, размер, желаемый цвет, количество, ваше имя, дата «нужно к» и поле для деталей и особых пожеланий. Справа чернильная панель «ваш заказ», которая заполняется по мере ввода.</p>
+
+<p>Панель показывает вещь, крой, размер, цвет и количество и примерную сумму, которая пересчитывается при каждом изменении: одна Western Boots Tee в крое футболки — $15, три в крое свитшота — $75. Для украшений, брелоков, шляп, рождественских вещей, индивидуальных и особых заказов цена говорит «по запросу», потому что так и есть. Для своего дизайна футболки сумма превращается в «от».</p>
+
+<p>Под суммой панель показывает само сообщение, уже написанное: привет, Wild Doll Co., я хотел бы заказать, — затем количество и вещь, крой и его цена, размер, цвет, дата, к которой нужно, пожелания, вежливое «подтвердите, пожалуйста, наличие и цену» и имя покупателя. Под ним три кнопки. В корзину — если хочется выбрать что-то ещё. Отправить SMS — открывает приложение сообщений на телефоне с этим текстом внутри, адресованным магазину. Или почта — открывает новое письмо с тем же сообщением и темой.</p>
+
+<p>В этом разница между этой формой и формой обратной связи. Форма обратной связи присылает магазину загадку. Эта присылает заказ. И покупатель видит ровно то, что будет отправлено, ещё до отправки.</p>
+
+<p>Под кнопками одна строка: цены примерные; магазин подтвердит вещь, размер, цвет, цену и наличие до оплаты.</p>
+
+<p><img src="/images/journal/100-days-day-19/07-order.webp" alt="Раздел Order: Build your order. Форма с вещью, кроем, размером, желаемым цветом, количеством, именем, датой и деталями рядом с чернильной панелью со сводкой заказа, примерной суммой $15, уже написанным сообщением и кнопками Add to bag, Text it now и Email." />
+<em>Форма, которая показывает сообщение до отправки и отправляет его по SMS или почте.</em></p>
+
+<h2 id="корзина">корзина</h2>
+
+<p>Корзина выезжает справа. У каждой вещи — маленькая картинка принта, название, крой, размер и цвет, цена, кнопки изменения количества и кнопка удаления. Добавьте одно и то же дважды — увеличится количество, а не появится вторая строка. Под списком — поле для имени и поле для пожеланий и примерная сумма. Если какие-то вещи по запросу, строка сообщает, что магазин назовёт их цену в ответе.</p>
+
+<p>Затем три способа отправить: заказ по SMS, по почте или скопировать, чтобы вставить куда угодно. Что бы вы ни выбрали, вся корзина записывается одним нумерованным списком с суммой и просьбой подтвердить наличие и окончательную цену.</p>
+
+<p>Корзина хранится на вашем собственном устройстве, так что можно закрыть страницу, подумать за ужином и вернуться — всё будет на месте. Не нужно заводить аккаунт и ничего оплачивать. Последняя строка корзины говорит прямо: на сайте оплата не берётся.</p>
+
+<p>Для этого магазина это было правильное решение. Всё делается на заказ, цена половины каталога зависит от запроса, а две женщины хотят разговаривать со своими покупателями. Оплата на сайте добавила бы механики и убавила бы того, что магазин умеет лучше всего.</p>
+
+<h2 id="полезно-знать">полезно знать</h2>
+
+<p>Раздел частых вопросов отвечает на девять, и открыт всегда только один. Как сделать заказ? Я плачу на сайте? Сколько стоят футболки? Можно свой дизайн? Можете найти то, чего нет в магазине? Вещь будет точно как на фото? Какие есть размеры? Сколько займёт заказ? Как я получу заказ?</p>
+
+<p>Ответы короткие и практичные. На сайте вы не платите: магазин сначала отвечает и всё подтверждает, а оплату обсуждает с вами тогда же. Размеры — от XS до 3XL, а для любого другого, включая детские, выберите «другой», и магазин подтвердит. Срок зависит от выбора, поэтому укажите дату «нужно к», и магазин скажет, успеет ли. Самовывоз или доставку согласуют, когда магазин ответит.</p>
+
+<p>Рядом с вопросами чернильная карточка: остались вопросы? Напишите SMS или письмо, и вам ответит живой человек из магазина.</p>
+
+<p>Те же девять вопросов и ответов записаны на странице и как структурированные данные — в формате, который читают поисковики и ИИ-ассистенты. Поэтому, когда кто-то спросит «принимает ли Wild Doll Co. оплату на сайте?», ответ он получит от самого магазина.</p>
+
+<p><img src="/images/journal/100-days-day-19/08-faq.webp" alt="Раздел FAQ: Good to know. Девять вопросов, первый — How do I place an order? — открыт с ответом, рядом чернильная карточка Still have a question? с кнопками написать SMS на 540-392-1007 или письмо." />
+<em>Девять ответов и живой человек для всего остального.</em></p>
+
+<h2 id="подвал">подвал</h2>
+
+<p>Перед подвалом — три крупные ссылки для связи: SMS, почта и Facebook. Затем страница заканчивается чернилами и очень крупным логотипом магазина, с его звёздочками и сердечками, белым и розовым. Под ним четыре колонки: строка о магазине, пять категорий, страницы заказа и связь по SMS, почте или в Facebook. Внизу — год, ссылка наверх и подпись автора.</p>
+
+<p><img src="/images/journal/100-days-day-19/09-footer.webp" alt="Подвал на чернильном фоне: логотип Wild Doll Co. крупно белым и розовым над колонками магазина, категорий, заказов и контактов." />
+<em>SMS, почта или Facebook — и логотип такого размера, какого он заслуживает.</em></p>
+
+<h2 id="детали">детали</h2>
+
+<p>Палитра взята из логотипа и фотографий самого магазина: глубокие чернила, почти тёмно-синие, тёплый кремовый, яркий розовый для логотипа и кнопок, мягкий фиолетовый для курсивных слов и небесно-голубой, который появляется один раз — за футболками, чтобы подборка выглядела как витрина. На всём сайте нет ни одного скруглённого угла. Кнопки, карточки, поля, корзина и ящик меню — все прямоугольные, и поэтому столько розового не становится приторным.</p>
+
+<p>Заголовки набраны Instrument Serif — узкой антиквой с очень характерным курсивом. Всё остальное — Geist, чистым современным гротеском, который хорошо читается мелким кеглем на телефоне. Теперь оба шрифта загружаются с самого сайта, а не из Google, и библиотека плавной прокрутки тоже живёт на сайте, так что, открывая страницу, никто не передаёт свой адрес третьей стороне.</p>
+
+<p>Заголовки встают на место слово за словом, когда появляются на экране. С мышью или трекпадом страница прокручивается мягко; на сенсорном экране — так, как телефон прокручивает всегда, а плавная прокрутка замирает, пока открыты корзина или меню. Для тех, кто попросил устройство уменьшить движение, всё просто сразу оказывается на своих местах.</p>
+
+<h2 id="что-это-за-сайт-и-что-дальше">что это за сайт и что дальше</h2>
+
+<p>Факты на странице принадлежат Wild Doll Co.: товары и их фотографии, четыре кроя и их цены, категории, порядок заказа, телефон, почта и страница в Facebook.</p>
+
+<p>Новое — то, как всё складывается вместе: витрина, которая показывает каждый принт с настоящей ценой, форма и корзина, которые превращают выбор покупателя в полное и вежливое сообщение, ясный путь для индивидуальных и особых заказов и ответы на вопросы, на которые обычно уходит пять сообщений.</p>
+
+<p>Цифр по заказам и сообщениям у меня нет, и выдумывать их я не буду. Чтобы довести сайт до конца, нужны практические шаги: сверить с магазином каждую цену до публикации, добавлять новые принты по мере того, как магазин их делает, отдельная страница для каждой категории, чтобы её находили те, кто ищет футболки в стиле вестерн на заказ, и короткое уведомление о конфиденциальности для данных, которые собирает форма. Оплата на сайте может появиться позже, если магазин когда-нибудь захочет. Пока что SMS — это и есть оформление заказа, и именно так покупательницам нравится покупать.</p>
+
+<h2 id="девятнадцать-готово">девятнадцать готово</h2>
+
+<p>Многим маленьким магазинам говорят, что им нужен «настоящий» интернет-магазин, и они получают шаблон, сделанный для бизнеса другого типа. Но витрина не обязательно означает оплату на сайте. Она должна означать, что покупатель видит, что вы делаете, сколько это стоит и как это получить, и что заказать легко.</p>
+
+<p>Если у вас маленький магазин, работающий на заказ, показывайте работы с ценой. Дайте людям выбирать и видеть, как меняется сумма. Напишите сообщение с заказом за них и дайте отправить его так, как они уже с вами общаются. И скажите простыми словами, что будет после того, как они нажмут «отправить».</p>
+
+<p>Я веб-дизайнер из Эстепоны на Коста-дель-Соль, проектирую и делаю сайты для бизнеса в Испании, США и других странах. Если это похоже на ваш бизнес, напишите мне через <a href="https://wellyington.github.io/ru/">основной сайт</a>. Расскажите, чем вы занимаетесь и где, и я отвечу понятным языком. Сайт <a href="https://wellyington.github.io/challenge/day19/">здесь</a>, а нынешний сайт Wild Doll Co. — <a href="https://shopwilddoll.netlify.app/">здесь</a>. Девятнадцать готово, осталось восемьдесят один.</p>
+
+      <p class="fin" aria-label="Конец записи">конец.</p>
+    </div>
+  </div><div class="rail entry-tags">
+    <span class="label">рубрики</span>
+    <ul class="chips"><li>100 дней</li><li>кейс</li><li>интернет-магазин</li><li>бутик</li><li>одежда на заказ</li></ul>
+  </div><nav class="rail pager" aria-label="ещё записи."><a class="pager-cell rollable" href="/journal/ru/articles/priekhat-ne-spesha/">
+      <span class="label">← предыдущая</span>
+      <span class="pager-title">приехать не спеша<span class="dot">.</span></span>
+    </a><span class="pager-cell pager-cell--next pager-cell--empty"><span class="label">последняя запись.</span></span></nav>
+</article><section class="section section--last" aria-labelledby="more-title">
+  <div class="rail section-head">
+    <span class="label">Читайте дальше</span>
+    <h2 id="more-title" class="h-section">ещё записи.</h2>
+  </div>
+  <div class="rail">
+    <ul class="cards"><li class="card"><a href="/journal/ru/articles/priekhat-ne-spesha/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-18/10-landscape.webp" alt="Обложка кейса сайта Marbella VIP Ride: Design Challenge Day 18, компьютер с чёрным Mercedes-Maybach с включёнными фарами над золотыми линиями под заголовком Arrive unhurried и телефон с полноэкранным меню." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 020</span>
+</div>
+<span class="label">100 дней · 05.12.26</span><span class="card-title">приехать не спеша<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/ru/articles/pravilnyi-adres/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-17/10-landscape.webp" alt="Обложка кейса сайта Marcco Imóveis: Design Challenge Day 17, компьютер с нарисованным ночным городом с горящими окнами, араукариями и жёлтым ипе под заголовком O endereço certo começa com confiança и телефон с полноэкранным меню." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 019</span>
+</div>
+<span class="label">100 дней · 05.12.26</span><span class="card-title">правильный адрес<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/ru/articles/na-ves-vruchnuyu/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-16/10-landscape.webp" alt="Обложка кейса сайта Leonidas Ritual: Design Challenge Day 16, компьютер со струйкой шоколада, падающей в блестящую лужицу, под надписью El ritual del chocolate и телефон с полноэкранным меню." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 018</span>
+</div>
+<span class="label">100 дней · 03.12.26</span><span class="card-title">на вес, вручную<span class="dot">.</span></span></a></li></ul>
+  </div>
+</section>
+  </main>
+
+  <footer class="foot"><div class="foot-banner">
+    <img src="/images/footer-city.webp" alt="" loading="lazy" decoding="async">
+    <p class="label">Независимый дизайн · Пишу открыто</p>
+  </div><nav class="foot-nav" aria-label="Footer"><a href="/journal/ru/" class="rollable"><span class="roll"><span>журнал</span><span aria-hidden="true">журнал</span></span>
+    </a><a href="/journal/ru/archive/" class="rollable"><span class="roll"><span>архив</span><span aria-hidden="true">архив</span></span>
+    </a><a href="/journal/ru/about/" class="rollable"><span class="roll"><span>обо мне</span><span aria-hidden="true">обо мне</span></span>
+    </a><a href="https://wellyington.github.io/ru/" target="_blank" rel="noopener" class="rollable"><span class="roll"><span>основной сайт</span><span aria-hidden="true">основной сайт</span></span>
+    </a></nav>
+
+  <div class="rail rail--light">
+    <div class="foot-cols">
+      <div class="foot-col">
+        <p class="label">в других местах</p>
+        <ul class="foot-social"><li><a href="https://x.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>X</span><span aria-hidden="true">X</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://instagram.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>Instagram</span><span aria-hidden="true">Instagram</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://www.linkedin.com/in/wellyington/" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="/journal/ru/feed.xml" class="rollable"><span class="roll"><span>RSS</span><span aria-hidden="true">RSS</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-col--right">
+        <p class="label">напишите мне</p>
+        <a class="foot-mail" href="mailto:welly.almeida@gmail.com">welly.almeida@gmail.com</a>
+        <p class="foot-small">Я читаю все ответы. Каждый.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="wordmark-xl" aria-hidden="true">Wellyington</p><nav class="foot-legal" aria-label="Правовая информация">
+    <a href="/ru/privacy/">Конфиденциальность</a>
+    <a href="/ru/cookies/">Cookies</a>
+    <a href="/ru/terms/">Правовая информация</a>
+    <a href="#" data-cookie-settings>Настройки cookies</a>
+  </nav>
+
+  <div class="foot-colophon">
+    <span>© 2026 Wellyington</span>
+    <span>Набрано Space Grotesk · Собрано на Jekyll</span>
+    <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
+  </div>
+</footer>
+
+
+  <div class="hover-peek" aria-hidden="true" data-peek><img alt=""></div>
+  <script src="/journal/assets/js/journal.js" defer></script>
+</body>
+</html>
