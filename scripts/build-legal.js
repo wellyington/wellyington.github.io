@@ -3,7 +3,7 @@
 
 // Builds the legal pages from scripts/data/legal/<lang>.js:
 //   privacy policy, cookie policy, legal notice and terms of use,
-//   in English, Spanish, Portuguese and Russian (12 pages).
+//   in English, Spanish, Portuguese, Russian and German (15 pages).
 // Each page links to its translations (hreflang), loads the cookie banner,
 // and follows the visitor's light or dark choice from the main site.
 // build-pages.js runs this, so `node scripts/build-pages.js` rebuilds them.
@@ -13,8 +13,8 @@ const path = require("path");
 
 const root = path.resolve(__dirname, "..");
 const origin = "https://wellyington.github.io";
-const CODES = ["en", "es", "pt", "ru"];
-const HREFLANG = { en: "en", es: "es", pt: "pt-BR", ru: "ru" };
+const CODES = ["en", "es", "pt", "ru", "de"];
+const HREFLANG = { en: "en", es: "es", pt: "pt-BR", ru: "ru", de: "de" };
 const DOCS = ["privacy", "cookies", "terms"];
 
 function load(code) {

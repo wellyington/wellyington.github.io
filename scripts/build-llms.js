@@ -26,6 +26,7 @@ const LANGS = [
   { code: "es", name: "Spanish", home: "/es/" },
   { code: "pt", name: "Portuguese (Brazil)", home: "/pt/" },
   { code: "ru", name: "Russian", home: "/ru/" },
+  { code: "de", name: "German", home: "/de/" },
 ];
 
 // One line per field: Markdown link text and notes must not break the list.

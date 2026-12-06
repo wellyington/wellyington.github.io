@@ -192,11 +192,21 @@ const DIAL_CODES = [
 ];
 const DIAL_INDEX = { en: 1, es: 2, pt: 3, ru: 4, zh: 5 };
 
+// German names for the main site's /de/ page (Brine Club has no German page).
+const DE_NAMES = {
+  UK: "Vereinigtes Königreich", ES: "Spanien", BR: "Brasilien", RU: "Russland / Kasachstan",
+  CN: "China", US: "USA / Kanada", PT: "Portugal", FR: "Frankreich", DE: "Deutschland",
+  IT: "Italien", NL: "Niederlande", IE: "Irland", BE: "Belgien", MX: "Mexiko",
+  AR: "Argentinien", CO: "Kolumbien", CL: "Chile", UA: "Ukraine", BY: "Belarus",
+  UZ: "Usbekistan", KG: "Kirgisistan", AE: "VAE", AU: "Australien", IN: "Indien"
+};
+
 function phoneOptions(locale, code) {
   const index = DIAL_INDEX[code];
   return DIAL_CODES.map(function (row) {
     const selected = row[0] === locale.phoneDefault ? " selected" : "";
-    return '<option value="' + row[0] + '"' + selected + ' title="' + esc(row[index]) + '">' + esc(row[0] + " " + row[6]) + "</option>";
+    const name = code === "de" ? DE_NAMES[row[6]] : row[index];
+    return '<option value="' + row[0] + '"' + selected + ' title="' + esc(name) + '">' + esc(row[0] + " " + row[6]) + "</option>";
   }).join("");
 }
 

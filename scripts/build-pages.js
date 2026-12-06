@@ -9,7 +9,7 @@ const origin = "https://wellyington.github.io";
 const templatePath = path.join(root, "templates", "index.html");
 const localeDir = path.join(root, "locales");
 
-const codes = ["en", "es", "pt", "ru"];
+const codes = ["en", "es", "pt", "ru", "de"];
 
 function readJson(file) {
   return JSON.parse(fs.readFileSync(file, "utf8"));
@@ -105,10 +105,21 @@ function flagRu() {
   );
 }
 
+function flagDe() {
+  return (
+    '<svg class="flag" viewBox="0 0 60 36" aria-hidden="true" focusable="false">' +
+    '<path fill="#000" d="M0 0h60v12H0z"/>' +
+    '<path fill="#DD0000" d="M0 12h60v12H0z"/>' +
+    '<path fill="#FFCE00" d="M0 24h60v12H0z"/>' +
+    "</svg>"
+  );
+}
+
 function flag(code, id) {
   if (code === "en") return flagUk(id);
   if (code === "es") return flagEs();
   if (code === "pt") return flagBr();
+  if (code === "de") return flagDe();
   return flagRu();
 }
 
@@ -661,6 +672,12 @@ function fix404() {
       '<p class="mt-8 flex flex-wrap gap-2 text-sm"><a class="inline-flex min-h-11 items-center px-2 underline underline-offset-4" href="/">English</a> <a class="inline-flex min-h-11 items-center px-2 underline underline-offset-4" href="/es/">Español</a> <a class="inline-flex min-h-11 items-center px-2 underline underline-offset-4" href="/pt/">Português</a> <a class="inline-flex min-h-11 items-center px-2 underline underline-offset-4" href="/ru/">Русский</a></p>\n  </main>'
     );
   }
+  if (!html.includes('href="/de/"')) {
+    html = html.replace(
+      'href="/ru/">Русский</a>',
+      'href="/ru/">Русский</a> <a class="inline-flex min-h-11 items-center px-2 underline underline-offset-4" href="/de/">Deutsch</a>'
+    );
+  }
   fs.writeFileSync(file, html);
 }
 
@@ -668,11 +685,11 @@ function validate(locale, html) {
   assert(!html.includes("{{"), locale.code + " still has a template token");
   assert(html.includes('lang="' + locale.htmlLang + '"'), locale.code + " lang");
   assert(html.includes('href="' + pageUrl(locale) + '"'), locale.code + " canonical missing");
-  ["en", "es", "pt-BR", "ru", "x-default"].forEach(function (lang) {
+  ["en", "es", "pt-BR", "ru", "de", "x-default"].forEach(function (lang) {
     assert(html.includes('hreflang="' + lang + '"'), locale.code + " missing hreflang " + lang);
   });
   assert(html.includes('property="og:locale" content="' + locale.ogLocale + '"'), locale.code + " og:locale");
-  assert((html.match(/og:locale:alternate/g) || []).length === 3, locale.code + " og alternates");
+  assert((html.match(/og:locale:alternate/g) || []).length === codes.length - 1, locale.code + " og alternates");
   // Google Analytics only through the consent script: nothing loads before Accept.
   assert(html.includes('src="/js/consent.js" data-ga="G-4XBY16BPLY"'), locale.code + " consent script");
   assert(!html.includes("googletagmanager.com"), locale.code + " Google tag outside consent");
@@ -692,7 +709,7 @@ function validate(locale, html) {
   assert(html.includes("welly.almeida@gmail.com"), locale.code + " email");
   assert(html.includes("+34 604 286 691"), locale.code + " phone");
   assert(html.includes("data-cat=\"real-estate\""), locale.code + " filters");
-  assert((html.match(/data-set-lang="ru"/g) || []).length === 2, locale.code + " switcher links");
+  assert((html.match(/data-set-lang="de"/g) || []).length === 2, locale.code + " switcher links");
   const journal = require("./journal-entries");
   const expected = Math.min(journal.SHOW, journal.articles(locale.code).length);
   assert((html.match(/href="\/journal\/[a-z]{2}\/articles\//g) || []).length === expected, locale.code + " journal cards");
@@ -741,7 +758,7 @@ function main() {
   require("./build-llms").build();
   fix404();
   fs.writeFileSync(templatePath, template);
-  console.log("Built en, es, pt and ru pages, sitemap, llms.txt and 404 paths.");
+  console.log("Built en, es, pt, ru and de pages, sitemap, llms.txt and 404 paths.");
 }
 
 main();

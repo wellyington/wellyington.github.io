@@ -1,5 +1,5 @@
 # ─────────────────────────────────────────────────────────────
-#  Wellyington — Journal  (EN / ES / PT / RU)
+#  Wellyington — Journal  (EN / ES / PT / RU / DE)
 #  Built by .github/workflows/pages.yml and served at /journal/.
 #  The rest of the repo stays a static site; this folder is the
 #  only part that Jekyll touches.
@@ -13,7 +13,7 @@ timezone: Europe/Madrid
 permalink: pretty            # /en/articles/slug/  instead of slug.html
 
 default_lang: en
-languages: [en, es, pt, ru]          # strings live in _data/languages.yml
+languages: [en, es, pt, ru, de]          # strings live in _data/languages.yml
 
 markdown: kramdown
 kramdown:
@@ -57,6 +57,8 @@ defaults:
     values: { lang: pt, layout: page, locale: pt_BR }
   - scope: { path: "ru" }
     values: { lang: ru, layout: page, locale: ru_RU }
+  - scope: { path: "de" }
+    values: { lang: de, layout: page, locale: de_DE }
   - scope: { path: "en/articles" }
     values: { layout: article }
   - scope: { path: "es/articles" }
@@ -64,6 +66,8 @@ defaults:
   - scope: { path: "pt/articles" }
     values: { layout: article }
   - scope: { path: "ru/articles" }
+    values: { layout: article }
+  - scope: { path: "de/articles" }
     values: { layout: article }
 
 exclude:

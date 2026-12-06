@@ -1,6 +1,6 @@
 # Builds the journal and commits the finished pages.
 #
-#  Source:  journal-src/   (Jekyll: _config.yml, _layouts, _sass, en/, es/, pt/, ru/ …)
+#  Source:  journal-src/   (Jekyll: _config.yml, _layouts, _sass, en/, es/, pt/, ru/, de/ …)
 #  Output:  journal/       (plain HTML, committed by this workflow)
 #
 # GitHub Pages keeps deploying from the branch as before (".nojekyll", no
@@ -54,7 +54,7 @@ jobs:
       - name: Smoke-test journal
         run: |
           set -e
-          for l in en es pt ru; do
+          for l in en es pt ru de; do
             # An empty journal has no articles directory (git does not keep it).
             if [ -d "journal-src/$l/articles" ]; then
               n=$(find "journal-src/$l/articles" -maxdepth 1 -type f -name '*.md' | wc -l)
@@ -67,8 +67,8 @@ jobs:
             echo "$l: $n articles, $rows rows on the index"
             grep -qi '<!doctype html>' journal/$l/index.html || { echo "::error::$l index is not rendered HTML"; exit 1; }
             if grep -q '{%' journal/$l/index.html; then echo "::error::$l index contains raw Liquid"; exit 1; fi
-            # Homes always list the four locales. This does not depend on articles.
-            for h in en es pt-BR ru; do
+            # Homes always list the five locales. This does not depend on articles.
+            for h in en es pt-BR ru de; do
               grep -q "hreflang=\"$h\"" journal/$l/index.html || { echo "::error::$l index missing hreflang $h"; exit 1; }
             done
             # The index lists exactly the articles that exist. Zero is a valid count.
@@ -123,7 +123,7 @@ jobs:
           PY
           echo "Built pages:" && find journal -name '*.html' | sort
 
-      # The homepages (/, /es/, /pt/, /ru/) show the three latest entries in
+      # The homepages (/, /es/, /pt/, /ru/, /de/) show the three latest entries in
       # their language. Rebuild them so a new article appears there too.
       # build-pages.js validates each page and fails on a missing card.
       - name: Refresh latest entries on the homepages
@@ -134,7 +134,7 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A journal index.html es/index.html pt/index.html ru/index.html sitemap.xml llms.txt
+          git add -A journal index.html es/index.html pt/index.html ru/index.html de/index.html sitemap.xml llms.txt
           if git diff --cached --quiet; then
             echo "journal/ and the homepages are already up to date."
             exit 0
