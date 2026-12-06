@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add("js","is-loading")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wild Doll Co. — A little western. A lot of wild.</title>
+<meta name="description" content="Wild Doll Co. — custom western-inspired tees, sweatshirts, jewelry, keychains, hats and gifts, made to order by two women who love a little wild. Text to order: 540-392-1007.">
+<meta name="theme-color" content="#1E1B2E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23FFC8DD'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='30' fill='%231E1B2E'%3EWD%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  /* palette */
+  --lavender:#CDB4DB;
+  --blush:#FFC8DD;
+  --rose:#FFAFCC;
+  --mist:#BDE0FE;
+  --sky:#A2D2FF;
+  /* roles */
+  --bone:#FFF8FB;
+  --paper:var(--mist);
+  --linen:var(--blush);
+  --ink:#1E1B2E;
+  --ink-2:#3A3550;
+  --muted:#6B6480;
+  --oxblood:#7E5A9B;       /* deepened lavender for readable accents */
+  --oxblood-2:#6A4A86;
+  --brass:var(--rose);
+  --brass-2:var(--sky);
+  --rule:rgba(30,27,46,.14);
+  --rule-strong:rgba(30,27,46,.34);
+  --display:"Instrument Serif", "Didot", Georgia, serif;
+  --sans:"Geist", system-ui, -apple-system, sans-serif;
+  --mono:"Geist", system-ui, sans-serif;
+  --pad:clamp(20px, 4.4vw, 72px);
+  --max:1440px;
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*,*::before,*::after{box-sizing:border-box;border-radius:0 !important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bone);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;font-weight:300;letter-spacing:-.005em;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+::selection{background:var(--oxblood);color:var(--bone)}
+:focus-visible{outline:2px solid var(--oxblood);outline-offset:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.eyebrow{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.display{font-family:var(--display);font-weight:400;letter-spacing:-.015em;line-height:.92}
+.display em{font-style:italic;color:var(--oxblood)}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--bone);padding:12px 16px;z-index:100}
+.skip:focus{left:12px;top:12px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:52px;padding:0 26px;border:1px solid var(--ink);background:var(--ink);color:var(--bone);font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:background .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease);white-space:nowrap}
+.btn:hover{background:var(--oxblood);border-color:var(--oxblood)}
+.btn--ghost{background:transparent;color:var(--ink)}
+.btn--ghost:hover{background:var(--ink);color:var(--bone);border-color:var(--ink)}
+.btn--light{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+.btn--light:hover{background:var(--sky);border-color:var(--sky);color:var(--ink)}
+.btn .arr{display:inline-block;transition:transform .35s var(--ease)}
+.btn:hover .arr{transform:translateX(4px)}
+
+/* top strip */
+.strip{background:var(--ink);color:var(--linen);font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.strip .wrap{display:flex;justify-content:space-between;align-items:center;min-height:38px;gap:16px}
+.strip a{color:var(--brass)}
+.strip .hide-sm{opacity:.75}
+
+/* header */
+header.site{position:sticky;top:0;z-index:50;background:rgba(255,248,251,.9);backdrop-filter:saturate(140%) blur(10px);-webkit-backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--rule);transition:box-shadow .3s}
+header.site.scrolled{box-shadow:0 1px 0 var(--rule)}
+.nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:40px;align-items:center;min-height:78px}
+.nav > ul{justify-self:center}
+.nav ul a{white-space:nowrap}
+@media (max-width:1200px){.nav{column-gap:24px}.nav > ul{gap:20px}.nav-right .btn{padding:0 14px}}
+@media (max-width:1100px){.nav-right .btn{display:none}}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:34px}
+.nav ul a{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;position:relative;padding:6px 0}
+.nav ul a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--oxblood);transition:right .4s var(--ease)}
+.nav ul a:hover::after,.nav ul a.active::after{right:0}
+.logo{display:block;justify-self:start;line-height:0;order:-1}
+.logo img{height:clamp(22px,1.9vw,28px);width:auto}
+.nav-right{justify-self:end;display:flex;align-items:center;gap:14px}
+.nav-right .btn{min-height:44px;padding:0 18px}
+.burger{display:none;width:40px;height:40px;border:1px solid var(--ink);background:transparent;cursor:pointer;position:relative}
+.burger i{position:absolute;left:11px;right:11px;height:1px;background:var(--ink);transition:transform .35s var(--ease),opacity .2s}
+.burger i:nth-child(1){top:14px}.burger i:nth-child(2){top:19.5px}.burger i:nth-child(3){top:25px}
+.menu-open .burger i:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
+.menu-open .burger i:nth-child(2){opacity:0}
+.menu-open .burger i:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
+
+.drawer{position:fixed;inset:0;z-index:45;background:var(--ink);color:var(--bone);padding:140px var(--pad) 40px;display:flex;flex-direction:column;justify-content:space-between;transform:translateY(-100%);transition:transform .6s var(--ease);visibility:hidden}
+.menu-open .drawer{transform:none;visibility:visible}
+.drawer ol{list-style:none;margin:0;padding:0;counter-reset:d}
+.drawer li{border-top:1px solid rgba(255,248,251,.16)}
+.drawer li:last-child{border-bottom:1px solid rgba(255,248,251,.16)}
+.drawer li a{display:flex;align-items:baseline;justify-content:space-between;padding:16px 0;font-family:var(--display);font-size:clamp(36px,9vw,52px);line-height:1}
+.drawer li a::after{counter-increment:d;content:"0" counter(d);font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--brass)}
+.drawer .drawer-foot{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--linen);display:grid;gap:10px}
+.drawer .drawer-foot a{color:var(--brass)}
+
+/* hero */
+.hero{position:relative;border-bottom:1px solid var(--rule)}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100svh - 116px)}
+.hero-copy{padding:clamp(40px,7vw,110px) var(--pad) clamp(40px,5vw,72px);display:flex;flex-direction:column;justify-content:space-between;gap:48px;border-right:1px solid var(--rule)}
+.hero h1{font-size:clamp(52px,7.2vw,124px);margin:22px 0 0}
+.hero h1 .l{display:block;overflow:hidden}
+.hero h1 .l > span{display:inline-block;transform:translateY(105%);animation:rise 1.1s var(--ease) forwards}
+.hero h1 .l:nth-child(2) > span{animation-delay:.12s}
+.hero h1 .l:nth-child(3) > span{animation-delay:.24s}
+.hero h1 .l:nth-child(4) > span{animation-delay:.36s}
+@keyframes rise{to{transform:none}}
+@keyframes fade{to{opacity:1}}
+.hero-meta{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end}
+.hero-meta p{margin:0;max-width:440px;font-size:16px;color:var(--ink-2)}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.m-title,.m-facts{display:none}
+.hero-photo{position:relative;margin:0;overflow:visible;background:var(--blush);min-height:560px}
+.hero-photo picture{position:absolute;inset:0;overflow:hidden}.hero-photo img{position:absolute;inset:0;width:100%;height:100%}
+.hero-photo img{object-fit:cover;object-position:50% 22%;transform:scale(1.08);animation:settle 2.4s var(--ease) forwards}
+@keyframes settle{to{transform:scale(1)}}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,27,46,0) 52%,rgba(30,27,46,.72) 100%);pointer-events:none}
+.hero-photo .frame{position:absolute;inset:clamp(16px,2.2vw,30px);border:1px solid rgba(255,248,251,.7);z-index:2;pointer-events:none}
+.corner{position:absolute;width:22px;height:22px}
+.corner::before,.corner::after{content:"";position:absolute;background:var(--bone)}
+.corner::before{width:22px;height:1px;top:10px;left:0}.corner::after{width:1px;height:22px;left:10px;top:0}
+.c-tl{top:-11px;left:-11px}.c-tr{top:-11px;right:-11px}.c-bl{bottom:-11px;left:-11px}.c-br{bottom:-11px;right:-11px}
+.hero-photo figcaption{position:absolute;left:clamp(36px,4vw,62px);bottom:clamp(36px,4vw,60px);z-index:3;color:var(--bone);display:flex;flex-direction:column;gap:6px}
+.hero-photo figcaption .eyebrow{color:var(--rose)}
+.hero-photo figcaption b{font-family:var(--display);font-weight:400;font-style:italic;font-size:clamp(28px,2.6vw,40px);line-height:1}
+.hero-photo .fc-meta{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;opacity:.9}
+.fc-cta{position:absolute;right:clamp(36px,4vw,62px);bottom:clamp(36px,4vw,60px);z-index:3;display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 20px;background:var(--bone);color:var(--ink);font-size:11.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;transition:background .35s var(--ease)}
+.fc-cta:hover{background:var(--rose)}
+.fc-cta .arr{transition:transform .35s var(--ease)}.fc-cta:hover .arr{transform:translateX(4px)}
+.seal{position:absolute;left:-58px;top:clamp(70px,14%,140px);width:116px;height:auto;z-index:4;filter:drop-shadow(0 6px 18px rgba(30,27,46,.18))}
+
+
+/* section heads */
+section{position:relative}
+.sec{padding:clamp(80px,11vw,160px) 0}
+.sec-head{display:grid;grid-template-columns:200px 1fr auto;gap:32px;align-items:end;padding-bottom:clamp(36px,5vw,64px);border-bottom:1px solid var(--rule-strong);margin-bottom:0}
+.sec-head .num{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);align-self:start;padding-top:10px}
+.sec-head h2{font-size:clamp(38px,4.8vw,80px);margin:0}
+.sec-head p{margin:0;max-width:340px;color:var(--ink-2)}
+
+/* collections index */
+.index{list-style:none;margin:0;padding:0}
+.index li{border-bottom:1px solid var(--rule-strong)}
+.index a{display:grid;grid-template-columns:200px 1.3fr 1fr auto;gap:32px;align-items:center;padding:clamp(22px,2.6vw,34px) 0;position:relative;isolation:isolate}
+.index a::before{content:"";position:absolute;inset:0 calc(var(--pad) * -1);background:var(--ink);transform:scaleY(0);transform-origin:bottom;transition:transform .55s var(--ease);z-index:-1}
+.index a:hover::before,.index a:focus-visible::before{transform:scaleY(1)}
+.index a:hover,.index a:focus-visible{color:var(--bone)}
+.index .i-n{font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--muted);transition:color .4s}
+.index a:hover .i-n{color:var(--brass)}
+.index .i-t{font-family:var(--display);font-size:clamp(32px,3.6vw,58px);line-height:1;letter-spacing:-.01em;white-space:nowrap;transition:transform .55s var(--ease)}
+.index a:hover .i-t{transform:translateX(18px);font-style:italic}
+.index .i-d{color:var(--muted);font-size:15px;max-width:380px;transition:color .4s}
+.index a:hover .i-d{color:var(--linen)}
+.index .i-p{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:16px}
+.index .i-p .sq{width:44px;height:44px;border:1px solid currentColor;display:grid;place-items:center;transition:background .4s,border-color .4s,color .4s}
+.index a:hover .i-p .sq{background:var(--brass);border-color:var(--brass);color:var(--ink)}
+
+/* edit / products */
+.edit{background:var(--paper)}
+.edit-intro{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:28px 0;border-bottom:1px solid var(--rule)}
+.styles-key{display:flex;gap:0;flex-wrap:wrap;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase}
+.styles-key span{padding:10px 16px;border:1px solid var(--rule-strong);margin:-1px 0 0 -1px;background:var(--bone)}
+.styles-key span b{font-weight:500;color:var(--oxblood);margin-left:8px}
+.products{display:grid;grid-template-columns:repeat(3,1fr);border-left:1px solid var(--rule-strong)}
+.card{border-right:1px solid var(--rule-strong);border-bottom:1px solid var(--rule-strong);display:flex;flex-direction:column;background:var(--bone)}
+.card .stage{position:relative;aspect-ratio:1020/1140;background:var(--linen);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.card .stage::after{content:"";position:absolute;inset:14px;border:1px solid rgba(30,27,46,.14);pointer-events:none}
+.card .stage picture{position:absolute;inset:0}
+.card .stage img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;transition:transform 1.1s var(--ease)}
+.card:hover .stage img{transform:scale(1.045)}
+.card .stage::after{z-index:1;border-color:rgba(255,248,251,.55) !important}
+.card .tag{position:absolute;top:24px;left:24px;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;background:var(--ink);color:var(--bone);padding:6px 10px;z-index:2}
+.card .body{padding:26px 26px 30px;display:flex;flex-direction:column;gap:20px;flex:1}
+.card h3{font-family:var(--display);font-weight:400;font-size:clamp(26px,2vw,32px);line-height:1.05;margin:0;letter-spacing:-.01em}
+.card .row{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.card .price{font-family:var(--display);font-size:28px;font-style:italic;color:var(--oxblood)}
+.card .price small{font-family:var(--mono);font-style:normal;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-right:6px}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--ink)}
+.seg button{background:transparent;border:0;border-left:1px solid var(--ink);padding:12px 4px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .25s,color .25s}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bone)}
+.seg button:hover:not([aria-pressed="true"]){background:var(--linen)}
+.card .btn{margin-top:auto;width:100%}
+.note{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:22px 0 0;display:flex;gap:10px;align-items:flex-start}
+.note::before{content:"※";color:var(--oxblood)}
+
+
+/* custom */
+.custom{background:var(--ink);color:var(--bone)}
+.custom .sec-head{border-color:rgba(255,248,251,.3)}
+.custom .sec-head .num,.custom .sec-head p{color:var(--linen)}
+.custom .display em{color:var(--brass)}
+.duo{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid rgba(255,248,251,.2)}
+.duo article{padding:clamp(36px,5vw,72px) clamp(0px,4vw,64px) clamp(36px,5vw,72px) 0;display:flex;flex-direction:column;gap:20px}
+.duo article + article{border-left:1px solid rgba(255,248,251,.2);padding-left:clamp(24px,4vw,64px);padding-right:0}
+.duo h3{font-family:var(--display);font-weight:400;font-size:clamp(30px,3vw,46px);margin:0;line-height:1}
+.duo h3 i{color:var(--brass)}
+.duo p{margin:0;color:var(--linen);max-width:460px}
+.duo ul{list-style:none;margin:6px 0 0;padding:0;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.duo ul li{padding:12px 0;border-top:1px solid rgba(255,248,251,.14);display:flex;justify-content:space-between}
+.duo ul li span{color:var(--brass)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr)}
+.steps li{list-style:none;padding:clamp(32px,4vw,56px) clamp(16px,3vw,44px) 0 0;border-right:1px solid rgba(255,248,251,.2)}
+.steps li + li{padding-left:clamp(16px,3vw,44px)}
+.steps li:last-child{border-right:0}
+.steps{margin:0;padding:0}
+.steps .s-n{font-family:var(--display);font-style:italic;font-size:56px;line-height:1;color:var(--sky)}
+.steps h4{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin:20px 0 10px}
+.steps p{margin:0;color:var(--linen);font-size:15px}
+
+/* story */
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--rule-strong)}
+.story-l{padding:clamp(40px,6vw,96px) clamp(24px,5vw,80px) clamp(40px,6vw,96px) 0;border-right:1px solid var(--rule-strong)}
+.story-r{padding:clamp(40px,6vw,96px) 0 clamp(40px,6vw,96px) clamp(24px,5vw,80px);display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.story blockquote{margin:0;font-family:var(--display);font-size:clamp(30px,3.4vw,52px);line-height:1.06;letter-spacing:-.015em}
+.story blockquote em{color:var(--oxblood)}
+.story .sig{margin-top:32px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.story-r p{margin:0 0 18px;font-size:16px;color:var(--ink-2);max-width:520px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule-strong)}
+.facts div{padding:22px 16px 0 0}
+.facts div + div{padding-left:16px;border-left:1px solid var(--rule)}
+.facts b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(34px,3vw,48px);line-height:1}
+.facts span{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+/* order builder */
+.order{background:var(--blush);border-top:1px solid var(--rule)}
+.builder{display:grid;grid-template-columns:1.15fr .85fr;border:1px solid var(--ink);background:var(--bone)}
+.form{padding:clamp(24px,3.6vw,52px);display:grid;grid-template-columns:1fr 1fr;gap:26px 22px}
+.field{display:flex;flex-direction:column;gap:10px}
+.field.full{grid-column:1/-1}
+.field label,.field legend{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding:0}
+fieldset.field{border:0;margin:0;padding:0;min-width:0}
+.field input,.field select,.field textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--ink);padding:10px 0 12px;font-size:17px;outline:none;transition:border-color .3s;-webkit-appearance:none;appearance:none}
+.field select{background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 12px) 52%,calc(100% - 7px) 52%;background-size:5px 5px;background-repeat:no-repeat;cursor:pointer;padding-right:28px}
+.field textarea{resize:vertical;min-height:84px;line-height:1.5}
+.field input:focus,.field select:focus,.field textarea:focus{border-bottom-color:var(--oxblood);box-shadow:0 1px 0 var(--oxblood)}
+.chips{display:flex;flex-wrap:wrap}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:block;padding:11px 14px;border:1px solid var(--ink);margin:0 -1px -1px 0;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;transition:background .2s,color .2s;color:var(--ink)}
+.chips input:checked + span{background:var(--ink);color:var(--bone)}
+.chips input:focus-visible + span{outline:2px solid var(--oxblood);outline-offset:2px;position:relative;z-index:1}
+.chips label:hover input:not(:checked) + span{background:var(--linen)}
+.qty{display:flex;border:1px solid var(--ink);width:max-content}
+.qty button{width:46px;height:46px;background:transparent;border:0;cursor:pointer;font-size:18px}
+.qty button:hover{background:var(--linen)}
+.qty input{width:56px;text-align:center;border:0;border-left:1px solid var(--ink);border-right:1px solid var(--ink);padding:0;font-family:var(--mono);font-size:15px;-moz-appearance:textfield}
+.qty input::-webkit-outer-spin-button,.qty input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.ticket{background:var(--ink);color:var(--bone);padding:clamp(24px,3.6vw,52px);display:flex;flex-direction:column;gap:22px;position:relative}
+.ticket .t-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px dashed rgba(255,248,251,.3);padding-bottom:18px}
+.ticket .t-head b{font-family:var(--display);font-weight:400;font-size:30px}
+.ticket .t-head span{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass)}
+.ticket dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:12px 18px;font-size:15px}
+.ticket dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--linen);opacity:.7;padding-top:3px}
+.ticket dd{margin:0;text-align:right}
+.ticket .total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed rgba(255,248,251,.3);padding-top:18px}
+.ticket .total span{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--linen)}
+.ticket .total b{font-family:var(--display);font-style:italic;font-weight:400;font-size:42px;color:var(--brass);line-height:1}
+.ticket .msg{font-family:var(--mono);font-size:12px;line-height:1.7;background:rgba(255,248,251,.06);border:1px solid rgba(255,248,251,.14);padding:14px 16px;white-space:pre-wrap;color:var(--linen);max-height:180px;overflow:auto}
+.ticket .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}
+.ticket .actions .btn{width:100%}
+.ticket .actions .wide{grid-column:1/-1}
+.ticket .fine{font-size:12.5px;color:var(--linen);opacity:.75;margin:0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:var(--ink);color:var(--bone);font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:14px 20px;border:1px solid var(--brass);transition:transform .45s var(--ease);z-index:80}
+.toast{visibility:hidden}.toast.show{transform:translate(-50%,0);visibility:visible}
+
+/* contact & footer */
+.contact{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule-strong);border-bottom:1px solid var(--rule-strong)}
+.contact a{padding:clamp(28px,4vw,52px) clamp(16px,2.4vw,36px);display:flex;flex-direction:column;gap:14px;transition:background .4s var(--ease),color .4s}
+.contact a + a{border-left:1px solid var(--rule-strong)}
+.contact a:hover{background:var(--sky);color:var(--ink)}
+.contact a:hover .eyebrow{color:var(--ink)}
+.contact b{font-family:var(--display);font-weight:400;font-size:clamp(24px,2.1vw,32px);line-height:1.1;word-break:break-word}
+footer{background:var(--ink);color:var(--linen);padding:clamp(60px,8vw,110px) 0 28px;overflow:hidden}
+.f-logo{display:block;margin:0 0 clamp(40px,6vw,80px)}
+.f-logo img{width:100%;height:auto}
+.f-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;padding-top:32px;border-top:1px solid rgba(255,248,251,.18)}
+.f-grid h5{font-family:var(--mono);font-weight:500;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--sky);margin:0 0 16px}
+.f-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}
+.f-grid a:hover{color:var(--bone)}
+.f-grid p{margin:0;max-width:360px;font-size:15px}
+.f-base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:56px;padding-top:22px;border-top:1px solid rgba(255,248,251,.18);font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,200,221,.7)}
+.f-base a{color:var(--brass)}
+
+
+/* bag button */
+.bag-btn{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 6px 0 14px;border:1px solid var(--ink);background:transparent;cursor:pointer;font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;transition:background .3s var(--ease)}
+.bag-btn:hover{background:var(--blush)}
+.bag-i{width:20px;height:20px;flex:none}
+@media (min-width:641px){.bag-i{display:none}}
+.bag-n{min-width:30px;height:30px;display:grid;place-items:center;background:var(--ink);color:var(--bone);font-size:11px;letter-spacing:0;transition:background .3s}
+.bag-btn.has .bag-n{background:var(--rose);color:var(--ink)}
+.bag-btn.bump .bag-n{animation:bump .5s var(--ease)}
+@keyframes bump{40%{transform:scale(1.25)}}
+
+/* product card buy row */
+.buy{display:grid;grid-template-columns:auto 1fr;border:1px solid var(--ink)}
+.size-sel{display:flex;align-items:center;gap:8px;padding:0 10px 0 14px;border-right:1px solid var(--ink);cursor:pointer}
+.size-sel span{font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.size-sel select{border:0;background:transparent;font-family:var(--sans);font-size:15px;font-weight:500;padding:0 18px 0 0;cursor:pointer;-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 8px) 55%,calc(100% - 3px) 55%;background-size:5px 5px;background-repeat:no-repeat;outline:none;height:50px}
+.buy .btn{border:0;width:100%}
+.card .buy{margin-top:auto}
+.perso{font-size:13px;color:var(--muted);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--rule-strong);align-self:flex-start;transition:color .25s}
+.perso:hover{color:var(--oxblood)}
+
+/* bag drawer */
+.bag-scrim{position:fixed;inset:0;background:rgba(30,27,46,.42);opacity:0;visibility:hidden;transition:opacity .45s var(--ease),visibility .45s;z-index:90}
+.bag{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);max-width:100%;overflow:hidden;background:var(--bone);z-index:91;display:flex;flex-direction:column;transform:translateX(102%);transition:transform .6s var(--ease);visibility:hidden;border-left:1px solid var(--ink);outline:none}
+.bag-open .bag{transform:none;visibility:visible}
+.bag-open .bag-scrim{opacity:1;visibility:visible}
+.bag-h{display:flex;justify-content:space-between;align-items:center;padding:22px 26px;border-bottom:1px solid var(--rule-strong)}
+.bag-h b{font-family:var(--display);font-weight:400;font-size:32px;line-height:1;display:block}
+.bag-h span{font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.bag-x{width:44px;height:44px;border:1px solid var(--ink);background:transparent;cursor:pointer;position:relative}
+.bag-x:hover{background:var(--blush)}
+.bag-x i{position:absolute;left:12px;right:12px;top:21px;height:1px;background:var(--ink)}
+.bag-x i:first-child{transform:rotate(45deg)}.bag-x i:last-child{transform:rotate(-45deg)}
+.bag-body{flex:1;overflow-y:auto;overflow-x:hidden;padding:0 26px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.bag-list{list-style:none;margin:0;padding:0}
+.bag-item{display:grid;grid-template-columns:84px minmax(0,1fr);gap:18px;padding:22px 0;border-bottom:1px solid var(--rule)}
+.bag-thumb{aspect-ratio:4/5;background:var(--blush);display:grid;place-items:center;overflow:hidden}
+.bag-thumb img{width:100%;height:100%;object-fit:cover}
+.bag-thumb svg{width:100%;height:auto}
+.bag-mono{font-family:var(--display);font-style:italic;font-size:40px;color:var(--oxblood)}
+.bag-info{display:flex;flex-direction:column;gap:6px;min-width:0}
+.bag-top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.bag-top b{font-family:var(--display);font-weight:400;font-size:22px;line-height:1.1}
+.bag-price{font-family:var(--display);font-style:italic;font-size:20px;color:var(--oxblood);white-space:nowrap}
+.bag-info p{margin:0;font-size:13.5px;color:var(--muted)}
+.bag-info .bag-notes{font-style:italic}
+.bag-ctrl{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+.qty--sm{display:flex;border:1px solid var(--ink);align-items:center}
+.qty--sm button{width:34px;height:34px;border:0;background:transparent;cursor:pointer;font-size:16px}
+.qty--sm button:hover{background:var(--blush)}
+.qty--sm span{min-width:34px;text-align:center;font-size:14px;font-weight:500;border-left:1px solid var(--ink);border-right:1px solid var(--ink);line-height:34px}
+.bag-rm{border:0;background:none;cursor:pointer;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--muted);text-decoration:underline;text-underline-offset:4px}
+.bag-rm:hover{color:var(--oxblood)}
+.bag-empty{padding:60px 0;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.bag-empty .display{font-size:44px;margin:0}
+.bag-empty p{margin:0;color:var(--ink-2)}
+.bag-empty[hidden],.bag-f[hidden],.bag-details[hidden],.field[hidden]{display:none}
+.bag-details{padding:22px 0 26px;display:flex;flex-direction:column;gap:16px}
+.bag-f{border-top:1px solid var(--ink);padding:20px 26px 24px;display:flex;flex-direction:column;gap:14px;background:var(--bone)}
+.bag-sub{display:flex;justify-content:space-between;align-items:baseline}
+.bag-sub span{font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.bag-sub b{font-family:var(--display);font-style:italic;font-weight:400;font-size:38px;line-height:1;color:var(--oxblood)}
+.bag-note{margin:0;font-size:13px;color:var(--ink-2)}
+.bag-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.bag-fields .field,.bag-info,.bag-f > *{min-width:0}
+.bag-ctrl{gap:12px}
+.bag-top b{min-width:0}
+.bag-fields .field input{font-size:15px;padding:6px 0 8px}
+.btn--wide{width:100%}
+.bag-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.bag-row .btn{width:100%;min-height:46px}
+.bag-fine{margin:0;font-size:12px;color:var(--muted);line-height:1.5}
+.mbar-bag{border:0;font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;background:var(--ink);color:var(--bone);min-height:58px;cursor:pointer}
+@media (max-width:900px){
+  .bag-btn{height:40px;padding:0 6px 0 12px}
+  .nav-right{gap:12px}
+}
+@media (max-width:640px){
+  .bag-btn .bag-l{display:none}
+  .bag-btn{width:40px;padding:0;justify-content:center;position:relative;gap:0}
+  .bag-i{width:18px;height:18px}
+  .bag-btn .bag-n{position:absolute;top:-7px;right:-7px;min-width:18px;height:18px;padding:0 4px;font-size:9.5px;font-weight:600}
+  .bag-btn:not(.has) .bag-n{display:none}
+  .bag{width:100%;border-left:0}
+  .bag-h{padding:14px 16px 14px 20px}
+  .bag-h b{font-size:26px}
+  .bag-x{width:40px;height:40px}
+  .bag-x i{left:11px;right:11px;top:19px}
+  .bag-body{padding:0 20px}
+  .bag-item{grid-template-columns:72px minmax(0,1fr);gap:14px;padding:18px 0}
+  .bag-top{flex-wrap:wrap;gap:2px 10px}
+  .bag-top b{font-size:20px}
+  .bag-price{font-size:18px}
+  .bag-info p{font-size:13px}
+  .qty--sm button{width:32px;height:32px}
+  .qty--sm span{min-width:30px;line-height:32px}
+  .bag-rm{font-size:0;letter-spacing:0;width:36px;height:34px;justify-content:center;border:1px solid var(--rule-strong);text-decoration:none}
+  .bag-rm .ic{width:16px;height:16px}
+  .bag-fields{grid-template-columns:1fr;gap:12px}
+  .bag-details{padding:16px 0 20px;gap:12px}
+  .bag-f{padding:14px 20px calc(16px + env(safe-area-inset-bottom));gap:10px}
+  .bag-sub b{font-size:30px}
+  .bag-f .btn{min-height:48px;font-size:11px;letter-spacing:.12em;padding:0 12px;gap:10px}
+  .bag-row{gap:8px}
+  .bag-row .btn{min-height:44px;font-size:10.5px;letter-spacing:.1em;padding:0 8px;gap:8px}
+  .bag-fine{font-size:11.5px}
+}
+
+
+/* icons */
+.ic{display:inline-block;width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:square;stroke-linejoin:miter;vertical-align:middle}
+.ic--sm{width:15px;height:15px}
+.ic--md{width:22px;height:22px}
+.ic--lg{width:26px;height:26px;stroke-width:1.25}
+.ic--xl{width:44px;height:44px;stroke-width:1.1}
+.btn .ic{margin:0 -2px}
+.strip-i{display:inline-flex;align-items:center;gap:8px}
+.strip-i .ic{width:14px;height:14px;color:var(--rose)}
+/* usp band */
+.usp{border-bottom:1px solid var(--rule)}
+.usp-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.usp-i{display:flex;gap:16px;align-items:center;padding:28px 24px 28px 0}
+.usp-i + .usp-i{padding-left:24px;border-left:1px solid var(--rule)}
+.usp-i .ic{color:var(--oxblood)}
+.usp-i b{display:block;font-weight:500;font-size:14.5px;letter-spacing:.01em}
+.usp-i span{display:block;font-size:13px;color:var(--muted)}
+/* category icons */
+.index .i-n{display:inline-flex;align-items:center;gap:16px}
+.i-ico{width:46px;height:46px;border:1px solid var(--rule-strong);display:grid;place-items:center;color:var(--ink);transition:border-color .4s,color .4s,background .4s}
+.i-ico .ic{width:22px;height:22px}
+.index a:hover .i-ico{border-color:var(--rose);color:var(--rose)}
+.duo-ey{display:inline-flex;align-items:center;gap:10px}
+.duo ul li span{display:inline-flex;align-items:center}
+.s-top{display:flex;justify-content:space-between;align-items:flex-start}
+.s-ic{color:var(--rose)}
+.perso{display:inline-flex;align-items:center;gap:8px}
+.bag-rm{display:inline-flex;align-items:center;gap:6px}
+.bag-empty-ic{color:var(--oxblood)}
+.contact a{position:relative}
+.c-ic{color:var(--oxblood);margin-bottom:6px}
+.contact a:hover .c-ic{color:var(--ink)}
+.contact b .ic{vertical-align:-3px}
+.f-ic a{display:inline-flex;align-items:center;gap:10px}
+.f-ic .ic{color:var(--sky)}
+.mbar a,.mbar-bag{gap:10px}
+.mbar .ic{width:16px;height:16px}
+@media (max-width:1100px){
+  .usp-grid{grid-template-columns:1fr 1fr}
+  .usp-i:nth-child(3){padding-left:0;border-left:0}
+  .usp-i:nth-child(n+3){border-top:1px solid var(--rule)}
+}
+@media (max-width:640px){
+  .usp-i{padding:20px 12px 20px 0;gap:12px;align-items:flex-start}
+  .usp-i + .usp-i{padding-left:12px}
+  .usp-i:nth-child(3){padding-left:0}
+  .usp-i b{font-size:13.5px}
+  .usp-i span{font-size:12px}
+  .usp-i .ic{width:22px;height:22px}
+  .i-ico{width:38px;height:38px}
+  .index .i-n{gap:0;font-size:0}
+  .index a{grid-template-columns:38px 1fr auto}
+}
+
+
+/* faq */
+.faq{border-top:1px solid var(--rule)}
+.faq-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(28px,5vw,80px);padding-top:clamp(32px,4vw,56px)}
+.faq-side{align-self:start;position:sticky;top:110px;background:var(--ink);color:var(--bone);padding:clamp(26px,3vw,40px);display:flex;flex-direction:column;gap:16px}
+.faq-side-ic{color:var(--rose)}
+.faq-side h3{font-size:clamp(30px,2.8vw,42px);margin:0}
+.faq-side h3 em{color:var(--rose)}
+.faq-side p{margin:0 0 6px;color:var(--linen);font-size:15px}
+.faq-side .btn{width:100%}
+.faq-side .btn:not(.btn--ghost){background:var(--bone);color:var(--ink);border-color:var(--bone)}
+.faq-side .btn:not(.btn--ghost):hover{background:var(--rose);border-color:var(--rose)}
+.faq-side .btn--ghost{color:var(--bone);border-color:rgba(255,248,251,.45)}
+.faq-side .btn--ghost:hover{background:var(--bone);color:var(--ink)}
+.faq-list{border-top:1px solid var(--rule-strong)}
+.faq-i{border-bottom:1px solid var(--rule-strong)}
+.faq-i summary{list-style:none;display:grid;grid-template-columns:44px minmax(0,1fr) 36px;align-items:center;gap:14px;padding:22px 0;cursor:pointer}
+.faq-i summary::-webkit-details-marker{display:none}
+.faq-n{font-size:11px;font-weight:500;letter-spacing:.16em;color:var(--muted)}
+.faq-q{font-family:var(--display);font-size:clamp(22px,2vw,28px);line-height:1.15;transition:color .3s}
+.faq-i summary:hover .faq-q{color:var(--oxblood)}
+.faq-pm{width:36px;height:36px;border:1px solid var(--ink);position:relative;transition:background .3s,border-color .3s}
+.faq-pm i{position:absolute;left:10px;right:10px;top:17px;height:1px;background:currentColor;transition:transform .4s var(--ease)}
+.faq-pm i:last-child{transform:rotate(90deg)}
+.faq-i[open] .faq-pm{background:var(--ink);color:var(--bone)}
+.faq-i[open] .faq-pm i:last-child{transform:rotate(0)}
+.faq-i[open] .faq-q{font-style:italic;color:var(--oxblood)}
+.faq-a{padding:0 50px 26px 58px;animation:faqIn .45s var(--ease)}
+.faq-a p{margin:0;color:var(--ink-2);font-size:15.5px;max-width:620px}
+.faq-a b{font-weight:500;color:var(--ink)}
+@keyframes faqIn{from{opacity:0;transform:translateY(-6px)}}
+@media (max-width:900px){
+  .faq-grid{grid-template-columns:1fr}
+  .faq-side{position:static;order:2}
+}
+@media (max-width:640px){
+  .faq-i summary{grid-template-columns:minmax(0,1fr) 32px;gap:12px;padding:18px 0}
+  .faq-n{display:none}
+  .faq-q{font-size:21px}
+  .faq-pm{width:32px;height:32px}
+  .faq-pm i{left:9px;right:9px;top:15px}
+  .faq-a{padding:0 0 20px}
+  .faq-a p{font-size:15px}
+}
+
+
+/* ===== luxe layer ===== */
+html.is-loading .hero h1 .l>span,html.is-loading .m-title .l>span,html.is-loading .m-eyebrow,html.is-loading .hero-photo img{animation-play-state:paused}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto !important}
+.lenis.lenis-stopped{overflow:hidden}
+
+/* loader */
+.loader{position:fixed;inset:0;z-index:200;background:var(--bone);display:grid;place-items:center;clip-path:inset(0 0 0 0);transition:clip-path 1.1s cubic-bezier(.76,0,.24,1);animation:loaderSafe .01s 6s forwards}
+html.is-ready .loader{clip-path:inset(0 0 100% 0)}
+html.is-ready .loader .loader-in{transform:translateY(-40px);opacity:0}
+.loader-in{width:min(420px,72vw);display:flex;flex-direction:column;gap:22px;transition:transform .9s cubic-bezier(.76,0,.24,1),opacity .6s}
+.loader-logo img{width:100%;height:auto;opacity:0;transform:translateY(12px);animation:loaderLogo 1s .1s var(--ease) forwards}
+.loader-bar{height:1px;background:var(--rule);overflow:hidden}
+.loader-bar i{display:block;height:100%;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.loader-meta{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+#loaderN{font-variant-numeric:tabular-nums}
+@keyframes loaderLogo{to{opacity:1;transform:none}}
+@keyframes loaderSafe{to{visibility:hidden;clip-path:inset(0 0 100% 0)}}
+
+/* scroll progress */
+.progress{position:fixed;left:0;right:0;top:0;height:2px;z-index:120;pointer-events:none}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--lavender),var(--rose),var(--sky));transform:scaleX(0);transform-origin:left}
+
+/* paper grain */
+body::after{content:"";position:fixed;inset:-50%;z-index:110;pointer-events:none;opacity:.045;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.12 0 0 0 0 0.1 0 0 0 0 0.18 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* header: hide on scroll down */
+header.site{transition:transform .6s var(--ease),box-shadow .3s,background .4s}
+header.site.is-hidden{transform:translateY(-101%)}
+header.site.scrolled{background:rgba(255,248,251,.82)}
+
+/* typography polish */
+h1,h2,h3,.faq-q,blockquote{text-wrap:balance}
+p{text-wrap:pretty}
+.display{font-feature-settings:"liga","dlig"}
+.eyebrow,.num,.faq-n{font-variant-numeric:tabular-nums}
+
+/* buttons: ink sweep */
+.btn{position:relative;overflow:hidden;isolation:isolate;--sweep:var(--oxblood);transition:color .5s var(--ease),border-color .5s var(--ease)}
+.btn::before{content:"";position:absolute;inset:-1px;background:var(--sweep);transform:scaleY(0);transform-origin:50% 100%;transition:transform .55s cubic-bezier(.76,0,.24,1);z-index:-1}
+.btn:hover::before,.btn:focus-visible::before{transform:scaleY(1);transform-origin:50% 0}
+.btn:hover{background:var(--ink);border-color:var(--sweep);color:var(--bone)}
+.btn--ghost:hover{background:transparent;--sweep:var(--ink);border-color:var(--ink);color:var(--bone)}
+.btn--light:hover{background:var(--bone);--sweep:var(--sky);border-color:var(--sky);color:var(--ink)}
+.btn--on-dark{color:var(--bone);border-color:rgba(255,248,251,.45)}
+.btn--on-dark:hover{--sweep:var(--bone);color:var(--ink);border-color:var(--bone)}
+.faq-side .btn:not(.btn--ghost):hover{background:var(--bone);--sweep:var(--rose);color:var(--ink);border-color:var(--rose)}
+.faq-side .btn--ghost:hover{background:transparent;--sweep:var(--bone);color:var(--ink)}
+.buy .btn:hover{border-color:transparent}
+
+/* hero: scroll cue + parallax */
+.hero-meta{align-items:end}
+.scroll-cue{display:flex;flex-direction:column;align-items:center;gap:12px;font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);writing-mode:vertical-rl}
+.scroll-cue i{display:block;width:1px;height:64px;background:var(--rule);position:relative;overflow:hidden}
+.scroll-cue i::after{content:"";position:absolute;left:0;top:0;width:1px;height:40%;background:var(--ink);animation:cue 2.2s cubic-bezier(.76,0,.24,1) infinite}
+@keyframes cue{0%{transform:translateY(-100%)}100%{transform:translateY(260%)}}
+.hero-photo img{height:114%;top:-7%;translate:0 var(--py,0px)}
+
+/* section heads: word reveal + rule draw */
+.sec-head{border-bottom-color:transparent;position:relative}
+.sec-head::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--rule-strong);transform:scaleX(0);transform-origin:left;transition:transform 1.4s cubic-bezier(.76,0,.24,1) .2s}
+.custom .sec-head::after{background:rgba(255,248,251,.3)}
+.sec-head.in::after{transform:scaleX(1)}
+.js .sec-head.rv{opacity:1;transform:none}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.w>span{display:inline-block;transform:translateY(110%);transition:transform 1.1s cubic-bezier(.2,.75,.1,1)}
+.in .w>span{transform:none}
+.sec-head .num,.sec-head p{opacity:0;transform:translateY(14px);transition:opacity .9s var(--ease) .35s,transform .9s var(--ease) .35s}
+.sec-head.in .num,.sec-head.in p{opacity:1;transform:none}
+
+/* image reveals */
+.card .stage picture{clip-path:inset(100% 0 0 0);transition:clip-path 1.3s cubic-bezier(.76,0,.24,1)}
+.card .stage img{scale:1.18;transition:scale 1.8s var(--ease),transform 1.1s var(--ease)}
+.card.in .stage picture{clip-path:inset(0 0 0 0)}
+.card.in .stage img{scale:1}
+.js .card.rv{opacity:1;transform:none}
+.card.rv .body{opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease) .45s,transform .9s var(--ease) .45s}
+.card.in .body{opacity:1;transform:none}
+
+/* reveal refinement */
+.js .rv{transform:translateY(36px)}
+.rv{transition:opacity 1.2s var(--ease),transform 1.2s cubic-bezier(.2,.75,.1,1)}
+
+/* index rows: underline sweep */
+.index li{position:relative}
+.index li::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.76,0,.24,1)}
+.index li:hover::after{transform:scaleX(1)}
+
+/* product card hover lift */
+.card{transition:background .5s}
+.card .tag{transition:transform .6s var(--ease)}
+.card:hover .tag{transform:translateY(-3px)}
+
+/* footer polish */
+.f-base-r{display:flex;gap:28px;align-items:center}
+.to-top{color:var(--bone) !important;transition:color .3s}
+.to-top:hover{color:var(--rose) !important}
+
+/* focus ring refinement */
+:focus-visible{outline:1px solid var(--oxblood);outline-offset:4px}
+
+@media (max-width:900px){
+  .scroll-cue{display:none}
+  .hero-photo img{height:100%;top:0;translate:none}
+  header.site.is-hidden{transform:none}
+}
+@media (max-width:640px){
+  .f-base-r{flex-direction:column;align-items:flex-start;gap:10px}
+  body::after{opacity:.035}
+}
+@media (prefers-reduced-motion:reduce){
+  .loader{display:none}
+  .w>span,.card .stage picture,.card .stage img,.card.rv .body,.sec-head .num,.sec-head p{transform:none !important;clip-path:none !important;scale:1 !important;opacity:1 !important}
+  .sec-head::after{transform:none}
+  .scroll-cue i::after{display:none}
+}
+
+/* overflow guards */
+.products > *,.builder > *,.form > *,.hero-grid > *,.story-grid > *,.duo > *,.contact > *,.index a > *,.f-grid > *{min-width:0}
+.card h3,.bag-top b{overflow-wrap:anywhere}
+.seg button{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.buy{grid-template-columns:auto minmax(0,1fr)}
+.buy .btn{padding:0 14px;min-width:0}
+@media (max-width:640px){
+  .products{grid-template-columns:minmax(0,1fr)}
+  .card .body{padding:22px 18px 24px}
+  .card .stage::after{inset:10px}
+  .card .tag{top:18px;left:18px}
+  .seg button{font-size:10px;letter-spacing:.06em;padding:12px 2px}
+  .buy .btn{font-size:11px;letter-spacing:.1em;gap:8px}
+  .size-sel{padding:0 8px 0 12px}
+  .styles-key{width:100%;display:grid;grid-template-columns:1fr 1fr}
+  .styles-key span{padding:10px 12px;font-size:10.5px}
+  .edit-intro .eyebrow{display:none}
+  .btn{padding:0 18px}
+  .ticket .actions .btn{white-space:normal;text-align:center}
+}
+
+/* reveal */
+.js .rv{opacity:0}
+.rv{opacity:1;transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* mobile sticky order bar */
+.mbar{display:none}
+
+/* responsive */
+@media (max-width:1100px){
+  .sec-head{grid-template-columns:1fr auto}
+  .sec-head .num{grid-column:1/-1;padding:0}
+  .index a{grid-template-columns:100px 1fr auto}
+  .index .i-d{display:none}
+  .products{grid-template-columns:1fr 1fr}
+  .products .card:last-child{grid-column:1/-1}
+  .products .card:last-child{flex-direction:row}
+  .products .card:last-child .stage{width:50%;flex:none}
+  .products .card:last-child .body{justify-content:center}
+}
+@media (max-width:900px){
+  .nav{grid-template-columns:minmax(0,1fr) auto;column-gap:24px;min-height:68px}
+  .nav ul{display:none}
+  .logo{justify-self:start;width:100%;max-width:236px}
+  .logo img{width:100%;height:auto}
+  .nav-right .btn{display:none}
+  .burger{display:block}
+  .hero-grid{grid-template-columns:1fr;min-height:0;max-height:none}
+  .hero-copy{border-right:0;order:2;padding-top:30px;padding-bottom:40px;gap:0}
+  .hero-copy .eyebrow,.hero-copy h1{display:none}
+  .hero-photo{order:1;aspect-ratio:auto !important;height:min(86svh,760px);min-height:540px}
+  .hero-photo img{object-position:46% 18%}
+  .hero-photo::after{background:linear-gradient(180deg,rgba(30,27,46,0) 38%,rgba(30,27,46,.35) 62%,rgba(30,27,46,.88) 100%)}
+  .hero-photo figcaption,.hero-photo .fc-cta{display:none}
+  .hero-photo .frame{inset:14px}
+  .m-title{display:flex;flex-direction:column;position:absolute;left:30px;right:30px;bottom:38px;z-index:3;color:var(--bone);font-family:var(--display);font-size:clamp(42px,12.4vw,64px);line-height:.98;letter-spacing:-.01em}
+  .m-title em{font-style:italic;color:var(--rose)}
+  .m-title .l{display:block;overflow:hidden;padding-bottom:.06em}
+  .m-title .l>span{display:inline-block;transform:translateY(105%);animation:rise 1.1s var(--ease) forwards}
+  .m-title .l:nth-child(3)>span{animation-delay:.14s}
+  .m-eyebrow{font-family:var(--sans);font-size:10.5px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--blush);margin-bottom:14px;opacity:0;animation:fade 1s .3s var(--ease) forwards}
+  .hero-meta p{font-size:16px}
+  .m-facts{display:grid;grid-template-columns:repeat(3,1fr);list-style:none;margin:30px 0 0;padding:0;border-top:1px solid var(--rule-strong)}
+  .m-facts li{padding:16px 0 0}
+  .m-facts li+li{padding-left:14px;border-left:1px solid var(--rule)}
+  .m-facts b{display:block;font-family:var(--display);font-weight:400;font-size:30px;line-height:1}
+  .m-facts span{display:block;line-height:1.4;margin-top:8px;font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .hero-photo{aspect-ratio:4/5;min-height:0;width:100%}
+  .seal{display:none}
+  .hero-meta{grid-template-columns:1fr}
+  .duo,.story-grid{grid-template-columns:1fr}
+  .duo article + article{border-left:0;border-top:1px solid rgba(255,248,251,.2);padding-left:0}
+  .duo article{padding-right:0}
+  .story-l{border-right:0;border-bottom:1px solid var(--rule-strong);padding-right:0}
+  .story-r{padding-left:0}
+  .steps{grid-template-columns:1fr}
+  .steps li,.steps li + li{padding:28px 0;border-right:0;border-bottom:1px solid rgba(255,248,251,.2)}
+  .steps li:last-child{border-bottom:0}
+  .builder{grid-template-columns:1fr}
+  .contact{grid-template-columns:1fr}
+  .contact a + a{border-left:0;border-top:1px solid var(--rule-strong)}
+  .f-grid{grid-template-columns:1fr 1fr}
+  .f-grid > div:first-child{grid-column:1/-1}
+  .mbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:40;padding-bottom:env(safe-area-inset-bottom);background:var(--ink);transform:translateY(100%);transition:transform .45s var(--ease);border-top:1px solid var(--ink)}
+  .mbar.show{transform:none}
+  .mbar a{min-height:58px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;background:var(--bone)}
+  .mbar a + a{background:var(--ink);color:var(--bone)}
+  .mbar-bag{display:flex;align-items:center;justify-content:center}
+  body{padding-bottom:0}
+}
+@media (max-width:640px){
+  .strip .hide-sm{display:none}
+  .strip .wrap{justify-content:center}
+  .nav{min-height:64px;column-gap:20px}
+  .logo{max-width:min(190px,100%)}
+  .products{grid-template-columns:1fr}
+  .products .card:last-child{flex-direction:column}
+  .products .card:last-child .stage{width:auto}
+  .form{grid-template-columns:1fr}
+  .index a{grid-template-columns:44px 1fr auto;gap:14px}
+  .index .i-p em{display:none}
+  .index .i-t{white-space:normal;font-size:30px}
+  .hero h1{font-size:clamp(50px,15vw,72px)}
+  .facts{grid-template-columns:1fr 1fr 1fr}
+  .facts div,.facts div + div{padding-left:0;padding-right:8px}
+  .facts div + div{padding-left:10px}
+  .ticket .actions{grid-template-columns:1fr}
+  .hero-cta .btn{flex:1}
+  .fc-cta{display:none}
+  .hero-photo figcaption{left:32px;bottom:32px}
+  .sec-head p{display:none}
+  .f-grid{grid-template-columns:1fr 1fr;gap:34px 20px}
+  .f-grid > div:first-child,.f-grid > div:last-child{grid-column:1/-1}
+  .f-grid ul{gap:10px}
+  .f-base{flex-direction:column;align-items:flex-start;gap:10px;margin-top:40px;font-size:10px;letter-spacing:.12em}
+  footer{padding-bottom:calc(34px + env(safe-area-inset-bottom))}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  .hero h1 .l > span{transform:none}
+  .hero-photo img{transform:none}
+  .m-title .l>span{transform:none}
+  .m-eyebrow{opacity:1}
+  .rv{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+<noscript><style>.loader{display:none}</style></noscript>
+</head>
+<body>
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-in">
+    <picture class="loader-logo"><source srcset="assets/wild-doll-logo.webp" type="image/webp"><img src="assets/wild-doll-logo.png" width="1800" height="171" alt=""></picture>
+    <div class="loader-bar"><i id="loaderBar"></i></div>
+    <div class="loader-meta"><span>Custom Western Goods</span><span id="loaderN">00</span></div>
+  </div>
+</div>
+<div class="progress" aria-hidden="true"><i id="progress"></i></div>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-msg" viewBox="0 0 24 24"><path d="M4 5h16v11H9.5L5 19.5V16H4z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3.5 6h17v12h-17z"/><path d="M3.5 6.5 12 13l8.5-6.5"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M4.5 8h15l-1.2 12.5H5.7z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></symbol>
+    <symbol id="i-bag-plus" viewBox="0 0 24 24"><path d="M4.5 8h15l-1.2 12.5H5.7z"/><path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/><path d="M12 11.5v6M9 14.5h6"/></symbol>
+    <symbol id="i-tee" viewBox="0 0 24 24"><path d="M8.5 4 3 7l2 4.2 2.8-1.2V20h8.4V10l2.8 1.2L21 7l-5.5-3c-.6 1.6-1.9 2.4-3.5 2.4S9.1 5.6 8.5 4z"/></symbol>
+    <symbol id="i-gem" viewBox="0 0 24 24"><path d="M6.5 4.5h11l3.5 5-9 10.5L3 9.5z"/><path d="M3 9.5h18M9.5 4.5 8 9.5l4 10.5 4-10.5-1.5-5"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15.5" r="4"/><path d="m11 12.5 8.5-8.5M16 7.5l2.5 2.5M18.5 5l2 2"/></symbol>
+    <symbol id="i-hat" viewBox="0 0 24 24"><path d="M2 15.5c2.5 2.5 17.5 2.5 20 0"/><path d="M6 15.8c0-4.5 1.2-9.3 3.2-9.3 1.1 0 1.6 1 2.8 1s1.7-1 2.8-1c2 0 3.2 4.8 3.2 9.3"/><path d="M6.3 13c3.5 1.2 7.9 1.2 11.4 0"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><path d="M4.5 11h15v9h-15zM3.5 7.5h17V11h-17zM12 7.5V20"/><path d="M12 7.5C10.5 4 7 3.8 7 5.8s3.3 1.7 5 1.7c1.7 0 5 .3 5-1.7S13.5 4 12 7.5"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="m4 20 1.2-4.2L15.8 5.2l3 3L8.2 18.8z"/><path d="m13.6 7.4 3 3"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-check-sq" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="m8 12.2 2.8 2.8L16.5 9"/></symbol>
+    <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6.5" r="2.5"/><circle cx="6" cy="17.5" r="2.5"/><path d="M8.2 7.8 20 17M8.2 16.2 20 7"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3.5 13.9 10l6.6 2-6.6 2L12 20.5 10.1 14l-6.6-2 6.6-2z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><path d="M8.5 8.5h11v11h-11z"/><path d="M15.5 8.5v-4h-11v11h4"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4.5h5V7M6.2 7l1 13h9.6l1-13M10 11v5.5M14 11v5.5"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M3 20c.5-3.5 3-5.5 6-5.5s5.5 2 6 5.5"/><path d="M15.5 5.2a3.5 3.5 0 0 1 0 6.6M17.5 14.8c2 .7 3.2 2.5 3.5 5.2"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></symbol>
+  </defs>
+</svg>
+
+
+<div class="strip">
+  <div class="wrap">
+    <span class="hide-sm">Custom western apparel &amp; gifts — made to order</span>
+    <span class="strip-i"><svg class="ic" aria-hidden="true"><use href="#i-msg"/></svg>Text to order · <a href="sms:+15403921007">540-392-1007</a></span>
+  </div>
+</div>
+
+<header class="site" id="top">
+  <div class="wrap nav">
+    <ul>
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#edit">The Edit</a></li>
+      <li><a href="#custom">Custom</a></li>
+      <li><a href="#story">Our Story</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a class="logo" href="#top" aria-label="Wild Doll Co. — home"><picture><source srcset="assets/wild-doll-logo.webp" type="image/webp"><img src="assets/wild-doll-logo.png" width="1800" height="171" alt="Wild Doll Co."></picture></a>
+    <div class="nav-right">
+      <a class="btn" href="#order">Order <span class="arr">→</span></a>
+      <button class="bag-btn" type="button" aria-controls="bag" aria-expanded="false" aria-label="Open bag, 0 items"><svg class="bag-i ic" aria-hidden="true"><use href="#i-bag"/></svg><span class="bag-l">Bag</span><span class="bag-n" aria-hidden="true">0</span></button>
+      <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<nav class="drawer" id="drawer" aria-label="Mobile" data-lenis-prevent>
+  <ol>
+    <li><a href="#shop">Shop</a></li>
+    <li><a href="#edit">The Edit</a></li>
+    <li><a href="#custom">Custom</a></li>
+    <li><a href="#story">Our Story</a></li>
+    <li><a href="#order">Order</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ol>
+  <div class="drawer-foot">
+    <span>Text to order — <a href="sms:+15403921007">540-392-1007</a></span>
+    <span><a href="mailto:Michaelabland17@gmail.com">Michaelabland17@gmail.com</a></span>
+  </div>
+</nav>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <div>
+        <div class="eyebrow">Wild Doll Co. — Custom Western Goods</div>
+        <h1 class="display">
+          <span class="l"><span>A little</span></span>
+          <span class="l"><span><em>western.</em></span></span>
+          <span class="l"><span>A lot</span></span>
+          <span class="l"><span>of <em>wild.</em></span></span>
+        </h1>
+      </div>
+      <div class="hero-meta">
+        <div>
+          <p>Custom tees, sweatshirts, jewelry, keychains, hats and gifts — designed and made to order by two women with a soft spot for boots, bows and a little trouble.</p>
+          <div class="hero-cta">
+            <a class="btn" href="#edit">Shop the Edit <span class="arr">→</span></a>
+            <a class="btn btn--ghost" href="#custom">Make it custom</a>
+          </div>
+          <ul class="m-facts" aria-label="Highlights">
+            <li><b>$15</b><span>Tees from</span></li>
+            <li><b>4</b><span>Cuts</span></li>
+            <li><b>1:1</b><span>Made to order</span></li>
+          </ul>
+        </div>
+        <a class="scroll-cue" href="#shop" aria-label="Scroll to the shop"><span>Scroll</span><i></i></a>
+      </div>
+    </div>
+    <figure class="hero-photo">
+      <picture>
+        <source srcset="assets/wild-doll-hero.webp" type="image/webp">
+        <img src="assets/wild-doll-hero.jpg" width="1199" height="1312" alt="Two women in cowboy hats wearing Wild Doll Co. bow sweatshirts in front of the Wild Doll Co. Boutique sign at sunset" fetchpriority="high">
+      </picture>
+      <div class="m-title" role="heading" aria-level="1">
+        <span class="m-eyebrow">Wild Doll Co. Boutique</span>
+        <span class="l"><span>A little <em>western.</em></span></span>
+        <span class="l"><span>A lot of <em>wild.</em></span></span>
+      </div>
+      <div class="frame" aria-hidden="true"><i class="corner c-tl"></i><i class="corner c-tr"></i><i class="corner c-bl"></i><i class="corner c-br"></i></div>
+      <figcaption>
+        <span class="eyebrow">The Boutique Collection</span>
+        <b>Bow Sweatshirts</b>
+        <span class="fc-meta">Wild Doll Co. Boutique · Made to order</span>
+      </figcaption>
+      <a class="fc-cta" href="#order">Order yours <span class="arr">→</span></a>
+      <svg class="seal" viewBox="0 0 160 160" aria-hidden="true">
+        <defs><path id="circ" d="M80,80 m-62,0 a62,62 0 1,1 124,0 a62,62 0 1,1 -124,0"/></defs>
+        <circle cx="80" cy="80" r="78" fill="#FFF8FB"/>
+        <g class="ring">
+          <text fill="#1E1B2E" font-family="Geist, sans-serif" font-weight="500" font-size="10.2" letter-spacing="3.2"><textPath href="#circ">WILD DOLL CO · BOUTIQUE · CUSTOM · WESTERN ·</textPath></text>
+        </g>
+        <circle cx="80" cy="80" r="44" fill="#FFAFCC" stroke="#1E1B2E" stroke-width="1"/>
+        <text x="80" y="93" text-anchor="middle" fill="#1E1B2E" font-family="Instrument Serif, Georgia, serif" font-style="italic" font-size="40">WD</text>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<section class="usp" aria-label="Why Wild Doll Co.">
+  <div class="wrap usp-grid">
+    <div class="usp-i"><svg class="ic ic--lg" aria-hidden="true"><use href="#i-scissors"/></svg><div><b>Made to order</b><span>Every piece made just for you</span></div></div>
+    <div class="usp-i"><svg class="ic ic--lg" aria-hidden="true"><use href="#i-pen"/></svg><div><b>Custom designs</b><span>Names, dates, your own idea</span></div></div>
+    <div class="usp-i"><svg class="ic ic--lg" aria-hidden="true"><use href="#i-msg"/></svg><div><b>Text to order</b><span>A real person replies</span></div></div>
+    <div class="usp-i"><svg class="ic ic--lg" aria-hidden="true"><use href="#i-search"/></svg><div><b>Special finds</b><span>Can’t find it? We’ll source it</span></div></div>
+  </div>
+</section>
+
+<!-- SHOP INDEX -->
+<section class="sec" id="shop">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="num">01 — The Shop</div>
+      <h2 class="display">Shop by <em>category</em></h2>
+      <p>Everything is made to order. Pick a category and we’ll take it from there.</p>
+    </div>
+    <ol class="index">
+      <li class="rv"><a href="#edit"><span class="i-n"><span class="i-ico"><svg class="ic" aria-hidden="true"><use href="#i-tee"/></svg></span>01</span><span class="i-t">Shirts &amp; Layers</span><span class="i-d">Tees, long sleeves, sweatshirts and mock necks in our signature designs.</span><span class="i-p"><em>From $15</em><span class="sq">→</span></span></a></li>
+      <li class="rv"><a href="#order" data-cat="Jewelry"><span class="i-n"><span class="i-ico"><svg class="ic" aria-hidden="true"><use href="#i-gem"/></svg></span>02</span><span class="i-t">Jewelry</span><span class="i-d">Pieces with a little shine and a lot of attitude.</span><span class="i-p"><em>Enquire</em><span class="sq">→</span></span></a></li>
+      <li class="rv"><a href="#order" data-cat="Keychains"><span class="i-n"><span class="i-ico"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg></span>03</span><span class="i-t">Keychains</span><span class="i-d">Small gifts, easy to personalise, hard to lose.</span><span class="i-p"><em>Enquire</em><span class="sq">→</span></span></a></li>
+      <li class="rv"><a href="#order" data-cat="Custom Hat"><span class="i-n"><span class="i-ico"><svg class="ic" aria-hidden="true"><use href="#i-hat"/></svg></span>04</span><span class="i-t">Custom Hats</span><span class="i-d">Made for you — tell us the look and we’ll build it.</span><span class="i-p"><em>Enquire</em><span class="sq">→</span></span></a></li>
+      <li class="rv"><a href="#order" data-cat="Christmas"><span class="i-n"><span class="i-ico"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg></span>05</span><span class="i-t"><em style="font-style:italic">Christmas</em></span><span class="i-d">Seasonal pieces and gifts for everyone on your list.</span><span class="i-p"><em>Seasonal</em><span class="sq">→</span></span></a></li>
+    </ol>
+  </div>
+</section>
+
+<!-- THE EDIT -->
+<section class="sec edit" id="edit">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="num">02 — The Edit</div>
+      <h2 class="display">This season’s <em>tees</em></h2>
+      <p>Every design comes in four cuts. Choose yours — the price updates as you go.</p>
+    </div>
+    <div class="edit-intro rv">
+      <div class="eyebrow">Four cuts, one price list</div>
+      <div class="styles-key"><span>T-Shirt<b>$15</b></span><span>Long Sleeve<b>$20</b></span><span>Sweatshirt<b>$25</b></span><span>Mock Neck<b>$35</b></span></div>
+    </div>
+
+    <div class="products" id="products"></div>
+    <p class="note">Product images are previews. We’ll confirm item, size, colour, price and availability with you before anything is made.</p>
+  </div>
+</section>
+
+<!-- CUSTOM -->
+<section class="sec custom" id="custom">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="num">03 — Made for you</div>
+      <h2 class="display">Custom &amp; <em>special</em> orders</h2>
+      <p>Your idea, our hands. Or tell us what you’re hunting for and we’ll go find it.</p>
+    </div>
+    <div class="duo">
+      <article class="rv">
+        <div class="eyebrow duo-ey" style="color:var(--brass)"><svg class="ic ic--sm" aria-hidden="true"><use href="#i-pen"/></svg>Custom Orders</div>
+        <h3>Your design, <i>made to wear.</i></h3>
+        <p>Names, dates, team colours, a design you’ve sketched on a napkin — we’ll turn it into a tee, sweatshirt, hat or gift that’s one of one.</p>
+        <ul><li>Tees &amp; sweatshirts <span><svg class="ic ic--sm" aria-hidden="true"><use href="#i-check"/></svg></span></li><li>Custom hats <span><svg class="ic ic--sm" aria-hidden="true"><use href="#i-check"/></svg></span></li><li>Jewelry &amp; keychains <span><svg class="ic ic--sm" aria-hidden="true"><use href="#i-check"/></svg></span></li><li>Gifts for every occasion <span><svg class="ic ic--sm" aria-hidden="true"><use href="#i-check"/></svg></span></li></ul>
+      </article>
+      <article class="rv">
+        <div class="eyebrow duo-ey" style="color:var(--brass)"><svg class="ic ic--sm" aria-hidden="true"><use href="#i-search"/></svg>Special Orders</div>
+        <h3>Can’t find it? <i>We will.</i></h3>
+        <p>Looking for something specific that isn’t in the shop? Send us what you have in mind and we’ll do the searching for you.</p>
+        <ul><li>Tell us what you need <span><svg class="ic ic--sm" aria-hidden="true"><use href="#i-check"/></svg></span></li><li>We source it <span><svg class="ic ic--sm" aria-hidden="true"><use href="#i-check"/></svg></span></li><li>You approve before we buy <span><svg class="ic ic--sm" aria-hidden="true"><use href="#i-check"/></svg></span></li></ul>
+      </article>
+    </div>
+    <ol class="steps">
+      <li class="rv"><div class="s-top"><div class="s-n">i.</div><span class="s-ic"><svg class="ic ic--lg" aria-hidden="true"><use href="#i-msg"/></svg></span></div><h4>Tell us</h4><p>Text or email the item, cut, size and colour — or use the order form below to write the message for you.</p></li>
+      <li class="rv"><div class="s-top"><div class="s-n">ii.</div><span class="s-ic"><svg class="ic ic--lg" aria-hidden="true"><use href="#i-check-sq"/></svg></span></div><h4>We confirm</h4><p>We reply to confirm details, price and availability before anything is made. No surprises.</p></li>
+      <li class="rv"><div class="s-top"><div class="s-n">iii.</div><span class="s-ic"><svg class="ic ic--lg" aria-hidden="true"><use href="#i-scissors"/></svg></span></div><h4>We make it</h4><p>Your piece is made to order, just for you — then it’s yours to wear, gift or show off.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="sec story" id="story">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="num">04 — Our Story</div>
+      <h2 class="display">Two women, <em>one</em> wild idea</h2>
+    </div>
+    <div class="story-grid">
+      <div class="story-l rv">
+        <blockquote>Made to order, made to wear — <em>a little western, a lot of wild.</em></blockquote>
+        <div class="sig">Wild Doll Co. — Custom Western Goods</div>
+      </div>
+      <div class="story-r rv">
+        <div>
+          <p>Wild Doll Co. is a small shop run by two women with a love for western style and personal touches — custom tees and sweatshirts, jewelry, keychains, hats and gifts.</p>
+          <p>We’re small on purpose. Every order is a conversation, every piece is made for a real person, and if you can’t find what you’re after, we’ll go looking for it.</p>
+        </div>
+        <div class="facts">
+          <div><b>2</b><span>Women</span></div>
+          <div><b>4</b><span>Cuts per design</span></div>
+          <div><b>1:1</b><span>Made to order</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER -->
+<section class="sec order" id="order">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="num">05 — Order</div>
+      <h2 class="display">Build your <em>order</em></h2>
+      <p>Personalise any piece, then add it to your bag — or send it straight to us by text or email.</p>
+    </div>
+    <div style="height:clamp(28px,4vw,56px)"></div>
+    <div class="builder rv">
+      <form class="form" id="orderForm" novalidate>
+        <div class="field full">
+          <label for="item">Item</label>
+          <select id="item" name="item"></select>
+        </div>
+        <fieldset class="field full" id="styleField">
+          <legend>Cut</legend>
+          <div class="chips" id="styleChips"></div>
+        </fieldset>
+        <fieldset class="field full" id="sizeField">
+          <legend>Size</legend>
+          <div class="chips" id="sizeChips"></div>
+        </fieldset>
+        <div class="field">
+          <label for="color">Preferred colour</label>
+          <input id="color" name="color" placeholder="e.g. Cream, black, sage">
+        </div>
+        <div class="field">
+          <label for="qtyIn">Quantity</label>
+          <div class="qty"><button type="button" data-q="-1" aria-label="Decrease quantity">−</button><input id="qtyIn" type="number" min="1" max="99" value="1" inputmode="numeric"><button type="button" data-q="1" aria-label="Increase quantity">+</button></div>
+        </div>
+        <div class="field">
+          <label for="name">Your name</label>
+          <input id="name" name="name" autocomplete="name" placeholder="First &amp; last">
+        </div>
+        <div class="field">
+          <label for="when">Needed by <span style="text-transform:none;letter-spacing:0">(optional)</span></label>
+          <input id="when" name="when" placeholder="e.g. Before Christmas">
+        </div>
+        <div class="field full">
+          <label for="notes">Details &amp; custom requests</label>
+          <textarea id="notes" name="notes" placeholder="Names, wording, colours, a special find you’re looking for…"></textarea>
+        </div>
+      </form>
+      <aside class="ticket" aria-live="polite">
+        <div class="t-head"><b>Your order</b><span>Wild Doll Co.</span></div>
+        <dl>
+          <dt>Item</dt><dd id="tItem">—</dd>
+          <dt>Cut</dt><dd id="tStyle">—</dd>
+          <dt>Size</dt><dd id="tSize">—</dd>
+          <dt>Colour</dt><dd id="tColor">—</dd>
+          <dt>Qty</dt><dd id="tQty">1</dd>
+        </dl>
+        <div class="total"><span id="tLabel">Estimated total</span><b id="tTotal">$15</b></div>
+        <div class="msg" id="tMsg"></div>
+        <div class="actions">
+          <button class="btn btn--light wide" id="addBtn" type="button"><svg class="ic" aria-hidden="true"><use href="#i-bag-plus"/></svg>Add to bag</button>
+          <a class="btn btn--ghost btn--on-dark" id="smsBtn" href="#"><svg class="ic" aria-hidden="true"><use href="#i-msg"/></svg>Text it now</a>
+          <a class="btn btn--ghost btn--on-dark" id="mailBtn" href="#"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Email</a>
+        </div>
+        <p class="fine">Prices shown are estimates. We’ll confirm item, size, colour, price and availability before you pay.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec faq" id="faq">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="num">06 — FAQ</div>
+      <h2 class="display">Good to <em>know</em></h2>
+      <p>Quick answers about ordering, pricing and custom work.</p>
+    </div>
+    <div class="faq-grid">
+      <aside class="faq-side rv">
+        <span class="faq-side-ic"><svg class="ic ic--xl" aria-hidden="true"><use href="#i-msg"/></svg></span>
+        <h3 class="display">Still have a <em>question?</em></h3>
+        <p>Send us a text or an email — a real person from the shop will get back to you.</p>
+        <a class="btn" href="sms:+15403921007"><svg class="ic" aria-hidden="true"><use href="#i-msg"/></svg>Text 540-392-1007</a>
+        <a class="btn btn--ghost" href="mailto:Michaelabland17@gmail.com"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Email us</a>
+      </aside>
+      <div class="faq-list">
+        <details class="faq-i rv" open>
+          <summary><span class="faq-n">01</span><span class="faq-q">How do I place an order?</span><span class="faq-pm" aria-hidden="true"><i></i><i></i></span></summary>
+          <div class="faq-a"><p>Choose your design, cut and size, then tap <b>Add to bag</b>. When you’re ready, open your bag and tap <b>Send order by text</b> — your full order is written out for you and sent to 540-392-1007. Prefer email? Use <b>Email order</b> instead. You can also simply text us what you’d like.</p></div>
+        </details>
+        <details class="faq-i rv">
+          <summary><span class="faq-n">02</span><span class="faq-q">Do I pay on the website?</span><span class="faq-pm" aria-hidden="true"><i></i><i></i></span></summary>
+          <div class="faq-a"><p>No — no payment is taken online. We reply to your message to confirm items, sizes, colours, price and availability first, and we’ll sort out payment with you then.</p></div>
+        </details>
+        <details class="faq-i rv">
+          <summary><span class="faq-n">03</span><span class="faq-q">How much are the shirts?</span><span class="faq-pm" aria-hidden="true"><i></i><i></i></span></summary>
+          <div class="faq-a"><p>Every shirt design comes in four cuts: T-shirt <b>$15</b>, long sleeve <b>$20</b>, sweatshirt <b>$25</b> and mock neck <b>$35</b>. Jewelry, keychains, custom hats and Christmas pieces are priced on request — we’ll quote you when we reply.</p></div>
+        </details>
+        <details class="faq-i rv">
+          <summary><span class="faq-n">04</span><span class="faq-q">Can I get a custom design?</span><span class="faq-pm" aria-hidden="true"><i></i><i></i></span></summary>
+          <div class="faq-a"><p>Absolutely. Names, dates, team colours, wording or a design you’ve sketched yourself — tell us your idea in the order form or bag notes and we’ll make it one of one.</p></div>
+        </details>
+        <details class="faq-i rv">
+          <summary><span class="faq-n">05</span><span class="faq-q">Can you find something that isn’t in the shop?</span><span class="faq-pm" aria-hidden="true"><i></i><i></i></span></summary>
+          <div class="faq-a"><p>Yes, that’s what Special Orders are for. Tell us what you’re looking for, we’ll go and find it, and you approve it before we buy.</p></div>
+        </details>
+        <details class="faq-i rv">
+          <summary><span class="faq-n">06</span><span class="faq-q">Will my item look exactly like the photos?</span><span class="faq-pm" aria-hidden="true"><i></i><i></i></span></summary>
+          <div class="faq-a"><p>Product photos are previews. We confirm the item, size, colour, price and availability with you before anything is made, so there are no surprises.</p></div>
+        </details>
+        <details class="faq-i rv">
+          <summary><span class="faq-n">07</span><span class="faq-q">What sizes do you offer?</span><span class="faq-pm" aria-hidden="true"><i></i><i></i></span></summary>
+          <div class="faq-a"><p>Choose your size when you order — XS to 3XL are listed in the shop. Need a different size, or youth sizing? Select <b>Other</b> in the order form or add a note, and we’ll confirm what’s available.</p></div>
+        </details>
+        <details class="faq-i rv">
+          <summary><span class="faq-n">08</span><span class="faq-q">How long will my order take?</span><span class="faq-pm" aria-hidden="true"><i></i><i></i></span></summary>
+          <div class="faq-a"><p>Everything is made to order, so timing depends on what you choose. Add a <b>Needed by</b> date to your order and we’ll let you know if we can make it in time when we reply.</p></div>
+        </details>
+        <details class="faq-i rv">
+          <summary><span class="faq-n">09</span><span class="faq-q">How do I get my order?</span><span class="faq-pm" aria-hidden="true"><i></i><i></i></span></summary>
+          <div class="faq-a"><p>Ask us when you order — we’ll confirm pick-up or delivery details with you when we reply.</p></div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I place an order?", "acceptedAnswer": {"@type": "Answer", "text": "Choose your design, cut and size, then tap Add to bag. When you’re ready, open your bag and tap Send order by text — your full order is written out for you and sent to 540-392-1007. Prefer email? Use Email order instead. You can also simply text us what you’d like."}}, {"@type": "Question", "name": "Do I pay on the website?", "acceptedAnswer": {"@type": "Answer", "text": "No — no payment is taken online. We reply to your message to confirm items, sizes, colours, price and availability first, and we’ll sort out payment with you then."}}, {"@type": "Question", "name": "How much are the shirts?", "acceptedAnswer": {"@type": "Answer", "text": "Every shirt design comes in four cuts: T-shirt $15, long sleeve $20, sweatshirt $25 and mock neck $35. Jewelry, keychains, custom hats and Christmas pieces are priced on request — we’ll quote you when we reply."}}, {"@type": "Question", "name": "Can I get a custom design?", "acceptedAnswer": {"@type": "Answer", "text": "Absolutely. Names, dates, team colours, wording or a design you’ve sketched yourself — tell us your idea in the order form or bag notes and we’ll make it one of one."}}, {"@type": "Question", "name": "Can you find something that isn’t in the shop?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, that’s what Special Orders are for. Tell us what you’re looking for, we’ll go and find it, and you approve it before we buy."}}, {"@type": "Question", "name": "Will my item look exactly like the photos?", "acceptedAnswer": {"@type": "Answer", "text": "Product photos are previews. We confirm the item, size, colour, price and availability with you before anything is made, so there are no surprises."}}, {"@type": "Question", "name": "What sizes do you offer?", "acceptedAnswer": {"@type": "Answer", "text": "Choose your size when you order — XS to 3XL are listed in the shop. Need a different size, or youth sizing? Select Other in the order form or add a note, and we’ll confirm what’s available."}}, {"@type": "Question", "name": "How long will my order take?", "acceptedAnswer": {"@type": "Answer", "text": "Everything is made to order, so timing depends on what you choose. Add a Needed by date to your order and we’ll let you know if we can make it in time when we reply."}}, {"@type": "Question", "name": "How do I get my order?", "acceptedAnswer": {"@type": "Answer", "text": "Ask us when you order — we’ll confirm pick-up or delivery details with you when we reply."}}]}</script>
+
+<!-- CONTACT -->
+<section aria-label="Contact">
+  <div class="wrap" style="padding-top:clamp(60px,8vw,120px);padding-bottom:clamp(60px,8vw,120px)">
+    <div class="contact rv">
+      <a href="sms:+15403921007"><span class="c-ic"><svg class="ic ic--lg" aria-hidden="true"><use href="#i-msg"/></svg></span><span class="eyebrow">Text to order</span><b>540-392-1007</b></a>
+      <a href="mailto:Michaelabland17@gmail.com"><span class="c-ic"><svg class="ic ic--lg" aria-hidden="true"><use href="#i-mail"/></svg></span><span class="eyebrow">Email</span><b>Michaelabland17<br>@gmail.com</b></a>
+      <a href="https://www.facebook.com/search/top?q=Wild%20Doll%20Co." target="_blank" rel="noopener"><span class="c-ic"><svg class="ic ic--lg" aria-hidden="true"><use href="#i-users"/></svg></span><span class="eyebrow">Facebook</span><b>Wild Doll Co. <svg class="ic ic--md" aria-hidden="true"><use href="#i-ext"/></svg></b></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <picture class="f-logo"><source srcset="assets/wild-doll-logo-light.webp" type="image/webp"><img src="assets/wild-doll-logo-light.png" width="1800" height="171" alt="Wild Doll Co." decoding="async"></picture>
+    <div class="f-grid">
+      <div>
+        <h5>Wild Doll Co.</h5>
+        <p>A little western. A lot of wild. Custom tees, sweatshirts, jewelry, keychains, hats and gifts — made to order.</p>
+      </div>
+      <div>
+        <h5>Shop</h5>
+        <ul><li><a href="#edit">Shirts &amp; Layers</a></li><li><a href="#shop">Jewelry</a></li><li><a href="#shop">Keychains</a></li><li><a href="#shop">Custom Hats</a></li><li><a href="#shop">Christmas</a></li></ul>
+      </div>
+      <div>
+        <h5>Orders</h5>
+        <ul><li><a href="#custom">Custom Orders</a></li><li><a href="#custom">Special Orders</a></li><li><a href="#order">Build your order</a></li><li><a href="#faq">FAQ</a></li></ul>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <ul class="f-ic"><li><a href="sms:+15403921007"><svg class="ic ic--sm" aria-hidden="true"><use href="#i-msg"/></svg>Text 540-392-1007</a></li><li><a href="mailto:Michaelabland17@gmail.com"><svg class="ic ic--sm" aria-hidden="true"><use href="#i-mail"/></svg>Email us</a></li><li><a href="https://www.facebook.com/search/top?q=Wild%20Doll%20Co." target="_blank" rel="noopener"><svg class="ic ic--sm" aria-hidden="true"><use href="#i-users"/></svg>Facebook</a></li></ul>
+      </div>
+    </div>
+    <div class="f-base">
+      <span>© <span id="yr">2026</span> Wild Doll Co. All rights reserved.</span>
+      <span class="f-base-r"><a class="to-top" href="#top">Back to top ↑</a><span>Website by <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Wellyington</a></span></span>
+    </div>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar">
+  <a href="#edit"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg>Shop</a>
+  <button type="button" class="mbar-bag" aria-controls="bag"><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg>Bag (<span class="bag-n2">0</span>)</button>
+</div>
+<div class="toast" id="toast" role="status">Message copied</div>
+
+<div class="bag-scrim" data-close-bag></div>
+<aside class="bag" id="bag" aria-label="Shopping bag" aria-hidden="true" tabindex="-1">
+  <div class="bag-h">
+    <div><b>Your bag</b><span id="bagCount">0 items</span></div>
+    <button class="bag-x" type="button" data-close-bag aria-label="Close bag"><i></i><i></i></button>
+  </div>
+  <div class="bag-body" data-lenis-prevent>
+    <ul class="bag-list" id="bagList"></ul>
+    <div class="bag-details" id="bagDetails">
+      <p class="bag-note" id="bagNote" hidden></p>
+      <div class="bag-fields">
+        <div class="field"><label for="bagName">Your name</label><input id="bagName" autocomplete="name" placeholder="First &amp; last"></div>
+        <div class="field"><label for="bagNotes">Notes <span style="text-transform:none;letter-spacing:0">(optional)</span></label><input id="bagNotes" placeholder="Needed by, gift wrap, wording…"></div>
+      </div>
+    </div>
+    <div class="bag-empty" id="bagEmpty">
+      <span class="bag-empty-ic"><svg class="ic ic--xl" aria-hidden="true"><use href="#i-bag"/></svg></span>
+      <p class="display">Your bag is <em>empty.</em></p>
+      <p>Pick a design and a cut — we make every piece to order.</p>
+      <a class="btn" href="#edit" data-close-bag>Shop the Edit <span class="arr">→</span></a>
+    </div>
+  </div>
+  <div class="bag-f" id="bagFoot">
+    <div class="bag-sub"><span id="bagSubLabel">Estimated subtotal</span><b id="bagSub">$0</b></div>
+    <a class="btn btn--wide" id="bagSms" href="#"><svg class="ic" aria-hidden="true"><use href="#i-msg"/></svg>Send order by text</a>
+    <div class="bag-row">
+      <a class="btn btn--ghost" id="bagMail" href="#"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Email order</a>
+      <button class="btn btn--ghost" id="bagCopy" type="button"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Copy order</button>
+    </div>
+    <p class="bag-fine">No payment is taken online. We’ll reply to confirm items, sizes, colours, price and availability before anything is made.</p>
+  </div>
+</aside>
+
+
+<script>
+(() => {
+  const PHONE = "+15403921007";
+  const EMAIL = "Michaelabland17@gmail.com";
+  const STYLES = [
+    {id:"tee",   label:"T-Shirt",     short:"Tee",   price:15},
+    {id:"long",  label:"Long Sleeve", short:"Long",  price:20},
+    {id:"sweat", label:"Sweatshirt",  short:"Sweat", price:25},
+    {id:"mock",  label:"Mock Neck",   short:"Mock",  price:35}
+  ];
+  const SIZES = ["XS","S","M","L","XL","2XL","3XL","Other"];
+
+  const PRODUCTS = [
+    {id:"boots",   name:"Western Boots Tee",  tag:"Signature", alt:"Western Boots Tee — cream tee with checkered, leopard and cow-print cowboy boots"},
+    {id:"pumpkin", name:"Thanks Pumpkin Tee", tag:"Seasonal",  alt:"Thanks Pumpkin Tee — sage tee with patterned THANKS lettering and a pumpkin"},
+    {id:"bow",     name:"Thankful Bow Tee",   tag:"Seasonal",  alt:"Thankful Bow Tee — pink tee with patchwork Thankful lettering and a pink bow"}
+  ];
+  const OTHER_ITEMS = ["Jewelry","Keychains","Custom Hat","Christmas","Custom Order","Special Order"];
+
+  const $ = (s, r=document) => r.querySelector(s);
+  const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+
+  /* ---------- product cards ---------- */
+  const grid = $("#products");
+  PRODUCTS.forEach((p, i) => {
+    const card = document.createElement("article");
+    card.className = "card rv";
+    card.style.transitionDelay = (i * 0.1) + "s";
+    card.innerHTML = `
+      <div class="stage"><span class="tag">${p.tag}</span>
+        <picture><source srcset="assets/tee-${p.id}.webp" type="image/webp"><img src="assets/tee-${p.id}.jpg" width="1020" height="1140" alt="${p.alt}" loading="lazy" decoding="async"></picture>
+      </div>
+      <div class="body">
+        <div class="row"><h3>${p.name}</h3></div>
+        <div class="row"><span class="eyebrow cut-label">T-Shirt</span><span class="price"><small>From</small>$<span class="pv">15</span></span></div>
+        <div class="seg" role="group" aria-label="Choose a cut for ${p.name}">
+          ${STYLES.map((s, k) => `<button type="button" data-style="${s.id}" aria-pressed="${k===0}">${s.short}</button>`).join("")}
+        </div>
+        <div class="buy">
+          <label class="size-sel"><span>Size</span>
+            <select aria-label="Size for ${p.name}">${SIZES.filter(z=>z!=="Other").map(z=>`<option${z==="M"?" selected":""}>${z}</option>`).join("")}</select>
+          </label>
+          <button class="btn add" type="button"><svg class="ic" aria-hidden="true"><use href="#i-bag-plus"/></svg>Add to bag</button>
+        </div>
+        <a class="perso" href="#order" data-order="${p.id}"><svg class="ic ic--sm" aria-hidden="true"><use href="#i-pen"/></svg>Personalise colour or wording</a>
+      </div>`;
+    card.dataset.style = "tee";
+    $$(".seg button", card).forEach(b => b.addEventListener("click", () => {
+      $$(".seg button", card).forEach(x => x.setAttribute("aria-pressed", x === b));
+      const s = STYLES.find(x => x.id === b.dataset.style);
+      card.dataset.style = s.id;
+      $(".pv", card).textContent = s.price;
+      $(".price small", card).textContent = "";
+      $(".cut-label", card).textContent = s.label;
+    }));
+    $("[data-order]", card).addEventListener("click", () => {
+      setItem(p.name, card.dataset.style, $(".size-sel select", card).value);
+    });
+    $(".add", card).addEventListener("click", () => {
+      const st = STYLES.find(x => x.id === card.dataset.style);
+      Bag.add({product:p.id, name:p.name, style:st.id, styleLabel:st.label, size:$(".size-sel select", card).value, color:"", notes:"", price:st.price, qty:1});
+    });
+    grid.appendChild(card);
+  });
+
+  /* ---------- order builder ---------- */
+  const itemSel = $("#item");
+  const optgroupTees = document.createElement("optgroup");
+  optgroupTees.label = "Shirts & Layers";
+  PRODUCTS.forEach(p => optgroupTees.appendChild(new Option(p.name, p.name)));
+  optgroupTees.appendChild(new Option("Custom shirt design", "Custom shirt design"));
+  const optgroupOther = document.createElement("optgroup");
+  optgroupOther.label = "More from the shop";
+  OTHER_ITEMS.forEach(o => optgroupOther.appendChild(new Option(o, o)));
+  itemSel.append(optgroupTees, optgroupOther);
+
+  const styleChips = $("#styleChips"), sizeChips = $("#sizeChips");
+  styleChips.innerHTML = STYLES.map((s,k) => `<label><input type="radio" name="style" value="${s.id}" ${k===0?"checked":""}><span>${s.label} · $${s.price}</span></label>`).join("");
+  sizeChips.innerHTML = SIZES.map((s,k) => `<label><input type="radio" name="size" value="${s}" ${s==="M"?"checked":""}><span>${s}</span></label>`).join("");
+
+  const qtyIn = $("#qtyIn");
+  $$(".qty button").forEach(b => b.addEventListener("click", () => {
+    qtyIn.value = Math.min(99, Math.max(1, (parseInt(qtyIn.value) || 1) + +b.dataset.q));
+    update();
+  }));
+
+  const isShirt = () => itemSel.selectedOptions[0]?.parentElement === optgroupTees;
+
+  function setItem(name, styleId, size){
+    itemSel.value = name;
+    if (styleId){ const r = $(`input[name=style][value=${styleId}]`); if (r) r.checked = true; }
+    if (size){ const r = $(`input[name=size][value="${size}"]`); if (r) r.checked = true; }
+    update();
+  }
+  $$("[data-cat]").forEach(a => a.addEventListener("click", () => setItem(a.dataset.cat)));
+
+  function update(){
+    const shirt = isShirt();
+    $("#styleField").hidden = !shirt;
+    $("#sizeField").hidden = !shirt;
+    const style = STYLES.find(s => s.id === ($("input[name=style]:checked")?.value || "tee"));
+    const size = $("input[name=size]:checked")?.value || "";
+    const qty = Math.max(1, parseInt(qtyIn.value) || 1);
+    const color = $("#color").value.trim();
+    const name = $("#name").value.trim();
+    const when = $("#when").value.trim();
+    const notes = $("#notes").value.trim();
+    const item = itemSel.value;
+
+    $("#tItem").textContent = item;
+    $("#tStyle").textContent = shirt ? style.label : "—";
+    $("#tSize").textContent = shirt ? size : "—";
+    $("#tColor").textContent = color || "—";
+    $("#tQty").textContent = qty;
+    const custom = item === "Custom shirt design";
+    if (shirt){
+      $("#tLabel").textContent = custom ? "Starting from" : "Estimated total";
+      $("#tTotal").textContent = "$" + (style.price * qty);
+    } else {
+      $("#tLabel").textContent = "Price";
+      $("#tTotal").textContent = "On request";
+    }
+
+    const lines = [`Hi Wild Doll Co.! I'd like to order:`, ``, `• ${qty} × ${item}`];
+    if (shirt) lines.push(`• Cut: ${style.label} ($${style.price} each)`, `• Size: ${size}`);
+    if (color) lines.push(`• Colour: ${color}`);
+    if (when) lines.push(`• Needed by: ${when}`);
+    if (notes) lines.push(``, notes);
+    lines.push(``, `Could you confirm availability and price?`);
+    if (name) lines.push(`Thank you — ${name}`);
+    const msg = lines.join("\n");
+    $("#tMsg").textContent = msg;
+
+    const ios = /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent);
+    $("#smsBtn").href = `sms:${PHONE}${ios ? "&" : "?"}body=${encodeURIComponent(msg)}`;
+    $("#mailBtn").href = `mailto:${EMAIL}?subject=${encodeURIComponent("Order request — " + item)}&body=${encodeURIComponent(msg)}`;
+    return msg;
+  }
+  $("#orderForm").addEventListener("input", update);
+  $("#orderForm").addEventListener("change", update);
+  update();
+
+  const toast = $("#toast");
+  const showToast = (t) => { toast.textContent = t; toast.classList.add("show"); clearTimeout(showToast.t); showToast.t = setTimeout(() => toast.classList.remove("show"), 2200); };
+
+  $("#addBtn").addEventListener("click", () => {
+    const shirt = isShirt();
+    const st = STYLES.find(s => s.id === ($("input[name=style]:checked")?.value || "tee"));
+    const prod = PRODUCTS.find(p => p.name === itemSel.value);
+    const notes = [$("#when").value.trim() && ("Needed by " + $("#when").value.trim()), $("#notes").value.trim()].filter(Boolean).join(" · ");
+    Bag.add({
+      product: prod ? prod.id : null,
+      name: itemSel.value,
+      style: shirt ? st.id : null, styleLabel: shirt ? st.label : null,
+      size: shirt ? ($("input[name=size]:checked")?.value || "") : null,
+      color: $("#color").value.trim(), notes,
+      price: shirt ? st.price : null,
+      qty: Math.max(1, parseInt(qtyIn.value) || 1)
+    });
+    if ($("#name").value.trim() && !$("#bagName").value) $("#bagName").value = $("#name").value.trim();
+  });
+
+  /* ---------- shopping bag ---------- */
+  const Bag = (() => {
+    const KEY = "wdc-bag-v1";
+    let items = [];
+    try { items = JSON.parse(localStorage.getItem(KEY) || "[]") || []; } catch(e) { items = []; }
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(items)); } catch(e) {} };
+    const keyOf = i => [i.name, i.style, i.size, i.color, i.notes].join("|");
+    const bag = $("#bag"), list = $("#bagList");
+    const money = n => "$" + n.toLocaleString("en-US");
+    let lastFocus = null;
+
+    function thumb(i){
+      const prod = PRODUCTS.find(p => p.id === i.product);
+      if (prod) return `<img src="assets/tee-${prod.id}-thumb.webp" width="180" height="201" alt="">`;
+      return `<span class="bag-mono">${(i.name || "?").trim().charAt(0)}</span>`;
+    }
+
+    function message(){
+      const name = $("#bagName").value.trim(), notes = $("#bagNotes").value.trim();
+      const lines = ["Hi Wild Doll Co.! I'd like to order:", ""];
+      items.forEach((i, n) => {
+        let l = `${n+1}. ${i.qty} × ${i.name}`;
+        const bits = [i.styleLabel, i.size && ("size " + i.size), i.color && ("colour: " + i.color)].filter(Boolean);
+        if (bits.length) l += ` — ${bits.join(", ")}`;
+        l += i.price != null ? ` ($${i.price} each)` : " (price on request)";
+        lines.push(l);
+        if (i.notes) lines.push(`   ${i.notes}`);
+      });
+      const t = total();
+      lines.push("", `Estimated subtotal: ${money(t.sum)}${t.onRequest ? " + items priced on request" : ""}`);
+      if (notes) lines.push("", notes);
+      lines.push("", "Could you confirm availability and the final price?");
+      if (name) lines.push(`Thank you — ${name}`);
+      return lines.join("\n");
+    }
+    function total(){
+      return items.reduce((a, i) => { if (i.price != null) a.sum += i.price * i.qty; else a.onRequest = true; a.count += i.qty; return a; }, {sum:0, count:0, onRequest:false});
+    }
+
+    function render(){
+      const t = total();
+      $$(".bag-n").forEach(e => e.textContent = t.count);
+      $$(".bag-n2").forEach(e => e.textContent = t.count);
+      $(".bag-btn").setAttribute("aria-label", `Open bag, ${t.count} item${t.count === 1 ? "" : "s"}`);
+      $(".bag-btn").classList.toggle("has", t.count > 0);
+      $("#bagCount").textContent = `${t.count} item${t.count === 1 ? "" : "s"}`;
+      $("#bagEmpty").hidden = items.length > 0;
+      $("#bagFoot").hidden = items.length === 0;
+      $("#bagDetails").hidden = items.length === 0;
+      list.innerHTML = items.map((i, idx) => `
+        <li class="bag-item">
+          <div class="bag-thumb">${thumb(i)}</div>
+          <div class="bag-info">
+            <div class="bag-top"><b>${esc(i.name)}</b><span class="bag-price">${i.price != null ? money(i.price * i.qty) : "On request"}</span></div>
+            <p>${[i.styleLabel, i.size && ("Size " + i.size), i.color && esc(i.color)].filter(Boolean).join(" · ") || "Details to confirm"}</p>
+            ${i.notes ? `<p class="bag-notes">${esc(i.notes)}</p>` : ""}
+            <div class="bag-ctrl">
+              <div class="qty qty--sm"><button type="button" data-dq="-1" data-i="${idx}" aria-label="Decrease quantity of ${esc(i.name)}">−</button><span aria-live="polite">${i.qty}</span><button type="button" data-dq="1" data-i="${idx}" aria-label="Increase quantity of ${esc(i.name)}">+</button></div>
+              <button type="button" class="bag-rm" data-rm="${idx}" aria-label="Remove ${esc(i.name)}"><svg class="ic ic--sm" aria-hidden="true"><use href="#i-trash"/></svg>Remove</button>
+            </div>
+          </div>
+        </li>`).join("");
+      $("#bagSub").textContent = money(t.sum);
+      $("#bagSubLabel").textContent = t.onRequest && t.sum === 0 ? "Subtotal" : "Estimated subtotal";
+      const note = $("#bagNote");
+      note.hidden = !t.onRequest;
+      note.textContent = "Some items are priced on request — we’ll quote them when we reply.";
+      links();
+    }
+    function links(){
+      if (!items.length) return;
+      const msg = message();
+      const ios = /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent);
+      $("#bagSms").href = `sms:${PHONE}${ios ? "&" : "?"}body=${encodeURIComponent(msg)}`;
+      $("#bagMail").href = `mailto:${EMAIL}?subject=${encodeURIComponent("Order — Wild Doll Co.")}&body=${encodeURIComponent(msg)}`;
+    }
+    function esc(t){ return String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+    function open(){
+      lastFocus = document.activeElement;
+      document.body.classList.add("bag-open");
+      bag.setAttribute("aria-hidden", "false");
+      $(".bag-btn").setAttribute("aria-expanded", "true");
+      document.body.style.overflow = "hidden";
+      setTimeout(() => bag.focus(), 60);
+    }
+    function close(){
+      document.body.classList.remove("bag-open");
+      bag.setAttribute("aria-hidden", "true");
+      $(".bag-btn").setAttribute("aria-expanded", "false");
+      document.body.style.overflow = "";
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    function add(line){
+      const k = keyOf(line);
+      const ex = items.find(i => keyOf(i) === k);
+      if (ex) ex.qty = Math.min(99, ex.qty + line.qty); else items.push(line);
+      save(); render();
+      $(".bag-btn").classList.remove("bump"); void $(".bag-btn").offsetWidth; $(".bag-btn").classList.add("bump");
+      open();
+    }
+
+    list.addEventListener("click", e => {
+      const q = e.target.closest("[data-dq]"), r = e.target.closest("[data-rm]");
+      if (q){ const i = items[+q.dataset.i]; i.qty = Math.min(99, Math.max(1, i.qty + +q.dataset.dq)); }
+      else if (r){ items.splice(+r.dataset.rm, 1); }
+      else return;
+      save(); render();
+    });
+    $$("[data-close-bag]").forEach(el => el.addEventListener("click", close));
+    $(".bag-btn").addEventListener("click", open);
+    $(".mbar-bag").addEventListener("click", open);
+    $("#bagName").addEventListener("input", links);
+    $("#bagNotes").addEventListener("input", links);
+    $("#bagCopy").addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(message()); showToast("Order copied"); }
+      catch(e){ showToast("Couldn’t copy — use Email instead"); }
+    });
+    document.addEventListener("keydown", e => {
+      if (!document.body.classList.contains("bag-open")) return;
+      if (e.key === "Escape") close();
+      if (e.key === "Tab"){
+        const f = $$('a[href],button:not([disabled]),input,select,textarea', bag).filter(x => x.offsetParent !== null);
+        if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && (document.activeElement === first || document.activeElement === bag)){ e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+      }
+    });
+    render();
+    return {add, open, close};
+  })();
+
+  /* ---------- nav / menu ---------- */
+  const burger = $(".burger");
+  const toggleMenu = (open) => {
+    document.body.classList.toggle("menu-open", open);
+    burger.setAttribute("aria-expanded", open);
+    burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    document.body.style.overflow = open ? "hidden" : "";
+  };
+  burger.addEventListener("click", () => toggleMenu(!document.body.classList.contains("menu-open")));
+  $$("#drawer a").forEach(a => a.addEventListener("click", () => toggleMenu(false)));
+  document.addEventListener("keydown", e => { if (e.key === "Escape") toggleMenu(false); });
+
+  const header = $("header.site"), mbar = $("#mbar"), orderSec = $("#order"), footerEl = $("footer");
+  const onScroll = () => {
+    const y = window.scrollY;
+    header.classList.toggle("scrolled", y > 10);
+    const r = orderSec.getBoundingClientRect();
+    const inOrder = r.top < innerHeight && r.bottom > 0;
+    const f = footerEl.getBoundingClientRect();
+    const inFooter = f.top < innerHeight - 20;
+    mbar.classList.toggle("show", y > innerHeight * .8 && !inOrder && !inFooter);
+  };
+  addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+  // active nav link
+  const links = $$(".nav ul a");
+  const secObs = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(l => l.classList.toggle("active", l.getAttribute("href") === "#" + e.target.id));
+  }), {rootMargin:"-45% 0px -50% 0px"});
+  ["shop","edit","custom","story","order","faq"].forEach(id => secObs.observe(document.getElementById(id)));
+
+  // reveal
+  const rvObs = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting){ e.target.classList.add("in"); rvObs.unobserve(e.target); }
+  }), {threshold:.12, rootMargin:"0px 0px -40px 0px"});
+  $$(".rv").forEach(el => rvObs.observe(el));
+
+
+  /* ===== luxe layer ===== */
+  const root = document.documentElement;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // split section headings into masked words
+  $$(".sec-head h2, .faq-side h3, .duo h3, .story blockquote, .bag-empty .display").forEach(h => {
+    if (reduce) return;
+    let i = 0;
+    const wrapWord = (node, frag) => {
+      node.textContent.split(/(\s+)/).forEach(part => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(" ")); return; }
+        const w = document.createElement("span"); w.className = "w";
+        const inner = document.createElement("span"); inner.textContent = part;
+        inner.style.transitionDelay = (i++ * 0.055) + "s";
+        w.appendChild(inner); frag.appendChild(w);
+      });
+    };
+    const frag = document.createDocumentFragment();
+    [...h.childNodes].forEach(n => {
+      if (n.nodeType === 3) wrapWord(n, frag);
+      else if (n.nodeType === 1 && n.tagName !== "BR") {
+        const w = document.createElement("span"); w.className = "w";
+        const inner = document.createElement("span"); inner.style.transitionDelay = (i++ * 0.055) + "s";
+        inner.appendChild(n.cloneNode(true)); w.appendChild(inner); frag.appendChild(w);
+      } else frag.appendChild(n.cloneNode(true));
+    });
+    h.textContent = ""; h.appendChild(frag);
+    if (!h.closest(".rv")) h.classList.add("rv");
+  });
+  $$(".rv").forEach(el => rvObs.observe(el));
+
+  // loader
+  const loaderBar = $("#loaderBar"), loaderN = $("#loaderN");
+  let firstVisit = true;
+  try { firstVisit = !sessionStorage.getItem("wdc-seen"); sessionStorage.setItem("wdc-seen", "1"); } catch(e) {}
+  const minTime = reduce ? 0 : (firstVisit ? 1500 : 450);
+  const t0 = performance.now();
+  let shown = 0, target = 0;
+  const tick = () => {
+    shown += (target - shown) * 0.12;
+    if (target === 100 && shown > 99.4) shown = 100;
+    loaderBar.style.transform = `scaleX(${shown / 100})`;
+    loaderN.textContent = String(Math.round(shown)).padStart(2, "0");
+    if (shown < 100) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+  const heroImg = $(".hero-photo img");
+  const waits = [
+    document.fonts ? document.fonts.ready : Promise.resolve(),
+    new Promise(r => (heroImg.complete ? r() : (heroImg.addEventListener("load", r), heroImg.addEventListener("error", r)))),
+  ];
+  let done = 0;
+  waits.forEach(w => w.then(() => { done++; target = Math.max(target, 30 + done * 30); }));
+  target = 20;
+  const finish = () => {
+    target = 100;
+    const wait = Math.max(0, minTime - (performance.now() - t0));
+    setTimeout(() => {
+      root.classList.add("is-ready");
+      setTimeout(() => root.classList.remove("is-loading"), reduce ? 0 : 380);
+      setTimeout(() => { const l = $("#loader"); if (l) l.remove(); }, 1400);
+    }, wait);
+  };
+  Promise.race([Promise.all(waits), new Promise(r => setTimeout(r, 3500))]).then(finish);
+
+  // smooth scroll (desktop / fine pointers)
+  let lenis = null;
+  const startLenis = () => {
+    if (reduce || !window.Lenis || !matchMedia("(pointer: fine)").matches) return;
+    lenis = new Lenis({ duration: 1.15, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
+    const raf = time => { lenis.raf(time); requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
+    lenis.on("scroll", onScroll);
+  };
+  if (window.Lenis) startLenis(); else addEventListener("load", startLenis);
+
+  // anchor links → smooth, offset for header
+  document.addEventListener("click", e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const id = a.getAttribute("href");
+    if (id.length < 2) return;
+    const target = id === "#top" ? document.body : document.querySelector(id);
+    if (!target) return;
+    e.preventDefault();
+    if (lenis) lenis.scrollTo(target, { offset: id === "#top" ? 0 : -20, duration: 1.4 });
+    else target.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+    try {
+      if (/^https?:$/.test(location.protocol) && location.href.indexOf("about:") !== 0)
+        history.replaceState(null, "", id === "#top" ? location.pathname + location.search : id);
+    } catch (err) { /* sandboxed previews block URL updates — scrolling still works */ }
+  });
+
+  // pause smooth scroll while overlays are open
+  new MutationObserver(() => {
+    if (!lenis) return;
+    const locked = document.body.classList.contains("bag-open") || document.body.classList.contains("menu-open");
+    locked ? lenis.stop() : lenis.start();
+  }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+
+  // header hide/show, progress bar, hero parallax
+  const progress = $("#progress"), heroPhoto = $(".hero-photo"), heroImgEl = $(".hero-photo img");
+  let lastY = scrollY, ticking = false;
+  const luxeScroll = () => {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+    const menuOpen = document.body.classList.contains("menu-open");
+    if (!menuOpen) header.classList.toggle("is-hidden", y > 420 && y > lastY + 2);
+    if (y < lastY - 2) header.classList.remove("is-hidden");
+    lastY = y;
+    if (!reduce && innerWidth > 900) {
+      const r = heroPhoto.getBoundingClientRect();
+      if (r.bottom > 0) heroImgEl.style.setProperty("--py", (Math.min(r.height, -r.top) * 0.12).toFixed(1) + "px");
+    }
+    ticking = false;
+  };
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(luxeScroll); } }, { passive: true });
+  luxeScroll();
+
+  $("#yr").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
