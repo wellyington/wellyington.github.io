@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="de" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17484d">
+<script>
+  /* Set the theme before first paint — no flash. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("journal-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/journal/assets/css/journal.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="describedby" type="text/markdown" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Wellyington — Journal" href="/journal/de/feed.xml">
+<link rel="alternate" hreflang="en" href="https://wellyington.github.io/journal/en/articles/judgement-over-volume/">
+<link rel="alternate" hreflang="x-default" href="https://wellyington.github.io/journal/en/articles/judgement-over-volume/">
+<link rel="alternate" hreflang="es" href="https://wellyington.github.io/journal/es/articles/criterio-antes-que-volumen/">
+<link rel="alternate" hreflang="pt-BR" href="https://wellyington.github.io/journal/pt/articles/criterio-antes-de-volume/">
+<link rel="alternate" hreflang="ru" href="https://wellyington.github.io/journal/ru/articles/suzhdenie-vazhnee-obema/">
+<link rel="alternate" hreflang="de" href="https://wellyington.github.io/journal/de/articles/urteil-statt-masse/">
+<script src="/js/consent.js" data-ga="G-4XBY16BPLY" data-bg="rgb(var(--fg))" data-fg="rgb(var(--bg))" defer></script>
+<title>Website-Konzept für Immobilien: Nina Estate, Málaga · Wellyington</title>
+<meta name="description" content="Ein Website-Konzept für Nina Estate in Málaga: eine private Immobilienpraxis mit Residenzen, vier Leistungen, einem klaren Kaufablauf und der Inhaberin ganz ...">
+<meta name="keywords" content="Webdesign für Immobilienmakler in Málaga, Website-Konzept für Luxusimmobilien, Website für eine Immobilienagentur in Marbella, Immobilien-Website an der Costa del Sol neu gestalten, Website für eine private Immobilienpraxis, Website für Off-Market-Immobilien, Immobilien-Website mit Kontakt per WhatsApp, Webdesigner an der Costa del Sol, Challenge 100 Tage 100 Websites">
+<meta name="author" content="Wellyington">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://wellyington.github.io/journal/de/articles/urteil-statt-masse/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wellyington — Journal">
+<meta property="og:title" content="Website-Konzept für Immobilien: Nina Estate, Málaga">
+<meta property="og:description" content="Ein Website-Konzept für Nina Estate in Málaga: eine private Immobilienpraxis mit Residenzen, vier Leistungen, einem klaren Kaufablauf und der Inhaberin ganz ...">
+<meta property="og:url" content="https://wellyington.github.io/journal/de/articles/urteil-statt-masse/">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:image" content="https://wellyington.github.io/images/journal/100-days-day-4/09-cover.webp">
+<meta property="og:image:alt" content="Titelbild der Fallstudie zu einem Website-Konzept für Nina Estate: der Anfang geteilt zwischen einem hellen Steinton und einem fast schwarzen dunklen Modus, mit einer Poolvilla in der Dämmerung, und dieselbe Website auf einem Handy.">
+<meta property="article:published_time" content="2026-11-20T11:30:00+01:00">
+<meta property="article:modified_time" content="2026-11-20T11:30:00+01:00">
+<meta property="article:author" content="https://wellyington.github.io/">
+<meta property="article:section" content="100 Tage">
+<meta property="article:tag" content="Webdesign für Immobilienmakler in Málaga">
+<meta property="article:tag" content="Website-Konzept für Luxusimmobilien">
+<meta property="article:tag" content="Website für eine Immobilienagentur in Marbella">
+<meta property="article:tag" content="Immobilien-Website an der Costa del Sol neu gestalten">
+<meta property="article:tag" content="Website für eine private Immobilienpraxis">
+<meta property="article:tag" content="Website für Off-Market-Immobilien">
+<meta property="article:tag" content="Immobilien-Website mit Kontakt per WhatsApp">
+<meta property="article:tag" content="Webdesigner an der Costa del Sol">
+<meta property="article:tag" content="Challenge 100 Tage 100 Websites">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Website-Konzept für Immobilien: Nina Estate, Málaga">
+<meta name="twitter:description" content="Ein Website-Konzept für Nina Estate in Málaga: eine private Immobilienpraxis mit Residenzen, vier Leistungen, einem klaren Kaufablauf und der Inhaberin ganz ...">
+<meta name="twitter:image" content="https://wellyington.github.io/images/journal/100-days-day-4/09-cover.webp">
+<meta name="twitter:image:alt" content="Titelbild der Fallstudie zu einem Website-Konzept für Nina Estate: der Anfang geteilt zwischen einem hellen Steinton und einem fast schwarzen dunklen Modus, mit einer Poolvilla in der Dämmerung, und dieselbe Website auf einem Handy.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://wellyington.github.io/journal/de/articles/urteil-statt-masse/#article",
+      "url": "https://wellyington.github.io/journal/de/articles/urteil-statt-masse/",
+      "mainEntityOfPage": "https://wellyington.github.io/journal/de/articles/urteil-statt-masse/",
+      "headline": "Website-Konzept für Immobilien: Nina Estate, Málaga",
+      "alternativeHeadline": "urteil statt masse",
+      "description": "Ein Website-Konzept für Nina Estate in Málaga: eine private Immobilienpraxis mit Residenzen, vier Leistungen, einem klaren Kaufablauf und der Inhaberin ganz ...",
+      "inLanguage": "de",
+      "datePublished": "2026-11-20T11:30:00+01:00",
+      "dateModified": "2026-11-20T11:30:00+01:00",
+      "articleSection": "100 Tage",
+      "keywords": "Webdesign für Immobilienmakler in Málaga, Website-Konzept für Luxusimmobilien, Website für eine Immobilienagentur in Marbella, Immobilien-Website an der Costa del Sol neu gestalten, Website für eine private Immobilienpraxis, Website für Off-Market-Immobilien, Immobilien-Website mit Kontakt per WhatsApp, Webdesigner an der Costa del Sol, Challenge 100 Tage 100 Websites",
+      "image": { "@type": "ImageObject", "url": "https://wellyington.github.io/images/journal/100-days-day-4/09-cover.webp", "caption": "Titelbild der Fallstudie zu einem Website-Konzept für Nina Estate: der Anfang geteilt zwischen einem hellen Steinton und einem fast schwarzen dunklen Modus, mit einer Poolvilla in der Dämmerung, und dieselbe Website auf einem Handy." },
+      "about": {
+        "@type": "RealEstateAgent",
+        "name": "Nina Estate", "url": "https://ninaestate.com/", "address": { "@type": "PostalAddress", "addressLocality": "Málaga", "addressCountry": "ES" }
+      },
+      "isPartOf": { "@type": "CreativeWorkSeries", "name": "100 Tage", "url": "https://wellyington.github.io/journal/de/" },
+      "author": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" },
+      "publisher": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Journal", "item": "https://wellyington.github.io/journal/de/" },
+        { "@type": "ListItem", "position": 2, "name": "urteil statt masse", "item": "https://wellyington.github.io/journal/de/articles/urteil-statt-masse/" }
+      ]
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body class="layout-article">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <div class="grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="bar" data-header>
+  <a href="/journal/de/" class="bar-cell bar-brand" aria-label="Wellyington Journal">
+    <span class="wordmark">Wellyington</span>
+    <span class="wordmark-dot" aria-hidden="true"></span>
+    <span class="bar-kicker">/ journal</span>
+  </a>
+
+  <div class="bar-cell bar-ticker">
+    <p class="sr-only">Ortszeiten und woran ich gerade arbeite.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" data-marquee><span class="tick tick--home">
+          <span>Estepona</span>
+          <span class="mono" data-clock="Europe/Madrid">--:--:--</span>
+          <span class="dim">CET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>London</span>
+          <span class="mono" data-clock="Europe/London">--:--:--</span>
+          <span class="dim">GMT</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>New York</span>
+          <span class="mono" data-clock="America/New_York">--:--:--</span>
+          <span class="dim">ET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>Dubai</span>
+          <span class="mono" data-clock="Asia/Dubai">--:--:--</span>
+          <span class="dim">GST</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Schreibe gerade</span><span>Notizen über kleine Launches</span></span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Höre gerade</span><span>Wellyington — Studio-Entwürfe</span></span>
+        <span class="tick-sep">/</span></div>
+    </div>
+  </div>
+
+  <nav class="bar-cell lang-switch" aria-label="Sprache">
+    <a href="/journal/en/articles/judgement-over-volume/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/criterio-antes-que-volumen/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/criterio-antes-de-volume/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/suzhdenie-vazhnee-obema/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/urteil-statt-masse/" hreflang="de" lang="de" data-set-lang="de" aria-current="true" title="Deutsch">DE</a>
+  </nav>
+
+  <button type="button" class="bar-cell theme-toggle" data-theme-toggle aria-pressed="false"
+          aria-label="Zum dunklen Modus wechseln" data-label-dark="Zum dunklen Modus wechseln" data-label-light="Zum hellen Modus wechseln">
+    <span class="roll label"><span class="theme-word" data-light="Hell" data-dark="Dunkel"></span><span class="theme-word" data-light="Hell" data-dark="Dunkel" aria-hidden="true"></span></span>
+    <span class="theme-square" aria-hidden="true"><span></span></span>
+  </button><span class="progress" aria-hidden="true"><span data-progress></span></span></header>
+
+<button type="button" class="menu-btn" data-menu-btn aria-label="Menü öffnen" data-label-open="Menü öffnen" data-label-close="Menü schließen" aria-expanded="false" aria-controls="menu">
+  <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+</button>
+
+  <div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Navigation" aria-hidden="true" inert data-menu>
+  <div class="menu-grid">
+    <nav aria-label="Navigation">
+      <p class="label">Navigation</p>
+      <ul class="menu-links"><li>
+          <a href="/journal/de/" class="rollable">
+            <span class="roll"><span>journal.</span><span aria-hidden="true">journal.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/archive/" class="rollable">
+            <span class="roll"><span>archiv.</span><span aria-hidden="true">archiv.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/about/" class="rollable">
+            <span class="roll"><span>über mich.</span><span aria-hidden="true">über mich.</span></span>
+          </a>
+        </li><li>
+          <a href="https://wellyington.github.io/de/" target="_blank" rel="noopener" class="rollable">
+            <span class="roll"><span>hauptseite.</span><span aria-hidden="true">hauptseite.</span></span>
+          </a>
+        </li></ul>
+    </nav>
+
+    <div class="menu-latest">
+      <p class="label">Neueste Einträge</p><ol><li>
+          <a href="/journal/de/articles/ganz-schoen-wild/" class="menu-entry">
+            <span class="mono dim">Nr. 021</span>
+            <span>ganz schön wild<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/articles/ohne-eile-ankommen/" class="menu-entry">
+            <span class="mono dim">Nr. 020</span>
+            <span>ohne eile ankommen<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/articles/die-richtige-adresse/" class="menu-entry">
+            <span class="mono dim">Nr. 019</span>
+            <span>die richtige adresse<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/articles/nach-gewicht-von-hand/" class="menu-entry">
+            <span class="mono dim">Nr. 018</span>
+            <span>nach gewicht, von hand<span class="dot">.</span></span>
+          </a>
+        </li></ol></div>
+  </div>
+
+  <div class="menu-foot">
+    <nav class="lang-switch lang-switch--menu" aria-label="Sprache"><a href="/journal/en/articles/judgement-over-volume/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/criterio-antes-que-volumen/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/criterio-antes-de-volume/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/suzhdenie-vazhnee-obema/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/urteil-statt-masse/" hreflang="de" lang="de" data-set-lang="de" aria-current="true" title="Deutsch">DE</a></nav>
+    <a class="label rollable" href="/journal/de/feed.xml"><span class="roll"><span>RSS-Feed →</span><span aria-hidden="true">RSS-Feed →</span></span></a>
+  </div>
+</div>
+
+
+  <main id="main" tabindex="-1">
+    <article class="entry">
+
+  <div class="rail entry-bar">
+    <a href="/journal/de/" class="entry-cell entry-back rollable"><span class="roll"><span>← journal</span><span aria-hidden="true">← journal</span></span></a>
+    <span class="entry-cell mono">Nr. 004</span>
+    <span class="entry-cell label">100 Tage</span>
+    <time class="entry-cell" datetime="2026-11-20T11:30:00+01:00">20. November 2026</time>
+    <span class="entry-cell">11 Min. Lesezeit</span>
+  </div>
+
+  <header class="rail entry-head">
+    <h1 class="entry-title">urteil statt masse<span class="dot">.</span></h1><p class="entry-lede">Tag vier von hundert: ein Website-Konzept für Nina Estate in Málaga, das sich weniger wie ein Immobilienportal liest und mehr wie eine private Praxis, mit der Inhaberin, der Methode und vier Residenzen ganz vorn.</p></header>
+
+  <div class="rail entry-cover">
+    <div class="cover cover--lg"><img src="https://wellyington.github.io/images/journal/100-days-day-4/09-cover.webp" alt="Titelbild der Fallstudie zu einem Website-Konzept für Nina Estate: der Anfang geteilt zwischen einem hellen Steinton und einem fast schwarzen dunklen Modus, mit einer Poolvilla in der Dämmerung, und dieselbe Website auf einem Handy." fetchpriority="high" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 004</span>
+</div>
+<p class="caption label">Tag vier. Ein Konzept für Nina Estate, in beiden Lichtern, auf einem großen Bildschirm und auf einem Handy.</p></div>
+
+  <div class="rail entry-grid">
+    <aside class="entry-aside" aria-label="auf dieser seite.">
+      <div class="entry-aside-inner">
+        <nav class="toc" data-toc hidden>
+          <p class="label">auf dieser seite.</p>
+          <ol data-toc-list></ol>
+        </nav>
+        <div class="share">
+          <p class="label">teilen.</p>
+          <button type="button" class="share-btn rollable" data-copy-link data-copied="kopiert."><span class="roll"><span>Link kopieren</span><span aria-hidden="true">Link kopieren</span></span></button>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://x.com/intent/post?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fde%2Farticles%2Furteil-statt-masse%2F&text=urteil+statt+masse"><span class="roll"><span>auf X posten</span><span aria-hidden="true">auf X posten</span></span></a>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fde%2Farticles%2Furteil-statt-masse%2F"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="prose" data-prose>
+      <p>Am 20. November habe ich die vierte Notiz dieser Reihe veröffentlicht, die Challenge, die Ramiah Trask gestellt hat: hundert Tage, hundert Unternehmen, hundert Websites. Tag eins war ein Familienbauunternehmen in der Marina Alta, das eine erste klare Seite brauchte. <a href="https://wellyington.github.io/journal/de/articles/die-website-vor-dem-ja/">Die Seite ist hier.</a> Tag zwei war ein Theater in Málaga mit einer vollen Saison und ohne Ordnung darin. <a href="https://wellyington.github.io/journal/de/articles/platz-fuer-eine-ganze-saison/">Hier ist sie.</a> Tag drei war ein Familienrestaurant in meiner eigenen Stadt, mit vielen Gründen hereinzukommen. <a href="https://wellyington.github.io/journal/de/articles/ein-platz-an-der-langen-tafel/">Hier ist sie.</a> Heute verkauft das Unternehmen etwas, worüber die Leute monatelang entscheiden.</p>
+
+<p>Nina Estate ist eine Immobilienagentur in Málaga mit einem Büro an der Avenida de Cánovas del Castillo. Sie arbeitet in der ganzen Stadt und an der Costa del Sol: Wohnungen und Häuser, ganze Gebäude, Investitionen und Langzeitvermietung. Sie hat schon eine Website, unter <a href="https://ninaestate.com/">ninaestate.com</a>, die ihre Erfahrung, ihre Immobilien und ihre Leistungen vorstellt. Mein Konzept ist hier: <a href="https://wellyington.github.io/challenge/day4/">Nina Estate, Tag vier</a>.</p>
+
+<p>Das ist eine unabhängige Neugestaltung. Es ist keine Zusammenarbeit mit Nina Estate, niemand dort hat darum gebeten, und nichts auf der Seite bedeutet, dass sie es gutheißen. Vorerst liegt sie unter meiner eigenen Adresse, wie die drei davor.</p>
+
+<h2 id="eine-andere-art-von-maklerseite">eine andere art von maklerseite</h2>
+
+<p>Die meisten Immobilien-Websites sind wie Schaufenster gebaut. Oben eine Suchleiste, ein Raster mit Angeboten, auf jeder Karte ein Preis, in der Ecke eine Telefonnummer. Das funktioniert für eine Agentur, die über die Menge gewinnt, mit Hunderten von Objekten und einem Käufer, der scrollen will.</p>
+
+<p>Nina Estate hat eine andere Form. Eine kleine Zahl von Immobilien, mehrere davon ganze Gebäude. Preise auf Anfrage. Eine Person, die Inhaberin, die jeden Kunden selbst betreut. Wer auf dieser Ebene des Luxusmarkts kauft oder verkauft, wählt nicht in erster Linie ein Angebot. Er wählt, wem er die Auswahl anvertraut.</p>
+
+<p>Also habe ich einen anderen Ansatz gewählt als die bestehende Website. Weniger wie eine klassische Agentur, mehr wie eine private Praxis, in der die Art der Präsentation, der persönliche Service und die Sorgfalt im Detail Teil dessen sind, was der Kunde bekommt. Die bestehende Website beginnt mit Erfahrung, Immobilien und Leistungen. Das Konzept beginnt mit der Beziehung: mit wem man es zu tun hat, wie die Suche verläuft und was vom ersten Anruf bis zu den Schlüsseln passiert.</p>
+
+<p>Die Idee ist einfach gesagt. Die Website soll sich näher an dem Service anfühlen, den sie verkauft.</p>
+
+<h2 id="residenzen-von-stiller-vornehmheit">residenzen von stiller vornehmheit</h2>
+
+<p>Der Anfang ist größtenteils leer, mit Absicht. Eine Überschrift in einer großen, leichten Serifenschrift: residences of quiet distinction, Residenzen von stiller Vornehmheit, die zweite Zeile kursiv. Eine kleine Zeile in Ochsenblut darunter: Málaga, Marbella, Costa del Sol. Rechts ein Satz, der die Aufgabe eines Leitbilds übernimmt: eine private Immobilienpraxis für Käufer, Verkäufer und Investoren, denen Urteilsvermögen mehr bedeutet als Masse.</p>
+
+<p>Darunter ein breites Foto, beschriftet mit Plate I, Tafel I, wie in einem Buch: eine Villa in der Dämmerung, der Pool beleuchtet, Bougainvillea über der Terrasse, Laternen auf der niedrigen Mauer. Die Seite zeigt es in dieser Größe und legt nichts darauf.</p>
+
+<p>Unter dem Foto, wo die meisten Maklerseiten ein Suchformular mit einem Dutzend Feldern hätten, steht ein Satz zum Vervollständigen. Ich möchte eine Villa in Marbella kaufen. Jedes der drei kursiven Wörter ist ein Menü. Kaufen kann zu mieten, investieren in oder verkaufen werden. Villa kann zu Haus, Wohnung oder Gebäude werden. Marbella kann zu Málaga Centro, El Limonar oder der Costa del Sol werden. Dann eine Schaltfläche: Residenzen ansehen.</p>
+
+<p>Das ist eine Kleinigkeit, und sie ändert den Ton. Ein Suchformular bittet Sie zu filtern. Ein Satz fragt, was Sie wollen, so wie ein Makler am Telefon fragen würde. Im Konzept führt der Satz zu den Residenzen. Er tut nicht so, als liefe eine Suche, die das Unternehmen nicht braucht.</p>
+
+<p><img src="/images/journal/100-days-day-4/01-split.webp" alt="Der Anfang von Nina Estate, diagonal geteilt zwischen einem hellen Steinton und einem fast schwarzen dunklen Modus, mit der Überschrift Residences of quiet distinction, einer Poolvilla in der Dämmerung und dem Satz I would like to buy a villa in Marbella." />
+<em>Der Anfang, in zwei Hälften geschnitten. Dieselbe Begrüßung bei Tageslicht und nach Einbruch der Dunkelheit.</em></p>
+
+<h2 id="stein-tinte-und-ochsenblut">stein, tinte und ochsenblut</h2>
+
+<p>Die Farben stammen von dem, wie dieser Markt aussieht, wenn er gut gemacht ist: Putz, altes Papier, dunkles Holz, ein Glas Rotwein auf einem Tisch.</p>
+
+<p>Der helle Modus ist warmer Stein, #DEDBD5, mit fast schwarzer Tinte, #141312, für den Text und Ochsenblut, #6E2323, für die kleinen Dinge, die zählen: die Nummern, den aktiven Filter, die kursiven Wörter im Satz. Der dunkle Modus ist fast schwarz, #121110, mit gebrochenem Weiß, #ECE7E0, für den Text und einem gedämpften Rosé, #D9A79B, wo vorher Ochsenblut war. Keiner ist die Hauptfassung. Es sind zwei vollständige Websites, und dieselbe Residenz muss in beiden richtig aussehen.</p>
+
+<p>Die Schrift leistet den größten Teil der Arbeit. Cormorant Garamond, eine leichte, kontrastreiche Serifenschrift, für Überschriften und die Namen der Objekte. Jost, eine schlichte Grotesk, sehr klein und weit gesperrt, für Etiketten. Die Abschnitte sind in römischen Ziffern nummeriert, I bis VI, und Fotos heißen Tafeln. Das liest sich eher wie ein gedruckter Katalog für eine Galerie als wie eine App, was näher daran ist, wie diese Häuser persönlich verkauft werden.</p>
+
+<p>Wie an den vorigen Tagen folgt die Seite Ihrem Handy oder Computer. Ist es dunkel eingestellt, öffnet sich die Website dunkel. Eine runde Schaltfläche in der Kopfzeile wechselt, und die Website merkt sich Ihre Wahl beim nächsten Mal.</p>
+
+<p><img src="/images/journal/100-days-day-4/02-light.webp" alt="Der Abschnitt mit den Residenzen im hellen Modus, Stein mit dunklem Text und Details in Ochsenblut, mit Villa, Marbella als N°1, neben einem Handy mit The House im selben Modus." />
+<em>Der helle Modus: warmer Stein, Tinte und Ochsenblut, mit redaktioneller Serifenschrift.</em></p>
+
+<p><img src="/images/journal/100-days-day-4/03-dark.webp" alt="Derselbe Abschnitt mit den Residenzen im dunklen Modus, fast schwarz mit gebrochenem Weiß und Akzenten in Rosé, neben einem Handy im dunklen Modus." />
+<em>Der dunkle Modus. Er folgt dem Gerät, bis Sie wählen, und die Schaltfläche in der Kopfzeile merkt es sich.</em></p>
+
+<h2 id="das-haus">das haus</h2>
+
+<p>Abschnitt I heißt The House, das Haus, und ist einen Absatz lang. Seit mehr als einem Jahrzehnt vertritt Nina Estate Häuser, Gebäude und Investitionen in Málaga und an der Costa del Sol, persönlich und diskret.</p>
+
+<p>Darunter drei Zahlen, jede mit einem kleinen Etikett. 10+, Jahre an der Küste. Eine, Ansprechperson. Vier, Disziplinen. Ich wollte Zahlen, die ein Kunde überprüfen kann, keine Summen verkaufter Quadratmeter und keinen Zähler glücklicher Familien. Die zweite ist die wichtigste Zeile auf der Seite. Auf dieser Ebene will ein Käufer wissen, dass die Person, die den ersten Anruf annimmt, auch beim Notar noch da ist.</p>
+
+<p><img src="/images/journal/100-days-day-4/08-toggle.webp" alt="Der Abschnitt The House, geteilt zwischen hellem und dunklem Modus, mit dem Absatz über mehr als ein Jahrzehnt an der Küste und den Zahlen 10+, One und Four." />
+<em>Folgt Ihrer Systemeinstellung, oder wählen Sie mit dem Schalter.</em></p>
+
+<h2 id="vier-residenzen-nicht-vierhundert">vier residenzen, nicht vierhundert</h2>
+
+<p>Abschnitt II ist das Portfolio, unter der schlichten Überschrift Residences. Rechts vier Filter: alle, Málaga, Marbella, Investition. Wählt man einen, ordnen sich die Karten neu, ohne dass die Seite neu lädt.</p>
+
+<p>Im Konzept gibt es vier Objekte. N°1, eine Villa in Marbella, 400 Quadratmeter. N°2, ein Gebäude an der Kathedrale in Málaga, im Ganzen zu verkaufen. N°3, ein weiteres Gebäude im Centro Histórico. N°4, eine Residenz in El Limonar, 329 Quadratmeter. Bei jedem steht Preis auf Anfrage. Die Karten sind groß, in unterschiedlichen Höhen gesetzt statt in einem engen Raster, und jede hat einen kleinen Pfeil zum Öffnen.</p>
+
+<p>Vier ist nicht viel für eine Immobilien-Website, und ich habe es bei vier belassen. Ein langes Raster ließe das Unternehmen wie ein Portal aussehen, und das ist es nicht. Unter den Karten eine kursive Zeile: Einige unserer schönsten Häuser werden nie veröffentlicht. Daneben eine Schaltfläche: privaten Zugang anfragen. In diesem Teil des Markts wechselt ein großer Teil der besten Objekte off-market den Besitzer, ohne öffentliches Inserat. Die Seite sagt das klar und bietet den Weg hinein an.</p>
+
+<p>Darunter ein zweites Foto über die volle Breite, Plate II, mit einer Zeile über dem ruhigen Teil des Bildes: Diskretion ist keine Leistung, sie ist der Standard.</p>
+
+<h2 id="vier-disziplinen-eine-nach-der-anderen">vier disziplinen, eine nach der anderen</h2>
+
+<p>Abschnitt III stellt die Arbeit in vier Teilen vor: Kauf, Verkauf, Investition und Vermietung. Auf der bestehenden Website lesen sich die Leistungen wie eine Liste. Hier ist jede eine Zeile, die sich an Ort und Stelle öffnet, damit ein Verkäufer nicht am Ablauf für Käufer vorbeilesen muss, um seinen eigenen zu finden.</p>
+
+<p>Kauf: eine Suche, die sich danach richtet, wie Sie leben möchten, und jedes Objekt wird geprüft, bevor es Sie erreicht. Dann Briefing und Auswahlliste, begleitete Besichtigungen, Verhandlung, bis zum Notar, und eine Schaltfläche: Suche beginnen. Verkauf: Ihre Immobilie so präsentiert, wie Käufer auf dieser Ebene es erwarten, und den richtigen Menschen vorgelegt, mit Bewertung, redaktioneller Fotografie, qualifizierten Käufern und diskreter Vermarktung. Investition: Gebäude, Anlageobjekte und Renditeimmobilien in der Altstadt und entlang der Küste, mit ganzen Gebäuden, Renditeanalyse, Gelegenheiten abseits der Portale und Betreuung der Objekte. Vermietung: Langzeitvermietung für Eigentümer und Mieter gleichermaßen, mit Mieterauswahl, Verträgen und Inventar, Vertretung der Eigentümer und Umzug.</p>
+
+<p>Jede Disziplin endet mit ihrem eigenen nächsten Schritt: Suche beginnen, Bewertung anfragen, über eine Investition sprechen, nach Vermietung fragen. Wer nur zum Verkaufen gekommen ist, muss nie etwas über Renditen lesen.</p>
+
+<p><img src="/images/journal/100-days-day-4/05-disciplines.webp" alt="Der Abschnitt Disciplines im dunklen Modus mit geöffnetem Kauf, seinen vier Leistungen und einer Schaltfläche Begin a search, neben demselben Akkordeon auf einem Handy." />
+<em>Jede Disziplin öffnet sich an Ort und Stelle, mit eigenen Leistungen und eigenem nächsten Schritt.</em></p>
+
+<h2 id="die-methode">die methode</h2>
+
+<p>Abschnitt IV beantwortet die Frage, die jeder, der zum ersten Mal in Spanien kauft, früher oder später stellt: Was passiert eigentlich, und in welcher Reihenfolge? Vier Schritte, in kleinen römischen Ziffern nummeriert und nebeneinander gesetzt.</p>
+
+<p>Gespräch: wie Sie leben, was Sie brauchen und welcher Zeitplan gilt. Auswahl: eine kurze, durchdachte Liste, und die Agentur hat jedes Objekt gesehen, bevor Sie es sehen. Besichtigung: persönlich begleitet oder per privatem Film nach Ihrem Zeitplan, was zählt, wenn der Käufer in London oder Dubai lebt. Abschluss: Verhandlung, Papiere und Notar, in Ihrem Namen erledigt bis zu den Schlüsseln.</p>
+
+<p>Nichts davon ist neu für jemanden, der hier schon eine Immobilie gekauft hat. In vier kurzen Zeilen aufgeschrieben, wirkt der Ablauf vertraut, bevor er beginnt, und bei einer teuren und langsamen Entscheidung ist das ein großer Teil dessen, wofür der Kunde bezahlt.</p>
+
+<h2 id="der-mensch-hinter-dem-unternehmen">der mensch hinter dem unternehmen</h2>
+
+<p>Abschnitt V ist die Änderung, die mir am wichtigsten ist. Auf vielen Maklerseiten sind die Menschen kleine Fotos auf einer Über-uns-Seite, wenn sie überhaupt vorkommen. Hier bekommt die Inhaberin einen eigenen Abschnitt, in derselben Größe wie die Objekte.</p>
+
+<p>Jovana Dokic. Ihr Name ist groß gesetzt, der Nachname kursiv, neben einem Porträt von ihr auf einer Terrasse über dem Hafen in der Dämmerung. Der Text ist kurz: Als Expertin für Wirtschaft und Immobilien leitet sie Nina Estate mit über einem Jahrzehnt an der Costa del Sol, und jeder Kunde arbeitet direkt mit ihr, in einem integrierten und persönlichen Service, der darauf ausgerichtet ist, die bestmöglichen Bedingungen zu sichern. Darunter zwei Schaltflächen, Nachricht per WhatsApp und die Telefonnummer, +34 664 149 638.</p>
+
+<p>Der Grund ist praktisch. In einer Firma dieser Größe ist die Person der Service. Kunden sprechen mit ihr, besichtigen mit ihr und unterschreiben mit ihr an ihrer Seite. Eine Website, die das hinter Stockfotos von Schlüsseln und Händeschütteln versteckt, verkauft das eine unter Wert, was eine größere Agentur nicht leicht kopieren kann.</p>
+
+<p><img src="/images/journal/100-days-day-4/04-method-director.webp" alt="Die Methode in vier Schritten, Conversation, Selection, Viewing und Completion, auf einer hellen Steinfläche, darüber der Abschnitt zur Inhaberin im dunklen Modus mit einem Porträt von Jovana Dokic und Schaltflächen für WhatsApp und Telefon." />
+<em>Die Methode in vier Schritten und die Inhaberin, mit einem direkten Draht zu ihr.</em></p>
+
+<h2 id="nach-vereinbarung">nach vereinbarung</h2>
+
+<p>Der letzte Abschnitt, VI, heißt private Anfragen, und die Überschrift lautet by appointment, nach Vereinbarung. Links drei Wege hinein: das Telefon, die E-Mail-Adresse jovana@ninaestate.com und das Büro an der Avenida de Cánovas del Castillo 8 in Málaga.</p>
+
+<p>Rechts ein kurzes Formular. Name, E-Mail, Telefon, eine Auswahl, worum es bei der Anfrage geht, passend zu den vier Disziplinen, und eine Nachricht. Beim Absenden öffnet sich das E-Mail-Programm des Besuchers mit allem schon geschrieben und an Jovana adressiert. Eine Zeile unter der Schaltfläche sagt, dass jede Anfrage persönlich und vertraulich beantwortet wird. Es gibt kein Kundenportal und keine automatische Antwort, die so tut, als wäre sie ein Mensch. Eine private Praxis beantwortet ihre Post selbst.</p>
+
+<h2 id="auf-dem-handy">auf dem handy</h2>
+
+<p>Viele erste Kontakte mit einer Agentur wie dieser passieren auf dem Handy, zu ungewöhnlichen Zeiten, aus einem anderen Land. Ein Käufer in einer Hotellobby sucht die Maklerin, die ihm ein Freund empfohlen hat. Ein Verkäufer im Ausland prüft, wen er gleich anrufen wird.</p>
+
+<p>Auf dem Handy stapeln sich die Residenzen untereinander, jede mit Nummer, Name, Gegend, Größe und Preis auf Anfrage und einem quadratischen Pfeil zum Öffnen. Die Filter brechen auf zwei Zeilen um, statt zu schrumpfen. Beide Modi funktionieren gleich.</p>
+
+<p>Das Menü öffnet sich über den ganzen Bildschirm. Fünf Abschnitte, nummeriert wie auf der Seite: Residenzen, Leistungen, das Haus, Inhaberin, Anfrage. Darunter die zwei Schaltflächen, die jemand auf dem Handy tatsächlich benutzt, Nachricht per WhatsApp und die Telefonnummer, dann die Sprachwahl und der Modusschalter. Alles, was ein Besucher zum Kontaktieren braucht, passt auf den ersten Bildschirm des Menüs.</p>
+
+<p><img src="/images/journal/100-days-day-4/06-mobile.webp" alt="Zwei Handys mit den Residenzen im hellen und im dunklen Modus, mit Villa, Marbella als N°1, 400 m², Preis auf Anfrage." />
+<em>Die Residenzen auf dem Handy, in beiden Modi.</em></p>
+
+<p><img src="/images/journal/100-days-day-4/07-menu.webp" alt="Drei Handys: die Startseite mit geschlossenem Menü und das Vollbildmenü im hellen und im dunklen Modus, mit fünf nummerierten Abschnitten und Schaltflächen für WhatsApp und Telefon." />
+<em>Das Vollbildmenü: nummerierte Abschnitte, WhatsApp und Telefon, die Sprachwahl und der Modusschalter.</em></p>
+
+<h2 id="englisch-und-spanisch">englisch und spanisch</h2>
+
+<p>Die Käufer an dieser Küste kommen von überall, und die Verkäufer sind oft Spanier. Das Konzept hat EN und ES von Anfang an in der Kopfzeile und im mobilen Menü, weil eine Praxis wie diese beides vom ersten Tag an braucht.</p>
+
+<p>Um klar zu sagen, was existiert: Das Konzept ist auf Englisch geschrieben, und der Schalter für Spanisch ist vorhanden, aber die spanischen Seiten sind noch nicht geschrieben. Ich schreibe sie lieber zusammen mit dem Unternehmen, als zu raten, wie Jovana mit ihren spanischen Kunden spricht.</p>
+
+<h2 id="ein-unabhängiges-konzept">ein unabhängiges konzept</h2>
+
+<p>Nina Estate hat mich nicht beauftragt, und das ist nicht ihre Website. Die Objekte, Name und Worte der Inhaberin, das Telefon, die E-Mail und das Büro stammen aus dem, was Nina Estate schon veröffentlicht. Die Fakten habe ich nicht geändert. Geändert habe ich die Reihenfolge, den Ton und das Aussehen der Seite: eine private Praxis statt eines Katalogs, der Mensch vorn und der Ablauf aufgeschrieben.</p>
+
+<p>Ich habe keine Zahlen zu Anfragen oder Verkäufen, und ich erfinde keine. Wenn niemand bei Nina Estate es will, bleibt das Konzept als Tag vier, wo es ist. Wenn sie es wollen, ist der Rest praktisch: ihre eigenen Worte statt meiner, wo ich ergänzt habe, die spanischen Seiten, jede Residenz mit eigener Seite, das Anfrageformular dorthin geschickt, wo sie es haben wollen, und die Website auf ninaestate.com umgezogen.</p>
+
+<h2 id="wenn-ihre-kunden-monatelang-entscheiden">wenn ihre kunden monatelang entscheiden</h2>
+
+<p>Vielleicht verkaufen Sie keine Immobilien. Viele Unternehmen verkaufen etwas, worüber die Leute langsam entscheiden: eine Schule, eine Klinik, ein Architekt, eine Anwältin, ein Yachtmakler. Die Website ist trotzdem oft für schnelle Entscheidungen gebaut, mit Rastern, Preisen, Zählern und Dringlichkeit.</p>
+
+<p>Bei einer langsamen Entscheidung hilft das Gegenteil. Sagen Sie, mit wem der Kunde zu tun haben wird, und zeigen Sie diese Person. Schreiben Sie den Ablauf in ein paar Schritten auf. Zeigen Sie wenig Arbeit in einer Größe, in der man sie richtig ansehen kann. Geben Sie einen direkten Weg zu einem Menschen. Lassen Sie das Design ruhig genug sein, dass der Besucher liest statt scrollt.</p>
+
+<p>Ich bin Webdesigner in Estepona an der Costa del Sol und baue Websites wie diese für Unternehmen in ganz Spanien. Wenn das nach Ihrem Unternehmen klingt, schreiben Sie mir über <a href="https://wellyington.github.io/de/">die Hauptseite</a>. Sagen Sie mir, was Sie tun und wo, und ich antworte in klarer Sprache. Das Konzept ist <a href="https://wellyington.github.io/challenge/day4/">hier</a>, und die eigene Website von Nina Estate <a href="https://ninaestate.com/">hier</a>, damit Sie beide vergleichen können. Vier geschafft, noch sechsundneunzig.</p>
+
+      <p class="fin" aria-label="Ende des Eintrags">ende.</p>
+    </div>
+  </div><div class="rail entry-tags">
+    <span class="label">abgelegt unter</span>
+    <ul class="chips"><li>100 tage</li><li>fallstudie</li><li>immobilien</li><li>málaga</li></ul>
+  </div><nav class="rail pager" aria-label="weitere einträge."><a class="pager-cell rollable" href="/journal/de/articles/ein-platz-an-der-langen-tafel/">
+      <span class="label">← vorheriger</span>
+      <span class="pager-title">ein platz an der langen tafel<span class="dot">.</span></span>
+    </a><a class="pager-cell pager-cell--next rollable" href="/journal/de/articles/die-website-die-sich-selbst-pflegt/">
+      <span class="label">nächster →</span>
+      <span class="pager-title">die website, die sich selbst pflegt<span class="dot">.</span></span>
+    </a></nav>
+</article><section class="section section--last" aria-labelledby="more-title">
+  <div class="rail section-head">
+    <span class="label">Weiterlesen</span>
+    <h2 id="more-title" class="h-section">weitere einträge.</h2>
+  </div>
+  <div class="rail">
+    <ul class="cards"><li class="card"><a href="/journal/de/articles/ganz-schoen-wild/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-19/10-landscape.webp" alt="Titelbild der Fallstudie zur Website von Wild Doll Co.: Design Challenge Day 19, ein großer Bildschirm mit A little western. A lot of wild. neben einem Foto von zwei Frauen mit Cowboyhüten und Wild-Doll-Co.-Sweatshirts unter dem Schild der Boutique und ein Handy mit dem Vollbildmenü." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 021</span>
+</div>
+<span class="label">100 Tage · 06.12.26</span><span class="card-title">ganz schön wild<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/de/articles/ohne-eile-ankommen/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-18/10-landscape.webp" alt="Titelbild der Fallstudie zur Website von Marbella VIP Ride: Design Challenge Day 18, ein großer Bildschirm mit einem schwarzen Mercedes-Maybach mit eingeschalteten Scheinwerfern über goldenen Straßenlinien unter Arrive unhurried und ein Handy mit dem Vollbildmenü." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 020</span>
+</div>
+<span class="label">100 Tage · 05.12.26</span><span class="card-title">ohne eile ankommen<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/de/articles/die-richtige-adresse/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-17/10-landscape.webp" alt="Titelbild der Fallstudie zur Website von Marcco Imóveis: Design Challenge Day 17, ein großer Bildschirm mit einer gezeichneten Stadt bei Nacht mit erleuchteten Fenstern, Araukarien und einem gelben Ipê unter O endereço certo começa com confiança und ein Handy mit dem Vollbildmenü." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 019</span>
+</div>
+<span class="label">100 Tage · 05.12.26</span><span class="card-title">die richtige adresse<span class="dot">.</span></span></a></li></ul>
+  </div>
+</section>
+  </main>
+
+  <footer class="foot"><div class="foot-banner">
+    <img src="/images/footer-city.webp" alt="" loading="lazy" decoding="async">
+    <p class="label">Unabhängig aus Überzeugung · Öffentlich geschrieben</p>
+  </div><nav class="foot-nav" aria-label="Footer"><a href="/journal/de/" class="rollable"><span class="roll"><span>journal</span><span aria-hidden="true">journal</span></span>
+    </a><a href="/journal/de/archive/" class="rollable"><span class="roll"><span>archiv</span><span aria-hidden="true">archiv</span></span>
+    </a><a href="/journal/de/about/" class="rollable"><span class="roll"><span>über mich</span><span aria-hidden="true">über mich</span></span>
+    </a><a href="https://wellyington.github.io/de/" target="_blank" rel="noopener" class="rollable"><span class="roll"><span>hauptseite</span><span aria-hidden="true">hauptseite</span></span>
+    </a></nav>
+
+  <div class="rail rail--light">
+    <div class="foot-cols">
+      <div class="foot-col">
+        <p class="label">anderswo</p>
+        <ul class="foot-social"><li><a href="https://x.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>X</span><span aria-hidden="true">X</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://instagram.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>Instagram</span><span aria-hidden="true">Instagram</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://www.linkedin.com/in/wellyington/" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="/journal/de/feed.xml" class="rollable"><span class="roll"><span>RSS</span><span aria-hidden="true">RSS</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-col--right">
+        <p class="label">schreiben Sie mir</p>
+        <a class="foot-mail" href="mailto:welly.almeida@gmail.com">welly.almeida@gmail.com</a>
+        <p class="foot-small">Ich lese alle Antworten. Jede einzelne.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="wordmark-xl" aria-hidden="true">Wellyington</p><nav class="foot-legal" aria-label="Rechtliches">
+    <a href="/de/datenschutz/">Datenschutz</a>
+    <a href="/de/cookies/">Cookies</a>
+    <a href="/de/impressum/">Impressum</a>
+    <a href="#" data-cookie-settings>Cookie-Einstellungen</a>
+  </nav>
+
+  <div class="foot-colophon">
+    <span>© 2026 Wellyington</span>
+    <span>Gesetzt in Space Grotesk · Gebaut mit Jekyll</span>
+    <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
+  </div>
+</footer>
+
+
+  <div class="hover-peek" aria-hidden="true" data-peek><img alt=""></div>
+  <script src="/journal/assets/js/journal.js" defer></script>
+</body>
+</html>

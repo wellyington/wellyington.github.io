@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="de" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17484d">
+<script>
+  /* Set the theme before first paint — no flash. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("journal-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/journal/assets/css/journal.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="describedby" type="text/markdown" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Wellyington — Journal" href="/journal/de/feed.xml">
+<link rel="alternate" hreflang="en" href="https://wellyington.github.io/journal/en/articles/the-same-pool-after-dark/">
+<link rel="alternate" hreflang="x-default" href="https://wellyington.github.io/journal/en/articles/the-same-pool-after-dark/">
+<link rel="alternate" hreflang="es" href="https://wellyington.github.io/journal/es/articles/la-misma-piscina-de-noche/">
+<link rel="alternate" hreflang="pt-BR" href="https://wellyington.github.io/journal/pt/articles/a-mesma-piscina-a-noite/">
+<link rel="alternate" hreflang="ru" href="https://wellyington.github.io/journal/ru/articles/tot-zhe-bassein-nochyu/">
+<link rel="alternate" hreflang="de" href="https://wellyington.github.io/journal/de/articles/derselbe-pool-bei-nacht/">
+<script src="/js/consent.js" data-ga="G-4XBY16BPLY" data-bg="rgb(var(--fg))" data-fg="rgb(var(--bg))" defer></script>
+<title>Hotel-Website mit Tag- und Nachtmodus: Morfeas, Kavos · Wellyington</title>
+<meta name="description" content="Ein unabhängiges Website-Konzept für das Morfeas Hotel in Kavos, Korfu: ein Startbild von Tag zu Nacht, heller und dunkler Modus, ein Tagesplaner nach Stimmu...">
+<meta name="keywords" content="Website-Konzept für ein Hotel, Website eines familiengeführten Hotels neu gestalten, Hotel-Website mit hellem und dunklem Modus, Website mit Schieberegler von Tag zu Nacht, Hotel-Website mit Buchung, zuerst fürs Handy gedacht, Hotel in Kavos auf Korfu, Website für ein Hotel auf einer griechischen Insel, Website für ein Partyhotel in Kavos, unabhängiger Webdesigner in Spanien, Challenge 100 Tage 100 Websites">
+<meta name="author" content="Wellyington">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://wellyington.github.io/journal/de/articles/derselbe-pool-bei-nacht/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wellyington — Journal">
+<meta property="og:title" content="Hotel-Website mit Tag- und Nachtmodus: Morfeas, Kavos">
+<meta property="og:description" content="Ein unabhängiges Website-Konzept für das Morfeas Hotel in Kavos, Korfu: ein Startbild von Tag zu Nacht, heller und dunkler Modus, ein Tagesplaner nach Stimmu...">
+<meta property="og:url" content="https://wellyington.github.io/journal/de/articles/derselbe-pool-bei-nacht/">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:image" content="https://wellyington.github.io/images/journal/100-days-day-7/10-landscape.webp">
+<meta property="og:image:alt" content="Titelbild der Fallstudie zum Website-Konzept für das Morfeas Hotel: Design Challenge Day 7, bei Tag und bei Nacht, ein großer Bildschirm mit dem gezeichneten Startbild, geteilt zwischen einem sonnigen und einem mondbeschienenen Pool, und ein Handy mit derselben Szene.">
+<meta property="article:published_time" content="2026-11-23T19:30:00+01:00">
+<meta property="article:modified_time" content="2026-11-23T19:30:00+01:00">
+<meta property="article:author" content="https://wellyington.github.io/">
+<meta property="article:section" content="100 Tage">
+<meta property="article:tag" content="Website-Konzept für ein Hotel">
+<meta property="article:tag" content="Website eines familiengeführten Hotels neu gestalten">
+<meta property="article:tag" content="Hotel-Website mit hellem und dunklem Modus">
+<meta property="article:tag" content="Website mit Schieberegler von Tag zu Nacht">
+<meta property="article:tag" content="Hotel-Website mit Buchung, zuerst fürs Handy gedacht">
+<meta property="article:tag" content="Hotel in Kavos auf Korfu">
+<meta property="article:tag" content="Website für ein Hotel auf einer griechischen Insel">
+<meta property="article:tag" content="Website für ein Partyhotel in Kavos">
+<meta property="article:tag" content="unabhängiger Webdesigner in Spanien">
+<meta property="article:tag" content="Challenge 100 Tage 100 Websites">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hotel-Website mit Tag- und Nachtmodus: Morfeas, Kavos">
+<meta name="twitter:description" content="Ein unabhängiges Website-Konzept für das Morfeas Hotel in Kavos, Korfu: ein Startbild von Tag zu Nacht, heller und dunkler Modus, ein Tagesplaner nach Stimmu...">
+<meta name="twitter:image" content="https://wellyington.github.io/images/journal/100-days-day-7/10-landscape.webp">
+<meta name="twitter:image:alt" content="Titelbild der Fallstudie zum Website-Konzept für das Morfeas Hotel: Design Challenge Day 7, bei Tag und bei Nacht, ein großer Bildschirm mit dem gezeichneten Startbild, geteilt zwischen einem sonnigen und einem mondbeschienenen Pool, und ein Handy mit derselben Szene.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://wellyington.github.io/journal/de/articles/derselbe-pool-bei-nacht/#article",
+      "url": "https://wellyington.github.io/journal/de/articles/derselbe-pool-bei-nacht/",
+      "mainEntityOfPage": "https://wellyington.github.io/journal/de/articles/derselbe-pool-bei-nacht/",
+      "headline": "Hotel-Website mit Tag- und Nachtmodus: Morfeas, Kavos",
+      "alternativeHeadline": "derselbe pool bei nacht",
+      "description": "Ein unabhängiges Website-Konzept für das Morfeas Hotel in Kavos, Korfu: ein Startbild von Tag zu Nacht, heller und dunkler Modus, ein Tagesplaner nach Stimmu...",
+      "inLanguage": "de",
+      "datePublished": "2026-11-23T19:30:00+01:00",
+      "dateModified": "2026-11-23T19:30:00+01:00",
+      "articleSection": "100 Tage",
+      "keywords": "Website-Konzept für ein Hotel, Website eines familiengeführten Hotels neu gestalten, Hotel-Website mit hellem und dunklem Modus, Website mit Schieberegler von Tag zu Nacht, Hotel-Website mit Buchung, zuerst fürs Handy gedacht, Hotel in Kavos auf Korfu, Website für ein Hotel auf einer griechischen Insel, Website für ein Partyhotel in Kavos, unabhängiger Webdesigner in Spanien, Challenge 100 Tage 100 Websites",
+      "image": { "@type": "ImageObject", "url": "https://wellyington.github.io/images/journal/100-days-day-7/10-landscape.webp", "caption": "Titelbild der Fallstudie zum Website-Konzept für das Morfeas Hotel: Design Challenge Day 7, bei Tag und bei Nacht, ein großer Bildschirm mit dem gezeichneten Startbild, geteilt zwischen einem sonnigen und einem mondbeschienenen Pool, und ein Handy mit derselben Szene." },
+      "about": {
+        "@type": "Hotel",
+        "name": "Morfeas Hotel", "url": "https://www.morfeashotel.com/", "address": { "@type": "PostalAddress", "addressLocality": "Kavos, Corfu", "addressCountry": "GR" }
+      },
+      "isPartOf": { "@type": "CreativeWorkSeries", "name": "100 Tage", "url": "https://wellyington.github.io/journal/de/" },
+      "author": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" },
+      "publisher": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Journal", "item": "https://wellyington.github.io/journal/de/" },
+        { "@type": "ListItem", "position": 2, "name": "derselbe pool bei nacht", "item": "https://wellyington.github.io/journal/de/articles/derselbe-pool-bei-nacht/" }
+      ]
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body class="layout-article">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <div class="grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="bar" data-header>
+  <a href="/journal/de/" class="bar-cell bar-brand" aria-label="Wellyington Journal">
+    <span class="wordmark">Wellyington</span>
+    <span class="wordmark-dot" aria-hidden="true"></span>
+    <span class="bar-kicker">/ journal</span>
+  </a>
+
+  <div class="bar-cell bar-ticker">
+    <p class="sr-only">Ortszeiten und woran ich gerade arbeite.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" data-marquee><span class="tick tick--home">
+          <span>Estepona</span>
+          <span class="mono" data-clock="Europe/Madrid">--:--:--</span>
+          <span class="dim">CET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>London</span>
+          <span class="mono" data-clock="Europe/London">--:--:--</span>
+          <span class="dim">GMT</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>New York</span>
+          <span class="mono" data-clock="America/New_York">--:--:--</span>
+          <span class="dim">ET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>Dubai</span>
+          <span class="mono" data-clock="Asia/Dubai">--:--:--</span>
+          <span class="dim">GST</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Schreibe gerade</span><span>Notizen über kleine Launches</span></span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Höre gerade</span><span>Wellyington — Studio-Entwürfe</span></span>
+        <span class="tick-sep">/</span></div>
+    </div>
+  </div>
+
+  <nav class="bar-cell lang-switch" aria-label="Sprache">
+    <a href="/journal/en/articles/the-same-pool-after-dark/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/la-misma-piscina-de-noche/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/a-mesma-piscina-a-noite/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/tot-zhe-bassein-nochyu/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/derselbe-pool-bei-nacht/" hreflang="de" lang="de" data-set-lang="de" aria-current="true" title="Deutsch">DE</a>
+  </nav>
+
+  <button type="button" class="bar-cell theme-toggle" data-theme-toggle aria-pressed="false"
+          aria-label="Zum dunklen Modus wechseln" data-label-dark="Zum dunklen Modus wechseln" data-label-light="Zum hellen Modus wechseln">
+    <span class="roll label"><span class="theme-word" data-light="Hell" data-dark="Dunkel"></span><span class="theme-word" data-light="Hell" data-dark="Dunkel" aria-hidden="true"></span></span>
+    <span class="theme-square" aria-hidden="true"><span></span></span>
+  </button><span class="progress" aria-hidden="true"><span data-progress></span></span></header>
+
+<button type="button" class="menu-btn" data-menu-btn aria-label="Menü öffnen" data-label-open="Menü öffnen" data-label-close="Menü schließen" aria-expanded="false" aria-controls="menu">
+  <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+</button>
+
+  <div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Navigation" aria-hidden="true" inert data-menu>
+  <div class="menu-grid">
+    <nav aria-label="Navigation">
+      <p class="label">Navigation</p>
+      <ul class="menu-links"><li>
+          <a href="/journal/de/" class="rollable">
+            <span class="roll"><span>journal.</span><span aria-hidden="true">journal.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/archive/" class="rollable">
+            <span class="roll"><span>archiv.</span><span aria-hidden="true">archiv.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/about/" class="rollable">
+            <span class="roll"><span>über mich.</span><span aria-hidden="true">über mich.</span></span>
+          </a>
+        </li><li>
+          <a href="https://wellyington.github.io/de/" target="_blank" rel="noopener" class="rollable">
+            <span class="roll"><span>hauptseite.</span><span aria-hidden="true">hauptseite.</span></span>
+          </a>
+        </li></ul>
+    </nav>
+
+    <div class="menu-latest">
+      <p class="label">Neueste Einträge</p><ol><li>
+          <a href="/journal/de/articles/ganz-schoen-wild/" class="menu-entry">
+            <span class="mono dim">Nr. 021</span>
+            <span>ganz schön wild<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/articles/ohne-eile-ankommen/" class="menu-entry">
+            <span class="mono dim">Nr. 020</span>
+            <span>ohne eile ankommen<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/articles/die-richtige-adresse/" class="menu-entry">
+            <span class="mono dim">Nr. 019</span>
+            <span>die richtige adresse<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/articles/nach-gewicht-von-hand/" class="menu-entry">
+            <span class="mono dim">Nr. 018</span>
+            <span>nach gewicht, von hand<span class="dot">.</span></span>
+          </a>
+        </li></ol></div>
+  </div>
+
+  <div class="menu-foot">
+    <nav class="lang-switch lang-switch--menu" aria-label="Sprache"><a href="/journal/en/articles/the-same-pool-after-dark/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/la-misma-piscina-de-noche/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/a-mesma-piscina-a-noite/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/tot-zhe-bassein-nochyu/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/derselbe-pool-bei-nacht/" hreflang="de" lang="de" data-set-lang="de" aria-current="true" title="Deutsch">DE</a></nav>
+    <a class="label rollable" href="/journal/de/feed.xml"><span class="roll"><span>RSS-Feed →</span><span aria-hidden="true">RSS-Feed →</span></span></a>
+  </div>
+</div>
+
+
+  <main id="main" tabindex="-1">
+    <article class="entry">
+
+  <div class="rail entry-bar">
+    <a href="/journal/de/" class="entry-cell entry-back rollable"><span class="roll"><span>← journal</span><span aria-hidden="true">← journal</span></span></a>
+    <span class="entry-cell mono">Nr. 008</span>
+    <span class="entry-cell label">100 Tage</span>
+    <time class="entry-cell" datetime="2026-11-23T19:30:00+01:00">23. November 2026</time>
+    <span class="entry-cell">12 Min. Lesezeit</span>
+  </div>
+
+  <header class="rail entry-head">
+    <h1 class="entry-title">derselbe pool bei nacht<span class="dot">.</span></h1><p class="entry-lede">Tag sieben von hundert: ein Website-Konzept für das Morfeas Hotel, ein familiengeführtes Hotel in Kavos auf Korfu, das sich mit der Tageszeit verändert, vom Pool in der Sonne bis zum selben Pool unter dem Mond.</p></header>
+
+  <div class="rail entry-cover">
+    <div class="cover cover--lg"><img src="https://wellyington.github.io/images/journal/100-days-day-7/10-landscape.webp" alt="Titelbild der Fallstudie zum Website-Konzept für das Morfeas Hotel: Design Challenge Day 7, bei Tag und bei Nacht, ein großer Bildschirm mit dem gezeichneten Startbild, geteilt zwischen einem sonnigen und einem mondbeschienenen Pool, und ein Handy mit derselben Szene." fetchpriority="high" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 008</span>
+</div>
+<p class="caption label">Tag sieben. Ein Konzept für das Morfeas Hotel in Kavos, auf der einen Seite bei Tag, auf der anderen bei Nacht.</p></div>
+
+  <div class="rail entry-grid">
+    <aside class="entry-aside" aria-label="auf dieser seite.">
+      <div class="entry-aside-inner">
+        <nav class="toc" data-toc hidden>
+          <p class="label">auf dieser seite.</p>
+          <ol data-toc-list></ol>
+        </nav>
+        <div class="share">
+          <p class="label">teilen.</p>
+          <button type="button" class="share-btn rollable" data-copy-link data-copied="kopiert."><span class="roll"><span>Link kopieren</span><span aria-hidden="true">Link kopieren</span></span></button>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://x.com/intent/post?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fde%2Farticles%2Fderselbe-pool-bei-nacht%2F&text=derselbe+pool+bei+nacht"><span class="roll"><span>auf X posten</span><span aria-hidden="true">auf X posten</span></span></a>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fde%2Farticles%2Fderselbe-pool-bei-nacht%2F"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="prose" data-prose>
+      <p>Am 23. November habe ich die siebte Notiz dieser Reihe veröffentlicht, die Challenge, die Ramiah Trask gestellt hat: hundert Tage, hundert Unternehmen, hundert Websites. Tag eins war ein Familienbauunternehmen in der Marina Alta. <a href="https://wellyington.github.io/journal/de/articles/die-website-vor-dem-ja/">Die Seite ist hier.</a> Tag zwei war ein Theater in Málaga. <a href="https://wellyington.github.io/journal/de/articles/platz-fuer-eine-ganze-saison/">Hier ist sie.</a> Tag drei war ein Familienrestaurant in Estepona. <a href="https://wellyington.github.io/journal/de/articles/ein-platz-an-der-langen-tafel/">Hier ist sie.</a> Tag vier war eine private Immobilienberatung in Málaga. <a href="https://wellyington.github.io/journal/de/articles/urteil-statt-masse/">Hier ist sie.</a> Tag fünf war ein Restaurant mit Degustationsmenüs in Motril. <a href="https://wellyington.github.io/journal/de/articles/so-sorgfaeltig-wie-die-kueche/">Hier ist sie.</a> Tag sechs war ein Hähnchengrill in Estepona. <a href="https://wellyington.github.io/journal/de/articles/vom-tresen-zum-bon/">Hier ist sie.</a></p>
+
+<p>Heute geht es zum ersten Mal in dieser Reihe um ein Unternehmen außerhalb Spaniens. Das Morfeas Hotel ist ein familiengeführtes Hotel mit Zimmern und Apartments in Kavos, an der Südspitze von Korfu. Es liegt eine Minute vom Ionischen Meer und ein paar Gehminuten von der Hauptstraße von Kavos entfernt, die für eine Sache berühmt ist: Ausgehen. Das Hotel ist nach Morpheus benannt, dem griechischen Gott der Träume. Seine eigene Website ist unter <a href="https://www.morfeashotel.com/">morfeashotel.com</a> zu finden.</p>
+
+<p>Das Konzept ist hier: <a href="https://wellyington.github.io/challenge/day7/">Morfeas Hotel, Tag sieben</a>.</p>
+
+<p>Das ist ein unabhängiges Konzept für eine Neugestaltung. Es ist keine offizielle Zusammenarbeit mit dem Morfeas Hotel, niemand dort hat mich darum gebeten, und nichts auf der Seite bedeutet, dass sie es gutgeheißen haben. Wie die sechs davor liegt es vorerst unter meiner eigenen Adresse.</p>
+
+<h2 id="ein-hotel-zwei-urlaube">ein hotel, zwei urlaube</h2>
+
+<p>Die meisten Hotel-Websites beschreiben einen Urlaub. Ein Pool, ein Zimmer, ein Frühstück, ein Sonnenuntergang. Das funktioniert für ein ruhiges Hotel. Für ein Hotel in Kavos funktioniert es nicht.</p>
+
+<p>Die Gäste im Morfeas haben zwei Urlaube in derselben Woche, manchmal am selben Tag. Tagsüber ist es der Pool: Liegen, kalte Getränke, der hauseigene DJ. Nachts ist es das Abendessen aus der Hotelküche und dann die Party, entweder im Hotel oder auf der Partymeile um die Ecke. Dieselben Menschen, derselbe Pool, zwei verschiedene Stimmungen. Das Hotel sagt das schon in einer seiner Zeilen: dream by day, dance by night, tagsüber träumen, nachts tanzen.</p>
+
+<p>Statt eines von beiden zu wählen, zeigt das Konzept also beides und lässt den Besucher entscheiden, welches er gerade ansieht.</p>
+
+<p><img src="/images/journal/100-days-day-7/01-cover.webp" alt="Design Challenge Day 7: Morfeas Hotel, dream by day, dance by night. Ein großer Bildschirm mit dem Startbild, geteilt zwischen Tag und Nacht, und ein Handy mit derselben Szene." />
+<em>Tag sieben: ein Hotel, ein Pool, zwei Stimmungen.</em></p>
+
+<h2 id="von-tag-zu-nacht-schieben">von tag zu nacht schieben</h2>
+
+<p>Ganz oben auf der Seite steht eine Zeichnung statt eines Fotos: das weiße Hotelgebäude mit seinen blauen Fensterläden, ein Sonnenschirm, zwei Liegen, das Meer dahinter und vorn ein Pool. Das Wort Morfeas liegt darüber in einer großen Serifenschrift, so groß, wie der Bildschirm es zulässt.</p>
+
+<p>Die Zeichnung gibt es zweimal, einmal bei Tag und einmal bei Nacht, genau übereinandergelegt. In der Mitte sitzt ein kleiner Griff mit einer Sonne auf der einen und einem Mond auf der anderen Seite. Zieht man daran, wandert die Linie zwischen den beiden Zeichnungen mit dem Finger. Links ein blassblauer Himmel und die Zeile dream by day. Rechts ein marineblauer Himmel, Sterne, eine Mondsichel, eine Palme als Silhouette, eine Lichterkette über dem Wasser und ein Lichtstrahl, der aus dem Pool aufsteigt. Dort steht dance by night. Zieht man den Griff ganz durch, geht das ganze Hotel von Mittag zu Mitternacht.</p>
+
+<p>Wenn die Seite sich öffnet, steht der Griff nicht in der Mitte. Er neigt sich zu der Uhrzeit, die gerade in Kavos ist. Wer am Nachmittag kommt, sieht vor allem Tag. Wer um elf Uhr abends nach Korfu-Zeit schaut, sieht vor allem Nacht. Eine kleine Uhr in der Kopfzeile zeigt die Zeit in Kavos mit einer Sonne oder einem Mond daneben, eine Kleinigkeit, aber nützlich für alle, die einen Urlaub aus einer anderen Zeitzone planen.</p>
+
+<p>Ich habe die Szene gezeichnet, statt Fotos zu nehmen, aus zwei Gründen. Eine Zeichnung kann von Tag zu Nacht wechseln, ohne ein zweites Fotoshooting. Und in kleiner Größe auf dem Handy liest sich eine einfache Zeichnung schneller als ein unruhiges Foto von einem Pool voller Menschen.</p>
+
+<p><img src="/images/journal/100-days-day-7/02-day-night.webp" alt="Das Startbild von Tag zu Nacht: Hotel und Pool gezeichnet, in der Mitte geteilt durch einen Griff mit Sonne und Mond, links Tag und rechts eine Mondnacht, und zwei kleinere Ansichten, eine überwiegend Tag, eine überwiegend Nacht." />
+<em>Ziehen Sie am Griff, und der Pool wechselt von Mittag zu Mitternacht. Beim Öffnen neigt sich die Seite zur Uhrzeit in Kavos.</em></p>
+
+<h2 id="ein-heller-modus-und-ein-dunkler">ein heller modus und ein dunkler</h2>
+
+<p>Das Startbild ist nicht das Einzige, das sich ändert. Die ganze Website hat einen hellen und einen dunklen Modus.</p>
+
+<p>Der helle Modus ist ein Pooltag: weiße Seiten, das tiefe Ägäisblau griechischer Fensterläden und Türen und ein paar Tupfer Zitronengelb. Der dunkle Modus ist dieselbe Website nach Sonnenuntergang: tiefes Marineblau, Hellblau für Links und Schaltflächen, dasselbe Zitronengelb. Keiner ist ein Nachgedanke. Ich habe beide gestaltet, Abschnitt für Abschnitt, damit die dunkle Fassung nicht einfach die helle mit umgekehrten Farben ist.</p>
+
+<p>Eine Schaltfläche mit Mond oder Sonne in der Kopfzeile wechselt zwischen beiden. Die Website merkt sich die Wahl für den nächsten Besuch. Hat ein Besucher sie nie gedrückt, folgt die Website dem, was sein Handy oder Computer schon eingestellt hat. Der Moduswechsel bewegt auch den Griff im Startbild, damit die Zeichnung oben zum Rest der Seite passt.</p>
+
+<p><img src="/images/journal/100-days-day-7/03-light-theme.webp" alt="Der helle Modus: das Startbild zum Tag geneigt, der Abschnitt Named after the god of dreams mit einer Notiz der Familie und ein Handy mit dem Abschnitt How do you holiday und Schaltflächen für Stimmungen." />
+<em>Der helle Modus: weiße Seiten, Ägäisblau und Zitronengelb, mit der eigenen Notiz der Familie weit oben.</em></p>
+
+<p><img src="/images/journal/100-days-day-7/04-dark-theme.webp" alt="Der dunkle Modus: der Abschnitt zu den Unterkünften, Your key to Kavos, mit einem blauen Schlüsselanhänger für Hotelzimmer und einem gelben für Apartments, und der Anfang des Abschnitts zu den Events, auf einem großen Bildschirm und einem Handy." />
+<em>Der dunkle Modus. Ein Tippen auf den Mond, und die ganze Website wird marineblau, und so bleibt sie beim nächsten Mal.</em></p>
+
+<h2 id="eine-notiz-der-familie">eine notiz der familie</h2>
+
+<p>Unter dem Startbild ist das Erste, was man liest, keine Liste von Leistungen. Es ist eine kurze Notiz der Familie, handschriftlich unterschrieben: Das Morfeas ist ein familiengeführtes Hotel an der Südspitze von Korfu, eine Minute vom Meer und ein paar Gehminuten von der Hauptstraße. Tagsüber der Pool. Abends das Essen aus der eigenen Küche und dann die Party. Bleiben Sie eine Woche, und Sie reisen ab mit dem Gefühl, zur Familie zu gehören.</p>
+
+<p>Daneben drei Zahlen in großer Schrift: 55 Zimmer und Apartments, eine Minute zum Meer, 30 Kilometer vom Flughafen. Sie beantworten die drei Fragen, die man bei jedem Inselhotel vor allen anderen stellt: Wie groß ist es, wie weit ist das Meer, wie weit ist der Flughafen.</p>
+
+<h2 id="ihr-schlüssel-zu-kavos">ihr schlüssel zu kavos</h2>
+
+<p>Der Abschnitt zu den Unterkünften heißt your key to Kavos, Ihr Schlüssel zu Kavos, und jede Art von Aufenthalt hat ihren eigenen Schlüsselanhänger, die altmodische Sorte, die an der Rezeption an einem Zimmerschlüssel hängt. Ein blauer für die Hotelzimmer. Ein gelber für die Apartments. Sie schwingen sanft, wenn sie ins Bild kommen.</p>
+
+<p>Die Zimmer sind Doppel- oder Zweibettzimmer, jedes mit eigenem Balkon, Klimaanlage, Fernseher, Safe, Föhn und Duschbad. Die Apartments haben mehr Platz, für Freunde und Familien, die zusammen reisen, mit Kinderbetten auf Anfrage und kostenlosem Parkplatz. Jede Art hat eine Schaltfläche, um Daten zu prüfen, die die Buchungsleiste mit dieser Art schon ausgewählt öffnet.</p>
+
+<h2 id="ein-menü-das-den-bildschirm-füllt">ein menü, das den bildschirm füllt</h2>
+
+<p>Auf dem Handy schrumpft die Kopfzeile auf drei Dinge: das Logo, eine Schaltfläche zum Buchen und die Menüschaltfläche. Tippt man das Menü, füllt es den ganzen Bildschirm mit den sechs Abschnitten der Website in großen kursiven Serifenbuchstaben, einer Schaltfläche zur Online-Reservierung und unten einer Mäanderbordüre, dem Muster, das man auf den Inseln überall auf Tellern und Fliesen sieht. In beiden Modi funktioniert es gleich.</p>
+
+<p>Sobald man über den Anfang hinausgescrollt hat, setzt sich unten am Bildschirm eine Leiste mit zwei Dingen ab: Verfügbarkeit prüfen und eine Schaltfläche, die die Rezeption anruft. Auf einer Hotel-Website sollte Buchen nie mehr als einen Tipper entfernt sein.</p>
+
+<p><img src="/images/journal/100-days-day-7/05-mobile-menu.webp" alt="Zwei Handys mit dem mobilen Vollbildmenü, eines im hellen, eines im dunklen Modus, mit großen kursiven Links, einer Schaltfläche Online Reservation und einer Mäanderbordüre." />
+<em>Das Menü füllt den Bildschirm: große Serifenlinks, eine Buchungsschaltfläche und eine Mäanderbordüre, hell oder dunkel.</em></p>
+
+<h2 id="stimmung-wählen-tagesplan-bekommen">stimmung wählen, tagesplan bekommen</h2>
+
+<p>Das ist der Teil, den ich am liebsten von einem Hotel geklaut sähe.</p>
+
+<p>Niemand wählt ein Hotel in Kavos wegen der Handtücher. Man wählt es nach der Art Urlaub, die man will. Also fragt der Abschnitt: Wie machen Sie Urlaub? Es gibt vier Antworten als Schaltflächen: Sonnenanbeter, Nachteule, Feinschmecker sowie Freunde und Familie. Wählt man eine, skizziert die Website einen Tag im Morfeas für diese Art von Gast, Stunde für Stunde.</p>
+
+<p>Der Tag des Sonnenanbeters dreht sich ganz um den Pool: Frühstück um zehn, dann freie Wahl bei den Liegen, der DJ um eins, Whirlpool und ein Cocktail um vier, ein Spaziergang hinunter zum Meer vor dem Abendessen. Der Tag der Nachteule beginnt mittags auf dem Balkon, ohne Wecker, kommt bei der Poolparty um drei in Fahrt, geht um neun zur Griechischen Nacht oder zu einem Themenabend und erreicht um Mitternacht die Partymeile. Der Tag des Feinschmeckers ist um das Frühstück, die Poolbar und das Abendessen im Hotelrestaurant gebaut. Der Tag für Freunde und Familie endet mit allen auf dem Balkon, weil jedes Zimmer und jedes Apartment einen hat.</p>
+
+<p>Jede Zeile dieser Pläne stammt aus Dingen, die das Hotel tatsächlich hat. Nichts ist erfunden, damit der Tag besser klingt. Es geht darum, dass sich ein Besucher darin wiedererkennt und in vier Zeilen weiß, ob das sein Hotel ist. Mit den Pfeiltasten einer Tastatur kann man auch zwischen den vier Stimmungen wechseln.</p>
+
+<p><img src="/images/journal/100-days-day-7/06-plan-your-day.webp" alt="Der Abschnitt Plan your day auf einem großen Bildschirm und einem Handy: vier Schaltflächen für Stimmungen und ein Tagesplan mit Uhrzeiten, etwa Built for late nights für die Nachteule und Eat like you mean it für den Feinschmecker." />
+<em>Vier Urlaubsstimmungen. Jede skizziert einen anderen Tag im Hotel, Stunde für Stunde.</em></p>
+
+<h2 id="drei-nächte-die-man-nicht-vergisst">drei nächte, die man nicht vergisst</h2>
+
+<p>Der Abend im Morfeas hat drei regelmäßige Events: die Poolparty, die Griechische Nacht und Themenabende. Auf den meisten Hotel-Websites wären das drei Zeilen in einer Liste. Hier sind es drei Plakate, wie man sie neben der Rezeption angeklebt sehen würde.</p>
+
+<p>Das Plakat der Poolparty ist zitronengelb mit welligen Linien wie Wasser. Die Griechische Nacht ist weiß mit blauer Mäanderbordüre und einem handgeschriebenen Opa! quer darüber. Die Themenabende sind marineblau mit einem großen gelben Mond. Auf dem Computer lehnen sie aneinander wie Plakate an einer Wand. Auf dem Handy wischt man sie einzeln durch, mit kleinen Punkten, die zeigen, wo man ist. Darüber eine ehrliche Zeile: Fragen Sie an der Rezeption, was während Ihres Aufenthalts läuft. Die Termine ändern sich jede Saison, und eine Website, die einen Termin verspricht, den sie nicht halten kann, ist schlechter als eine, die einen an den Tresen schickt.</p>
+
+<p>Als Nächstes das Essen, mit dem Hotelrestaurant, Frühstück, der Poolbar, dem Abendessen und der Music Lounge und einem Link zu den Karten. Dann die Ausstattung: der Außenpool, der hauseigene DJ, der Whirlpool, zwei Bars, das Restaurant, Klimaanlage, kostenloses WLAN, kostenloser Parkplatz und eine Rezeption, die rund um die Uhr geöffnet ist.</p>
+
+<p><img src="/images/journal/100-days-day-7/07-events.webp" alt="Der Abschnitt zu den Events mit drei Plakaten, Pool Party in Gelb, Greek Night in Weiß mit Mäanderbordüre und Theme Nights in Marineblau, auf einem großen Bildschirm und einem Handy, über einer Reihe mit der Ausstattung." />
+<em>Pool Party, Greek Night und Theme Nights als handgemachte Plakate, die man auf dem Handy durchwischen kann.</em></p>
+
+<h2 id="ihr-aufenthalt-in-einer-leiste">ihr aufenthalt, in einer leiste</h2>
+
+<p>Jede Buchungsschaltfläche auf der Seite, ob in der Kopfzeile, unter einer Zimmerart oder unten, öffnet dasselbe: eine Leiste, die von der Seite hereingleitet und your stay heißt, Ihr Aufenthalt. Sie fragt nach vier Dingen: Anreisedatum, Abreisedatum, Hotelzimmer oder Apartment und wie viele Gäste, von einem Erwachsenen bis zu zwei Erwachsenen und zwei Kindern.</p>
+
+<p>Sie zählt die Nächte mit und schreibt das Ergebnis in eine Zeile: 7 Nächte, Apartment, 3 Erwachsene. Dann reicht sie einen an die sichere Buchungsseite des Hotels weiter. Fehlt ein Datum, sagt sie es und setzt den Cursor ins richtige Feld, statt einen die Schaltfläche drücken zu lassen und rätseln, warum nichts passiert.</p>
+
+<p>Unten in der Leiste steht noch eine Zeile: Lieber sprechen? Rufen Sie die Rezeption an, mit der Nummer zum Antippen. Viele buchen einen Familienurlaub immer noch per Telefon, und die Leiste behandelt das als völlig gute Antwort.</p>
+
+<p>Um klar zu sagen, was das Konzept an dieser Stelle tut: Die Leiste sammelt die Angaben und schickt den Besucher zur aktuellen Website des Hotels. Die Daten werden im Konzept nicht übergeben. In einer echten Umsetzung würde sie das Buchungssystem des Hotels mit Daten und Zimmerart schon ausgefüllt öffnen.</p>
+
+<p><img src="/images/journal/100-days-day-7/08-booking.webp" alt="Die Buchungsleiste Your stay geöffnet über dem unscharfen Startbild, mit An- und Abreisedatum, Apartment, 3 Erwachsenen, einer Zusammenfassung und einer Schaltfläche Check availability, im hellen und im dunklen Modus." />
+<em>Daten, Zimmerart und Gäste wählen. Sie zählt die Nächte und reicht dann weiter. Jede Leiste endet mit einer Nummer zum Anrufen.</em></p>
+
+<h2 id="eine-postkarte-aus-kavos">eine postkarte aus kavos</h2>
+
+<p>Der Kontaktabschnitt ist eine Postkarte. Die Überschrift lautet wish you were here, wärst du doch hier. Auf der linken Hälfte eine handgezeichnete Karte vom Süden Korfus in Blau und Weiß, mit einer gelben Nadel und daneben handschriftlich we’re here, hier sind wir. Rechts, wo man die Nachricht schreiben würde, eine kurze Notiz: Das Meer ist eine Minute entfernt, die Partymeile um die Ecke, kommt vorbei. Darunter die Entfernungen: das Ionische Meer, eine Gehminute; das Zentrum von Kavos und die Partymeile, 0,2 km; der Strand von Kavos, 1,2 km; der Hafen von Lefkimmi, 5 km; der Flughafen Korfu, 30 km. In der Ecke eine Briefmarke, eine Mäanderfliese mit einer kleinen gelben Sonne, und ein Poststempel.</p>
+
+<p>Dann die Gästebewertung, so groß wie der Name des Hotels oben: 4,6 von 5, der Durchschnitt aus 1.340 Gästebewertungen bei easyJet holidays, so wie er auf der eigenen Website des Hotels steht. Eine Zeile der Familie, eine Schaltfläche, um die Verfügbarkeit zu prüfen, und die Telefonnummer. Eine Mäanderbordüre schließt die Seite.</p>
+
+<p><img src="/images/journal/100-days-day-7/09-contact-reviews.webp" alt="Der Kontaktabschnitt als Postkarte, Wish you were here, mit einer handgezeichneten Karte, Entfernungen zum Meer, zur Partymeile und zum Flughafen und der Gästebewertung von 4,6 von 5 auf einem Handy." />
+<em>Eine handgezeichnete Postkarte mit den Entfernungen, die zählen, und der Gästebewertung mittendrin.</em></p>
+
+<h2 id="die-details">die details</h2>
+
+<p>Die Schrift ist DM Serif Display für die Überschriften, groß und eng gesetzt, mit Kursiven für die wärmeren Wörter. Jost, eine klare geometrische Grotesk, für alles, was man liest. Caveat, eine Handschrift, für die Unterschrift der Familie, Opa! und we’re here.</p>
+
+<p>Die Farben bleiben nah an der Insel: das Ägäisblau von Fensterläden und Türen, ein tiefes Nachtblau, Zitronengelb und viel Weiß. Das Logo ist das des Hotels.</p>
+
+<p>Überschriften steigen beim Scrollen Wort für Wort an ihren Platz, Abschnitte blenden sich ein, die Schlüsselanhänger schwingen, und die Sterne über dem nächtlichen Pool funkeln. All das schaltet sich für Besucher ab, die ihr Handy oder ihren Computer gebeten haben, Bewegung zu reduzieren, und die Seite funktioniert ohne sie genau gleich. Der Griff zwischen Tag und Nacht lässt sich mit der Tastatur genauso bewegen wie mit Maus oder Finger.</p>
+
+<h2 id="was-das-konzept-ist-und-was-nicht">was das konzept ist und was nicht</h2>
+
+<p>Die Fakten auf der Seite stammen von der aktuellen Website des Hotels und aus öffentlichen Einträgen: die Zimmer und Apartments, die Ausstattung, die Events, die Adresse, die Telefonnummern, die Entfernungen und die Gästebewertung. Die Notiz der Familie und die Tagespläne habe ich selbst geschrieben, nur aus diesen Fakten. Wenn die Familie es je wollte, würde sie meine Worte durch ihre ersetzen.</p>
+
+<p>Neu ist die Art, wie alles zusammenpasst: ein Hotel, gezeigt in zwei Stimmungen, eine Seite, die weiß, wie spät es in Kavos ist, ein Planer, der die Art des Gastes anspricht statt die Art des Zimmers, und ein Buchungsschritt, der einen die Seite erst verlassen lässt, wenn man bereit ist.</p>
+
+<p>Ich habe keine Zahlen zu Buchungen, und ich erfinde keine. Wenn niemand im Morfeas das will, bleibt das Konzept als Tag sieben, wo es ist. Wenn sie es wollen, ist der Rest praktisch: ihre eigenen Worte statt meiner, ihre Fotos neben den Zeichnungen, die Buchungsleiste mit ihrem Buchungssystem verbunden, eine griechische Fassung und die Website auf morfeashotel.com umgezogen.</p>
+
+<h2 id="wenn-sich-ihr-unternehmen-mit-der-stunde-ändert">wenn sich ihr unternehmen mit der stunde ändert</h2>
+
+<p>Vielleicht führen Sie kein Hotel in Kavos. Viele Unternehmen haben aber zwei Gesichter: eine Strandbar, die zur Cocktailbar wird, ein Café, das Abendessen serviert, ein Restaurant mit ruhigem Mittag und lautem Samstagabend, ein Ort, der tagsüber Hochzeiten und nachts Konzerte ausrichtet. Ihre Websites zeigen meist nur eines von beiden, und die andere Hälfte der Kunden muss raten.</p>
+
+<p>Es hilft dasselbe wie hier. Zeigen Sie beide Stimmungen und lassen Sie die Leute wählen. Nutzen Sie die Tageszeit, wenn sie zählt. Beschreiben Sie das Erlebnis in der Reihenfolge, in der ein Gast es erlebt, nicht in der Reihenfolge Ihrer Preisliste. Halten Sie die Buchungsschaltfläche auf jedem Bildschirm in Reichweite. Und lassen Sie immer eine Telefonnummer stehen, für alle, die lieber sprechen.</p>
+
+<p>Ich bin Webdesigner in Estepona an der Costa del Sol und gestalte und baue Websites für Unternehmen in Spanien und darüber hinaus. Wenn das nach Ihrem Unternehmen klingt, schreiben Sie mir über <a href="https://wellyington.github.io/de/">die Hauptseite</a>. Sagen Sie mir, was Sie tun und wo, und ich antworte in klarer Sprache. Das Konzept ist <a href="https://wellyington.github.io/challenge/day7/">hier</a>, und die aktuelle Website des Morfeas Hotel <a href="https://www.morfeashotel.com/">hier</a>, damit Sie beide vergleichen können. Sieben geschafft, noch dreiundneunzig.</p>
+
+      <p class="fin" aria-label="Ende des Eintrags">ende.</p>
+    </div>
+  </div><div class="rail entry-tags">
+    <span class="label">abgelegt unter</span>
+    <ul class="chips"><li>100 tage</li><li>fallstudie</li><li>hotel</li><li>korfu</li><li>hell und dunkel</li></ul>
+  </div><nav class="rail pager" aria-label="weitere einträge."><a class="pager-cell rollable" href="/journal/de/articles/vom-tresen-zum-bon/">
+      <span class="label">← vorheriger</span>
+      <span class="pager-title">vom tresen zum bon<span class="dot">.</span></span>
+    </a><a class="pager-cell pager-cell--next rollable" href="/journal/de/articles/drei-haeuser-eine-haustuer/">
+      <span class="label">nächster →</span>
+      <span class="pager-title">drei häuser, eine haustür<span class="dot">.</span></span>
+    </a></nav>
+</article><section class="section section--last" aria-labelledby="more-title">
+  <div class="rail section-head">
+    <span class="label">Weiterlesen</span>
+    <h2 id="more-title" class="h-section">weitere einträge.</h2>
+  </div>
+  <div class="rail">
+    <ul class="cards"><li class="card"><a href="/journal/de/articles/ganz-schoen-wild/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-19/10-landscape.webp" alt="Titelbild der Fallstudie zur Website von Wild Doll Co.: Design Challenge Day 19, ein großer Bildschirm mit A little western. A lot of wild. neben einem Foto von zwei Frauen mit Cowboyhüten und Wild-Doll-Co.-Sweatshirts unter dem Schild der Boutique und ein Handy mit dem Vollbildmenü." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 021</span>
+</div>
+<span class="label">100 Tage · 06.12.26</span><span class="card-title">ganz schön wild<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/de/articles/ohne-eile-ankommen/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-18/10-landscape.webp" alt="Titelbild der Fallstudie zur Website von Marbella VIP Ride: Design Challenge Day 18, ein großer Bildschirm mit einem schwarzen Mercedes-Maybach mit eingeschalteten Scheinwerfern über goldenen Straßenlinien unter Arrive unhurried und ein Handy mit dem Vollbildmenü." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 020</span>
+</div>
+<span class="label">100 Tage · 05.12.26</span><span class="card-title">ohne eile ankommen<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/de/articles/die-richtige-adresse/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-17/10-landscape.webp" alt="Titelbild der Fallstudie zur Website von Marcco Imóveis: Design Challenge Day 17, ein großer Bildschirm mit einer gezeichneten Stadt bei Nacht mit erleuchteten Fenstern, Araukarien und einem gelben Ipê unter O endereço certo começa com confiança und ein Handy mit dem Vollbildmenü." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 019</span>
+</div>
+<span class="label">100 Tage · 05.12.26</span><span class="card-title">die richtige adresse<span class="dot">.</span></span></a></li></ul>
+  </div>
+</section>
+  </main>
+
+  <footer class="foot"><div class="foot-banner">
+    <img src="/images/footer-city.webp" alt="" loading="lazy" decoding="async">
+    <p class="label">Unabhängig aus Überzeugung · Öffentlich geschrieben</p>
+  </div><nav class="foot-nav" aria-label="Footer"><a href="/journal/de/" class="rollable"><span class="roll"><span>journal</span><span aria-hidden="true">journal</span></span>
+    </a><a href="/journal/de/archive/" class="rollable"><span class="roll"><span>archiv</span><span aria-hidden="true">archiv</span></span>
+    </a><a href="/journal/de/about/" class="rollable"><span class="roll"><span>über mich</span><span aria-hidden="true">über mich</span></span>
+    </a><a href="https://wellyington.github.io/de/" target="_blank" rel="noopener" class="rollable"><span class="roll"><span>hauptseite</span><span aria-hidden="true">hauptseite</span></span>
+    </a></nav>
+
+  <div class="rail rail--light">
+    <div class="foot-cols">
+      <div class="foot-col">
+        <p class="label">anderswo</p>
+        <ul class="foot-social"><li><a href="https://x.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>X</span><span aria-hidden="true">X</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://instagram.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>Instagram</span><span aria-hidden="true">Instagram</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://www.linkedin.com/in/wellyington/" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="/journal/de/feed.xml" class="rollable"><span class="roll"><span>RSS</span><span aria-hidden="true">RSS</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-col--right">
+        <p class="label">schreiben Sie mir</p>
+        <a class="foot-mail" href="mailto:welly.almeida@gmail.com">welly.almeida@gmail.com</a>
+        <p class="foot-small">Ich lese alle Antworten. Jede einzelne.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="wordmark-xl" aria-hidden="true">Wellyington</p><nav class="foot-legal" aria-label="Rechtliches">
+    <a href="/de/datenschutz/">Datenschutz</a>
+    <a href="/de/cookies/">Cookies</a>
+    <a href="/de/impressum/">Impressum</a>
+    <a href="#" data-cookie-settings>Cookie-Einstellungen</a>
+  </nav>
+
+  <div class="foot-colophon">
+    <span>© 2026 Wellyington</span>
+    <span>Gesetzt in Space Grotesk · Gebaut mit Jekyll</span>
+    <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
+  </div>
+</footer>
+
+
+  <div class="hover-peek" aria-hidden="true" data-peek><img alt=""></div>
+  <script src="/journal/assets/js/journal.js" defer></script>
+</body>
+</html>

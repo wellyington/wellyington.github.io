@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="de" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17484d">
+<script>
+  /* Set the theme before first paint — no flash. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("journal-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/journal/assets/css/journal.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="describedby" type="text/markdown" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Wellyington — Journal" href="/journal/de/feed.xml">
+<link rel="alternate" hreflang="en" href="https://wellyington.github.io/journal/en/articles/let-the-photographs-talk/">
+<link rel="alternate" hreflang="x-default" href="https://wellyington.github.io/journal/en/articles/let-the-photographs-talk/">
+<link rel="alternate" hreflang="es" href="https://wellyington.github.io/journal/es/articles/que-hablen-las-fotografias/">
+<link rel="alternate" hreflang="pt-BR" href="https://wellyington.github.io/journal/pt/articles/deixe-as-fotos-falarem/">
+<link rel="alternate" hreflang="ru" href="https://wellyington.github.io/journal/ru/articles/pust-govoryat-fotografii/">
+<link rel="alternate" hreflang="de" href="https://wellyington.github.io/journal/de/articles/lass-die-fotos-sprechen/">
+<script src="/js/consent.js" data-ga="G-4XBY16BPLY" data-bg="rgb(var(--fg))" data-fg="rgb(var(--bg))" defer></script>
+<title>Website-Konzept für eine Modelagentur: Target Models, Marbella und London · Wellyington</title>
+<meta name="description" content="Ein Website-Konzept für Target Models in Marbella und London: eine bewegte Wand aus Porträts, sechs Bereiche, ein filterbares Model-Board, eine Karte für jed...">
+<meta name="keywords" content="Webdesign für eine Modelagentur, Website-Konzept für eine Castingagentur, Website mit filterbarem Model-Board, Portfolio-Website für eine Modelagentur, Modelagentur in Marbella, Model- und Castingagentur in Marbella und London, Website zum Buchen von Models und Talenten, minimalistisches redaktionelles Webdesign, Webdesigner an der Costa del Sol, Challenge 100 Tage 100 Websites">
+<meta name="author" content="Wellyington">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://wellyington.github.io/journal/de/articles/lass-die-fotos-sprechen/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wellyington — Journal">
+<meta property="og:title" content="Website-Konzept für eine Modelagentur: Target Models, Marbella und London">
+<meta property="og:description" content="Ein Website-Konzept für Target Models in Marbella und London: eine bewegte Wand aus Porträts, sechs Bereiche, ein filterbares Model-Board, eine Karte für jed...">
+<meta property="og:url" content="https://wellyington.github.io/journal/de/articles/lass-die-fotos-sprechen/">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:image" content="https://wellyington.github.io/images/journal/100-days-day-9/10-landscape.webp">
+<meta property="og:image:alt" content="Titelbild der Fallstudie zum Website-Konzept für Target Models: Design Challenge Day 9, Marbella und London, ein großer Bildschirm mit dem großen Schriftzug targetmodels zwischen Spalten aus Porträts und ein Handy mit dem Vollbildmenü.">
+<meta property="article:published_time" content="2026-11-25T15:30:00+01:00">
+<meta property="article:modified_time" content="2026-11-25T15:30:00+01:00">
+<meta property="article:author" content="https://wellyington.github.io/">
+<meta property="article:section" content="100 Tage">
+<meta property="article:tag" content="Webdesign für eine Modelagentur">
+<meta property="article:tag" content="Website-Konzept für eine Castingagentur">
+<meta property="article:tag" content="Website mit filterbarem Model-Board">
+<meta property="article:tag" content="Portfolio-Website für eine Modelagentur">
+<meta property="article:tag" content="Modelagentur in Marbella">
+<meta property="article:tag" content="Model- und Castingagentur in Marbella und London">
+<meta property="article:tag" content="Website zum Buchen von Models und Talenten">
+<meta property="article:tag" content="minimalistisches redaktionelles Webdesign">
+<meta property="article:tag" content="Webdesigner an der Costa del Sol">
+<meta property="article:tag" content="Challenge 100 Tage 100 Websites">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Website-Konzept für eine Modelagentur: Target Models, Marbella und London">
+<meta name="twitter:description" content="Ein Website-Konzept für Target Models in Marbella und London: eine bewegte Wand aus Porträts, sechs Bereiche, ein filterbares Model-Board, eine Karte für jed...">
+<meta name="twitter:image" content="https://wellyington.github.io/images/journal/100-days-day-9/10-landscape.webp">
+<meta name="twitter:image:alt" content="Titelbild der Fallstudie zum Website-Konzept für Target Models: Design Challenge Day 9, Marbella und London, ein großer Bildschirm mit dem großen Schriftzug targetmodels zwischen Spalten aus Porträts und ein Handy mit dem Vollbildmenü.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://wellyington.github.io/journal/de/articles/lass-die-fotos-sprechen/#article",
+      "url": "https://wellyington.github.io/journal/de/articles/lass-die-fotos-sprechen/",
+      "mainEntityOfPage": "https://wellyington.github.io/journal/de/articles/lass-die-fotos-sprechen/",
+      "headline": "Website-Konzept für eine Modelagentur: Target Models, Marbella und London",
+      "alternativeHeadline": "lass die fotos sprechen",
+      "description": "Ein Website-Konzept für Target Models in Marbella und London: eine bewegte Wand aus Porträts, sechs Bereiche, ein filterbares Model-Board, eine Karte für jed...",
+      "inLanguage": "de",
+      "datePublished": "2026-11-25T15:30:00+01:00",
+      "dateModified": "2026-11-25T15:30:00+01:00",
+      "articleSection": "100 Tage",
+      "keywords": "Webdesign für eine Modelagentur, Website-Konzept für eine Castingagentur, Website mit filterbarem Model-Board, Portfolio-Website für eine Modelagentur, Modelagentur in Marbella, Model- und Castingagentur in Marbella und London, Website zum Buchen von Models und Talenten, minimalistisches redaktionelles Webdesign, Webdesigner an der Costa del Sol, Challenge 100 Tage 100 Websites",
+      "image": { "@type": "ImageObject", "url": "https://wellyington.github.io/images/journal/100-days-day-9/10-landscape.webp", "caption": "Titelbild der Fallstudie zum Website-Konzept für Target Models: Design Challenge Day 9, Marbella und London, ein großer Bildschirm mit dem großen Schriftzug targetmodels zwischen Spalten aus Porträts und ein Handy mit dem Vollbildmenü." },
+      "about": {
+        "@type": "Organization",
+        "name": "Target Models International", "url": "https://www.targetmodels.eu/", "address": { "@type": "PostalAddress", "addressLocality": "Marbella", "addressCountry": "ES" }
+      },
+      "isPartOf": { "@type": "CreativeWorkSeries", "name": "100 Tage", "url": "https://wellyington.github.io/journal/de/" },
+      "author": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" },
+      "publisher": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Journal", "item": "https://wellyington.github.io/journal/de/" },
+        { "@type": "ListItem", "position": 2, "name": "lass die fotos sprechen", "item": "https://wellyington.github.io/journal/de/articles/lass-die-fotos-sprechen/" }
+      ]
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body class="layout-article">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <div class="grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="bar" data-header>
+  <a href="/journal/de/" class="bar-cell bar-brand" aria-label="Wellyington Journal">
+    <span class="wordmark">Wellyington</span>
+    <span class="wordmark-dot" aria-hidden="true"></span>
+    <span class="bar-kicker">/ journal</span>
+  </a>
+
+  <div class="bar-cell bar-ticker">
+    <p class="sr-only">Ortszeiten und woran ich gerade arbeite.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" data-marquee><span class="tick tick--home">
+          <span>Estepona</span>
+          <span class="mono" data-clock="Europe/Madrid">--:--:--</span>
+          <span class="dim">CET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>London</span>
+          <span class="mono" data-clock="Europe/London">--:--:--</span>
+          <span class="dim">GMT</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>New York</span>
+          <span class="mono" data-clock="America/New_York">--:--:--</span>
+          <span class="dim">ET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>Dubai</span>
+          <span class="mono" data-clock="Asia/Dubai">--:--:--</span>
+          <span class="dim">GST</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Schreibe gerade</span><span>Notizen über kleine Launches</span></span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Höre gerade</span><span>Wellyington — Studio-Entwürfe</span></span>
+        <span class="tick-sep">/</span></div>
+    </div>
+  </div>
+
+  <nav class="bar-cell lang-switch" aria-label="Sprache">
+    <a href="/journal/en/articles/let-the-photographs-talk/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/que-hablen-las-fotografias/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/deixe-as-fotos-falarem/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/pust-govoryat-fotografii/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/lass-die-fotos-sprechen/" hreflang="de" lang="de" data-set-lang="de" aria-current="true" title="Deutsch">DE</a>
+  </nav>
+
+  <button type="button" class="bar-cell theme-toggle" data-theme-toggle aria-pressed="false"
+          aria-label="Zum dunklen Modus wechseln" data-label-dark="Zum dunklen Modus wechseln" data-label-light="Zum hellen Modus wechseln">
+    <span class="roll label"><span class="theme-word" data-light="Hell" data-dark="Dunkel"></span><span class="theme-word" data-light="Hell" data-dark="Dunkel" aria-hidden="true"></span></span>
+    <span class="theme-square" aria-hidden="true"><span></span></span>
+  </button><span class="progress" aria-hidden="true"><span data-progress></span></span></header>
+
+<button type="button" class="menu-btn" data-menu-btn aria-label="Menü öffnen" data-label-open="Menü öffnen" data-label-close="Menü schließen" aria-expanded="false" aria-controls="menu">
+  <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+</button>
+
+  <div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Navigation" aria-hidden="true" inert data-menu>
+  <div class="menu-grid">
+    <nav aria-label="Navigation">
+      <p class="label">Navigation</p>
+      <ul class="menu-links"><li>
+          <a href="/journal/de/" class="rollable">
+            <span class="roll"><span>journal.</span><span aria-hidden="true">journal.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/archive/" class="rollable">
+            <span class="roll"><span>archiv.</span><span aria-hidden="true">archiv.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/about/" class="rollable">
+            <span class="roll"><span>über mich.</span><span aria-hidden="true">über mich.</span></span>
+          </a>
+        </li><li>
+          <a href="https://wellyington.github.io/de/" target="_blank" rel="noopener" class="rollable">
+            <span class="roll"><span>hauptseite.</span><span aria-hidden="true">hauptseite.</span></span>
+          </a>
+        </li></ul>
+    </nav>
+
+    <div class="menu-latest">
+      <p class="label">Neueste Einträge</p><ol><li>
+          <a href="/journal/de/articles/ganz-schoen-wild/" class="menu-entry">
+            <span class="mono dim">Nr. 021</span>
+            <span>ganz schön wild<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/articles/ohne-eile-ankommen/" class="menu-entry">
+            <span class="mono dim">Nr. 020</span>
+            <span>ohne eile ankommen<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/articles/die-richtige-adresse/" class="menu-entry">
+            <span class="mono dim">Nr. 019</span>
+            <span>die richtige adresse<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/articles/nach-gewicht-von-hand/" class="menu-entry">
+            <span class="mono dim">Nr. 018</span>
+            <span>nach gewicht, von hand<span class="dot">.</span></span>
+          </a>
+        </li></ol></div>
+  </div>
+
+  <div class="menu-foot">
+    <nav class="lang-switch lang-switch--menu" aria-label="Sprache"><a href="/journal/en/articles/let-the-photographs-talk/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/que-hablen-las-fotografias/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/deixe-as-fotos-falarem/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/pust-govoryat-fotografii/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/lass-die-fotos-sprechen/" hreflang="de" lang="de" data-set-lang="de" aria-current="true" title="Deutsch">DE</a></nav>
+    <a class="label rollable" href="/journal/de/feed.xml"><span class="roll"><span>RSS-Feed →</span><span aria-hidden="true">RSS-Feed →</span></span></a>
+  </div>
+</div>
+
+
+  <main id="main" tabindex="-1">
+    <article class="entry">
+
+  <div class="rail entry-bar">
+    <a href="/journal/de/" class="entry-cell entry-back rollable"><span class="roll"><span>← journal</span><span aria-hidden="true">← journal</span></span></a>
+    <span class="entry-cell mono">Nr. 010</span>
+    <span class="entry-cell label">100 Tage</span>
+    <time class="entry-cell" datetime="2026-11-25T15:30:00+01:00">25. November 2026</time>
+    <span class="entry-cell">11 Min. Lesezeit</span>
+  </div>
+
+  <header class="rail entry-head">
+    <h1 class="entry-title">lass die fotos sprechen<span class="dot">.</span></h1><p class="entry-lede">Tag neun von hundert: ein Website-Konzept für Target Models, eine Model- und Castingagentur, 1999 gegenüber von Puerto Banús gegründet, mit Büros in Marbella und London, bei der die Porträts das meiste sagen.</p></header>
+
+  <div class="rail entry-cover">
+    <div class="cover cover--lg"><img src="https://wellyington.github.io/images/journal/100-days-day-9/10-landscape.webp" alt="Titelbild der Fallstudie zum Website-Konzept für Target Models: Design Challenge Day 9, Marbella und London, ein großer Bildschirm mit dem großen Schriftzug targetmodels zwischen Spalten aus Porträts und ein Handy mit dem Vollbildmenü." fetchpriority="high" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 010</span>
+</div>
+<p class="caption label">Tag neun. Ein Konzept für Target Models: Marbella und London, seit 1999.</p></div>
+
+  <div class="rail entry-grid">
+    <aside class="entry-aside" aria-label="auf dieser seite.">
+      <div class="entry-aside-inner">
+        <nav class="toc" data-toc hidden>
+          <p class="label">auf dieser seite.</p>
+          <ol data-toc-list></ol>
+        </nav>
+        <div class="share">
+          <p class="label">teilen.</p>
+          <button type="button" class="share-btn rollable" data-copy-link data-copied="kopiert."><span class="roll"><span>Link kopieren</span><span aria-hidden="true">Link kopieren</span></span></button>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://x.com/intent/post?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fde%2Farticles%2Flass-die-fotos-sprechen%2F&text=lass+die+fotos+sprechen"><span class="roll"><span>auf X posten</span><span aria-hidden="true">auf X posten</span></span></a>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fde%2Farticles%2Flass-die-fotos-sprechen%2F"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="prose" data-prose>
+      <p>Am 25. November habe ich die neunte Notiz dieser Reihe veröffentlicht, die Challenge, die Ramiah Trask gestellt hat: hundert Tage, hundert Unternehmen, hundert Websites. Es war die zweite des Tages. Tag eins war ein Familienbauunternehmen in der Marina Alta. <a href="https://wellyington.github.io/journal/de/articles/die-website-vor-dem-ja/">Die Seite ist hier.</a> Tag zwei war ein Theater in Málaga. <a href="https://wellyington.github.io/journal/de/articles/platz-fuer-eine-ganze-saison/">Hier ist sie.</a> Tag drei war ein Familienrestaurant in Estepona. <a href="https://wellyington.github.io/journal/de/articles/ein-platz-an-der-langen-tafel/">Hier ist sie.</a> Tag vier war eine private Immobilienberatung in Málaga. <a href="https://wellyington.github.io/journal/de/articles/urteil-statt-masse/">Hier ist sie.</a> Tag fünf war ein Restaurant mit Degustationsmenüs in Motril. <a href="https://wellyington.github.io/journal/de/articles/so-sorgfaeltig-wie-die-kueche/">Hier ist sie.</a> Tag sechs war ein Hähnchengrill in Estepona. <a href="https://wellyington.github.io/journal/de/articles/vom-tresen-zum-bon/">Hier ist sie.</a> Tag sieben war ein familiengeführtes Hotel in Kavos auf Korfu. <a href="https://wellyington.github.io/journal/de/articles/derselbe-pool-bei-nacht/">Hier ist sie.</a> Tag acht war drei Häuser in der Altstadt von Málaga. <a href="https://wellyington.github.io/journal/de/articles/drei-haeuser-eine-haustuer/">Hier ist sie.</a></p>
+
+<p>Heute geht es um eine andere Art von Unternehmen. Target Models ist eine Model- und Castingagentur, 1999 an der Costa del Sol gegründet, gegenüber dem Yachthafen von Puerto Banús. Heute arbeitet sie von zwei Büros aus, Marbella und London, in mehreren Sprachen. Sie vertritt Frauen, Männer und Kinder für Mode, Beauty, Werbung und Editorial und bucht außerdem Tänzer, Schauspieler, Hair- und Make-up-Artists, Fotografen und ganze Produktionsteams. Die aktuelle Website ist unter <a href="https://www.targetmodels.eu/">targetmodels.eu</a> zu finden.</p>
+
+<p>Das Konzept ist hier: <a href="https://wellyington.github.io/challenge/day9/">Target Models, Tag neun</a>.</p>
+
+<h2 id="die-gesichter-sind-das-produkt">die gesichter sind das produkt</h2>
+
+<p>Die meisten Websites dieser Reihe mussten etwas erklären. Wie ein Haus innen aussieht, warum ein Degustationsmenü kostet, was es kostet, wie man ein Hähnchen bestellt. Eine Modelagentur hat ein einfacheres Problem und ein schwierigeres. Sie muss nicht viel erklären. Die Gesichter sind das Produkt. Wenn die Website ihnen im Weg steht, ist sie gescheitert, so clever sie auch sein mag.</p>
+
+<p>Die Idee für diese hier war also, die Fotografie das meiste sagen zu lassen. Viel Weißraum, sehr wenig Farbe, kleine Schrift und Porträts so groß, wie der Bildschirm es zulässt. Alles andere, die Menüs, die Bereiche, die Buchung, tritt zurück, bis jemand danach fragt.</p>
+
+<p>Die andere Aufgabe ist weniger sichtbar. Die Menschen, die die Website einer Modelagentur nutzen, sind meistens keine Models. Es sind Art Directors, Fotografen, Markenverantwortliche und Produktionsfirmen, die ein Gesicht für ein Shooting nächste Woche suchen. Sie wollen sehen, wer auf dem Board ist, die Auswahl eingrenzen und Kontakt aufnehmen. Die Website muss das schnell machen, ohne je wie ein Katalog auszusehen.</p>
+
+<p><img src="/images/journal/100-days-day-9/01-cover.webp" alt="Design Challenge Day 9: Target Models, Marbella und London. Ein großer Bildschirm mit dem Schriftzug targetmodels zwischen Spalten aus Porträts und ein Handy mit derselben Wand aus Gesichtern." />
+<em>Tag neun: eine mehrsprachige Model- und Castingagentur, mit Porträts, die am Schriftzug vorbeiziehen.</em></p>
+
+<h2 id="eine-wand-aus-sedcards">eine wand aus sedcards</h2>
+
+<p>Modelagenturen haben früher Sedcards verschickt: eine gedruckte Karte mit ein paar Fotos eines Models und seinen Angaben, an die Wand jedes Castingbüros der Stadt gepinnt. Die Startseite des Konzepts ist diese Wand.</p>
+
+<p>Sie öffnet auf Weiß. Der Name, targetmodels, liegt in sehr großer Schrift quer über der Mitte, target in kräftigem Schwarz und models daneben in einer haarfeinen Strichstärke, darunter in kleinen Buchstaben international personal management. Rechts davon zwei kurze Zeilen: models and talent; Marbella and London. Das ist die ganze Einleitung.</p>
+
+<p>Um den Namen herum und dahinter bewegen sich die Porträts. Sie stehen in Spalten, jede Spalte etwas anders hoch als die nächste, und jede wandert langsam auf oder ab, in ihrem eigenen Tempo, sodass die Wand nie stillsteht und sich nie gleich wiederholt. Fährt man mit der Maus über eine Spalte, hält sie an, damit man richtig hinsehen kann. Klickt man auf ein Gesicht, öffnet sich seine Karte.</p>
+
+<p>Auf dem Handy wird dieselbe Wand zu drei schmalen Spalten unter dem Namen, die immer noch wandern und immer noch anhalten, wenn man sie berührt.</p>
+
+<p>Es gibt keine Slideshow, keine große Willkommensnachricht und keine Schaltfläche, die zum Scrollen auffordert. Das Erste, was man sieht, sind der Name und die Menschen, und genau das ist eine Agentur.</p>
+
+<p><img src="/images/journal/100-days-day-9/02-hero-wall.webp" alt="Das Startbild auf einem großen Bildschirm: der Schriftzug targetmodels mit Models and talent, Marbella and London, zwischen Spalten mit Porträts von Frauen, Männern und Kindern." />
+<em>Die Startseite ist eine Wand aus Sedcards. Über ein Porträt fahren, um anzuhalten, eines anklicken, um die Karte zu öffnen.</em></p>
+
+<h2 id="zwei-schaltflächen-zwei-menüs">zwei schaltflächen, zwei menüs</h2>
+
+<p>Die Kopfzeile ist fast nichts: links ein Pluszeichen und das Wort Models, rechts ein Pluszeichen und Book talent, und dazwischen auf dem Computer eine ruhige Reihe Links, Divisions, Board und About. Die zwei Pluszeichen sind die ganze Navigation, weil die Website zwei Arten von Besuchern hat.</p>
+
+<p>Drückt man Models, gleitet ein Panel in hellem Himmelblau über die Seite. Links die Bereiche in großer Serifenschrift: Women, Men, Kids, New Faces und Talent, neben den ersten drei eine kleine Zahl, wie viele Gesichter auf diesem Board sind. Bewegt man sich die Liste hinunter, verblassen die Namen, auf die man nicht zeigt, und rechts erscheint ein Porträt aus diesem Bereich. Es funktioniert wie das Durchblättern eines Kartenstapels.</p>
+
+<p>Drückt man Book talent, gleitet ein anderes Panel herein, in zartem Rosé: Divisions, About, Clients, Be discovered und Contact, groß gesetzt und rechtsbündig. Das Plus wird zu einem Kreuz, sodass klar ist, wie man es schließt. Die Escape-Taste schließt es auch.</p>
+
+<p>Auf dem Handy bleiben beide Schaltflächen in den Ecken des Bildschirms, und beide Panels füllen ihn. Ein Tipper, um die Models zu sehen, ein Tipper, um zu buchen.</p>
+
+<p><img src="/images/journal/100-days-day-9/03-models-panel.webp" alt="Das Models-Panel auf einem großen Bildschirm und einem Handy, in hellem Himmelblau: Women, Men, Kids, New Faces und Talent in großer Serifenschrift, mit einem Porträt aus dem Bereich Women." />
+<em>Die Schaltfläche Models öffnet ein Vollbild-Panel: Frauen, Männer und Kinder, dazu New Faces und Talent.</em></p>
+
+<p><img src="/images/journal/100-days-day-9/04-mobile-menu.webp" alt="Das Menü Book talent auf einem großen Bildschirm und einem Handy, in zartem Rosé: Divisions, About, Clients, Be discovered und Contact, rechtsbündig." />
+<em>Ein Plus, das zum Kreuz wird, und ein Vollbildmenü: Divisions, About, Clients, Be discovered, Contact.</em></p>
+
+<h2 id="sechs-türen-eine-buchung">sechs türen, eine buchung</h2>
+
+<p>Das Geschäft von Target ist breiter, als der Name vermuten lässt. Neben Models bucht die Agentur Talente, und sie sucht immer nach neuen Leuten. Der Abschnitt mit den Bereichen zeigt alles auf einmal, als sechs Türen.</p>
+
+<p>Women, für Mode, Beauty und Werbung. Kids, von Babys bis Teenager. Men, für Lifestyle, Mode und Kampagnen. New Faces, frische Gesichter, bereit, entdeckt zu werden. Talent, für Tänzer, Schauspieler, Hair und Make-up, Fotografen und ganze Produktionen. Und Be discovered, für alle, die dazugehören wollen: Die Agentur nimmt derzeit Models aus Spanien und London auf.</p>
+
+<p>Jede Tür ist ein großes Porträt mit einem Etikett darunter und, bei den ersten drei, der Zahl der Gesichter auf dem Board. Die Porträts stehen auf leicht unterschiedlicher Höhe, wie Abzüge, die auf einem Tisch ausgelegt sind, statt wie Kacheln in einem Raster. Darüber eine schlichte Zeile: Sie möchten Models oder Talente für Ihr nächstes Projekt buchen? Wir freuen uns, von Ihnen zu hören. Darunter zwei Schaltflächen, book our talent und apply now.</p>
+
+<p>Die zwei Schaltflächen sagen, für wen der Abschnitt ist. Kunden buchen. Künftige Models bewerben sich. Keiner muss die Hälfte der Seite lesen, die für den anderen gedacht ist.</p>
+
+<p><img src="/images/journal/100-days-day-9/05-divisions.webp" alt="Der Abschnitt Divisions auf einem großen Bildschirm und einem Handy: sechs Porträts für Women, Kids, Men, New Faces, Talent und Be discovered, jedes mit kurzer Beschreibung und Zahl, und die Schaltflächen Book our talent und Apply now." />
+<em>Women, Kids, Men, New Faces, Talent und Be discovered, mit der Zahl derer, die auf dem Board sind.</em></p>
+
+<h2 id="das-board">das board</h2>
+
+<p>Das Board ist der Ort, an dem ein Kunde tatsächlich arbeitet. Es heißt einfach the board, in großer Schrift, halb aufrecht und halb kursiv, mit einer einzigen Anleitung daneben: nach Bereich filtern, zum Hervorheben darüberfahren, ein Gesicht anklicken, um die ganze Karte zu öffnen.</p>
+
+<p>Über den Gesichtern vier Filter, All, Women, Men und Kids, jeder mit seiner Zahl. Wählt man einen, ordnet sich das Board neu und zeigt nur diesen Bereich, mit einer kleinen Zeile rechts, wie viele man gerade sieht, zum Beispiel showing 6 of 12.</p>
+
+<p>Die Gesichter sind schwarz-weiß, bis man auf eines zeigt. Dann wird dieses Porträt farbig, und die anderen bleiben ruhig. Auf einer Seite voller Gesichter reicht diese eine Änderung, um zu zeigen, wo die Aufmerksamkeit liegt, ohne Rahmen, Schatten oder Zoom.</p>
+
+<p>Jedes Gesicht hat einen Code statt eines Namens: W·01 für die erste Frau, M·01 für den ersten Mann, K·01 für das erste Kind. Das ist eine bewusste Entscheidung. Ein echtes Board würde die eigenen Models der Agentur zeigen, mit Namen und Maßen, und nur mit ihrer Zustimmung. Das Konzept muss keine echten Namen ins Internet stellen, um zu zeigen, wie das Board funktioniert, also tut es das nicht.</p>
+
+<p><img src="/images/journal/100-days-day-9/06-the-board.webp" alt="Das Board auf einem großen Bildschirm: zwölf Porträts in Schwarz-Weiß mit Codes wie W·01, M·01 und K·01, Filter für All, Women, Men und Kids und das erste Porträt in Farbe unter dem Mauszeiger." />
+<em>Nach Bereich filtern, zum Hervorheben darüberfahren, ein Gesicht anklicken, um die ganze Karte zu öffnen. Nur Codes.</em></p>
+
+<h2 id="ein-gesicht-anklicken-die-karte-öffnen">ein gesicht anklicken, die karte öffnen</h2>
+
+<p>Ein Klick auf ein Gesicht, ob auf der Startseite, bei den Bereichen oder auf dem Board, öffnet seine Karte. Der Bildschirm blendet zu Creme über, und das Porträt erscheint groß in der Mitte. In der Ecke ein Zähler, 01 of 12, und welcher Bereich gerade durchgesehen wird. Darunter der Code in kursiver Serifenschrift, der Bereich und was er umfasst, und eine Schaltfläche: book this model.</p>
+
+<p>Pfeile auf beiden Seiten und eine Reihe kleiner Vorschaubilder unten lassen einen durch die übrigen blättern, ohne etwas zu schließen. Auf der Tastatur tun die Pfeiltasten links und rechts dasselbe, und Escape schließt die Karte. Auf dem Handy wischt man.</p>
+
+<p>Book this model schließt die Karte und führt zu den Kontaktdaten. In einer echten Umsetzung würde sich eine Anfrage öffnen, die schon mit dem Code des Models versehen ist, damit die Agentur genau weiß, nach wem der Kunde fragt.</p>
+
+<p><img src="/images/journal/100-days-day-9/07-lightbox.webp" alt="Die geöffnete Karte auf einem großen Bildschirm und einem Handy, auf Creme: ein großes Porträt, der Code W·01, Bereich Women, Mode, Beauty und Werbung, eine Schaltfläche Book this model, Pfeile und Vorschaubilder." />
+<em>Eine cremefarbene Lightbox mit Porträt, Code, Bereich und einer Schaltfläche Book this model.</em></p>
+
+<h2 id="seit-1999">seit 1999</h2>
+
+<p>Der Abschnitt über die Agentur ist kurz. 1999 an der Costa del Sol gegründet, gegenüber dem berühmten Yachthafen von Puerto Banús, ist Target zu einer mehrsprachigen Agentur in Marbella und London gewachsen. Ihr Ziel ist ein maßgeschneiderter Service aus einer Hand für jeden Kunden, ob groß oder klein: Models, Tänzer, Schauspieler und Kinder bis hin zu Make-up, Hair, Fotografen, ganzen Produktionsteams und Locationsuche.</p>
+
+<p>Ein paar dieser Wörter sind mitten im serifenlosen Text in kursiver Serifenschrift gesetzt, 1999, multilingual und bespoke, so wie ein Magazin ein Wort in einem Zitat hervorhebt. Darunter drei Zahlen: 1999, in Puerto Banús gegründet; 2, Büros in Marbella und London; 5, Bereiche, eine Buchung.</p>
+
+<p>Dann die Kunden, so wie die Agentur sie aufführt: Dior und Chopard, Chaumet, Nikki Beach, Ping, Naturana und Orchestra, von Mode und Haute Joaillerie bis zu Gastgewerbe, Golf, Dessous und Kindermode. Eine Zeile der Agentur steht darunter: Wir sehen jeden Kunden als wertvollen, langfristigen Partner.</p>
+
+<p><img src="/images/journal/100-days-day-9/08-about.webp" alt="Der Abschnitt About in zartem Rosé: Formed in 1999 on the Costa del Sol, opposite Puerto Banús, mit 1999, 2 Büros und 5 Bereichen und den Kunden Dior, Chopard, Chaumet, Nikki Beach, Ping, Naturana und Orchestra." />
+<em>An der Costa del Sol gegründet, gegenüber von Puerto Banús, und heute eine mehrsprachige Agentur in Marbella und London.</em></p>
+
+<h2 id="wir-übernehmen-die-buchung">wir übernehmen die buchung</h2>
+
+<p>Das Ende der Seite ist die Stimme der Agentur, in großer kursiver Serifenschrift: Target is models. Target is talent. A bespoke one-stop service. Since 1999, in Marbella. Target ist Models, Target ist Talent, ein maßgeschneiderter Service aus einer Hand, seit 1999 in Marbella.</p>
+
+<p>Darunter zwei kleine Uhren, Marbella und London, mit der Uhrzeit in jedem Büro. Sie liegen eine Stunde auseinander, und wer ein Shooting aus dem Ausland bucht, muss das jedes Mal umrechnen. Die Uhren laufen von selbst weiter, solange die Seite offen ist.</p>
+
+<p>Daneben drei kurze Spalten: die Bereiche der Models, der Rest der Website und die Wege, Kontakt aufzunehmen. Email us kopiert die Adresse der Agentur in die Zwischenablage und sagt das auch, statt ein E-Mail-Programm zu öffnen, das man vielleicht gar nicht nutzt. Es gibt Links zu Instagram und Facebook und ganz unten noch einmal den Namen, in derselben kräftigen und haarfeinen Schrift wie oben.</p>
+
+<p><img src="/images/journal/100-days-day-9/09-contact.webp" alt="Der Kontaktabschnitt auf einem großen Bildschirm und einem Handy, auf Creme: Target is models, Target is talent, Uhren für Marbella und London, Links zu den Bereichen und zur Website und Email us, Instagram und Facebook." />
+<em>Laufende Uhren für Marbella und London, eine E-Mail zum Kopieren, Instagram und Facebook.</em></p>
+
+<h2 id="die-details">die details</h2>
+
+<p>Es gibt nur zwei Schriften. Inter Tight, eine schmale, präzise Grotesk, für fast alles, vom riesigen Namen oben bis zum kleinsten Etikett. Cormorant Garamond, eine klassische Serifenschrift, kursiv, für die Bereiche, die Menüs, die Kartentitel und die Wörter, bei denen man verweilen soll.</p>
+
+<p>Die Farben sind die eigene Palette der Agentur: ein helles Himmelblau für das Models-Panel und das Board, Creme für die Karten und die Fußzeile, ein zartes Rosé für das Menü Book talent und den Abschnitt über die Agentur und ein gedämpftes Taupe für die Schaltflächen, alles auf Weiß. Jede Farbe markiert einen anderen Teil der Agentur, sodass man immer weiß, ob man Gesichter durchsieht, über das Unternehmen liest oder Kontakt aufnimmt.</p>
+
+<p>Die Bewegung ist absichtlich langsam. Die Spalten wandern, die Überschriften steigen Zeile für Zeile an ihren Platz, die Menüs gleiten. All das hört auf für Besucher, die ihr Handy oder ihren Computer gebeten haben, Bewegung zu reduzieren, und dann stehen die Porträts einfach still in ihren Spalten. Die Schriften kommen von meiner eigenen Website statt von Google, sodass das Öffnen der Seite die Adresse eines Besuchers an niemanden weitergibt.</p>
+
+<h2 id="was-das-konzept-ist-und-was-als-nächstes-kommt">was das konzept ist und was als nächstes kommt</h2>
+
+<p>Die Fakten zur Agentur auf der Seite stammen von ihrer aktuellen Website: Jahr und Ort der Gründung, die zwei Büros, die Bereiche, die Leistungen, die aufgeführten Kunden, die Bewerbungsseite, die E-Mail-Adresse und die Profile in den sozialen Netzwerken. Die Porträts stehen stellvertretend für das Board, mit Codes statt Namen, um zu zeigen, wie ein echtes funktionieren würde.</p>
+
+<p>Neu ist die Struktur: eine Wand aus Gesichtern statt einer Startseite, zwei Schaltflächen für die zwei Arten von Besuchern, die Bereiche nebeneinander gezeigt, ein Board, das filtert und hervorhebt, und eine Karte für jedes Gesicht, die direkt zu einer Buchung führt.</p>
+
+<p>Ich habe keine Zahlen zu Buchungen oder Bewerbungen, und ich erfinde keine. Aus dem Konzept eine funktionierende Website zu machen, bräuchte die praktischen Schritte: das eigene Board der Agentur, mit Namen, Maßen und Portfolio jedes Models, veröffentlicht mit ihrer Zustimmung; ein Anfrageformular, das den Code des Models mitnimmt; Spanisch neben Englisch; und ein einfacher Weg für die Agentur, Gesichter hinzuzufügen und zu entfernen, ohne jemanden fragen zu müssen.</p>
+
+<h2 id="wenn-ihre-arbeit-visuell-ist">wenn ihre arbeit visuell ist</h2>
+
+<p>Vielleicht führen Sie keine Modelagentur. Viele Unternehmen verkaufen aber etwas, das man sehen muss: ein Fotograf, ein Blumenladen, eine Architektin, ein Tattoostudio, eine Hochzeitslocation, ein Möbelbauer. Ihre Websites begraben die Bilder oft unter Absätzen über Leidenschaft und Qualität.</p>
+
+<p>Es hilft dasselbe wie hier. Stellen Sie die Arbeit an den Anfang und halten Sie alles andere ruhig. Nehmen Sie ein oder zwei Schriften und sehr wenig Farbe. Lassen Sie die Leute mit einem Klick eingrenzen, nach Art, Stil oder Größe. Lassen Sie jedes Bild irgendwohin führen, zu mehr Details und dann zu einem Weg, Kontakt aufzunehmen. Und geben Sie denen, die mit Ihnen arbeiten wollen, und denen, die bei Ihnen kaufen wollen, getrennte Türen.</p>
+
+<p>Ich bin Webdesigner in Estepona an der Costa del Sol und gestalte und baue Websites für Unternehmen in Spanien und darüber hinaus. Wenn das nach Ihrem Unternehmen klingt, schreiben Sie mir über <a href="https://wellyington.github.io/de/">die Hauptseite</a>. Sagen Sie mir, was Sie tun und wo, und ich antworte in klarer Sprache. Das Konzept ist <a href="https://wellyington.github.io/challenge/day9/">hier</a>, und die aktuelle Website von Target Models <a href="https://www.targetmodels.eu/">hier</a>, damit Sie beide vergleichen können. Neun geschafft, noch einundneunzig.</p>
+
+      <p class="fin" aria-label="Ende des Eintrags">ende.</p>
+    </div>
+  </div><div class="rail entry-tags">
+    <span class="label">abgelegt unter</span>
+    <ul class="chips"><li>100 tage</li><li>fallstudie</li><li>modelagentur</li><li>marbella</li><li>london</li></ul>
+  </div><nav class="rail pager" aria-label="weitere einträge."><a class="pager-cell rollable" href="/journal/de/articles/drei-haeuser-eine-haustuer/">
+      <span class="label">← vorheriger</span>
+      <span class="pager-title">drei häuser, eine haustür<span class="dot">.</span></span>
+    </a><a class="pager-cell pager-cell--next rollable" href="/journal/de/articles/warum-ihre-website-keine-kunden-bringt/">
+      <span class="label">nächster →</span>
+      <span class="pager-title">zehn gründe, warum ihre website keine kunden bringt<span class="dot">.</span></span>
+    </a></nav>
+</article><section class="section section--last" aria-labelledby="more-title">
+  <div class="rail section-head">
+    <span class="label">Weiterlesen</span>
+    <h2 id="more-title" class="h-section">weitere einträge.</h2>
+  </div>
+  <div class="rail">
+    <ul class="cards"><li class="card"><a href="/journal/de/articles/ganz-schoen-wild/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-19/10-landscape.webp" alt="Titelbild der Fallstudie zur Website von Wild Doll Co.: Design Challenge Day 19, ein großer Bildschirm mit A little western. A lot of wild. neben einem Foto von zwei Frauen mit Cowboyhüten und Wild-Doll-Co.-Sweatshirts unter dem Schild der Boutique und ein Handy mit dem Vollbildmenü." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 021</span>
+</div>
+<span class="label">100 Tage · 06.12.26</span><span class="card-title">ganz schön wild<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/de/articles/ohne-eile-ankommen/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-18/10-landscape.webp" alt="Titelbild der Fallstudie zur Website von Marbella VIP Ride: Design Challenge Day 18, ein großer Bildschirm mit einem schwarzen Mercedes-Maybach mit eingeschalteten Scheinwerfern über goldenen Straßenlinien unter Arrive unhurried und ein Handy mit dem Vollbildmenü." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 020</span>
+</div>
+<span class="label">100 Tage · 05.12.26</span><span class="card-title">ohne eile ankommen<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/de/articles/die-richtige-adresse/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-17/10-landscape.webp" alt="Titelbild der Fallstudie zur Website von Marcco Imóveis: Design Challenge Day 17, ein großer Bildschirm mit einer gezeichneten Stadt bei Nacht mit erleuchteten Fenstern, Araukarien und einem gelben Ipê unter O endereço certo começa com confiança und ein Handy mit dem Vollbildmenü." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 019</span>
+</div>
+<span class="label">100 Tage · 05.12.26</span><span class="card-title">die richtige adresse<span class="dot">.</span></span></a></li></ul>
+  </div>
+</section>
+  </main>
+
+  <footer class="foot"><div class="foot-banner">
+    <img src="/images/footer-city.webp" alt="" loading="lazy" decoding="async">
+    <p class="label">Unabhängig aus Überzeugung · Öffentlich geschrieben</p>
+  </div><nav class="foot-nav" aria-label="Footer"><a href="/journal/de/" class="rollable"><span class="roll"><span>journal</span><span aria-hidden="true">journal</span></span>
+    </a><a href="/journal/de/archive/" class="rollable"><span class="roll"><span>archiv</span><span aria-hidden="true">archiv</span></span>
+    </a><a href="/journal/de/about/" class="rollable"><span class="roll"><span>über mich</span><span aria-hidden="true">über mich</span></span>
+    </a><a href="https://wellyington.github.io/de/" target="_blank" rel="noopener" class="rollable"><span class="roll"><span>hauptseite</span><span aria-hidden="true">hauptseite</span></span>
+    </a></nav>
+
+  <div class="rail rail--light">
+    <div class="foot-cols">
+      <div class="foot-col">
+        <p class="label">anderswo</p>
+        <ul class="foot-social"><li><a href="https://x.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>X</span><span aria-hidden="true">X</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://instagram.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>Instagram</span><span aria-hidden="true">Instagram</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://www.linkedin.com/in/wellyington/" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="/journal/de/feed.xml" class="rollable"><span class="roll"><span>RSS</span><span aria-hidden="true">RSS</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-col--right">
+        <p class="label">schreiben Sie mir</p>
+        <a class="foot-mail" href="mailto:welly.almeida@gmail.com">welly.almeida@gmail.com</a>
+        <p class="foot-small">Ich lese alle Antworten. Jede einzelne.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="wordmark-xl" aria-hidden="true">Wellyington</p><nav class="foot-legal" aria-label="Rechtliches">
+    <a href="/de/datenschutz/">Datenschutz</a>
+    <a href="/de/cookies/">Cookies</a>
+    <a href="/de/impressum/">Impressum</a>
+    <a href="#" data-cookie-settings>Cookie-Einstellungen</a>
+  </nav>
+
+  <div class="foot-colophon">
+    <span>© 2026 Wellyington</span>
+    <span>Gesetzt in Space Grotesk · Gebaut mit Jekyll</span>
+    <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
+  </div>
+</footer>
+
+
+  <div class="hover-peek" aria-hidden="true" data-peek><img alt=""></div>
+  <script src="/journal/assets/js/journal.js" defer></script>
+</body>
+</html>

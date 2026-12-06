@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="de" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17484d">
+<script>
+  /* Set the theme before first paint — no flash. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("journal-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/journal/assets/css/journal.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="describedby" type="text/markdown" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Wellyington — Journal" href="/journal/de/feed.xml">
+<link rel="alternate" hreflang="en" href="https://wellyington.github.io/journal/en/archive/">
+<link rel="alternate" hreflang="x-default" href="https://wellyington.github.io/journal/en/archive/">
+<link rel="alternate" hreflang="es" href="https://wellyington.github.io/journal/es/archive/">
+<link rel="alternate" hreflang="pt-BR" href="https://wellyington.github.io/journal/pt/archive/">
+<link rel="alternate" hreflang="ru" href="https://wellyington.github.io/journal/ru/archive/">
+<link rel="alternate" hreflang="de" href="https://wellyington.github.io/journal/de/archive/">
+<script src="/js/consent.js" data-ga="G-4XBY16BPLY" data-bg="rgb(var(--fg))" data-fg="rgb(var(--bg))" defer></script>
+<!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Archive" />
+<meta name="author" content="Wellyington" />
+<meta property="og:locale" content="de_DE" />
+<link rel="canonical" href="https://wellyington.github.io/journal/de/archive/" />
+<meta property="og:url" content="https://wellyington.github.io/journal/de/archive/" />
+<meta property="og:site_name" content="Journal" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Archive" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Wellyington"},"headline":"Archive","url":"https://wellyington.github.io/journal/de/archive/"}</script>
+<!-- End Jekyll SEO tag -->
+
+<title>Archive — Journal · Wellyington</title>
+<meta name="description" content="Arbeitsnotizen über Entwicklung, Design und Strategie, geschrieben an der Küste und ohne unnötigen Lärm.">
+<meta property="og:description" content="Arbeitsnotizen über Entwicklung, Design und Strategie, geschrieben an der Küste und ohne unnötigen Lärm.">
+
+</head>
+<body class="layout-archive">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <div class="grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="bar" data-header>
+  <a href="/journal/de/" class="bar-cell bar-brand" aria-label="Wellyington Journal">
+    <span class="wordmark">Wellyington</span>
+    <span class="wordmark-dot" aria-hidden="true"></span>
+    <span class="bar-kicker">/ journal</span>
+  </a>
+
+  <div class="bar-cell bar-ticker">
+    <p class="sr-only">Ortszeiten und woran ich gerade arbeite.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" data-marquee><span class="tick tick--home">
+          <span>Estepona</span>
+          <span class="mono" data-clock="Europe/Madrid">--:--:--</span>
+          <span class="dim">CET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>London</span>
+          <span class="mono" data-clock="Europe/London">--:--:--</span>
+          <span class="dim">GMT</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>New York</span>
+          <span class="mono" data-clock="America/New_York">--:--:--</span>
+          <span class="dim">ET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>Dubai</span>
+          <span class="mono" data-clock="Asia/Dubai">--:--:--</span>
+          <span class="dim">GST</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Schreibe gerade</span><span>Notizen über kleine Launches</span></span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Höre gerade</span><span>Wellyington — Studio-Entwürfe</span></span>
+        <span class="tick-sep">/</span></div>
+    </div>
+  </div>
+
+  <nav class="bar-cell lang-switch" aria-label="Sprache">
+    <a href="/journal/en/archive/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/archive/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/archive/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/archive/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/archive/" hreflang="de" lang="de" data-set-lang="de" aria-current="true" title="Deutsch">DE</a>
+  </nav>
+
+  <button type="button" class="bar-cell theme-toggle" data-theme-toggle aria-pressed="false"
+          aria-label="Zum dunklen Modus wechseln" data-label-dark="Zum dunklen Modus wechseln" data-label-light="Zum hellen Modus wechseln">
+    <span class="roll label"><span class="theme-word" data-light="Hell" data-dark="Dunkel"></span><span class="theme-word" data-light="Hell" data-dark="Dunkel" aria-hidden="true"></span></span>
+    <span class="theme-square" aria-hidden="true"><span></span></span>
+  </button></header>
+
+<button type="button" class="menu-btn" data-menu-btn aria-label="Menü öffnen" data-label-open="Menü öffnen" data-label-close="Menü schließen" aria-expanded="false" aria-controls="menu">
+  <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+</button>
+
+  <div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Navigation" aria-hidden="true" inert data-menu>
+  <div class="menu-grid">
+    <nav aria-label="Navigation">
+      <p class="label">Navigation</p>
+      <ul class="menu-links"><li>
+          <a href="/journal/de/" class="rollable">
+            <span class="roll"><span>journal.</span><span aria-hidden="true">journal.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/archive/" class="rollable">
+            <span class="roll"><span>archiv.</span><span aria-hidden="true">archiv.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/about/" class="rollable">
+            <span class="roll"><span>über mich.</span><span aria-hidden="true">über mich.</span></span>
+          </a>
+        </li><li>
+          <a href="https://wellyington.github.io/de/" target="_blank" rel="noopener" class="rollable">
+            <span class="roll"><span>hauptseite.</span><span aria-hidden="true">hauptseite.</span></span>
+          </a>
+        </li></ul>
+    </nav>
+
+    <div class="menu-latest">
+      <p class="label">Neueste Einträge</p><ol><li>
+          <a href="/journal/de/articles/ganz-schoen-wild/" class="menu-entry">
+            <span class="mono dim">Nr. 021</span>
+            <span>ganz schön wild<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/articles/ohne-eile-ankommen/" class="menu-entry">
+            <span class="mono dim">Nr. 020</span>
+            <span>ohne eile ankommen<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/articles/die-richtige-adresse/" class="menu-entry">
+            <span class="mono dim">Nr. 019</span>
+            <span>die richtige adresse<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/articles/nach-gewicht-von-hand/" class="menu-entry">
+            <span class="mono dim">Nr. 018</span>
+            <span>nach gewicht, von hand<span class="dot">.</span></span>
+          </a>
+        </li></ol></div>
+  </div>
+
+  <div class="menu-foot">
+    <nav class="lang-switch lang-switch--menu" aria-label="Sprache"><a href="/journal/en/archive/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/archive/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/archive/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/archive/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/archive/" hreflang="de" lang="de" data-set-lang="de" aria-current="true" title="Deutsch">DE</a></nav>
+    <a class="label rollable" href="/journal/de/feed.xml"><span class="roll"><span>RSS-Feed →</span><span aria-hidden="true">RSS-Feed →</span></span></a>
+  </div>
+</div>
+
+
+  <main id="main" tabindex="-1">
+    <section class="page" aria-labelledby="archive-title">
+  <header class="rail entry-head entry-head--page"><p class="label">21 einträge · seit 2026</p><h1 id="archive-title" class="display">archiv.</h1></header><div class="rail year">
+    <h2 class="year-no">2026</h2>
+    <ol class="index"><li class="row" data-cat="100-tage" data-img="https://wellyington.github.io/images/journal/100-days-day-19/10-landscape.webp">
+  <a href="/journal/de/articles/ganz-schoen-wild/" class="row-link">
+    <span class="row-no mono">021</span>
+    <span class="row-date">06.12.26</span>
+    <span class="row-title">ganz schön wild<span class="dot">.</span></span>
+    <span class="row-cat label">100 Tage</span>
+    <span class="row-time">17 Min.</span>
+    <span class="row-arrow" aria-hidden="true">→</span>
+  </a>
+</li>
+<li class="row" data-cat="100-tage" data-img="https://wellyington.github.io/images/journal/100-days-day-18/10-landscape.webp">
+  <a href="/journal/de/articles/ohne-eile-ankommen/" class="row-link">
+    <span class="row-no mono">020</span>
+    <span class="row-date">05.12.26</span>
+    <span class="row-title">ohne eile ankommen<span class="dot">.</span></span>
+    <span class="row-cat label">100 Tage</span>
+    <span class="row-time">16 Min.</span>
+    <span class="row-arrow" aria-hidden="true">→</span>
+  </a>
+</li>
+<li class="row" data-cat="100-tage" data-img="https://wellyington.github.io/images/journal/100-days-day-17/10-landscape.webp">
+  <a href="/journal/de/articles/die-richtige-adresse/" class="row-link">
+    <span class="row-no mono">019</span>
+    <span class="row-date">05.12.26</span>
+    <span class="row-title">die richtige adresse<span class="dot">.</span></span>
+    <span class="row-cat label">100 Tage</span>
+    <span class="row-time">14 Min.</span>
+    <span class="row-arrow" aria-hidden="true">→</span>
+  </a>
+</li>
+<li class="row" data-cat="100-tage" data-img="https://wellyington.github.io/images/journal/100-days-day-16/10-landscape.webp">
+  <a href="/journal/de/articles/nach-gewicht-von-hand/" class="row-link">
+    <span class="row-no mono">018</span>
+    <span class="row-date">03.12.26</span>
+    <span class="row-title">nach gewicht, von hand<span class="dot">.</span></span>
+    <span class="row-cat label">100 Tage</span>
+    <span class="row-time">16 Min.</span>
+    <span class="row-arrow" aria-hidden="true">→</span>
+  </a>
+</li>
+<li class="row" data-cat="100-tage" data-img="https://wellyington.github.io/images/journal/100-days-day-15/10-landscape.webp">
+  <a href="/journal/de/articles/ordnung-im-mix/" class="row-link">
+    <span class="row-no mono">017</span>
+    <span class="row-date">01.12.26</span>
+    <span class="row-title">ordnung im mix<span class="dot">.</span></span>
+    <span class="row-cat label">100 Tage</span>
+    <span class="row-time">14 Min.</span>
+    <span class="row-arrow" aria-hidden="true">→</span>
+  </a>
+</li>
+<li class="row" data-cat="100-tage" data-img="https://wellyington.github.io/images/journal/100-days-day-14/10-landscape.webp">
+  <a href="/journal/de/articles/die-luft-gestalten/" class="row-link">
+    <span class="row-no mono">016</span>
+    <span class="row-date">30.11.26</span>
+    <span class="row-title">die luft gestalten<span class="dot">.</span></span>
+    <span class="row-cat label">100 Tage</span>
+    <span class="row-time">15 Min.</span>
+    <span class="row-arrow" aria-hidden="true">→</span>
+  </a>
+</li>
+<li class="row" data-cat="100-tage" data-img="https://wellyington.github.io/images/journal/100-days-day-13/10-landscape.webp">
+  <a href="/journal/de/articles/eine-marke-in-bewegung/" class="row-link">
+    <span class="row-no mono">015</span>
+    <span class="row-date">29.11.26</span>
+    <span class="row-title">eine marke in bewegung<span class="dot">.</span></span>
+    <span class="row-cat label">100 Tage</span>
+    <span class="row-time">13 Min.</span>
+    <span class="row-arrow" aria-hidden="true">→</span>
+  </a>
+</li>
+<li class="row" data-cat="100-tage" data-img="https://wellyington.github.io/images/journal/100-days-day-12/13-landscape.webp">
+  <a href="/journal/de/articles/ein-ganzer-tag-am-meer/" class="row-link">
+    <span class="row-no mono">014</span>
+    <span class="row-date">28.11.26</span>
+    <span class="row-title">ein ganzer tag am meer<span class="dot">.</span></span>
+    <span class="row-cat label">100 Tage</span>
+    <span class="row-time">16 Min.</span>
+    <span class="row-arrow" aria-hidden="true">→</span>
+  </a>
+</li>
+<li class="row" data-cat="100-tage" data-img="https://wellyington.github.io/images/journal/100-days-day-11/13-landscape.webp">
+  <a href="/journal/de/articles/alles-an-seinem-platz/" class="row-link">
+    <span class="row-no mono">013</span>
+    <span class="row-date">27.11.26</span>
+    <span class="row-title">alles an seinem platz<span class="dot">.</span></span>
+    <span class="row-cat label">100 Tage</span>
+    <span class="row-time">15 Min.</span>
+    <span class="row-arrow" aria-hidden="true">→</span>
+  </a>
+</li>
+<li class="row" data-cat="100-tage" data-img="https://wellyington.github.io/images/journal/100-days-day-10/13-landscape.webp">
+  <a href="/journal/de/articles/qualitaet-vor-trends/" class="row-link">
+    <span class="row-no mono">012</span>
+    <span class="row-date">26.11.26</span>
+    <span class="row-title">qualität vor trends<span class="dot">.</span></span>
+    <span class="row-cat label">100 Tage</span>
+    <span class="row-time">14 Min.</span>
+    <span class="row-arrow" aria-hidden="true">→</span>
+  </a>
+</li>
+<li class="row" data-cat="notizen" data-img="https://wellyington.github.io/images/journal/ten-reasons/de/01-cover.webp">
+  <a href="/journal/de/articles/warum-ihre-website-keine-kunden-bringt/" class="row-link">
+    <span class="row-no mono">011</span>
+    <span class="row-date">26.11.26</span>
+    <span class="row-title">zehn gründe, warum ihre website keine kunden bringt<span class="dot">.</span></span>
+    <span class="row-cat label">Notizen</span>
+    <span class="row-time">16 Min.</span>
+    <span class="row-arrow" aria-hidden="true">→</span>
+  </a>
+</li>
+<li class="row" data-cat="100-tage" data-img="https://wellyington.github.io/images/journal/100-days-day-9/10-landscape.webp">
+  <a href="/journal/de/articles/lass-die-fotos-sprechen/" class="row-link">
+    <span class="row-no mono">010</span>
+    <span class="row-date">25.11.26</span>
+    <span class="row-title">lass die fotos sprechen<span class="dot">.</span></span>
+    <span class="row-cat label">100 Tage</span>
+    <span class="row-time">12 Min.</span>
+    <span class="row-arrow" aria-hidden="true">→</span>
+  </a>
+</li>
+<li class="row" data-cat="100-tage" data-img="https://wellyington.github.io/images/journal/100-days-day-8/10-landscape.webp">
+  <a href="/journal/de/articles/drei-haeuser-eine-haustuer/" class="row-link">
+    <span class="row-no mono">009</span>
+    <span class="row-date">25.11.26</span>
+    <span class="row-title">drei häuser, eine haustür<span class="dot">.</span></span>
+    <span class="row-cat label">100 Tage</span>
+    <span class="row-time">15 Min.</span>
+    <span class="row-arrow" aria-hidden="true">→</span>
+  </a>
+</li>
+<li class="row" data-cat="100-tage" data-img="https://wellyington.github.io/images/journal/100-days-day-7/10-landscape.webp">
+  <a href="/journal/de/articles/derselbe-pool-bei-nacht/" class="row-link">
+    <span class="row-no mono">008</span>
+    <span class="row-date">23.11.26</span>
+    <span class="row-title">derselbe pool bei nacht<span class="dot">.</span></span>
+    <span class="row-cat label">100 Tage</span>
+    <span class="row-time">14 Min.</span>
+    <span class="row-arrow" aria-hidden="true">→</span>
+  </a>
+</li>
+<li class="row" data-cat="100-tage" data-img="https://wellyington.github.io/images/journal/100-days-day-6/10-landscape.webp">
+  <a href="/journal/de/articles/vom-tresen-zum-bon/" class="row-link">
+    <span class="row-no mono">007</span>
+    <span class="row-date">22.11.26</span>
+    <span class="row-title">vom tresen zum bon<span class="dot">.</span></span>
+    <span class="row-cat label">100 Tage</span>
+    <span class="row-time">13 Min.</span>
+    <span class="row-arrow" aria-hidden="true">→</span>
+  </a>
+</li>
+<li class="row" data-cat="100-tage" data-img="https://wellyington.github.io/images/journal/100-days-day-5/09-landscape.webp">
+  <a href="/journal/de/articles/so-sorgfaeltig-wie-die-kueche/" class="row-link">
+    <span class="row-no mono">006</span>
+    <span class="row-date">21.11.26</span>
+    <span class="row-title">so sorgfältig wie die küche<span class="dot">.</span></span>
+    <span class="row-cat label">100 Tage</span>
+    <span class="row-time">14 Min.</span>
+    <span class="row-arrow" aria-hidden="true">→</span>
+  </a>
+</li>
+<li class="row" data-cat="notizen" data-img="https://wellyington.github.io/images/journal/living-website/de/01-cover.webp">
+  <a href="/journal/de/articles/die-website-die-sich-selbst-pflegt/" class="row-link">
+    <span class="row-no mono">005</span>
+    <span class="row-date">21.11.26</span>
+    <span class="row-title">die website, die sich selbst pflegt<span class="dot">.</span></span>
+    <span class="row-cat label">Notizen</span>
+    <span class="row-time">15 Min.</span>
+    <span class="row-arrow" aria-hidden="true">→</span>
+  </a>
+</li>
+<li class="row" data-cat="100-tage" data-img="https://wellyington.github.io/images/journal/100-days-day-4/09-cover.webp">
+  <a href="/journal/de/articles/urteil-statt-masse/" class="row-link">
+    <span class="row-no mono">004</span>
+    <span class="row-date">20.11.26</span>
+    <span class="row-title">urteil statt masse<span class="dot">.</span></span>
+    <span class="row-cat label">100 Tage</span>
+    <span class="row-time">13 Min.</span>
+    <span class="row-arrow" aria-hidden="true">→</span>
+  </a>
+</li>
+<li class="row" data-cat="100-tage" data-img="https://wellyington.github.io/images/journal/100-days-day-3/09-cover.webp">
+  <a href="/journal/de/articles/ein-platz-an-der-langen-tafel/" class="row-link">
+    <span class="row-no mono">003</span>
+    <span class="row-date">19.11.26</span>
+    <span class="row-title">ein platz an der langen tafel<span class="dot">.</span></span>
+    <span class="row-cat label">100 Tage</span>
+    <span class="row-time">11 Min.</span>
+    <span class="row-arrow" aria-hidden="true">→</span>
+  </a>
+</li>
+<li class="row" data-cat="100-tage" data-img="https://wellyington.github.io/images/journal/100-days-day-2/08-cover.webp">
+  <a href="/journal/de/articles/platz-fuer-eine-ganze-saison/" class="row-link">
+    <span class="row-no mono">002</span>
+    <span class="row-date">19.11.26</span>
+    <span class="row-title">platz für eine ganze saison<span class="dot">.</span></span>
+    <span class="row-cat label">100 Tage</span>
+    <span class="row-time">11 Min.</span>
+    <span class="row-arrow" aria-hidden="true">→</span>
+  </a>
+</li>
+<li class="row" data-cat="100-tage" data-img="https://wellyington.github.io/images/journal/100-days-day-1/05-cover.webp">
+  <a href="/journal/de/articles/die-website-vor-dem-ja/" class="row-link">
+    <span class="row-no mono">001</span>
+    <span class="row-date">19.11.26</span>
+    <span class="row-title">die website vor dem ja<span class="dot">.</span></span>
+    <span class="row-cat label">100 Tage</span>
+    <span class="row-time">9 Min.</span>
+    <span class="row-arrow" aria-hidden="true">→</span>
+  </a>
+</li>
+</ol>
+  </div></section>
+
+  </main>
+
+  <footer class="foot"><div class="foot-banner">
+    <img src="/images/footer-city.webp" alt="" loading="lazy" decoding="async">
+    <p class="label">Unabhängig aus Überzeugung · Öffentlich geschrieben</p>
+  </div><nav class="foot-nav" aria-label="Footer"><a href="/journal/de/" class="rollable"><span class="roll"><span>journal</span><span aria-hidden="true">journal</span></span>
+    </a><a href="/journal/de/archive/" class="rollable"><span class="roll"><span>archiv</span><span aria-hidden="true">archiv</span></span>
+    </a><a href="/journal/de/about/" class="rollable"><span class="roll"><span>über mich</span><span aria-hidden="true">über mich</span></span>
+    </a><a href="https://wellyington.github.io/de/" target="_blank" rel="noopener" class="rollable"><span class="roll"><span>hauptseite</span><span aria-hidden="true">hauptseite</span></span>
+    </a></nav>
+
+  <div class="rail rail--light">
+    <div class="foot-cols">
+      <div class="foot-col">
+        <p class="label">anderswo</p>
+        <ul class="foot-social"><li><a href="https://x.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>X</span><span aria-hidden="true">X</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://instagram.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>Instagram</span><span aria-hidden="true">Instagram</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://www.linkedin.com/in/wellyington/" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="/journal/de/feed.xml" class="rollable"><span class="roll"><span>RSS</span><span aria-hidden="true">RSS</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-col--right">
+        <p class="label">schreiben Sie mir</p>
+        <a class="foot-mail" href="mailto:welly.almeida@gmail.com">welly.almeida@gmail.com</a>
+        <p class="foot-small">Ich lese alle Antworten. Jede einzelne.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="wordmark-xl" aria-hidden="true">Wellyington</p><nav class="foot-legal" aria-label="Rechtliches">
+    <a href="/de/datenschutz/">Datenschutz</a>
+    <a href="/de/cookies/">Cookies</a>
+    <a href="/de/impressum/">Impressum</a>
+    <a href="#" data-cookie-settings>Cookie-Einstellungen</a>
+  </nav>
+
+  <div class="foot-colophon">
+    <span>© 2026 Wellyington</span>
+    <span>Gesetzt in Space Grotesk · Gebaut mit Jekyll</span>
+    <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
+  </div>
+</footer>
+
+
+  <div class="hover-peek" aria-hidden="true" data-peek><img alt=""></div>
+  <script src="/journal/assets/js/journal.js" defer></script>
+</body>
+</html>

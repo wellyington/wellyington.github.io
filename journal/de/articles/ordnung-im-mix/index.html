@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="de" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17484d">
+<script>
+  /* Set the theme before first paint — no flash. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("journal-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/journal/assets/css/journal.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="describedby" type="text/markdown" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Wellyington — Journal" href="/journal/de/feed.xml">
+<link rel="alternate" hreflang="en" href="https://wellyington.github.io/journal/en/articles/order-in-the-mix/">
+<link rel="alternate" hreflang="x-default" href="https://wellyington.github.io/journal/en/articles/order-in-the-mix/">
+<link rel="alternate" hreflang="es" href="https://wellyington.github.io/journal/es/articles/orden-en-la-mezcla/">
+<link rel="alternate" hreflang="pt-BR" href="https://wellyington.github.io/journal/pt/articles/ordem-na-mixagem/">
+<link rel="alternate" hreflang="ru" href="https://wellyington.github.io/journal/ru/articles/poryadok-v-mikse/">
+<link rel="alternate" hreflang="de" href="https://wellyington.github.io/journal/de/articles/ordnung-im-mix/">
+<script src="/js/consent.js" data-ga="G-4XBY16BPLY" data-bg="rgb(var(--fg))" data-fg="rgb(var(--bg))" defer></script>
+<title>Webdesign für einen DJ: DISC.ORDER, Málaga · Wellyington</title>
+<meta name="description" content="Eine einseitige Website für DISC.ORDER, einen DJ aus Málaga für Progressive House, Melodic Techno und Trance: eine DJ-Kanzel in 3D, Radioshows und Mixe, eine...">
+<meta name="keywords" content="Webdesign für einen DJ, Website für einen DJ in Málaga, Progressive-House-DJ in Málaga, Website für einen DJ für Melodic Techno und Trance, Pressekit und Buchungsseite für einen DJ, Künstler-Website statt Linktree, Website mit 3D-DJ-Kanzel in Three.js, Website für eine Radioshow und einen Podcast, Webdesigner an der Costa del Sol, Challenge 100 Tage 100 Websites">
+<meta name="author" content="Wellyington">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://wellyington.github.io/journal/de/articles/ordnung-im-mix/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wellyington — Journal">
+<meta property="og:title" content="Webdesign für einen DJ: DISC.ORDER, Málaga">
+<meta property="og:description" content="Eine einseitige Website für DISC.ORDER, einen DJ aus Málaga für Progressive House, Melodic Techno und Trance: eine DJ-Kanzel in 3D, Radioshows und Mixe, eine...">
+<meta property="og:url" content="https://wellyington.github.io/journal/de/articles/ordnung-im-mix/">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:image" content="https://wellyington.github.io/images/journal/100-days-day-15/10-landscape.webp">
+<meta property="og:image:alt" content="Titelbild der Fallstudie zur Website von DISC.ORDER: Design Challenge Day 15, ein großer Bildschirm mit einer 3D-DJ-Kanzel vor einer Menge und einer LED-Wand mit seinem Porträt und ein Handy mit dem Vollbildmenü.">
+<meta property="article:published_time" content="2026-12-01T21:00:00+01:00">
+<meta property="article:modified_time" content="2026-12-01T21:00:00+01:00">
+<meta property="article:author" content="https://wellyington.github.io/">
+<meta property="article:section" content="100 Tage">
+<meta property="article:tag" content="Webdesign für einen DJ">
+<meta property="article:tag" content="Website für einen DJ in Málaga">
+<meta property="article:tag" content="Progressive-House-DJ in Málaga">
+<meta property="article:tag" content="Website für einen DJ für Melodic Techno und Trance">
+<meta property="article:tag" content="Pressekit und Buchungsseite für einen DJ">
+<meta property="article:tag" content="Künstler-Website statt Linktree">
+<meta property="article:tag" content="Website mit 3D-DJ-Kanzel in Three.js">
+<meta property="article:tag" content="Website für eine Radioshow und einen Podcast">
+<meta property="article:tag" content="Webdesigner an der Costa del Sol">
+<meta property="article:tag" content="Challenge 100 Tage 100 Websites">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Webdesign für einen DJ: DISC.ORDER, Málaga">
+<meta name="twitter:description" content="Eine einseitige Website für DISC.ORDER, einen DJ aus Málaga für Progressive House, Melodic Techno und Trance: eine DJ-Kanzel in 3D, Radioshows und Mixe, eine...">
+<meta name="twitter:image" content="https://wellyington.github.io/images/journal/100-days-day-15/10-landscape.webp">
+<meta name="twitter:image:alt" content="Titelbild der Fallstudie zur Website von DISC.ORDER: Design Challenge Day 15, ein großer Bildschirm mit einer 3D-DJ-Kanzel vor einer Menge und einer LED-Wand mit seinem Porträt und ein Handy mit dem Vollbildmenü.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://wellyington.github.io/journal/de/articles/ordnung-im-mix/#article",
+      "url": "https://wellyington.github.io/journal/de/articles/ordnung-im-mix/",
+      "mainEntityOfPage": "https://wellyington.github.io/journal/de/articles/ordnung-im-mix/",
+      "headline": "Webdesign für einen DJ: DISC.ORDER, Málaga",
+      "alternativeHeadline": "ordnung im mix",
+      "description": "Eine einseitige Website für DISC.ORDER, einen DJ aus Málaga für Progressive House, Melodic Techno und Trance: eine DJ-Kanzel in 3D, Radioshows und Mixe, eine...",
+      "inLanguage": "de",
+      "datePublished": "2026-12-01T21:00:00+01:00",
+      "dateModified": "2026-12-01T21:00:00+01:00",
+      "articleSection": "100 Tage",
+      "keywords": "Webdesign für einen DJ, Website für einen DJ in Málaga, Progressive-House-DJ in Málaga, Website für einen DJ für Melodic Techno und Trance, Pressekit und Buchungsseite für einen DJ, Künstler-Website statt Linktree, Website mit 3D-DJ-Kanzel in Three.js, Website für eine Radioshow und einen Podcast, Webdesigner an der Costa del Sol, Challenge 100 Tage 100 Websites",
+      "image": { "@type": "ImageObject", "url": "https://wellyington.github.io/images/journal/100-days-day-15/10-landscape.webp", "caption": "Titelbild der Fallstudie zur Website von DISC.ORDER: Design Challenge Day 15, ein großer Bildschirm mit einer 3D-DJ-Kanzel vor einer Menge und einer LED-Wand mit seinem Porträt und ein Handy mit dem Vollbildmenü." },
+      "about": {
+        "@type": "MusicGroup",
+        "name": "DISC.ORDER", "url": "https://www.instagram.com/discorder.oficial/", "address": { "@type": "PostalAddress", "addressLocality": "Málaga", "addressCountry": "ES" }
+      },
+      "isPartOf": { "@type": "CreativeWorkSeries", "name": "100 Tage", "url": "https://wellyington.github.io/journal/de/" },
+      "author": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" },
+      "publisher": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Journal", "item": "https://wellyington.github.io/journal/de/" },
+        { "@type": "ListItem", "position": 2, "name": "ordnung im mix", "item": "https://wellyington.github.io/journal/de/articles/ordnung-im-mix/" }
+      ]
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body class="layout-article">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <div class="grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="bar" data-header>
+  <a href="/journal/de/" class="bar-cell bar-brand" aria-label="Wellyington Journal">
+    <span class="wordmark">Wellyington</span>
+    <span class="wordmark-dot" aria-hidden="true"></span>
+    <span class="bar-kicker">/ journal</span>
+  </a>
+
+  <div class="bar-cell bar-ticker">
+    <p class="sr-only">Ortszeiten und woran ich gerade arbeite.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" data-marquee><span class="tick tick--home">
+          <span>Estepona</span>
+          <span class="mono" data-clock="Europe/Madrid">--:--:--</span>
+          <span class="dim">CET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>London</span>
+          <span class="mono" data-clock="Europe/London">--:--:--</span>
+          <span class="dim">GMT</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>New York</span>
+          <span class="mono" data-clock="America/New_York">--:--:--</span>
+          <span class="dim">ET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>Dubai</span>
+          <span class="mono" data-clock="Asia/Dubai">--:--:--</span>
+          <span class="dim">GST</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Schreibe gerade</span><span>Notizen über kleine Launches</span></span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Höre gerade</span><span>Wellyington — Studio-Entwürfe</span></span>
+        <span class="tick-sep">/</span></div>
+    </div>
+  </div>
+
+  <nav class="bar-cell lang-switch" aria-label="Sprache">
+    <a href="/journal/en/articles/order-in-the-mix/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/orden-en-la-mezcla/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/ordem-na-mixagem/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/poryadok-v-mikse/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/ordnung-im-mix/" hreflang="de" lang="de" data-set-lang="de" aria-current="true" title="Deutsch">DE</a>
+  </nav>
+
+  <button type="button" class="bar-cell theme-toggle" data-theme-toggle aria-pressed="false"
+          aria-label="Zum dunklen Modus wechseln" data-label-dark="Zum dunklen Modus wechseln" data-label-light="Zum hellen Modus wechseln">
+    <span class="roll label"><span class="theme-word" data-light="Hell" data-dark="Dunkel"></span><span class="theme-word" data-light="Hell" data-dark="Dunkel" aria-hidden="true"></span></span>
+    <span class="theme-square" aria-hidden="true"><span></span></span>
+  </button><span class="progress" aria-hidden="true"><span data-progress></span></span></header>
+
+<button type="button" class="menu-btn" data-menu-btn aria-label="Menü öffnen" data-label-open="Menü öffnen" data-label-close="Menü schließen" aria-expanded="false" aria-controls="menu">
+  <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+</button>
+
+  <div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Navigation" aria-hidden="true" inert data-menu>
+  <div class="menu-grid">
+    <nav aria-label="Navigation">
+      <p class="label">Navigation</p>
+      <ul class="menu-links"><li>
+          <a href="/journal/de/" class="rollable">
+            <span class="roll"><span>journal.</span><span aria-hidden="true">journal.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/archive/" class="rollable">
+            <span class="roll"><span>archiv.</span><span aria-hidden="true">archiv.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/about/" class="rollable">
+            <span class="roll"><span>über mich.</span><span aria-hidden="true">über mich.</span></span>
+          </a>
+        </li><li>
+          <a href="https://wellyington.github.io/de/" target="_blank" rel="noopener" class="rollable">
+            <span class="roll"><span>hauptseite.</span><span aria-hidden="true">hauptseite.</span></span>
+          </a>
+        </li></ul>
+    </nav>
+
+    <div class="menu-latest">
+      <p class="label">Neueste Einträge</p><ol><li>
+          <a href="/journal/de/articles/ganz-schoen-wild/" class="menu-entry">
+            <span class="mono dim">Nr. 021</span>
+            <span>ganz schön wild<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/articles/ohne-eile-ankommen/" class="menu-entry">
+            <span class="mono dim">Nr. 020</span>
+            <span>ohne eile ankommen<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/articles/die-richtige-adresse/" class="menu-entry">
+            <span class="mono dim">Nr. 019</span>
+            <span>die richtige adresse<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/articles/nach-gewicht-von-hand/" class="menu-entry">
+            <span class="mono dim">Nr. 018</span>
+            <span>nach gewicht, von hand<span class="dot">.</span></span>
+          </a>
+        </li></ol></div>
+  </div>
+
+  <div class="menu-foot">
+    <nav class="lang-switch lang-switch--menu" aria-label="Sprache"><a href="/journal/en/articles/order-in-the-mix/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/orden-en-la-mezcla/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/ordem-na-mixagem/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/poryadok-v-mikse/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/ordnung-im-mix/" hreflang="de" lang="de" data-set-lang="de" aria-current="true" title="Deutsch">DE</a></nav>
+    <a class="label rollable" href="/journal/de/feed.xml"><span class="roll"><span>RSS-Feed →</span><span aria-hidden="true">RSS-Feed →</span></span></a>
+  </div>
+</div>
+
+
+  <main id="main" tabindex="-1">
+    <article class="entry">
+
+  <div class="rail entry-bar">
+    <a href="/journal/de/" class="entry-cell entry-back rollable"><span class="roll"><span>← journal</span><span aria-hidden="true">← journal</span></span></a>
+    <span class="entry-cell mono">Nr. 017</span>
+    <span class="entry-cell label">100 Tage</span>
+    <time class="entry-cell" datetime="2026-12-01T21:00:00+01:00">1. Dezember 2026</time>
+    <span class="entry-cell">12 Min. Lesezeit</span>
+  </div>
+
+  <header class="rail entry-head">
+    <h1 class="entry-title">ordnung im mix<span class="dot">.</span></h1><p class="entry-lede">Tag fünfzehn von hundert: eine erste Website für DISC.ORDER, einen DJ aus Málaga und einen Freund von mir, mit einer 3D-Kanzel, die mit 124 BPM spielt, seinen Radioshows, einer Galerie, einem Pressekit und einem Buchungsformular. Keine Linkseite mit Logo.</p></header>
+
+  <div class="rail entry-cover">
+    <div class="cover cover--lg"><img src="https://wellyington.github.io/images/journal/100-days-day-15/10-landscape.webp" alt="Titelbild der Fallstudie zur Website von DISC.ORDER: Design Challenge Day 15, ein großer Bildschirm mit einer 3D-DJ-Kanzel vor einer Menge und einer LED-Wand mit seinem Porträt und ein Handy mit dem Vollbildmenü." fetchpriority="high" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 017</span>
+</div>
+<p class="caption label">Tag fünfzehn. Eine Website für DISC.ORDER in Málaga.</p></div>
+
+  <div class="rail entry-grid">
+    <aside class="entry-aside" aria-label="auf dieser seite.">
+      <div class="entry-aside-inner">
+        <nav class="toc" data-toc hidden>
+          <p class="label">auf dieser seite.</p>
+          <ol data-toc-list></ol>
+        </nav>
+        <div class="share">
+          <p class="label">teilen.</p>
+          <button type="button" class="share-btn rollable" data-copy-link data-copied="kopiert."><span class="roll"><span>Link kopieren</span><span aria-hidden="true">Link kopieren</span></span></button>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://x.com/intent/post?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fde%2Farticles%2Fordnung-im-mix%2F&text=ordnung+im+mix"><span class="roll"><span>auf X posten</span><span aria-hidden="true">auf X posten</span></span></a>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fde%2Farticles%2Fordnung-im-mix%2F"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="prose" data-prose>
+      <p>Am 1. Dezember habe ich die fünfzehnte Notiz dieser Reihe veröffentlicht, die Challenge, die Ramiah Trask gestellt hat: hundert Tage, hundert Unternehmen, hundert Websites. Tag eins war ein Familienbauunternehmen in der Marina Alta. <a href="https://wellyington.github.io/journal/de/articles/die-website-vor-dem-ja/">Die Seite ist hier.</a> Tag zwei war ein Theater in Málaga. <a href="https://wellyington.github.io/journal/de/articles/platz-fuer-eine-ganze-saison/">Hier ist sie.</a> Tag drei war ein Familienrestaurant in Estepona. <a href="https://wellyington.github.io/journal/de/articles/ein-platz-an-der-langen-tafel/">Hier ist sie.</a> Tag vier war eine private Immobilienberatung in Málaga. <a href="https://wellyington.github.io/journal/de/articles/urteil-statt-masse/">Hier ist sie.</a> Tag fünf war ein Restaurant mit Degustationsmenüs in Motril. <a href="https://wellyington.github.io/journal/de/articles/so-sorgfaeltig-wie-die-kueche/">Hier ist sie.</a> Tag sechs war ein Hähnchengrill in Estepona. <a href="https://wellyington.github.io/journal/de/articles/vom-tresen-zum-bon/">Hier ist sie.</a> Tag sieben war ein familiengeführtes Hotel in Kavos auf Korfu. <a href="https://wellyington.github.io/journal/de/articles/derselbe-pool-bei-nacht/">Hier ist sie.</a> Tag acht war drei Häuser in der Altstadt von Málaga. <a href="https://wellyington.github.io/journal/de/articles/drei-haeuser-eine-haustuer/">Hier ist sie.</a> Tag neun war eine Modelagentur in Marbella und London. <a href="https://wellyington.github.io/journal/de/articles/lass-die-fotos-sprechen/">Hier ist sie.</a> Tag zehn war ein Pilates-Studio in Marbella. <a href="https://wellyington.github.io/journal/de/articles/qualitaet-vor-trends/">Hier ist sie.</a> Tag elf war eine virtuelle Assistentin in Leeds. <a href="https://wellyington.github.io/journal/de/articles/alles-an-seinem-platz/">Hier ist sie.</a> Tag zwölf war ein Beach Club in Estepona. <a href="https://wellyington.github.io/journal/de/articles/ein-ganzer-tag-am-meer/">Hier ist sie.</a> Tag dreizehn war eine Kreativagentur in Riad und Fudschaira. <a href="https://wellyington.github.io/journal/de/articles/eine-marke-in-bewegung/">Hier ist sie.</a> Tag vierzehn war ein Installateur für Klimaanlagen in Estepona. <a href="https://wellyington.github.io/journal/de/articles/die-luft-gestalten/">Hier ist sie.</a></p>
+
+<p>Heute wird es persönlich. DISC.ORDER ist DJ und Selector aus Málaga, und er ist auch ein Freund. Er spielt Progressive House, Melodic Techno und Trance, die lange, langsam aufbauende Art von Set, die mit Spannung beginnt und die Erlösung für später aufhebt. Er moderiert die Feelings Club Radioshow, inzwischen bei 58 Folgen, und hat gerade eine neue Reihe gestartet, Progressive Therapy. Bis jetzt hatte er keine Website. Alles lebte auf seinem Instagram, <a href="https://www.instagram.com/discorder.oficial/">@discorder.oficial</a>, und einer Linkseite.</p>
+
+<p>Die Website ist hier: <a href="https://wellyington.github.io/challenge/day15/">DISC.ORDER, Tag fünfzehn</a>.</p>
+
+<h2 id="ein-freund-und-eine-erste-website">ein freund und eine erste website</h2>
+
+<p>Etwas für einen Freund zu bauen, ist anders. Man kennt den Menschen, nicht nur das Briefing, und man weiß, wie viel ihm die Musik bedeutet. Das macht es in einer Hinsicht leichter, weil man weiß, wie sich die Website anfühlen muss. Und in einer anderen schwerer, weil man es wirklich richtig machen will.</p>
+
+<p>Ich mache und veröffentliche selbst Musik, also kenne ich das Problem von innen. Die meisten DJs und Produzenten leben in den sozialen Medien und auf einer einzigen Linkseite: ein Profilfoto, ein Logo und ein Stapel Schaltflächen zu SoundCloud, Instagram und dem neuesten Mix. Das funktioniert, in dem Sinne, dass die Links irgendwohin führen. Aber es sagt nichts über die Musik. Jede Linkseite sieht aus wie jede andere, und ein Veranstalter, der an einem Abend zehn davon durchscrollt, kann einen Künstler nicht vom nächsten unterscheiden.</p>
+
+<p>Das Briefing, das ich mir gegeben habe, war also einfach. Nicht noch ein Linktree mit Logo. Eine richtige Künstlerplattform: die Sets, die Geschichte, die Fotos, das Pressekit und ein Weg, ihn zu buchen, alles an einem Ort und so gebaut, dass es so gut aussieht, wie die Musik klingt.</p>
+
+<p><img src="/images/journal/100-days-day-15/01-cover.webp" alt="Design Challenge Day 15: DISC.ORDER, Málaga. Ein großer Bildschirm und ein Handy mit einer 3D-DJ-Kanzel vor einer Menge und einer LED-Wand, mit dem Namen DISC.ORDER in großen Buchstaben." />
+<em>Tag fünfzehn: eine einseitige Website für einen DJ aus Málaga, der Progressive House, Melodic Techno und Trance spielt.</em></p>
+
+<h2 id="live-aus-der-kanzel">live aus der kanzel</h2>
+
+<p>Der erste Bildschirm ist ein Club. Er wird im Browser in 3D gezeichnet: ein DJ hinter den Decks, von knapp hinter der Menge gesehen, vor ihm ein Meer aus Tanzenden als Silhouetten und hinter ihm eine riesige LED-Wand. Auf der Wand sein Porträt, in waagerechte Linien zerlegt, die sich wie ein Signal kräuseln, mit terrakottafarbenen Streifen, die hindurchziehen.</p>
+
+<p>Und es bewegt sich im Takt. Alles auf dem ersten Bildschirm läuft mit 124 Schlägen pro Minute. Der DJ nickt bei jedem Kick mit dem Kopf und arbeitet mit beiden Händen am Mixer. Die Menge pulsiert im Beat. Alle sechzehn Takte bauen die letzten vier zu einem Höhepunkt auf: Die Wand flackert stärker, und in jedem zweiten Takt reißt er eine Hand in die Luft. Dann fällt es zurück, und die Schleife beginnt von vorn.</p>
+
+<p>Um die Szene herum die Details, nach denen ein Booker sucht. In der Ecke ein kleines rotes Quadrat und eine Zeile, live from the booth, 124 BPM. Auf der anderen Seite die Koordinaten von Málaga. Unter der Szene die drei Genres, Progressive House, Melodic Techno und Trance, und die Stadt. Zwei Schaltflächen, neueste Sets und DISC.ORDER buchen. Rechts now playing: Progressive Therapy, Folge 001. Und dann sein Name, sehr groß, mit dem Punkt zwischen DISC und ORDER in Terrakotta.</p>
+
+<p>Ich wollte, dass die ersten Sekunden die einzige Frage beantworten, die bei einer DJ-Website zählt: Wie fühlt es sich an, wenn er spielt? Nicht in Worten, weil niemand Worte über Musik liest. In Bewegung und Rhythmus, so wie ein kurzer Clip aus einem Set auf Instagram.</p>
+
+<h2 id="ein-menü-wie-eine-tracklist">ein menü wie eine tracklist</h2>
+
+<p>Die Kopfzeile ist eine einzige Zeile: links DISC.ORDER und rechts sechs Links, Sets, About, Gallery, Dates, Press und Booking, der letzte umrahmt. Das ist die Seite in der Reihenfolge, die ein Veranstalter braucht.</p>
+
+<p>Unter 900 Pixeln werden die Links zu einer Schaltfläche MENU. Tippt man sie, gleitet ein mitternachtsblaues Vollbild herein, mit den sechs Abschnitten von 01 bis 06 nummeriert, in hohen, kräftigen Großbuchstaben, und einer Schaltfläche CLOSE in der Ecke. Es liest sich wie eine Tracklist, und das fühlte sich richtig an.</p>
+
+<p>Die Navigation auf einer einseitigen Website kann sich unsauber anfühlen, sie landet ein bisschen zu hoch oder zu tief. Hier landet jeder Link genau auf seinem Abschnitt, direkt unter der Kopfzeile, sodass die Überschrift immer das Erste ist, was man sieht. Eine Kleinigkeit, aber auf einem Handy in einem dunklen Club ist das der Unterschied zwischen dem Finden des Buchungsformulars und dem Aufgeben.</p>
+
+<p><img src="/images/journal/100-days-day-15/02-menu.webp" alt="Das Vollbildmenü auf einem Handy: die Abschnitte Sets, About, Gallery, Dates, Press und Booking, nummeriert von 01 bis 06, mit einer Schaltfläche CLOSE in der Ecke." />
+<em>Das Menü auf dem Handy: sechs Abschnitte, nummeriert wie eine Tracklist.</em></p>
+
+<h2 id="musik-die-zur-seele-spricht">musik, die zur seele spricht</h2>
+
+<p>Nach der Kanzel kommt eine Pause. Ein Porträt im Vollbild von ihm hinter den Decks, mit Kopfhörern, den Blick auf den Mixer gesenkt, in Mitternachtsblau getaucht. Darüber, in großen weißen Großbuchstaben, seine Zeile: music that speaks to the soul, Musik, die zur Seele spricht. In der Ecke dieselbe Idee auf Spanisch, in kleiner Schrift: donde la música habla al alma, wo die Musik zur Seele spricht.</p>
+
+<p>Dieses eine Foto tut mehr für ihn als jede Menge Text. Es zeigt den Menschen, die Konzentration, den Ort, eine Terrasse über den Hügeln, und die Stimmung der Musik. Auf einer Linkseite wäre es ein Vorschaubild in einem Kreis. Hier füllt es den Bildschirm.</p>
+
+<p><img src="/images/journal/100-days-day-15/03-portrait.webp" alt="Der Abschnitt zum Selector: ein Vollbild-Porträt von DISC.ORDER an den Decks in Blautönen, mit Music that speaks to the soul in großen weißen Großbuchstaben." />
+<em>Music that speaks to the soul, über einem Porträt im Vollbild.</em></p>
+
+<h2 id="radioshows-und-mixe">radioshows und mixe</h2>
+
+<p>Der Abschnitt mit den Sets ist das Herz der Seite, weil die Musik der Punkt ist. Er heißt radio shows and mixes, das zweite Wort nur als Umriss gezeichnet, ein typografischer Kniff, der sich durch die ganze Website zieht.</p>
+
+<p>Links ein großes Standbild von ihm an den Decks mit einer terrakottafarbenen Abspieltaste: watch the set, Feelings Club Radioshow, Folge 057. Das Video lädt erst von YouTube, wenn jemand auf Abspielen drückt, sodass der Browser niemandes YouTube kontaktiert, nur weil die Seite geöffnet wird. Darunter zwei Karten für die zwei Reihen: Progressive Therapy, die neue, beschrieben als immersiver Progressive House, Spannung, melodische Höhepunkte und hypnotische Basslines; und Feelings Club Radioshow, 58 Folgen, in denen Gefühl zu Musik wird.</p>
+
+<p>Rechts acht neue Folgen, jede auf eigener Zeile mit Nummer, Reihe, einer kurzen Notiz wie mixed by DISC.ORDER, Videoset, verlängerte Session oder Gastmix, und der Länge: 01:01:04 für die erste Progressive Therapy, 01:46:59 für eine verlängerte Session. Unter jedem Titel läuft eine kleine Wellenform. Jede Zeile verlinkt direkt auf die Folge bei iVoox, wo die Shows veröffentlicht werden. Dann vier Schaltflächen nach draußen: iVoox, YouTube, Instagram, Linktree.</p>
+
+<p>Diese Liste kann etwas, das eine Linkseite nicht kann. Ein Veranstalter sieht in fünf Sekunden, dass hier ein DJ mit 58 Folgen einstündiger Mixe dahinter steht, und das sagt mehr über Hingabe als jede Biografie.</p>
+
+<p><img src="/images/journal/100-days-day-15/04-sets.webp" alt="Der Abschnitt Sets: Radio Shows &amp; Mixes, mit einem Standbild von DISC.ORDER an den Decks und einer Abspieltaste für Feelings Club Radioshow Ep. 057, zwei Karten für die Reihen und einer Liste von acht Folgen mit Wellenformen und Längen." />
+<em>Ein Videoset, zwei Reihen und acht neue Folgen, jede mit iVoox verlinkt.</em></p>
+
+<h2 id="ordnung-im-chaos">ordnung im chaos</h2>
+
+<p>Der Abschnitt über ihn nimmt seine Überschrift aus seinem Namen: order in the chaos, Ordnung im Chaos. Der Text ist kurz und zum Vorlesen geschrieben. DISC.ORDER ist ein DJ und Selector aus Málaga, der lange, emotionale Reisen durch Progressive House, Melodic Techno und Trance baut. Von Sonnenuntergängen unter freiem Himmel über der Costa del Sol bis zur Uferlinie von Málaga bewegen sich seine Sets langsam und bewusst: erst die Spannung, später die Erlösung. Der Name sagt alles: Unordnung auf der Tanzfläche, Ordnung im Mix.</p>
+
+<p>Dann die Fakten: Er moderiert die Feelings Club Radioshow, inzwischen über fünfzig Folgen, mit Gastmixen von Freunden aus der Szene, und hat gerade Progressive Therapy gestartet, eine neue Reihe einstündiger Progressive-Sessions. Eine Reihe von Etiketten: Progressive House, Melodic Techno, Trance, Open Air, Club. Und drei Zahlen in einer Leiste: 58 Radiofolgen, 60 Minuten durchschnittliche Reise und MLG, Heimatbasis.</p>
+
+<p>Neben dem Text zwei Fotos nebeneinander: eines in kühlem Blau auf einer Terrasse, eines in warmem Orange bei Sonnenuntergang hinter einem Keyboard. Zusammen sind sie die zwei Farben der Website.</p>
+
+<p><img src="/images/journal/100-days-day-15/05-about.webp" alt="Der Abschnitt About: Order in the chaos, mit einer kurzen Biografie, Genre-Etiketten, den Zahlen 58 radio episodes, 60′ average journey und MLG home base und zwei Fotos, eines blau, eines orange." />
+<em>Order in the chaos: eine kurze Biografie und drei Zahlen.</em></p>
+
+<h2 id="hinter-den-decks">hinter den decks</h2>
+
+<p>Die Galerie besteht aus vier Fotos, nicht mehr: eine Session am Ufer in Málaga, mit dem Meer und der Stadt dahinter; ein Set zur goldenen Stunde in Schwarz-Weiß; Live-Keys bei Sonnenuntergang; und ein Set über den Hügeln. Jedes hat eine kleine Bildunterschrift in Schrift mit fester Zeichenbreite, wie ein Etikett auf einer Plattenhülle.</p>
+
+<p>Die Fotos kommen in senkrechten Streifen herein, als würde ein Signal wieder zusammengesetzt, dieselbe Idee der zerbrochenen Linien wie auf der LED-Wand in der Kanzel.</p>
+
+<p>Vier ist die richtige Zahl. Genug, um Bandbreite zu zeigen, Open Air und Sonnenuntergänge, Farbe und Schwarz-Weiß, Decks und Keys, und wenig genug, dass jedes davon stark ist.</p>
+
+<p><img src="/images/journal/100-days-day-15/06-gallery.webp" alt="Der Abschnitt Gallery: Behind the decks, mit vier Fotos: eine Session am Ufer, ein Set zur goldenen Stunde in Schwarz-Weiß, Live-Keys bei Sonnenuntergang und ein Set über den Hügeln." />
+<em>Vier Fotos: Ufer, goldene Stunde, Live-Keys und über den Hügeln.</em></p>
+
+<h2 id="nächste-termine-und-ein-pressekit">nächste termine und ein pressekit</h2>
+
+<p>Es folgen zwei praktische Abschnitte, und beide sind ehrlich darüber, was es gibt.</p>
+
+<p>Next dates tut nicht so, als gäbe es einen Kalender. Der Abschnitt sagt, dass neue Termine zuerst auf Instagram angekündigt werden, mit einem Link, um @discorder.oficial zu folgen. Darunter erklären drei Karten, welche Art von Auftritten er spielt: Clubnächte, Peak Time und Closing, verlängerte Sets aus Progressive und Melodic Techno, für den Raum gebaut; Open Air, Sonnenuntergang und Terrasse, langsam aufbauende Reisen für die goldene Stunde, Dachterrassen und Bergblick; und private und Markenevents, Villapartys, Produkteinführungen und Silent-Disco-Formate an der ganzen Costa del Sol. Ein leerer Kalender sieht schlechter aus als gar keiner. Einem Veranstalter zu sagen, welche Art von Nächten er spielt, ist nützlicher als eine Liste vergangener Termine.</p>
+
+<p>Das Pressekit besteht aus vier Kacheln. Zwei Fotos zum direkten Herunterladen, ein Porträt in Schwarz-Weiß und eine farbige Aufnahme am Ufer, beide als JPG. Und zwei Dinge auf Anfrage, eine Biografie auf Englisch und Spanisch und ein Technical Rider, beide mit Link zum Buchungsformular. Ein Veranstalter, der um Mitternacht einen Flyer zusammenstellt, bekommt ein Foto mit einem Klick, ohne vorher jemandem schreiben zu müssen.</p>
+
+<p><img src="/images/journal/100-days-day-15/07-dates-press.webp" alt="Die Abschnitte Next dates und Press kit: drei Karten für Clubnächte, Open Air und kuratierte Events und vier Pressekacheln, zwei Fotos zum Herunterladen und eine Biografie und ein Technical Rider auf Anfrage." />
+<em>Nächste Termine, zuerst auf Instagram angekündigt, und ein Pressekit mit Fotos zum Herunterladen.</em></p>
+
+<h2 id="discorder-buchen">disc.order buchen</h2>
+
+<p>Der Buchungsabschnitt ist das Ziel, auf das alles zuläuft. Die Überschrift: book DISC.ORDER, der Name als Umriss. Eine Zeile: Clubs, Festivals, Open Air und private Events, in Málaga, in ganz Spanien und im Ausland. Dann drei direkte Links: Instagram-Nachricht, Linktree und der Podcast bei iVoox.</p>
+
+<p>Daneben ein Buchungsformular: Name, E-Mail, Art der Veranstaltung, ausgewählt aus Clubnacht, Festival, Open Air oder Terrasse, privates Event, Marke oder Firma und Radio oder Gastmix; dann Datum, Ort und Stadt und eine Nachricht. Es gibt keine öffentliche E-Mail-Adresse, weil er Buchungen per Instagram-Nachricht annimmt. Wenn man also send request drückt, schreibt das Formular die Buchung in einem ordentlichen Format aus, mit Art der Veranstaltung, Name, E-Mail, Datum, Ort und Nachricht, kopiert sie und gibt einem einen Link, der eine Direktnachricht an ihn auf Instagram öffnet. Man fügt ein und sendet.</p>
+
+<p>Das ist ein kleines Stück Technik, das respektiert, wie er tatsächlich arbeitet, statt ihn zu zwingen, ein Postfach einzurichten, das er nicht lesen würde. Und wenn er doch eine Buchungs-E-Mail will, ist es eine Zeile, die man ändert.</p>
+
+<p><img src="/images/journal/100-days-day-15/08-booking.webp" alt="Der Abschnitt Booking auf einem großen Bildschirm und einem Handy: Book DISC.ORDER, mit Links zu Instagram DM, Linktree und iVoox und einem Formular für Name, E-Mail, Art der Veranstaltung, Datum, Ort und Nachricht." />
+<em>Ein Buchungsformular, das die Anfrage schreibt und an Instagram übergibt.</em></p>
+
+<h2 id="der-abschluss">der abschluss</h2>
+
+<p>Die Seite endet mit seinem Namen über die ganze Bildschirmbreite, DISC.ORDER in kräftigen weißen Großbuchstaben mit dem terrakottafarbenen Punkt. Darunter eine dünne Zeile: das Jahr und Málaga, die vier Links, Instagram, iVoox, YouTube und Linktree, und der Vermerk.</p>
+
+<p>Eine Linkseite endet, wenn die Schaltflächen ausgehen. Diese endet wie ein Set: der Name, groß, ein letztes Mal.</p>
+
+<p><img src="/images/journal/100-days-day-15/09-close.webp" alt="Das Ende der Seite: DISC.ORDER über die volle Breite in kräftigen weißen Großbuchstaben mit einem terrakottafarbenen Punkt, über einer dünnen Fußzeile mit dem Jahr, Málaga, vier Links und dem Vermerk." />
+<em>Die Seite endet mit seinem Namen, über die volle Breite.</em></p>
+
+<h2 id="die-details">die details</h2>
+
+<p>Die Palette verbindet zwei Farbfamilien. Mitternacht, eine Reihe tiefer Blautöne von fast Schwarz bis zu blassem Eis, trägt die Nacht, den Club und die Fotos. Terrakotta, ein warmes Rotorange, wird sparsam eingesetzt: der Punkt im Namen, die Abspieltaste, die Hauptschaltflächen und die farbigen Streifen auf der LED-Wand. Es ist das warme Licht eines Sonnenuntergangs in Málaga gegen das Blau des Raums.</p>
+
+<p>Die Schrift mischt drei Stimmen: kräftige schmale Großbuchstaben für die Überschriften, oft mit einem Wort nur als Umriss; eine klare Grotesk zum Lesen; und eine Schrift mit fester Zeichenbreite für die kleinen Etiketten, Bildunterschriften und Folgennummern, wie der Druck auf einem Plattenlabel. Es gibt nirgends abgerundete Ecken.</p>
+
+<p>Die Schriften und die 3D-Bibliothek kommen von meiner eigenen Website, sodass das Laden der Seite weder Google noch einem öffentlichen CDN verrät, wer zu Besuch ist. Auf Handys wird die Kanzel in geringerer Auflösung gezeichnet, damit sie flüssig bleibt, und sie hört auf zu zeichnen, sobald sie aus dem Bild gescrollt ist, um Akku zu sparen. Für Besucher, die ihr Gerät gebeten haben, Bewegung zu reduzieren, bleibt die Kanzel auf einem einzigen Bild stehen, und die Seite scrollt ohne Glättung.</p>
+
+<h2 id="was-die-website-ist-und-was-als-nächstes-kommt">was die website ist und was als nächstes kommt</h2>
+
+<p>Alles auf der Website stammt von DISC.ORDER: die Folgen und ihre Längen, die Reihen, die Biografie, die Fotos, die Arten von Auftritten, die er spielt, und wie er Buchungen annimmt.</p>
+
+<p>Neu ist, dass alles an einem Ort lebt, um die Musik herum gestaltet: eine Kanzel, die sich in seinem Tempo bewegt, eine Seite, die sich wie ein Set vom Intro bis zum Abschluss liest, und ein Buchungsformular, das zu seiner Arbeitsweise passt.</p>
+
+<p>Ich habe keine Zahlen zu Buchungen, und ich erfinde keine. Aus der Website eine fertige zu machen, bräuchte die praktischen Schritte: eine eigene Domain, damit die Adresse auf seinen Flyern sein Name ist; eine spanische Fassung neben der englischen; ein kurzer Datenschutzhinweis für das Buchungsformular; und ein Weg für ihn, jede neue Folge selbst hinzuzufügen, damit die Liste nie hinter seinem Instagram zurückbleibt.</p>
+
+<h2 id="fünfzehn-geschafft">fünfzehn geschafft</h2>
+
+<p>Fünfzehn Tage, fünfzehn Websites, keine Vorlagen. Diese hier war mir ein bisschen wichtiger als die meisten, weil sie für einen Freund war und weil ich weiß, wie viel Arbeit in der Musik dahinter steckt: die Stunden hinter jedem Mix und eine Radioshow, die über 58 Folgen am Leben gehalten wurde.</p>
+
+<p>Wenn Sie DJ, Produzent oder irgendeine Art von Künstler sind, dann ist Ihre Linkseite nicht Ihre Website. Sie ist eine Liste der Websites anderer Leute. Ihre eigene Website ist der einzige Ort, an dem Sie entscheiden, wie Sie aussehen, was zuerst kommt und wie jemand Sie bucht. Beginnen Sie mit der Arbeit, zeigen Sie Ihre besten Fotos groß, geben Sie Veranstaltern mit einem Klick, was sie brauchen, und machen Sie das Buchen so leicht wie das Senden einer Nachricht.</p>
+
+<p>Ich bin Webdesigner in Estepona an der Costa del Sol und gestalte und baue Websites für Unternehmen und Künstler in Spanien und darüber hinaus. Wenn das nach Ihnen klingt, schreiben Sie mir über <a href="https://wellyington.github.io/de/">die Hauptseite</a>. Sagen Sie mir, was Sie tun und wo, und ich antworte in klarer Sprache. Die Website ist <a href="https://wellyington.github.io/challenge/day15/">hier</a>, und sein Instagram <a href="https://www.instagram.com/discorder.oficial/">hier</a>. Fünfzehn geschafft, noch fünfundachtzig.</p>
+
+      <p class="fin" aria-label="Ende des Eintrags">ende.</p>
+    </div>
+  </div><div class="rail entry-tags">
+    <span class="label">abgelegt unter</span>
+    <ul class="chips"><li>100 tage</li><li>fallstudie</li><li>dj</li><li>musik</li><li>málaga</li></ul>
+  </div><nav class="rail pager" aria-label="weitere einträge."><a class="pager-cell rollable" href="/journal/de/articles/die-luft-gestalten/">
+      <span class="label">← vorheriger</span>
+      <span class="pager-title">die luft gestalten<span class="dot">.</span></span>
+    </a><a class="pager-cell pager-cell--next rollable" href="/journal/de/articles/nach-gewicht-von-hand/">
+      <span class="label">nächster →</span>
+      <span class="pager-title">nach gewicht, von hand<span class="dot">.</span></span>
+    </a></nav>
+</article><section class="section section--last" aria-labelledby="more-title">
+  <div class="rail section-head">
+    <span class="label">Weiterlesen</span>
+    <h2 id="more-title" class="h-section">weitere einträge.</h2>
+  </div>
+  <div class="rail">
+    <ul class="cards"><li class="card"><a href="/journal/de/articles/ganz-schoen-wild/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-19/10-landscape.webp" alt="Titelbild der Fallstudie zur Website von Wild Doll Co.: Design Challenge Day 19, ein großer Bildschirm mit A little western. A lot of wild. neben einem Foto von zwei Frauen mit Cowboyhüten und Wild-Doll-Co.-Sweatshirts unter dem Schild der Boutique und ein Handy mit dem Vollbildmenü." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 021</span>
+</div>
+<span class="label">100 Tage · 06.12.26</span><span class="card-title">ganz schön wild<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/de/articles/ohne-eile-ankommen/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-18/10-landscape.webp" alt="Titelbild der Fallstudie zur Website von Marbella VIP Ride: Design Challenge Day 18, ein großer Bildschirm mit einem schwarzen Mercedes-Maybach mit eingeschalteten Scheinwerfern über goldenen Straßenlinien unter Arrive unhurried und ein Handy mit dem Vollbildmenü." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 020</span>
+</div>
+<span class="label">100 Tage · 05.12.26</span><span class="card-title">ohne eile ankommen<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/de/articles/die-richtige-adresse/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-17/10-landscape.webp" alt="Titelbild der Fallstudie zur Website von Marcco Imóveis: Design Challenge Day 17, ein großer Bildschirm mit einer gezeichneten Stadt bei Nacht mit erleuchteten Fenstern, Araukarien und einem gelben Ipê unter O endereço certo começa com confiança und ein Handy mit dem Vollbildmenü." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 019</span>
+</div>
+<span class="label">100 Tage · 05.12.26</span><span class="card-title">die richtige adresse<span class="dot">.</span></span></a></li></ul>
+  </div>
+</section>
+  </main>
+
+  <footer class="foot"><div class="foot-banner">
+    <img src="/images/footer-city.webp" alt="" loading="lazy" decoding="async">
+    <p class="label">Unabhängig aus Überzeugung · Öffentlich geschrieben</p>
+  </div><nav class="foot-nav" aria-label="Footer"><a href="/journal/de/" class="rollable"><span class="roll"><span>journal</span><span aria-hidden="true">journal</span></span>
+    </a><a href="/journal/de/archive/" class="rollable"><span class="roll"><span>archiv</span><span aria-hidden="true">archiv</span></span>
+    </a><a href="/journal/de/about/" class="rollable"><span class="roll"><span>über mich</span><span aria-hidden="true">über mich</span></span>
+    </a><a href="https://wellyington.github.io/de/" target="_blank" rel="noopener" class="rollable"><span class="roll"><span>hauptseite</span><span aria-hidden="true">hauptseite</span></span>
+    </a></nav>
+
+  <div class="rail rail--light">
+    <div class="foot-cols">
+      <div class="foot-col">
+        <p class="label">anderswo</p>
+        <ul class="foot-social"><li><a href="https://x.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>X</span><span aria-hidden="true">X</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://instagram.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>Instagram</span><span aria-hidden="true">Instagram</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://www.linkedin.com/in/wellyington/" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="/journal/de/feed.xml" class="rollable"><span class="roll"><span>RSS</span><span aria-hidden="true">RSS</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-col--right">
+        <p class="label">schreiben Sie mir</p>
+        <a class="foot-mail" href="mailto:welly.almeida@gmail.com">welly.almeida@gmail.com</a>
+        <p class="foot-small">Ich lese alle Antworten. Jede einzelne.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="wordmark-xl" aria-hidden="true">Wellyington</p><nav class="foot-legal" aria-label="Rechtliches">
+    <a href="/de/datenschutz/">Datenschutz</a>
+    <a href="/de/cookies/">Cookies</a>
+    <a href="/de/impressum/">Impressum</a>
+    <a href="#" data-cookie-settings>Cookie-Einstellungen</a>
+  </nav>
+
+  <div class="foot-colophon">
+    <span>© 2026 Wellyington</span>
+    <span>Gesetzt in Space Grotesk · Gebaut mit Jekyll</span>
+    <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
+  </div>
+</footer>
+
+
+  <div class="hover-peek" aria-hidden="true" data-peek><img alt=""></div>
+  <script src="/journal/assets/js/journal.js" defer></script>
+</body>
+</html>

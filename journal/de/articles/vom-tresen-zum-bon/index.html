@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="de" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17484d">
+<script>
+  /* Set the theme before first paint — no flash. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("journal-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/journal/assets/css/journal.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="describedby" type="text/markdown" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Wellyington — Journal" href="/journal/de/feed.xml">
+<link rel="alternate" hreflang="en" href="https://wellyington.github.io/journal/en/articles/from-the-counter-to-the-ticket/">
+<link rel="alternate" hreflang="x-default" href="https://wellyington.github.io/journal/en/articles/from-the-counter-to-the-ticket/">
+<link rel="alternate" hreflang="es" href="https://wellyington.github.io/journal/es/articles/del-mostrador-a-la-comanda/">
+<link rel="alternate" hreflang="pt-BR" href="https://wellyington.github.io/journal/pt/articles/do-balcao-a-comanda/">
+<link rel="alternate" hreflang="ru" href="https://wellyington.github.io/journal/ru/articles/ot-prilavka-do-cheka/">
+<link rel="alternate" hreflang="de" href="https://wellyington.github.io/journal/de/articles/vom-tresen-zum-bon/">
+<script src="/js/consent.js" data-ga="G-4XBY16BPLY" data-bg="rgb(var(--fg))" data-fg="rgb(var(--bg))" defer></script>
+<title>Website-Konzept für Bestellungen zum Mitnehmen: El Dorado, Estepona · Wellyington</title>
+<meta name="description" content="Ein Website-Konzept für El Dorado, den Hähnchengrill in Estepona: die ganze Karte mit Preisen, ein Bestellbon in Echtzeit, Liefer- oder Abholzeiten und der Ö...">
+<meta name="keywords" content="Website für ein Restaurant mit Essen zum Mitnehmen, Online-Bestellung für ein kleines Restaurant, Website-Konzept für einen Hähnchengrill, Grillhähnchen-Lieferung in Estepona, Restaurant-Website mit Liefer- und Abholzeiten, Restaurant-Website, die zeigt, ob gerade geöffnet ist, Bestell-Website zuerst fürs Handy gedacht, Restaurant-Website mit der bestehenden Marke und ihren Farben, Webdesigner in Estepona, Challenge 100 Tage 100 Websites">
+<meta name="author" content="Wellyington">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://wellyington.github.io/journal/de/articles/vom-tresen-zum-bon/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wellyington — Journal">
+<meta property="og:title" content="Website-Konzept für Bestellungen zum Mitnehmen: El Dorado, Estepona">
+<meta property="og:description" content="Ein Website-Konzept für El Dorado, den Hähnchengrill in Estepona: die ganze Karte mit Preisen, ein Bestellbon in Echtzeit, Liefer- oder Abholzeiten und der Ö...">
+<meta property="og:url" content="https://wellyington.github.io/journal/de/articles/vom-tresen-zum-bon/">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:image" content="https://wellyington.github.io/images/journal/100-days-day-6/10-landscape.webp">
+<meta property="og:image:alt" content="Titelbild der Fallstudie zum Website-Konzept für El Dorado: die Karte Haz tu comanda auf einem großen Bildschirm mit Getränken, ein Bestellbon aus Papier rechts und ein Handy mit der Karte und der Leiste Mi comanda.">
+<meta property="article:published_time" content="2026-11-22T15:45:00+01:00">
+<meta property="article:modified_time" content="2026-11-22T15:45:00+01:00">
+<meta property="article:author" content="https://wellyington.github.io/">
+<meta property="article:section" content="100 Tage">
+<meta property="article:tag" content="Website für ein Restaurant mit Essen zum Mitnehmen">
+<meta property="article:tag" content="Online-Bestellung für ein kleines Restaurant">
+<meta property="article:tag" content="Website-Konzept für einen Hähnchengrill">
+<meta property="article:tag" content="Grillhähnchen-Lieferung in Estepona">
+<meta property="article:tag" content="Restaurant-Website mit Liefer- und Abholzeiten">
+<meta property="article:tag" content="Restaurant-Website, die zeigt, ob gerade geöffnet ist">
+<meta property="article:tag" content="Bestell-Website zuerst fürs Handy gedacht">
+<meta property="article:tag" content="Restaurant-Website mit der bestehenden Marke und ihren Farben">
+<meta property="article:tag" content="Webdesigner in Estepona">
+<meta property="article:tag" content="Challenge 100 Tage 100 Websites">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Website-Konzept für Bestellungen zum Mitnehmen: El Dorado, Estepona">
+<meta name="twitter:description" content="Ein Website-Konzept für El Dorado, den Hähnchengrill in Estepona: die ganze Karte mit Preisen, ein Bestellbon in Echtzeit, Liefer- oder Abholzeiten und der Ö...">
+<meta name="twitter:image" content="https://wellyington.github.io/images/journal/100-days-day-6/10-landscape.webp">
+<meta name="twitter:image:alt" content="Titelbild der Fallstudie zum Website-Konzept für El Dorado: die Karte Haz tu comanda auf einem großen Bildschirm mit Getränken, ein Bestellbon aus Papier rechts und ein Handy mit der Karte und der Leiste Mi comanda.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://wellyington.github.io/journal/de/articles/vom-tresen-zum-bon/#article",
+      "url": "https://wellyington.github.io/journal/de/articles/vom-tresen-zum-bon/",
+      "mainEntityOfPage": "https://wellyington.github.io/journal/de/articles/vom-tresen-zum-bon/",
+      "headline": "Website-Konzept für Bestellungen zum Mitnehmen: El Dorado, Estepona",
+      "alternativeHeadline": "vom tresen zum bon",
+      "description": "Ein Website-Konzept für El Dorado, den Hähnchengrill in Estepona: die ganze Karte mit Preisen, ein Bestellbon in Echtzeit, Liefer- oder Abholzeiten und der Ö...",
+      "inLanguage": "de",
+      "datePublished": "2026-11-22T15:45:00+01:00",
+      "dateModified": "2026-11-22T15:45:00+01:00",
+      "articleSection": "100 Tage",
+      "keywords": "Website für ein Restaurant mit Essen zum Mitnehmen, Online-Bestellung für ein kleines Restaurant, Website-Konzept für einen Hähnchengrill, Grillhähnchen-Lieferung in Estepona, Restaurant-Website mit Liefer- und Abholzeiten, Restaurant-Website, die zeigt, ob gerade geöffnet ist, Bestell-Website zuerst fürs Handy gedacht, Restaurant-Website mit der bestehenden Marke und ihren Farben, Webdesigner in Estepona, Challenge 100 Tage 100 Websites",
+      "image": { "@type": "ImageObject", "url": "https://wellyington.github.io/images/journal/100-days-day-6/10-landscape.webp", "caption": "Titelbild der Fallstudie zum Website-Konzept für El Dorado: die Karte Haz tu comanda auf einem großen Bildschirm mit Getränken, ein Bestellbon aus Papier rechts und ein Handy mit der Karte und der Leiste Mi comanda." },
+      "about": {
+        "@type": "Restaurant",
+        "name": "Asador de Pollos El Dorado", "url": "https://pollosasadosadomicilioestepona.es/", "address": { "@type": "PostalAddress", "addressLocality": "Estepona", "addressCountry": "ES" }
+      },
+      "isPartOf": { "@type": "CreativeWorkSeries", "name": "100 Tage", "url": "https://wellyington.github.io/journal/de/" },
+      "author": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" },
+      "publisher": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Journal", "item": "https://wellyington.github.io/journal/de/" },
+        { "@type": "ListItem", "position": 2, "name": "vom tresen zum bon", "item": "https://wellyington.github.io/journal/de/articles/vom-tresen-zum-bon/" }
+      ]
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body class="layout-article">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <div class="grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="bar" data-header>
+  <a href="/journal/de/" class="bar-cell bar-brand" aria-label="Wellyington Journal">
+    <span class="wordmark">Wellyington</span>
+    <span class="wordmark-dot" aria-hidden="true"></span>
+    <span class="bar-kicker">/ journal</span>
+  </a>
+
+  <div class="bar-cell bar-ticker">
+    <p class="sr-only">Ortszeiten und woran ich gerade arbeite.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" data-marquee><span class="tick tick--home">
+          <span>Estepona</span>
+          <span class="mono" data-clock="Europe/Madrid">--:--:--</span>
+          <span class="dim">CET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>London</span>
+          <span class="mono" data-clock="Europe/London">--:--:--</span>
+          <span class="dim">GMT</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>New York</span>
+          <span class="mono" data-clock="America/New_York">--:--:--</span>
+          <span class="dim">ET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>Dubai</span>
+          <span class="mono" data-clock="Asia/Dubai">--:--:--</span>
+          <span class="dim">GST</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Schreibe gerade</span><span>Notizen über kleine Launches</span></span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Höre gerade</span><span>Wellyington — Studio-Entwürfe</span></span>
+        <span class="tick-sep">/</span></div>
+    </div>
+  </div>
+
+  <nav class="bar-cell lang-switch" aria-label="Sprache">
+    <a href="/journal/en/articles/from-the-counter-to-the-ticket/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/del-mostrador-a-la-comanda/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/do-balcao-a-comanda/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/ot-prilavka-do-cheka/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/vom-tresen-zum-bon/" hreflang="de" lang="de" data-set-lang="de" aria-current="true" title="Deutsch">DE</a>
+  </nav>
+
+  <button type="button" class="bar-cell theme-toggle" data-theme-toggle aria-pressed="false"
+          aria-label="Zum dunklen Modus wechseln" data-label-dark="Zum dunklen Modus wechseln" data-label-light="Zum hellen Modus wechseln">
+    <span class="roll label"><span class="theme-word" data-light="Hell" data-dark="Dunkel"></span><span class="theme-word" data-light="Hell" data-dark="Dunkel" aria-hidden="true"></span></span>
+    <span class="theme-square" aria-hidden="true"><span></span></span>
+  </button><span class="progress" aria-hidden="true"><span data-progress></span></span></header>
+
+<button type="button" class="menu-btn" data-menu-btn aria-label="Menü öffnen" data-label-open="Menü öffnen" data-label-close="Menü schließen" aria-expanded="false" aria-controls="menu">
+  <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+</button>
+
+  <div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Navigation" aria-hidden="true" inert data-menu>
+  <div class="menu-grid">
+    <nav aria-label="Navigation">
+      <p class="label">Navigation</p>
+      <ul class="menu-links"><li>
+          <a href="/journal/de/" class="rollable">
+            <span class="roll"><span>journal.</span><span aria-hidden="true">journal.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/archive/" class="rollable">
+            <span class="roll"><span>archiv.</span><span aria-hidden="true">archiv.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/about/" class="rollable">
+            <span class="roll"><span>über mich.</span><span aria-hidden="true">über mich.</span></span>
+          </a>
+        </li><li>
+          <a href="https://wellyington.github.io/de/" target="_blank" rel="noopener" class="rollable">
+            <span class="roll"><span>hauptseite.</span><span aria-hidden="true">hauptseite.</span></span>
+          </a>
+        </li></ul>
+    </nav>
+
+    <div class="menu-latest">
+      <p class="label">Neueste Einträge</p><ol><li>
+          <a href="/journal/de/articles/ganz-schoen-wild/" class="menu-entry">
+            <span class="mono dim">Nr. 021</span>
+            <span>ganz schön wild<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/articles/ohne-eile-ankommen/" class="menu-entry">
+            <span class="mono dim">Nr. 020</span>
+            <span>ohne eile ankommen<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/articles/die-richtige-adresse/" class="menu-entry">
+            <span class="mono dim">Nr. 019</span>
+            <span>die richtige adresse<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/articles/nach-gewicht-von-hand/" class="menu-entry">
+            <span class="mono dim">Nr. 018</span>
+            <span>nach gewicht, von hand<span class="dot">.</span></span>
+          </a>
+        </li></ol></div>
+  </div>
+
+  <div class="menu-foot">
+    <nav class="lang-switch lang-switch--menu" aria-label="Sprache"><a href="/journal/en/articles/from-the-counter-to-the-ticket/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/del-mostrador-a-la-comanda/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/do-balcao-a-comanda/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/ot-prilavka-do-cheka/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/vom-tresen-zum-bon/" hreflang="de" lang="de" data-set-lang="de" aria-current="true" title="Deutsch">DE</a></nav>
+    <a class="label rollable" href="/journal/de/feed.xml"><span class="roll"><span>RSS-Feed →</span><span aria-hidden="true">RSS-Feed →</span></span></a>
+  </div>
+</div>
+
+
+  <main id="main" tabindex="-1">
+    <article class="entry">
+
+  <div class="rail entry-bar">
+    <a href="/journal/de/" class="entry-cell entry-back rollable"><span class="roll"><span>← journal</span><span aria-hidden="true">← journal</span></span></a>
+    <span class="entry-cell mono">Nr. 007</span>
+    <span class="entry-cell label">100 Tage</span>
+    <time class="entry-cell" datetime="2026-11-22T15:45:00+01:00">22. November 2026</time>
+    <span class="entry-cell">12 Min. Lesezeit</span>
+  </div>
+
+  <header class="rail entry-head">
+    <h1 class="entry-title">vom tresen zum bon<span class="dot">.</span></h1><p class="entry-lede">Tag sechs von hundert: ein Website-Konzept für El Dorado, einen Hähnchengrill in Estepona, bei dem man so bestellt wie am Tresen und zusieht, wie der Bon beim Bestellen gedruckt wird.</p></header>
+
+  <div class="rail entry-cover">
+    <div class="cover cover--lg"><img src="https://wellyington.github.io/images/journal/100-days-day-6/10-landscape.webp" alt="Titelbild der Fallstudie zum Website-Konzept für El Dorado: die Karte Haz tu comanda auf einem großen Bildschirm mit Getränken, ein Bestellbon aus Papier rechts und ein Handy mit der Karte und der Leiste Mi comanda." fetchpriority="high" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 007</span>
+</div>
+<p class="caption label">Tag sechs. Ein Konzept für El Dorado in Estepona: die Karte, der Bon und das Telefon.</p></div>
+
+  <div class="rail entry-grid">
+    <aside class="entry-aside" aria-label="auf dieser seite.">
+      <div class="entry-aside-inner">
+        <nav class="toc" data-toc hidden>
+          <p class="label">auf dieser seite.</p>
+          <ol data-toc-list></ol>
+        </nav>
+        <div class="share">
+          <p class="label">teilen.</p>
+          <button type="button" class="share-btn rollable" data-copy-link data-copied="kopiert."><span class="roll"><span>Link kopieren</span><span aria-hidden="true">Link kopieren</span></span></button>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://x.com/intent/post?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fde%2Farticles%2Fvom-tresen-zum-bon%2F&text=vom+tresen+zum+bon"><span class="roll"><span>auf X posten</span><span aria-hidden="true">auf X posten</span></span></a>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fde%2Farticles%2Fvom-tresen-zum-bon%2F"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="prose" data-prose>
+      <p>Am 22. November habe ich die sechste Notiz dieser Reihe veröffentlicht, die Challenge, die Ramiah Trask gestellt hat: hundert Tage, hundert Unternehmen, hundert Websites. Tag eins war ein Familienbauunternehmen in der Marina Alta. <a href="https://wellyington.github.io/journal/de/articles/die-website-vor-dem-ja/">Die Seite ist hier.</a> Tag zwei war ein Theater in Málaga. <a href="https://wellyington.github.io/journal/de/articles/platz-fuer-eine-ganze-saison/">Hier ist sie.</a> Tag drei war ein Familienrestaurant in Estepona. <a href="https://wellyington.github.io/journal/de/articles/ein-platz-an-der-langen-tafel/">Hier ist sie.</a> Tag vier war eine private Immobilienberatung in Málaga. <a href="https://wellyington.github.io/journal/de/articles/urteil-statt-masse/">Hier ist sie.</a> Tag fünf war ein Restaurant mit Degustationsmenüs in Motril. <a href="https://wellyington.github.io/journal/de/articles/so-sorgfaeltig-wie-die-kueche/">Hier ist sie.</a></p>
+
+<p>Heute geht es um das alltäglichste Unternehmen der sechs, und vielleicht um das, dessen Website am häufigsten benutzt wird. El Dorado ist ein Hähnchengrill an der Avenida Puerta del Mar in Estepona, meiner eigenen Stadt. Grillhähnchen, Pommes, hausgemachte Kroketten, Burger, Sandwiches, argentinische Empanadas, Soßen, Getränke. Man kann zur Lieferung oder zur Abholung bestellen, jeden Tag, mittags und abends. Es gibt schon eine Website und einen Onlineshop, unter <a href="https://pollosasadosadomicilioestepona.es/">pollosasadosadomicilioestepona.es</a>.</p>
+
+<p>Eine Website für Grillhähnchen hat zwei Aufgaben. Sie soll hungrig machen, und sie soll das Bestellen leicht machen. Die meisten Seiten für Essen zum Mitnehmen schaffen eines von beiden. Das Konzept ist hier: <a href="https://wellyington.github.io/challenge/day6/">El Dorado, Tag sechs</a>.</p>
+
+<h2 id="der-tresen-nicht-der-katalog">der tresen, nicht der katalog</h2>
+
+<p>Denken Sie daran, wie Sie am Tresen eines Hähnchengrills bestellen. Sie fangen nicht mit Stöbern an. Die Person hinter dem Tresen stellt zuerst zwei Fragen: zum Mitnehmen oder nach Hause geliefert, und für wann? Erst dann sagen Sie, was Sie wollen. Ein ganzes Hähnchen, große Pommes, ein paar Kroketten, eine Flasche Cola. Sie schreibt es auf einen Bon, liest es Ihnen vor, nennt die Summe.</p>
+
+<p>Die meisten Online-Bestellungen machen das andersherum. Sie zeigen einen Laden voller Produkte, lassen einen Warenkorb füllen und fragen erst ganz am Ende, an der Kasse, ob man Lieferung möchte und zu welcher Uhrzeit. Dort stellen die Leute fest, dass das gewünschte Zeitfenster weg ist oder die Lieferung ihre Straße nicht erreicht, und geben auf.</p>
+
+<p>Also kopiert das Konzept den Tresen. Das Erste auf der Seite, unter der Überschrift, ist ein kleines Feld mit zwei Fragen. 01: wie hätten Sie es gern, a domicilio oder para recoger, geliefert oder zum Abholen. 02: für wann, lo antes posible, so bald wie möglich, oder eine feste Uhrzeit aus einer Reihe von Schaltflächen, 13:30, 14:30, 20:00, 21:00 oder eine andere Zeit. Dann eine dunkle Schaltfläche: 03, elegir mi pedido, meine Bestellung wählen. Sie führt hinunter zur Karte.</p>
+
+<p>Sie sagen dem Laden, wie Sie es wollen, bevor Sie die Karte überhaupt sehen. So würde es die Person am Tresen machen, und es bedeutet, dass der Rest der Seite schon weiß, was Sie vorhaben.</p>
+
+<p><img src="/images/journal/100-days-day-6/01-hero-ordering.webp" alt="Das Konzept für El Dorado auf einem großen Bildschirm, mit der Überschrift Pollo asado al fuego, directo a tu puerta, einem freigestellten Grillhähnchen und dem Feld, das nach dem Wie und Wann fragt, neben einem Handy mit der Karte und der Leiste Mi comanda." />
+<em>Der Anfang: die Überschrift, das Hähnchen und die zwei Fragen, die der Tresen zuerst stellen würde.</em></p>
+
+<p><img src="/images/journal/100-days-day-6/02-ordering-flow.webp" alt="Das Bestellfeld aus der Nähe auf einem großen Bildschirm und einem Handy: 01 wie hätten Sie es gern, 02 für wann und 03 meine Bestellung wählen." />
+<em>Wie, wann, dann die Karte. So wie am Tresen.</em></p>
+
+<h2 id="ein-hähnchen-auf-der-seite">ein hähnchen auf der seite</h2>
+
+<p>Die Überschrift ist der schlichteste Satz, den ich schreiben konnte: pollo asado al fuego, directo a tu puerta. Hähnchen vom Feuer, direkt an Ihre Tür. Sie ist sehr groß gesetzt, in einer kräftigen, leicht gestauchten Grotesk, in Creme und Gold, mit al fuego in einer dünnen kursiven Serifenschrift dazwischen. Sie liest sich wie das Schild über einem Laden.</p>
+
+<p>Daneben das, wofür die Leute tatsächlich kommen: ein Grillhähnchen, goldbraun und glänzend, Kräuter auf der Haut. Ich habe es aus seinem Foto freigestellt, damit es direkt auf der dunkelbraunen Seite liegt, ohne Kasten drumherum. Ein langsamer Textring dreht sich darum, un sabor único, pollos asados, Estepona, El Dorados eigene Zeile. Dahinter ein warmes Glühen, ein paar aufsteigende Funken, und auf dem Computer neigt es sich ganz leicht zum Mauszeiger.</p>
+
+<p>Ich weiß, wie das auf Papier klingt. Auf dem Bildschirm ist es ruhig. Es geht darum, dass das Erste, was man sieht, das Essen ist, in einer Größe, in der man es fast riechen kann.</p>
+
+<p><img src="/images/journal/100-days-day-6/06-hero-chicken.webp" alt="Das freigestellte Grillhähnchen auf dunkelbraunem Grund, mit einem Textring darum, auf dem Un sabor único, pollos asados, Estepona steht." />
+<em>Aus dem Hintergrund freigestellt, damit es direkt auf der Seite liegt. Ein warmes Glühen, ein paar Funken und ein langsam drehender Textring.</em></p>
+
+<h2 id="die-echte-karte-jeder-preis">die echte karte, jeder preis</h2>
+
+<p>Der zweite Abschnitt heißt haz tu comanda, stellen Sie Ihre Bestellung zusammen. Comanda ist das spanische Wort für den Bestellbon, nach dem die Küche arbeitet, und die ganze Idee dieses Konzepts beruht darauf.</p>
+
+<p>Links die neun Kategorien aus El Dorados eigener Karte, jede mit der Zahl ihrer Gerichte: Hähnchen und frittierte Beilagen, Burger, Sandwiches, Baguettes, hausgemachte Kroketten, Empanadas, zum Teilen, Soßen und Getränke. In der Mitte die Gerichte der gewählten Kategorie, nummeriert wie auf einer Menütafel, jedes mit kurzer Beschreibung und Preis. Rechts der Bon.</p>
+
+<p>Ich habe die Karte nicht vereinfacht, um das Design leichter zu machen. Ein echter Hähnchengrill hat Größen, und an den Größen scheitern Online-Bestellungen meistens. Ein halbes Hähnchen kostet 7 Euro, ein ganzes 12. Pommes kosten klein 2,50 und groß 4. Kroketten gibt es zu fünf und zu zehn. Eine Flasche Cola hat einen oder zwei Liter. Also hat jede Größe ihren eigenen Preis und ihre eigene Plus-Schaltfläche. Man wählt keine Größe aus einem Menü und drückt dann auf Hinzufügen. Man drückt das Plus neben der Größe, die man will. Die Summe stimmt immer, weil es keinen Zwischenschritt gibt, bei dem etwas schiefgehen kann.</p>
+
+<p>Die Chicken Wings führen ihre neun Soßen auf, von Knoblauch-Parmesan bis Carolina Reaper. Die Burger sagen, woraus sie gemacht sind: 100 % Rind. Und unter den Kategorien gibt es einen kleinen Link zur ganzen Karte als PDF, die El Dorado schon veröffentlicht, für alle, die lieber alles auf einmal lesen.</p>
+
+<p><img src="/images/journal/100-days-day-6/04-full-menu.webp" alt="Der Abschnitt Haz tu comanda auf einem großen Bildschirm, mit den neun Kategorien links, Grillhähnchen, Wings und Pommes in der Mitte mit Größen und Preisen und dem Bon rechts, neben einem Handy mit derselben Karte." />
+<em>Alle neun Kategorien aus El Dorados eigener Karte. Jede Größe hat ihren eigenen Preis und ihre eigene Plus-Schaltfläche, also stimmt die Summe immer.</em></p>
+
+<h2 id="der-bon-druckt-beim-bestellen">der bon druckt beim bestellen</h2>
+
+<p>Das ist der Teil, der mir am meisten Spaß gemacht hat. Während man Dinge hinzufügt, erscheinen sie rechts auf dem Bildschirm auf einem Bon, gezeichnet wie die Papierstreifen aus einem Küchendrucker: cremefarbenes Papier, eine Schreibmaschinenschrift, unten ein gezackter Abrissrand.</p>
+
+<p>Oben steht comanda Nummer 981, oder welche Nummer auch immer man bekommt, mit der Uhrzeit. Dann asador de pollos El Dorado und die Adresse. Dann die zwei Antworten vom Anfang: a domicilio, lo antes posible. Dann jede Zeile, wie man sie hinzufügt: 1 Grillhähnchen, ganz, 12 Euro. 1 Pommes, groß, 4 Euro. 1 Schinkenkroketten, 10 Stück, 7 Euro. 1 Flasche Cola, 2 Liter, 2,50. Die Zahl der Artikel und die Summe, 25,50 Euro.</p>
+
+<p>Jedes Mal, wenn man etwas hinzufügt, gleitet unten auf dem Bildschirm eine kleine Nachricht herein, die es bestätigt: hinzugefügt, Flasche Cola, 2 Liter, mit einem Link zum Bon. Ändert man seine Meinung, wird aus dem Plus ein Minus und eine Zahl.</p>
+
+<p>Unter der Summe eine Zeile zu den Lieferbedingungen, ein Feld für die Lieferadresse und eine Schaltfläche: finalizar pedido online, Bestellung online abschließen. Darunter, klein, die Alternative: o pídelo por teléfono, oder telefonisch bestellen, 952 63 33 18.</p>
+
+<p>Um klar zu sagen, was das Konzept an dieser Stelle tut: Die Schaltfläche führt zum bestehenden Onlineshop von El Dorado, um die Bestellung dort abzuschließen. Die Artikel auf dem Bon werden im Konzept nicht übergeben. In einer echten Umsetzung ist der Bon genau das, was die Küche bekommen würde, entweder im Shop, den sie schon nutzen, oder direkt auf einem Drucker hinter dem Tresen. Das Design ist der Teil, der für den Kunden zählt: Man sieht seine Bestellung die ganze Zeit, in derselben Form, die die Küche sehen wird.</p>
+
+<p><img src="/images/journal/100-days-day-6/03-live-comanda.webp" alt="Der Bestellbon auf einem großen Bildschirm, mit El Dorados Namen und Adresse, Art und Uhrzeit, vier Artikeln mit Größen und Preisen und einer Summe von 25,50 Euro, über dem Feld für die Lieferadresse und der Schaltfläche Finalizar pedido online." />
+<em>Jedes Gericht druckt sich auf einen Bon im Papierstil, mit gezacktem Rand, Bestellnummer, Uhrzeit und laufender Summe.</em></p>
+
+<h2 id="zeigt-immer-ob-geöffnet-ist">zeigt immer, ob geöffnet ist</h2>
+
+<p>Nichts ist ärgerlicher, als bei einem Imbiss zu bestellen, der dann geschlossen hat. El Dorado öffnet jeden Tag von 10:30 bis 16:00 Uhr und von 19:00 bis 22:00 Uhr, und das Konzept sagt das überall, wo es zählt.</p>
+
+<p>Eine goldene Leiste läuft ganz oben über die Seite. Ist der Laden geöffnet, steht dort abierto ahora, pedidos hasta las 16:00, jetzt geöffnet, Bestellungen bis 16:00 Uhr, abends bis 22:00 Uhr. Ist er geschlossen, steht dort, wann er wieder öffnet, um 10:30 oder um 19:00 Uhr, und dazu programa tu pedido, planen Sie Ihre Bestellung. Niemand wird abgewiesen. Man erfährt, wann man wiederkommen kann und dass man vorbestellen kann.</p>
+
+<p>Weiter unten hat der Abschnitt mit den Öffnungszeiten ein 24-Stunden-Zifferblatt. Die zwei Öffnungszeiten sind als Bögen am Rand gezeichnet, mittags in Gold und abends in Karamell, und der Zeiger zeigt die echte Uhrzeit in Estepona. Um 13:42 steht er im Mittagsbogen, und in der Mitte steht abierto ahora. Daneben: abiertos todos los días, jeden Tag geöffnet, die zwei Zeitfenster, die Adresse an der Avenida Puerta del Mar, eine Schaltfläche für die Route und die Telefonnummer.</p>
+
+<p>Die Uhr liest die Uhrzeit in Estepona, nicht auf Ihrem Handy, also stimmt sie auch für jemanden, der aus London für seine Eltern bestellt.</p>
+
+<p><img src="/images/journal/100-days-day-6/05-live-status.webp" alt="Der Abschnitt mit den Öffnungszeiten, mit einer 24-Stunden-Uhr, die 13:42 im Mittagsbogen zeigt, und den Worten abierto ahora, der Überschrift Abiertos todos los días, den zwei Zeitfenstern und der Adresse, neben einem Handy mit derselben Uhr." />
+<em>Die goldene Leiste oben und die 24-Stunden-Uhr lesen die echte Uhrzeit in Estepona. Der Zeiger wandert über den Mittags- und den Abendbogen.</em></p>
+
+<h2 id="gemacht-für-einen-daumen">gemacht für einen daumen</h2>
+
+<p>Die meisten Bestellungen bei einem Laden wie diesem passieren auf dem Handy, mit einer Hand, oft nebenbei. Also habe ich zuerst die Handyfassung gestaltet und danach den großen Bildschirm.</p>
+
+<p>Unten auf dem Bildschirm gibt es eine Leiste, die sich nie bewegt: mi comanda, mit der Zahl der Artikel, und llamar, anrufen. Tippt man das Erste, springt man zum Bon. Tippt man das Zweite, wählt das Handy den Laden. Was auch immer man gerade ansieht, Bestellen oder Anrufen ist einen Tipper entfernt.</p>
+
+<p>Auf dem Handy sind die Kategorien keine Reihe, die man seitwärts scrollen muss, was man leicht übersieht. Sie sind ein Raster großer Schaltflächen, zwei pro Reihe, damit alle neun gleichzeitig sichtbar sind und jede groß genug für einen Daumen ist. Die Bestätigung erscheint direkt über der unteren Leiste, wo die Augen ohnehin sind.</p>
+
+<p>Das Menü öffnet sich über den ganzen Bildschirm, mit der goldenen Statusleiste oben, den fünf Abschnitten der Website, einer großen Schaltfläche, um den Laden unter 952 63 33 18 anzurufen, und unten wieder dem Hähnchen.</p>
+
+<p><img src="/images/journal/100-days-day-6/08-phones-first.webp" alt="Drei Handys: die Karte mit der fixierten Leiste Mi comanda und Llamar und einer Bestätigung, das Vollbildmenü mit der Anruf-Schaltfläche und das Raster der neun Kategorien." />
+<em>Eine fixierte Leiste mit dem Bon und einer Anruf-Schaltfläche. Kategorien als große Tippflächen, ohne seitliches Scrollen.</em></p>
+
+<h2 id="ihre-marke-so-wie-sie-ist">ihre marke, so wie sie ist</h2>
+
+<p>Jedes Konzept dieser Reihe hatte bisher einen neuen Look. Dieses nicht, und zwar mit Absicht.</p>
+
+<p>El Dorado hat schon eine Marke, die man in Estepona kennt: ein Logo mit einem Hähnchen vor Flammen und einem Band mit asador de pollos El Dorado. Es ist kein minimalistisches Logo, und das muss es auch nicht sein. Es ist das Schild über dem Laden. Also habe ich es behalten, gesäubert und vergrößert, damit es auf modernen Bildschirmen scharf bleibt, und alles andere darum herum gebaut.</p>
+
+<p>Auch die Farben kommen aus dem Logo. Espresso, #24190F, für den Hintergrund. Braun, #876445. Karamell, #CA965C. Gold, #EEC373, für Schaltflächen und die obere Leiste. Creme, #F4DFBA, für den Bon und die hellen Abschnitte. Auf einer dunklen Seite sehen sie aus wie das Innere eines Grills, und genau darum geht es.</p>
+
+<p>Die Schrift ist neu. Bricolage Grotesque, kräftig und eng gesetzt, für die großen Überschriften, damit sie sich wie ein Ladenschild lesen. Instrument Serif in Kursiv für die wärmeren Wörter. Space Mono, eine Schreibmaschinenschrift, für den Bon und die kleinen Etiketten. Inter für alles, was man schnell lesen muss.</p>
+
+<p>Es gibt auch einen Abschnitt über das Haus: un sabor único, sin atajos, ein einzigartiger Geschmack, ohne Abkürzungen. Sie grillen jeden Tag und machen selbst, was sich selbst machen lässt: Kroketten mit Hähnchen, Schinken und Spinat und Burger aus 100 % Rind. Daneben drei echte Kundenbewertungen, mit Papierklebeband befestigt wie Zettel am Kühlschrank. Ein Kunde nennt El Dorado den besten Grill an der ganzen Costa del Sol. Ein anderer lobt einen der wenigen Orte, an denen man für eine feste Uhrzeit bestellt und sie eingehalten wird.</p>
+
+<p><img src="/images/journal/100-days-day-6/09-brand.webp" alt="El Dorados eigenes Logo, ein Hähnchen vor Flammen mit einem Band Asador de Pollos El Dorado, neben einem Handy mit drei Kundenbewertungen auf Zetteln mit Klebeband, über den fünf Farben der Palette." />
+<em>El Dorados eigenes Logo, drei echte Kundenbewertungen und die fünffarbige Palette aus der Marke.</em></p>
+
+<h2 id="bewegung-mit-zurückhaltung">bewegung mit zurückhaltung</h2>
+
+<p>Ein paar kleine Dinge bewegen sich auf dieser Seite, und jedes hat eine Aufgabe. Die Zeilen der Überschrift gleiten beim Laden eine nach der anderen nach oben. Abschnitte blenden sich ein, wenn man zu ihnen scrollt. Das Foto vom Grill im Abschnitt über das Haus wandert leicht. Eine dünne goldene Linie oben an der Kopfzeile zeigt, wie weit man auf der Seite ist.</p>
+
+<p>Zwischen den Abschnitten gibt es eine kurze Geschichte in drei Wörtern, so wie ein Laden sie an die Wand malen würde. Pides. Asamos. Disfrutas. Sie bestellen, online oder telefonisch. Wir grillen, jeden Tag, mittags und abends, hier in Estepona. Sie genießen, fertig zur vereinbarten Zeit, noch heiß. Ganz unten auf der Seite steht El Dorado sehr groß in der Fußzeile, mit einem langsamen Glanz darüber.</p>
+
+<p>Alle Bewegungen schalten sich für Besucher ab, die ihr Handy oder ihren Computer gebeten haben, Bewegung zu reduzieren. Die Seite funktioniert ohne sie genau gleich.</p>
+
+<p><img src="/images/journal/100-days-day-6/07-editorial-motion.webp" alt="Redaktionelle Details: die Wörter Pides, Asamos und Disfrutas, der Abschnitt über das Haus mit einem Foto vom Grill und Kundenbewertungen auf Klebeband und der große Schriftzug El Dorado in der Fußzeile." />
+<em>Kräftige Schrift, kursive Serifen, Bewertungen wie Zettel aufgeklebt und Bewegung, die sich auf Wunsch abschaltet.</em></p>
+
+<h2 id="was-das-konzept-ist-und-was-als-nächstes-kommt">was das konzept ist und was als nächstes kommt</h2>
+
+<p>El Dorados Logo, Farben, Karte, Preise, Öffnungszeiten, Adresse, Telefonnummer und die Kundenbewertungen auf der Seite gehören ihnen. Ich habe nichts davon geändert. Neu sind die Reihenfolge, der Bon, die Uhr und wie sich die Seite auf dem Handy verhält.</p>
+
+<p>Zwei Dinge müssten passieren, um aus dem Konzept einen funktionierenden Shop zu machen. Erstens muss der Bon die Küche erreichen: entweder im Onlineshop, den El Dorado schon betreibt, oder als gedruckter Bon hinter dem Tresen. Zweitens sollten die Zeitfenster aus der Küche selbst kommen, damit ein voller Sonntagmittag ein Zeitfenster schließen kann, bevor es überläuft. Beides ist nicht kompliziert. Beides lohnt sich, richtig gemacht zu werden.</p>
+
+<p>Ich habe keine Zahlen zu Bestellungen oder Umsätzen, und ich erfinde keine.</p>
+
+<h2 id="wenn-man-bei-ihnen-per-handy-bestellt">wenn man bei ihnen per handy bestellt</h2>
+
+<p>Vielleicht verkaufen Sie keine Grillhähnchen. Viele kleine Unternehmen an dieser Küste nehmen aber Bestellungen an: eine Bäckerei, die Torten auf Bestellung backt, eine Pizzeria, ein Blumenladen, eine Wäscherei, ein Metzger, der Grillpakete fürs Wochenende vorbereitet. Ihre Kunden bestellen meist vom Handy aus, in Eile, und die Website verlangt meist, dass sie wie ein Verkäufer denken.</p>
+
+<p>Es hilft dasselbe wie hier. Fragen Sie zuerst nach dem Wie und Wann. Zeigen Sie jede Option mit ihrem eigenen Preis. Lassen Sie die Leute ihre Bestellung die ganze Zeit sehen, in der Form, in der Sie sie bekommen werden. Sagen Sie klar, ob Sie geöffnet haben, und wenn nicht, wann. Und halten Sie die Telefonnummer einen Tipper entfernt, weil manche immer lieber anrufen.</p>
+
+<p>Ich bin Webdesigner in Estepona an der Costa del Sol und baue Websites wie diese für Unternehmen in ganz Spanien. Wenn das nach Ihrem Unternehmen klingt, schreiben Sie mir über <a href="https://wellyington.github.io/de/">die Hauptseite</a>. Sagen Sie mir, was Sie tun und wo, und ich antworte in klarer Sprache. Das Konzept ist <a href="https://wellyington.github.io/challenge/day6/">hier</a>, und die aktuelle Website von El Dorado <a href="https://pollosasadosadomicilioestepona.es/">hier</a>, damit Sie beide vergleichen können. Sechs geschafft, noch vierundneunzig.</p>
+
+      <p class="fin" aria-label="Ende des Eintrags">ende.</p>
+    </div>
+  </div><div class="rail entry-tags">
+    <span class="label">abgelegt unter</span>
+    <ul class="chips"><li>100 tage</li><li>fallstudie</li><li>essen zum mitnehmen</li><li>online-bestellung</li><li>estepona</li></ul>
+  </div><nav class="rail pager" aria-label="weitere einträge."><a class="pager-cell rollable" href="/journal/de/articles/so-sorgfaeltig-wie-die-kueche/">
+      <span class="label">← vorheriger</span>
+      <span class="pager-title">so sorgfältig wie die küche<span class="dot">.</span></span>
+    </a><a class="pager-cell pager-cell--next rollable" href="/journal/de/articles/derselbe-pool-bei-nacht/">
+      <span class="label">nächster →</span>
+      <span class="pager-title">derselbe pool bei nacht<span class="dot">.</span></span>
+    </a></nav>
+</article><section class="section section--last" aria-labelledby="more-title">
+  <div class="rail section-head">
+    <span class="label">Weiterlesen</span>
+    <h2 id="more-title" class="h-section">weitere einträge.</h2>
+  </div>
+  <div class="rail">
+    <ul class="cards"><li class="card"><a href="/journal/de/articles/ganz-schoen-wild/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-19/10-landscape.webp" alt="Titelbild der Fallstudie zur Website von Wild Doll Co.: Design Challenge Day 19, ein großer Bildschirm mit A little western. A lot of wild. neben einem Foto von zwei Frauen mit Cowboyhüten und Wild-Doll-Co.-Sweatshirts unter dem Schild der Boutique und ein Handy mit dem Vollbildmenü." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 021</span>
+</div>
+<span class="label">100 Tage · 06.12.26</span><span class="card-title">ganz schön wild<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/de/articles/ohne-eile-ankommen/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-18/10-landscape.webp" alt="Titelbild der Fallstudie zur Website von Marbella VIP Ride: Design Challenge Day 18, ein großer Bildschirm mit einem schwarzen Mercedes-Maybach mit eingeschalteten Scheinwerfern über goldenen Straßenlinien unter Arrive unhurried und ein Handy mit dem Vollbildmenü." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 020</span>
+</div>
+<span class="label">100 Tage · 05.12.26</span><span class="card-title">ohne eile ankommen<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/de/articles/die-richtige-adresse/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-17/10-landscape.webp" alt="Titelbild der Fallstudie zur Website von Marcco Imóveis: Design Challenge Day 17, ein großer Bildschirm mit einer gezeichneten Stadt bei Nacht mit erleuchteten Fenstern, Araukarien und einem gelben Ipê unter O endereço certo começa com confiança und ein Handy mit dem Vollbildmenü." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 019</span>
+</div>
+<span class="label">100 Tage · 05.12.26</span><span class="card-title">die richtige adresse<span class="dot">.</span></span></a></li></ul>
+  </div>
+</section>
+  </main>
+
+  <footer class="foot"><div class="foot-banner">
+    <img src="/images/footer-city.webp" alt="" loading="lazy" decoding="async">
+    <p class="label">Unabhängig aus Überzeugung · Öffentlich geschrieben</p>
+  </div><nav class="foot-nav" aria-label="Footer"><a href="/journal/de/" class="rollable"><span class="roll"><span>journal</span><span aria-hidden="true">journal</span></span>
+    </a><a href="/journal/de/archive/" class="rollable"><span class="roll"><span>archiv</span><span aria-hidden="true">archiv</span></span>
+    </a><a href="/journal/de/about/" class="rollable"><span class="roll"><span>über mich</span><span aria-hidden="true">über mich</span></span>
+    </a><a href="https://wellyington.github.io/de/" target="_blank" rel="noopener" class="rollable"><span class="roll"><span>hauptseite</span><span aria-hidden="true">hauptseite</span></span>
+    </a></nav>
+
+  <div class="rail rail--light">
+    <div class="foot-cols">
+      <div class="foot-col">
+        <p class="label">anderswo</p>
+        <ul class="foot-social"><li><a href="https://x.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>X</span><span aria-hidden="true">X</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://instagram.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>Instagram</span><span aria-hidden="true">Instagram</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://www.linkedin.com/in/wellyington/" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="/journal/de/feed.xml" class="rollable"><span class="roll"><span>RSS</span><span aria-hidden="true">RSS</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-col--right">
+        <p class="label">schreiben Sie mir</p>
+        <a class="foot-mail" href="mailto:welly.almeida@gmail.com">welly.almeida@gmail.com</a>
+        <p class="foot-small">Ich lese alle Antworten. Jede einzelne.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="wordmark-xl" aria-hidden="true">Wellyington</p><nav class="foot-legal" aria-label="Rechtliches">
+    <a href="/de/datenschutz/">Datenschutz</a>
+    <a href="/de/cookies/">Cookies</a>
+    <a href="/de/impressum/">Impressum</a>
+    <a href="#" data-cookie-settings>Cookie-Einstellungen</a>
+  </nav>
+
+  <div class="foot-colophon">
+    <span>© 2026 Wellyington</span>
+    <span>Gesetzt in Space Grotesk · Gebaut mit Jekyll</span>
+    <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
+  </div>
+</footer>
+
+
+  <div class="hover-peek" aria-hidden="true" data-peek><img alt=""></div>
+  <script src="/journal/assets/js/journal.js" defer></script>
+</body>
+</html>

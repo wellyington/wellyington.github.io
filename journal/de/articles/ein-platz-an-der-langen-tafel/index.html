@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="de" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17484d">
+<script>
+  /* Set the theme before first paint — no flash. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("journal-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/journal/assets/css/journal.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="describedby" type="text/markdown" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Wellyington — Journal" href="/journal/de/feed.xml">
+<link rel="alternate" hreflang="en" href="https://wellyington.github.io/journal/en/articles/a-seat-at-the-long-table/">
+<link rel="alternate" hreflang="x-default" href="https://wellyington.github.io/journal/en/articles/a-seat-at-the-long-table/">
+<link rel="alternate" hreflang="es" href="https://wellyington.github.io/journal/es/articles/un-sitio-en-la-mesa-larga/">
+<link rel="alternate" hreflang="pt-BR" href="https://wellyington.github.io/journal/pt/articles/um-lugar-na-mesa-comprida/">
+<link rel="alternate" hreflang="ru" href="https://wellyington.github.io/journal/ru/articles/mesto-za-dlinnym-stolom/">
+<link rel="alternate" hreflang="de" href="https://wellyington.github.io/journal/de/articles/ein-platz-an-der-langen-tafel/">
+<script src="/js/consent.js" data-ga="G-4XBY16BPLY" data-bg="rgb(var(--fg))" data-fg="rgb(var(--bg))" defer></script>
+<title>Website-Konzept für ein Restaurant: Los Arcos, Estepona · Wellyington</title>
+<meta name="description" content="Ein Startseitenkonzept für Los Arcos, eine familiäre Bar mit Restaurant in Estepona: Speisekarte, Programm, Öffnungszeiten und eine Reservierungsanfrage, hel...">
+<meta name="keywords" content="Restaurant-Website in Estepona gestalten, Website-Konzept für Bar und Restaurant, Website für ein Familienrestaurant an der Costa del Sol, Restaurant-Website mit Reservierungsformular, Öffnungszeiten eines Restaurants auf der Website, Restaurant mit Sunday Carvery in Estepona, Speisekarte auf dem Handy, Webdesigner in Estepona, Challenge 100 Tage 100 Websites">
+<meta name="author" content="Wellyington">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://wellyington.github.io/journal/de/articles/ein-platz-an-der-langen-tafel/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wellyington — Journal">
+<meta property="og:title" content="Website-Konzept für ein Restaurant: Los Arcos, Estepona">
+<meta property="og:description" content="Ein Startseitenkonzept für Los Arcos, eine familiäre Bar mit Restaurant in Estepona: Speisekarte, Programm, Öffnungszeiten und eine Reservierungsanfrage, hel...">
+<meta property="og:url" content="https://wellyington.github.io/journal/de/articles/ein-platz-an-der-langen-tafel/">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:image" content="https://wellyington.github.io/images/journal/100-days-day-3/09-cover.webp">
+<meta property="og:image:alt" content="Titelbild der Fallstudie zu einem Startseitenkonzept für Los Arcos in Estepona: der Anfang geteilt zwischen einem cremefarbenen und einem anthrazitfarbenen Modus auf einem großen Bildschirm, dazu dieselbe Seite auf einem Handy.">
+<meta property="article:published_time" content="2026-11-19T22:30:00+01:00">
+<meta property="article:modified_time" content="2026-11-19T22:30:00+01:00">
+<meta property="article:author" content="https://wellyington.github.io/">
+<meta property="article:section" content="100 Tage">
+<meta property="article:tag" content="Restaurant-Website in Estepona gestalten">
+<meta property="article:tag" content="Website-Konzept für Bar und Restaurant">
+<meta property="article:tag" content="Website für ein Familienrestaurant an der Costa del Sol">
+<meta property="article:tag" content="Restaurant-Website mit Reservierungsformular">
+<meta property="article:tag" content="Öffnungszeiten eines Restaurants auf der Website">
+<meta property="article:tag" content="Restaurant mit Sunday Carvery in Estepona">
+<meta property="article:tag" content="Speisekarte auf dem Handy">
+<meta property="article:tag" content="Webdesigner in Estepona">
+<meta property="article:tag" content="Challenge 100 Tage 100 Websites">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Website-Konzept für ein Restaurant: Los Arcos, Estepona">
+<meta name="twitter:description" content="Ein Startseitenkonzept für Los Arcos, eine familiäre Bar mit Restaurant in Estepona: Speisekarte, Programm, Öffnungszeiten und eine Reservierungsanfrage, hel...">
+<meta name="twitter:image" content="https://wellyington.github.io/images/journal/100-days-day-3/09-cover.webp">
+<meta name="twitter:image:alt" content="Titelbild der Fallstudie zu einem Startseitenkonzept für Los Arcos in Estepona: der Anfang geteilt zwischen einem cremefarbenen und einem anthrazitfarbenen Modus auf einem großen Bildschirm, dazu dieselbe Seite auf einem Handy.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://wellyington.github.io/journal/de/articles/ein-platz-an-der-langen-tafel/#article",
+      "url": "https://wellyington.github.io/journal/de/articles/ein-platz-an-der-langen-tafel/",
+      "mainEntityOfPage": "https://wellyington.github.io/journal/de/articles/ein-platz-an-der-langen-tafel/",
+      "headline": "Website-Konzept für ein Restaurant: Los Arcos, Estepona",
+      "alternativeHeadline": "ein platz an der langen tafel",
+      "description": "Ein Startseitenkonzept für Los Arcos, eine familiäre Bar mit Restaurant in Estepona: Speisekarte, Programm, Öffnungszeiten und eine Reservierungsanfrage, hel...",
+      "inLanguage": "de",
+      "datePublished": "2026-11-19T22:30:00+01:00",
+      "dateModified": "2026-11-19T22:30:00+01:00",
+      "articleSection": "100 Tage",
+      "keywords": "Restaurant-Website in Estepona gestalten, Website-Konzept für Bar und Restaurant, Website für ein Familienrestaurant an der Costa del Sol, Restaurant-Website mit Reservierungsformular, Öffnungszeiten eines Restaurants auf der Website, Restaurant mit Sunday Carvery in Estepona, Speisekarte auf dem Handy, Webdesigner in Estepona, Challenge 100 Tage 100 Websites",
+      "image": { "@type": "ImageObject", "url": "https://wellyington.github.io/images/journal/100-days-day-3/09-cover.webp", "caption": "Titelbild der Fallstudie zu einem Startseitenkonzept für Los Arcos in Estepona: der Anfang geteilt zwischen einem cremefarbenen und einem anthrazitfarbenen Modus auf einem großen Bildschirm, dazu dieselbe Seite auf einem Handy." },
+      "about": {
+        "@type": "Restaurant",
+        "name": "Los Arcos Bar & Restaurant", "address": { "@type": "PostalAddress", "addressLocality": "Estepona", "addressCountry": "ES" }
+      },
+      "isPartOf": { "@type": "CreativeWorkSeries", "name": "100 Tage", "url": "https://wellyington.github.io/journal/de/" },
+      "author": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" },
+      "publisher": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Journal", "item": "https://wellyington.github.io/journal/de/" },
+        { "@type": "ListItem", "position": 2, "name": "ein platz an der langen tafel", "item": "https://wellyington.github.io/journal/de/articles/ein-platz-an-der-langen-tafel/" }
+      ]
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body class="layout-article">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <div class="grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="bar" data-header>
+  <a href="/journal/de/" class="bar-cell bar-brand" aria-label="Wellyington Journal">
+    <span class="wordmark">Wellyington</span>
+    <span class="wordmark-dot" aria-hidden="true"></span>
+    <span class="bar-kicker">/ journal</span>
+  </a>
+
+  <div class="bar-cell bar-ticker">
+    <p class="sr-only">Ortszeiten und woran ich gerade arbeite.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" data-marquee><span class="tick tick--home">
+          <span>Estepona</span>
+          <span class="mono" data-clock="Europe/Madrid">--:--:--</span>
+          <span class="dim">CET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>London</span>
+          <span class="mono" data-clock="Europe/London">--:--:--</span>
+          <span class="dim">GMT</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>New York</span>
+          <span class="mono" data-clock="America/New_York">--:--:--</span>
+          <span class="dim">ET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>Dubai</span>
+          <span class="mono" data-clock="Asia/Dubai">--:--:--</span>
+          <span class="dim">GST</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Schreibe gerade</span><span>Notizen über kleine Launches</span></span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Höre gerade</span><span>Wellyington — Studio-Entwürfe</span></span>
+        <span class="tick-sep">/</span></div>
+    </div>
+  </div>
+
+  <nav class="bar-cell lang-switch" aria-label="Sprache">
+    <a href="/journal/en/articles/a-seat-at-the-long-table/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/un-sitio-en-la-mesa-larga/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/um-lugar-na-mesa-comprida/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/mesto-za-dlinnym-stolom/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/ein-platz-an-der-langen-tafel/" hreflang="de" lang="de" data-set-lang="de" aria-current="true" title="Deutsch">DE</a>
+  </nav>
+
+  <button type="button" class="bar-cell theme-toggle" data-theme-toggle aria-pressed="false"
+          aria-label="Zum dunklen Modus wechseln" data-label-dark="Zum dunklen Modus wechseln" data-label-light="Zum hellen Modus wechseln">
+    <span class="roll label"><span class="theme-word" data-light="Hell" data-dark="Dunkel"></span><span class="theme-word" data-light="Hell" data-dark="Dunkel" aria-hidden="true"></span></span>
+    <span class="theme-square" aria-hidden="true"><span></span></span>
+  </button><span class="progress" aria-hidden="true"><span data-progress></span></span></header>
+
+<button type="button" class="menu-btn" data-menu-btn aria-label="Menü öffnen" data-label-open="Menü öffnen" data-label-close="Menü schließen" aria-expanded="false" aria-controls="menu">
+  <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+</button>
+
+  <div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Navigation" aria-hidden="true" inert data-menu>
+  <div class="menu-grid">
+    <nav aria-label="Navigation">
+      <p class="label">Navigation</p>
+      <ul class="menu-links"><li>
+          <a href="/journal/de/" class="rollable">
+            <span class="roll"><span>journal.</span><span aria-hidden="true">journal.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/archive/" class="rollable">
+            <span class="roll"><span>archiv.</span><span aria-hidden="true">archiv.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/about/" class="rollable">
+            <span class="roll"><span>über mich.</span><span aria-hidden="true">über mich.</span></span>
+          </a>
+        </li><li>
+          <a href="https://wellyington.github.io/de/" target="_blank" rel="noopener" class="rollable">
+            <span class="roll"><span>hauptseite.</span><span aria-hidden="true">hauptseite.</span></span>
+          </a>
+        </li></ul>
+    </nav>
+
+    <div class="menu-latest">
+      <p class="label">Neueste Einträge</p><ol><li>
+          <a href="/journal/de/articles/ganz-schoen-wild/" class="menu-entry">
+            <span class="mono dim">Nr. 021</span>
+            <span>ganz schön wild<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/articles/ohne-eile-ankommen/" class="menu-entry">
+            <span class="mono dim">Nr. 020</span>
+            <span>ohne eile ankommen<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/articles/die-richtige-adresse/" class="menu-entry">
+            <span class="mono dim">Nr. 019</span>
+            <span>die richtige adresse<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/articles/nach-gewicht-von-hand/" class="menu-entry">
+            <span class="mono dim">Nr. 018</span>
+            <span>nach gewicht, von hand<span class="dot">.</span></span>
+          </a>
+        </li></ol></div>
+  </div>
+
+  <div class="menu-foot">
+    <nav class="lang-switch lang-switch--menu" aria-label="Sprache"><a href="/journal/en/articles/a-seat-at-the-long-table/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/un-sitio-en-la-mesa-larga/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/um-lugar-na-mesa-comprida/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/mesto-za-dlinnym-stolom/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/ein-platz-an-der-langen-tafel/" hreflang="de" lang="de" data-set-lang="de" aria-current="true" title="Deutsch">DE</a></nav>
+    <a class="label rollable" href="/journal/de/feed.xml"><span class="roll"><span>RSS-Feed →</span><span aria-hidden="true">RSS-Feed →</span></span></a>
+  </div>
+</div>
+
+
+  <main id="main" tabindex="-1">
+    <article class="entry">
+
+  <div class="rail entry-bar">
+    <a href="/journal/de/" class="entry-cell entry-back rollable"><span class="roll"><span>← journal</span><span aria-hidden="true">← journal</span></span></a>
+    <span class="entry-cell mono">Nr. 003</span>
+    <span class="entry-cell label">100 Tage</span>
+    <time class="entry-cell" datetime="2026-11-19T22:30:00+01:00">19. November 2026</time>
+    <span class="entry-cell">10 Min. Lesezeit</span>
+  </div>
+
+  <header class="rail entry-head">
+    <h1 class="entry-title">ein platz an der langen tafel<span class="dot">.</span></h1><p class="entry-lede">Tag drei von hundert: ein Startseitenkonzept für Los Arcos, eine familiäre Bar mit Restaurant in Estepona, mit der Karte, der Woche, einer Reservierungsanfrage und einem Licht für mittags und einem für spät.</p></header>
+
+  <div class="rail entry-cover">
+    <div class="cover cover--lg"><img src="https://wellyington.github.io/images/journal/100-days-day-3/09-cover.webp" alt="Titelbild der Fallstudie zu einem Startseitenkonzept für Los Arcos in Estepona: der Anfang geteilt zwischen einem cremefarbenen und einem anthrazitfarbenen Modus auf einem großen Bildschirm, dazu dieselbe Seite auf einem Handy." fetchpriority="high" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 003</span>
+</div>
+<p class="caption label">Tag drei. Ein Startseitenkonzept für Los Arcos, in beiden Lichtern, auf einem großen Bildschirm und auf einem Handy.</p></div>
+
+  <div class="rail entry-grid">
+    <aside class="entry-aside" aria-label="auf dieser seite.">
+      <div class="entry-aside-inner">
+        <nav class="toc" data-toc hidden>
+          <p class="label">auf dieser seite.</p>
+          <ol data-toc-list></ol>
+        </nav>
+        <div class="share">
+          <p class="label">teilen.</p>
+          <button type="button" class="share-btn rollable" data-copy-link data-copied="kopiert."><span class="roll"><span>Link kopieren</span><span aria-hidden="true">Link kopieren</span></span></button>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://x.com/intent/post?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fde%2Farticles%2Fein-platz-an-der-langen-tafel%2F&text=ein+platz+an+der+langen+tafel"><span class="roll"><span>auf X posten</span><span aria-hidden="true">auf X posten</span></span></a>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fde%2Farticles%2Fein-platz-an-der-langen-tafel%2F"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="prose" data-prose>
+      <p>Am 19. November habe ich die dritte Notiz dieser Reihe veröffentlicht: hundert Tage, hundert Unternehmen, hundert Websites, jede für alle offen. Der erste Tag galt einem Familienbauunternehmen in der Marina Alta, das eine erste klare Seite brauchte, etwas, das sich der Inhaber vor einem Vertrag ansehen konnte. <a href="https://wellyington.github.io/journal/de/articles/die-website-vor-dem-ja/">Die Seite ist hier.</a> Der zweite einem Theater in Málaga, das schon eine volle Saison hatte und eine Reihenfolge brauchte, mit der man etwas anfangen kann. <a href="https://wellyington.github.io/journal/de/articles/platz-fuer-eine-ganze-saison/">Hier ist sie.</a> Heute ist der Weg kürzer.</p>
+
+<p>Los Arcos ist eine Bar mit Restaurant in der Calle Benavista, an der Ausfahrt 1057, in Estepona. Ich arbeite von Estepona aus, also ist das das erste Unternehmen der Reihe in meiner eigenen Stadt. Das ändert wenig an der Arbeit und ziemlich viel an der Sorgfalt. Die Leute hier werden die Seite öffnen und wissen, ob sie nach dem Ort klingt. Sie können das Konzept hier öffnen: <a href="https://wellyington.github.io/challenge/day3/">Los Arcos, Tag drei</a>.</p>
+
+<p>Niemand bei Los Arcos hat mich darum gebeten. Es ist kein Auftrag und nicht ihre offizielle Website. Ihr Name, ihre Gerichte und ihre Woche stehen auf der Seite. Das Konzept ist von mir, und vorerst liegt es unter meiner eigenen Adresse, dem ehrlichen Ort für Arbeit, die noch niemand übernommen hat. Mir wurde nicht gesagt, dass dort jemand hineingeschaut hat.</p>
+
+<h2 id="ein-ort-mit-mehr-als-einem-grund-zu-kommen">ein ort mit mehr als einem grund zu kommen</h2>
+
+<p>Der Bauunternehmer hatte eine Aufgabe zu erklären, das Theater eine Saison. Eine familiäre Bar mit Restaurant hat etwas weniger Ordentliches. Die Leute kommen aus verschiedenen Gründen, zu verschiedenen Uhrzeiten, oft in derselben Gruppe.</p>
+
+<p>Jemand will einen Sonntagsbraten. Jemand anderes will das Spiel auf einem großen Bildschirm. Ein Paar will einen Cocktail und die Band. Eine Mutter oder ein Vater will eine Stunde sitzen, während die Kinder irgendwo sicher herumlaufen. An einem Werktagmorgen will jemand einfach Kaffee und Pancakes vor der Arbeit. Los Arcos macht das alles unter einem Dach: eine offene Küche, das Sunday Carvery, ein Morgencafé, Livesport, Livemusik, Spielbereiche, Essen zum Mitnehmen.</p>
+
+<p>Eine Startseite, die das alles in derselben Lautstärke aufzählt, sagt nichts. Eine, die nur einen Grund herausgreift, lässt die Hälfte der Leute weg, die schon hingehen. Die Aufgabe war also eine Reihenfolge. Zuerst, was für ein Ort das ist. Dann, was man essen kann. Dann, was diese Woche los ist. Dann, wann die Türen offen sind, warum es für Familien funktioniert und wie man an einen Tisch kommt. Alles, was ein Stammgast schon weiß, in der Reihenfolge, die ein Neuer braucht.</p>
+
+<h2 id="gutes-essen-bringt-menschen-zusammen">gutes essen bringt menschen zusammen</h2>
+
+<p>Der Anfang behält ihre eigene Zeile, weil sie gut ist: Good food brings people together, gutes Essen bringt Menschen zusammen. Sie steht in einer hohen, schmalen Serifenschrift, die zweite Hälfte kursiv und im Rot des Hauses. Darüber das Logo, die Bögen mit den kleinen spielenden Figuren. Darunter ein Absatz: eine Bar mit Restaurant im Familienstil, hausgemachtes Essen aus einer offenen Küche, ein traditionelles Sunday Carvery, frische Cocktails, eine Liveband zum Mitsingen und viel Platz für die Kinder zum Spielen.</p>
+
+<p>Dann zwei Schaltflächen, Tisch reservieren oder Programm ansehen. Darunter drei Fakten, nach denen man sonst fragen müsste: das Sunday Carvery für 15,95 €, das Morgencafé ab 8 Uhr von Montag bis Samstag und Bar und Restaurant von Mittwoch bis Sonntag. Ein rotes Band läuft am unteren Rand des Bildschirms mit den Gründen, aus denen die Leute kommen, einer nach dem anderen: Livemusik, frische Cocktails, Spielbereiche, Essen zum Mitnehmen und die Zeile über gutes Essen.</p>
+
+<p>Rechts ein großes Foto einer Platte: tranchiertes Hähnchen, Rippchen, Würstchen, Zwiebelringe, ein Topf Bohnen, ein Schälchen Soße. Ich wollte, dass der erste Bildschirm wie ein Tisch aussieht, nicht wie ein Prospekt.</p>
+
+<p><img src="/images/journal/100-days-day-3/01-split.webp" alt="Der Anfang von Los Arcos, diagonal geteilt zwischen einem cremefarbenen hellen und einem anthrazitfarbenen dunklen Modus, mit dem Logo, der Zeile Good food brings people together und einer Platte mit Grillfleisch." />
+<em>Der erste Bildschirm, in zwei Hälften geschnitten. Derselbe Anfang am Tag und nach Einbruch der Dunkelheit.</em></p>
+
+<h2 id="zwei-lichter-ein-restaurant">zwei lichter, ein restaurant</h2>
+
+<p>Dieser diagonale Schnitt ist der Kern des Konzepts. Die Seite kommt in zwei Modi, und dasselbe Restaurant muss sich in beiden richtig anfühlen.</p>
+
+<p>Der helle ist ein warmes Creme, nah an einer Tischdecke, mit dem Markenrot für alles, was man drücken kann, und für die kursiven Wörter. Er lässt sich mittags auf einer Terrasse mit Sonne auf dem Bildschirm gut lesen. Der dunkle ist Anthrazit, fast schwarz, mit demselben Rot. Er ist angenehmer um zehn Uhr abends, wenn jemand nachsieht, ob die Küche noch offen ist, oder die Seite vom Sofa aus an Freunde schickt.</p>
+
+<p>Ist Ihr Handy schon dunkel eingestellt, öffnet sich die Seite dunkel. Ist es hell eingestellt, öffnet sie sich hell. Eine kleine Schaltfläche in der Navigation wechselt, und die Seite merkt sich Ihre Wahl beim nächsten Mal. Die Karten, die Fotos und das Rot bleiben gleich. Nur der Raum um sie herum ändert sich.</p>
+
+<p><img src="/images/journal/100-days-day-3/02-light.webp" alt="Das Programm-Raster im hellen Modus: das Sunday Carvery auf einer roten Karte, das neue Morgencafé zum halben Preis, die Weihnachtsfeier für Kinder auf einer schwarzen Karte und ein Handy mit dem Familienbereich." />
+<em>Der helle Modus: warmes Creme, Markenrot und die Woche in einem Raster.</em></p>
+
+<p><img src="/images/journal/100-days-day-3/03-dark.webp" alt="Dasselbe Programm-Raster im dunklen Modus, Anthrazit mit Rot, neben einem Handy im dunklen Modus." />
+<em>Der dunkle Modus. Er folgt dem Gerät, bis Sie wählen, und der Schalter merkt es sich.</em></p>
+
+<h2 id="aus-der-offenen-küche">aus der offenen küche</h2>
+
+<p>Eine Restaurantseite öffnet man, um das Essen zu sehen, also kommt das Essen an zweiter Stelle, direkt nach der Begrüßung. Die Überschrift sagt es ohne Umschweife: aus der offenen Küche. Eine Zeile darunter sagt, dass die Lieblingsgerichte traditionell, hausgemacht und frisch zubereitet sind, dort, wo man zusehen kann.</p>
+
+<p>Dann eine kurze Liste von sechs Gerichten, nummeriert wie auf einer Speisekarte: T-Bone-Steak, Butterfly-Hähnchenbrust, Lachssteak mit Chili-Röstkartoffeln, Chili con Carne, Würstchen mit Kartoffelpüree, Schokoladen-Fudge-Kuchen. Jedes trägt ein kleines Etikett: Grill, Fisch, Haus, Klassiker, Dessert. Wählt man eines, erscheint sein Foto neben der Liste. Das T-Bone kommt auf einem Holzbrett, mit einer Scheibe Kräuterbutter, die oben schmilzt.</p>
+
+<p>Unter der Liste nennt ein Satz den Rest der Karte, damit niemand denkt, diese sechs seien alles: legendäre Rippchen, Kabeljau im Bierteig, Sirloin, Burger, Pizza, knackige Salate und Caesar Salad, ein Kindermenü, eine Tafel mit Tagesgerichten in der Bar und Essen zum Mitnehmen. Ich habe mich nicht durch die Karte gegessen, also beschreibe ich nicht den Geschmack. Die Seite beschreibt die Gerichte so, wie Los Arcos es tut, und setzt die Bilder dorthin, wo ein hungriger Mensch hinschaut.</p>
+
+<h2 id="was-los-ist-und-wann-man-uns-findet">was los ist und wann man uns findet</h2>
+
+<p>Als Nächstes kommt die Woche, denn davon lebt eine Bar wie diese. Die Überschrift ist What’s on, was los ist, und das Raster ist ehrlich, was Reservierungen angeht: für manches empfohlen, für anderes nötig.</p>
+
+<p>Das Sunday Carvery bekommt die rote Karte: jeden Sonntag, 15,95 €, ein traditioneller Sonntagsbraten, am Tisch tranchiert. Daneben das neue Morgencafé, zur Eröffnung bis Sonntag, 22. November, die Hälfte auf die Cafékarte, Montag bis Samstag von 8 bis 14 Uhr und sonntags von 8 bis 12 Uhr. Die Weihnachtsfeier für Kinder, Samstag, 19. Dezember, von 14 bis 17 Uhr, hat eine Weihnachtsmann-Grotte, Unterhaltung und ein Buffet von 15 bis 16 Uhr, für 15 € pro Kind, Reservierung nötig. Der erste Weihnachtstag ist ein Viergangmenü für 60 €, eine lange Tafel, Reservierung erforderlich. Dann die Bildschirme, für das Spiel mit Freunden, Familie oder Kollegen, und kostenloses WLAN an den Tischen. Dann die Bar, mit Liveband, frischen Cocktails und dem Hinweis, dass Hochzeiten, Geburtstage und Wiedersehen willkommen sind.</p>
+
+<p>Jede Karte endet mit einer einzigen Handlung: Sonntag reservieren, Plätze reservieren, Weihnachten reservieren, eine Feier planen. Niemand muss herausfinden, was als Nächstes zu tun ist.</p>
+
+<p>Es folgen die Öffnungszeiten, unter When to find us, wann man uns findet. Drei Reiter, weil Los Arcos drei Arten von Öffnungszeiten hat: Restaurant, Bar und Café. Wählt man einen, sagt die große Zeile links, was gerade zählt, nach der Uhrzeit in Estepona: geöffnet, oder öffnet heute um 14:00 Uhr. Rechts steht die ganze Woche, der heutige Tag in Rot markiert. Das Restaurant ist Montag und Dienstag geschlossen, Mittwoch bis Freitag von 14:00 bis 21:00 Uhr geöffnet, samstags von 12:00 bis 21:00 Uhr und sonntags von 12:00 bis 20:00 Uhr. Der kleine grüne Punkt in der Navigation erledigt dasselbe auf einen Blick. Er sagt Café geöffnet, wenn das Café geöffnet ist.</p>
+
+<p><img src="/images/journal/100-days-day-3/04-kitchen-hours.webp" alt="Der Abschnitt zur offenen Küche im hellen Modus mit einem T-Bone-Steak und sechs nummerierten Gerichten, darüber die Öffnungszeiten im dunklen Modus mit Reitern für Restaurant, Bar und Café." />
+<em>Wählen Sie ein Gericht, um es zu sehen. Wählen Sie Restaurant, Bar oder Café, um zu sehen, wann heute geöffnet ist.</em></p>
+
+<h2 id="platz-zum-spielen-zeit-zum-entspannen">platz zum spielen, zeit zum entspannen</h2>
+
+<p>Es gibt einen Abschnitt für Familien, weil das ein großer Teil des Grundes ist, warum man Los Arcos dem Lokal nebenan vorzieht. Platz zum Spielen. Zeit zum Entspannen. Große Spielbereiche mit Geräten beschäftigen die Kinder, während es sich die Erwachsenen bequem machen. Sechs kurze Punkte stehen in zwei Spalten: Spielbereiche, Kindermenü, kostenloses WLAN, Essen zum Mitnehmen, Tagesgerichte, private Feiern. Zwei Fotos erzählen den Rest, das Klettergerüst mit seinen grünen Rutschen und eine Reihe Cocktails, einer leuchtend blau. Es ist derselbe Nachmittag, gesehen von zwei Generationen.</p>
+
+<p>Darunter ein Satz von einem Gast, Paula Parker: was für ein toller Ort für Familien, oder einfach nur zum Sitzen und Entspannen. Ich habe es bei einem Zitat belassen, groß gesetzt, ohne Sterne und ohne Zähler. Ein echter Satz leistet mehr als ein Karussell.</p>
+
+<h2 id="halten-sie-uns-einen-platz-frei">halten sie uns einen platz frei</h2>
+
+<p>Der Reservierungsabschnitt heißt Save us a seat, halten Sie uns einen Platz frei. Links die drei Wege, das Restaurant zu erreichen, jeder antippbar: das Telefon, +34 618 254 622, die E-Mail, info@losarcosestepona.com, und die Adresse, Ausfahrt 1057, Calle Benavista. Eine kurze Zeile sagt, was jeder sagen würde, der ein Restaurant führt: Für heute geht ein Anruf am schnellsten.</p>
+
+<p>Rechts das Anfrageformular. Zuerst der Anlass, als fünf Schaltflächen: Mittag- oder Abendessen, Sunday Carvery, erster Weihnachtstag, Kinderfeier, Feier. Dann das Datum, eine Uhrzeit, die erst angeboten wird, wenn ein Datum gewählt ist, und die Zahl der Gäste. Dann Name, Telefon, E-Mail und alles, was die Küche wissen sollte. Drückt man die Schaltfläche, öffnet sich das E-Mail-Programm mit der Anfrage schon geschrieben, bereit zum Senden.</p>
+
+<p>Das Konzept tut nicht so, als wäre es ein Reservierungssystem. Es gibt kein Konto, und das Formular sagt deutlich, dass die Reservierung bestätigt ist, wenn das Restaurant antwortet. An dieser Küste wird ein Tisch noch oft per Telefon oder mit einer Antwort des Inhabers vereinbart, und eine Seite, die mehr verspräche, würde lügen.</p>
+
+<p><img src="/images/journal/100-days-day-3/05-booking.webp" alt="Der Reservierungsabschnitt im dunklen Modus mit Telefon, E-Mail und Adresse links und dem Anfrageformular rechts, neben demselben Abschnitt auf einem Handy im hellen Modus." />
+<em>Wählen Sie Anlass, Datum, Uhrzeit und Gäste. Die Anfrage öffnet sich in Ihrer E-Mail, bereit zum Senden.</em></p>
+
+<h2 id="derselbe-abend-auf-dem-handy">derselbe abend auf dem handy</h2>
+
+<p>Die meisten werden diese Seite auf dem Handy sehen. Jemand, der draußen parkt, will wissen, ob die Küche offen ist. Ein Gruppenchat entscheidet, wo das Spiel geschaut wird. Eine Mutter reserviert die Weihnachtsfeier der Kinder in den fünf Minuten zwischen zwei anderen Dingen.</p>
+
+<p>Auf dem Handy stapelt sich alles in derselben Reihenfolge. Die Überschrift, die Zeile, das Foto und der Name des Gerichts auf einem kleinen Etikett über dem Bild. Die Reservierungsschaltfläche bleibt in der oberen Leiste, neben dem Modusschalter, wo ein Daumen sie von überall auf der Seite erreicht.</p>
+
+<p>Das Menü öffnet sich über den ganzen Bildschirm. Sieben Links, nummeriert wie die Gerichte: Start, über uns, unsere Karte, Ausstattung, Livesport, Veranstaltungen, Kontakt. Unten die zwei Dinge, die jemand in Eile will, eine Schaltfläche zum Tisch reservieren und die Telefonnummer. In beiden Lichtern funktioniert es gleich.</p>
+
+<p><img src="/images/journal/100-days-day-3/06-mobile.webp" alt="Zwei Handys mit dem Abschnitt zur offenen Küche und dem T-Bone-Steak, eines im hellen, eines im dunklen Modus." />
+<em>Die offene Küche auf dem Handy, in beiden Modi.</em></p>
+
+<p><img src="/images/journal/100-days-day-3/07-menu.webp" alt="Drei Handys: die Startseite mit geschlossenem Menü, das Vollbildmenü im hellen Modus und dasselbe Menü im dunklen Modus mit einer Schaltfläche zum Reservieren und der Telefonnummer." />
+<em>Das Vollbildmenü: sieben nummerierte Links, eine Reservierungsschaltfläche und das Telefon, hell oder dunkel.</em></p>
+
+<h2 id="ein-angebot-keine-übernahme">ein angebot, keine übernahme</h2>
+
+<p>Los Arcos hat mich nicht beauftragt. Das ist nicht ihre Website, und nichts hier bedeutet, dass sie sie gutgeheißen haben. Sie haben schon eine Website, ein Telefon, das klingelt, Stammgäste und einen Sonntag, der sich füllt. Die Gerichte, die Preise, die Daten und die Worte des Gastes auf der Seite gehören ihnen, nicht mir. Was ich hinzugefügt habe, ist eine Reihenfolge, zwei Lichter und eine Reservierungsanfrage, die die Wahrheit darüber sagt, wie ein Tisch bestätigt wird.</p>
+
+<p>Ich habe keine Zahlen zu Gedecken oder Umsätzen, und ich erfinde keine. Wenn jemand bei Los Arcos das Konzept öffnet und nichts von mir will, ist das ein vollständiges Ende. Wenn sie es wollen, ist der Rest praktisch: ihre eigenen Fotos, ihre eigenen Worte dort, wo meine stellvertretend stehen, die Öffnungszeiten aktuell gehalten, das Formular an die Person geschickt, die Reservierungen beantwortet, und eine Domain auf ihren Namen.</p>
+
+<p><img src="/images/journal/100-days-day-3/08-toggle.webp" alt="Ein Abschnitt von Los Arcos, geteilt zwischen hellem und dunklem Modus, mit dem Spielbereich, frischen Cocktails und dem Zitat eines Gastes in großer Schrift." />
+<em>Die Seite folgt Ihrer Systemeinstellung, oder Sie wählen. Ein Tippen, und die Wahl wird gespeichert.</em></p>
+
+<h2 id="wenn-ihr-ort-viele-türen-hat">wenn ihr ort viele türen hat</h2>
+
+<p>Vielleicht führen Sie kein Restaurant. Viele Unternehmen an dieser Küste ähneln eher Los Arcos als einer Firma mit nur einer Zeile. Ein Fitnessstudio mit Café. Ein Beach Club mit Laden. Eine Schule mit Sommercamps. Die Leute kommen durch verschiedene Türen, zu verschiedenen Zeiten, aus verschiedenen Gründen, und die Website versucht meist, alle Türen gleichzeitig offen zu halten.</p>
+
+<p>Was hilft, ist eine Reihenfolge, nicht mehr Blöcke. Sagen Sie in einer Zeile, was der Ort ist. Zeigen Sie das, wofür die Leute tatsächlich kommen. Stellen Sie die Woche dorthin, wo man sie lesen kann, und die Öffnungszeiten dorthin, wo sie „jetzt“ beantworten. Machen Sie den Weg hinein, ein Telefon, ein Formular, einen Tisch, ehrlich in Bezug darauf, was als Nächstes passiert. Und dann lassen Sie die Seite dem Licht folgen, in dem die Person gerade ist.</p>
+
+<p>Ich bin Webdesigner in Estepona an der Costa del Sol und baue Websites wie diese für Unternehmen in ganz Spanien. Wenn das nach Ihrem Unternehmen klingt, schreiben Sie mir über <a href="https://wellyington.github.io/de/">die Hauptseite</a>. Sagen Sie mir, was Sie tun und wo, und ich antworte in klarer Sprache. Die kurze öffentliche Fassung von heute ist die Notiz: Tag drei von hundert, eine Startseite für ein Familienrestaurant in meiner eigenen Stadt, hell oder dunkel, der Gast wählt. <a href="https://x.com/wellyington/status/2123056661220733019">Die Notiz ist hier.</a> Morgen kommt ein weiteres Unternehmen und eine weitere fertige Seite.</p>
+
+      <p class="fin" aria-label="Ende des Eintrags">ende.</p>
+    </div>
+  </div><div class="rail entry-tags">
+    <span class="label">abgelegt unter</span>
+    <ul class="chips"><li>100 tage</li><li>fallstudie</li><li>restaurant</li><li>gastronomie</li></ul>
+  </div><nav class="rail pager" aria-label="weitere einträge."><a class="pager-cell rollable" href="/journal/de/articles/platz-fuer-eine-ganze-saison/">
+      <span class="label">← vorheriger</span>
+      <span class="pager-title">platz für eine ganze saison<span class="dot">.</span></span>
+    </a><a class="pager-cell pager-cell--next rollable" href="/journal/de/articles/urteil-statt-masse/">
+      <span class="label">nächster →</span>
+      <span class="pager-title">urteil statt masse<span class="dot">.</span></span>
+    </a></nav>
+</article><section class="section section--last" aria-labelledby="more-title">
+  <div class="rail section-head">
+    <span class="label">Weiterlesen</span>
+    <h2 id="more-title" class="h-section">weitere einträge.</h2>
+  </div>
+  <div class="rail">
+    <ul class="cards"><li class="card"><a href="/journal/de/articles/ganz-schoen-wild/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-19/10-landscape.webp" alt="Titelbild der Fallstudie zur Website von Wild Doll Co.: Design Challenge Day 19, ein großer Bildschirm mit A little western. A lot of wild. neben einem Foto von zwei Frauen mit Cowboyhüten und Wild-Doll-Co.-Sweatshirts unter dem Schild der Boutique und ein Handy mit dem Vollbildmenü." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 021</span>
+</div>
+<span class="label">100 Tage · 06.12.26</span><span class="card-title">ganz schön wild<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/de/articles/ohne-eile-ankommen/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-18/10-landscape.webp" alt="Titelbild der Fallstudie zur Website von Marbella VIP Ride: Design Challenge Day 18, ein großer Bildschirm mit einem schwarzen Mercedes-Maybach mit eingeschalteten Scheinwerfern über goldenen Straßenlinien unter Arrive unhurried und ein Handy mit dem Vollbildmenü." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 020</span>
+</div>
+<span class="label">100 Tage · 05.12.26</span><span class="card-title">ohne eile ankommen<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/de/articles/die-richtige-adresse/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-17/10-landscape.webp" alt="Titelbild der Fallstudie zur Website von Marcco Imóveis: Design Challenge Day 17, ein großer Bildschirm mit einer gezeichneten Stadt bei Nacht mit erleuchteten Fenstern, Araukarien und einem gelben Ipê unter O endereço certo começa com confiança und ein Handy mit dem Vollbildmenü." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 019</span>
+</div>
+<span class="label">100 Tage · 05.12.26</span><span class="card-title">die richtige adresse<span class="dot">.</span></span></a></li></ul>
+  </div>
+</section>
+  </main>
+
+  <footer class="foot"><div class="foot-banner">
+    <img src="/images/footer-city.webp" alt="" loading="lazy" decoding="async">
+    <p class="label">Unabhängig aus Überzeugung · Öffentlich geschrieben</p>
+  </div><nav class="foot-nav" aria-label="Footer"><a href="/journal/de/" class="rollable"><span class="roll"><span>journal</span><span aria-hidden="true">journal</span></span>
+    </a><a href="/journal/de/archive/" class="rollable"><span class="roll"><span>archiv</span><span aria-hidden="true">archiv</span></span>
+    </a><a href="/journal/de/about/" class="rollable"><span class="roll"><span>über mich</span><span aria-hidden="true">über mich</span></span>
+    </a><a href="https://wellyington.github.io/de/" target="_blank" rel="noopener" class="rollable"><span class="roll"><span>hauptseite</span><span aria-hidden="true">hauptseite</span></span>
+    </a></nav>
+
+  <div class="rail rail--light">
+    <div class="foot-cols">
+      <div class="foot-col">
+        <p class="label">anderswo</p>
+        <ul class="foot-social"><li><a href="https://x.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>X</span><span aria-hidden="true">X</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://instagram.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>Instagram</span><span aria-hidden="true">Instagram</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://www.linkedin.com/in/wellyington/" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="/journal/de/feed.xml" class="rollable"><span class="roll"><span>RSS</span><span aria-hidden="true">RSS</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-col--right">
+        <p class="label">schreiben Sie mir</p>
+        <a class="foot-mail" href="mailto:welly.almeida@gmail.com">welly.almeida@gmail.com</a>
+        <p class="foot-small">Ich lese alle Antworten. Jede einzelne.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="wordmark-xl" aria-hidden="true">Wellyington</p><nav class="foot-legal" aria-label="Rechtliches">
+    <a href="/de/datenschutz/">Datenschutz</a>
+    <a href="/de/cookies/">Cookies</a>
+    <a href="/de/impressum/">Impressum</a>
+    <a href="#" data-cookie-settings>Cookie-Einstellungen</a>
+  </nav>
+
+  <div class="foot-colophon">
+    <span>© 2026 Wellyington</span>
+    <span>Gesetzt in Space Grotesk · Gebaut mit Jekyll</span>
+    <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
+  </div>
+</footer>
+
+
+  <div class="hover-peek" aria-hidden="true" data-peek><img alt=""></div>
+  <script src="/journal/assets/js/journal.js" defer></script>
+</body>
+</html>

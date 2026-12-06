@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="de" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17484d">
+<script>
+  /* Set the theme before first paint — no flash. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("journal-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/journal/assets/css/journal.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="describedby" type="text/markdown" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Wellyington — Journal" href="/journal/de/feed.xml">
+<link rel="alternate" hreflang="en" href="https://wellyington.github.io/journal/en/articles/everything-in-its-place/">
+<link rel="alternate" hreflang="x-default" href="https://wellyington.github.io/journal/en/articles/everything-in-its-place/">
+<link rel="alternate" hreflang="es" href="https://wellyington.github.io/journal/es/articles/cada-cosa-en-su-sitio/">
+<link rel="alternate" hreflang="pt-BR" href="https://wellyington.github.io/journal/pt/articles/cada-coisa-no-seu-lugar/">
+<link rel="alternate" hreflang="ru" href="https://wellyington.github.io/journal/ru/articles/vsyo-na-svoikh-mestakh/">
+<link rel="alternate" hreflang="de" href="https://wellyington.github.io/journal/de/articles/alles-an-seinem-platz/">
+<script src="/js/consent.js" data-ga="G-4XBY16BPLY" data-bg="rgb(var(--fg))" data-fg="rgb(var(--bg))" defer></script>
+<title>Website-Konzept für eine virtuelle Assistentin: Elevate Admin Studio, Leeds · Wellyington</title>
+<meta name="description" content="Ein einseitiges Website-Konzept für Elevate Admin Studio, eine britische virtuelle Assistentin in Leeds: Leistungen im Akkordeon, ein Schieberegler für Monat...">
+<meta name="keywords" content="Webdesign für eine virtuelle Assistenz, Website für eine virtuelle Assistentin in Großbritannien, einseitige Website für einen Büroservice, Website einer virtuellen Assistenz mit Preisen, interaktiver Preisregler für Monatspakete, virtuelle Assistentin in Leeds, Büro- und Projektunterstützung für kleine Unternehmen, Webdesign in Marineblau, Creme und Gold, Webdesigner an der Costa del Sol, Challenge 100 Tage 100 Websites">
+<meta name="author" content="Wellyington">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://wellyington.github.io/journal/de/articles/alles-an-seinem-platz/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wellyington — Journal">
+<meta property="og:title" content="Website-Konzept für eine virtuelle Assistentin: Elevate Admin Studio, Leeds">
+<meta property="og:description" content="Ein einseitiges Website-Konzept für Elevate Admin Studio, eine britische virtuelle Assistentin in Leeds: Leistungen im Akkordeon, ein Schieberegler für Monat...">
+<meta property="og:url" content="https://wellyington.github.io/journal/de/articles/alles-an-seinem-platz/">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:image" content="https://wellyington.github.io/images/journal/100-days-day-11/13-landscape.webp">
+<meta property="og:image:alt" content="Titelbild der Fallstudie zum Website-Konzept für Elevate Admin Studio: Design Challenge Day 11, ein großer Bildschirm mit Virtual assistant support for busy business owners neben einer Strichzeichnung und ein Handy mit dem marineblauen Vollbildmenü.">
+<meta property="article:published_time" content="2026-11-27T21:00:00+01:00">
+<meta property="article:modified_time" content="2026-11-27T21:00:00+01:00">
+<meta property="article:author" content="https://wellyington.github.io/">
+<meta property="article:section" content="100 Tage">
+<meta property="article:tag" content="Webdesign für eine virtuelle Assistenz">
+<meta property="article:tag" content="Website für eine virtuelle Assistentin in Großbritannien">
+<meta property="article:tag" content="einseitige Website für einen Büroservice">
+<meta property="article:tag" content="Website einer virtuellen Assistenz mit Preisen">
+<meta property="article:tag" content="interaktiver Preisregler für Monatspakete">
+<meta property="article:tag" content="virtuelle Assistentin in Leeds">
+<meta property="article:tag" content="Büro- und Projektunterstützung für kleine Unternehmen">
+<meta property="article:tag" content="Webdesign in Marineblau, Creme und Gold">
+<meta property="article:tag" content="Webdesigner an der Costa del Sol">
+<meta property="article:tag" content="Challenge 100 Tage 100 Websites">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Website-Konzept für eine virtuelle Assistentin: Elevate Admin Studio, Leeds">
+<meta name="twitter:description" content="Ein einseitiges Website-Konzept für Elevate Admin Studio, eine britische virtuelle Assistentin in Leeds: Leistungen im Akkordeon, ein Schieberegler für Monat...">
+<meta name="twitter:image" content="https://wellyington.github.io/images/journal/100-days-day-11/13-landscape.webp">
+<meta name="twitter:image:alt" content="Titelbild der Fallstudie zum Website-Konzept für Elevate Admin Studio: Design Challenge Day 11, ein großer Bildschirm mit Virtual assistant support for busy business owners neben einer Strichzeichnung und ein Handy mit dem marineblauen Vollbildmenü.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://wellyington.github.io/journal/de/articles/alles-an-seinem-platz/#article",
+      "url": "https://wellyington.github.io/journal/de/articles/alles-an-seinem-platz/",
+      "mainEntityOfPage": "https://wellyington.github.io/journal/de/articles/alles-an-seinem-platz/",
+      "headline": "Website-Konzept für eine virtuelle Assistentin: Elevate Admin Studio, Leeds",
+      "alternativeHeadline": "alles an seinem platz",
+      "description": "Ein einseitiges Website-Konzept für Elevate Admin Studio, eine britische virtuelle Assistentin in Leeds: Leistungen im Akkordeon, ein Schieberegler für Monat...",
+      "inLanguage": "de",
+      "datePublished": "2026-11-27T21:00:00+01:00",
+      "dateModified": "2026-11-27T21:00:00+01:00",
+      "articleSection": "100 Tage",
+      "keywords": "Webdesign für eine virtuelle Assistenz, Website für eine virtuelle Assistentin in Großbritannien, einseitige Website für einen Büroservice, Website einer virtuellen Assistenz mit Preisen, interaktiver Preisregler für Monatspakete, virtuelle Assistentin in Leeds, Büro- und Projektunterstützung für kleine Unternehmen, Webdesign in Marineblau, Creme und Gold, Webdesigner an der Costa del Sol, Challenge 100 Tage 100 Websites",
+      "image": { "@type": "ImageObject", "url": "https://wellyington.github.io/images/journal/100-days-day-11/13-landscape.webp", "caption": "Titelbild der Fallstudie zum Website-Konzept für Elevate Admin Studio: Design Challenge Day 11, ein großer Bildschirm mit Virtual assistant support for busy business owners neben einer Strichzeichnung und ein Handy mit dem marineblauen Vollbildmenü." },
+      "about": {
+        "@type": "ProfessionalService",
+        "name": "Elevate Admin Studio", "url": "https://elevateadminstudio.co.uk/", "address": { "@type": "PostalAddress", "addressLocality": "Leeds", "addressCountry": "GB" }
+      },
+      "isPartOf": { "@type": "CreativeWorkSeries", "name": "100 Tage", "url": "https://wellyington.github.io/journal/de/" },
+      "author": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" },
+      "publisher": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Journal", "item": "https://wellyington.github.io/journal/de/" },
+        { "@type": "ListItem", "position": 2, "name": "alles an seinem platz", "item": "https://wellyington.github.io/journal/de/articles/alles-an-seinem-platz/" }
+      ]
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body class="layout-article">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <div class="grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="bar" data-header>
+  <a href="/journal/de/" class="bar-cell bar-brand" aria-label="Wellyington Journal">
+    <span class="wordmark">Wellyington</span>
+    <span class="wordmark-dot" aria-hidden="true"></span>
+    <span class="bar-kicker">/ journal</span>
+  </a>
+
+  <div class="bar-cell bar-ticker">
+    <p class="sr-only">Ortszeiten und woran ich gerade arbeite.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" data-marquee><span class="tick tick--home">
+          <span>Estepona</span>
+          <span class="mono" data-clock="Europe/Madrid">--:--:--</span>
+          <span class="dim">CET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>London</span>
+          <span class="mono" data-clock="Europe/London">--:--:--</span>
+          <span class="dim">GMT</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>New York</span>
+          <span class="mono" data-clock="America/New_York">--:--:--</span>
+          <span class="dim">ET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>Dubai</span>
+          <span class="mono" data-clock="Asia/Dubai">--:--:--</span>
+          <span class="dim">GST</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Schreibe gerade</span><span>Notizen über kleine Launches</span></span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Höre gerade</span><span>Wellyington — Studio-Entwürfe</span></span>
+        <span class="tick-sep">/</span></div>
+    </div>
+  </div>
+
+  <nav class="bar-cell lang-switch" aria-label="Sprache">
+    <a href="/journal/en/articles/everything-in-its-place/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/cada-cosa-en-su-sitio/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/cada-coisa-no-seu-lugar/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/vsyo-na-svoikh-mestakh/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/alles-an-seinem-platz/" hreflang="de" lang="de" data-set-lang="de" aria-current="true" title="Deutsch">DE</a>
+  </nav>
+
+  <button type="button" class="bar-cell theme-toggle" data-theme-toggle aria-pressed="false"
+          aria-label="Zum dunklen Modus wechseln" data-label-dark="Zum dunklen Modus wechseln" data-label-light="Zum hellen Modus wechseln">
+    <span class="roll label"><span class="theme-word" data-light="Hell" data-dark="Dunkel"></span><span class="theme-word" data-light="Hell" data-dark="Dunkel" aria-hidden="true"></span></span>
+    <span class="theme-square" aria-hidden="true"><span></span></span>
+  </button><span class="progress" aria-hidden="true"><span data-progress></span></span></header>
+
+<button type="button" class="menu-btn" data-menu-btn aria-label="Menü öffnen" data-label-open="Menü öffnen" data-label-close="Menü schließen" aria-expanded="false" aria-controls="menu">
+  <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+</button>
+
+  <div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Navigation" aria-hidden="true" inert data-menu>
+  <div class="menu-grid">
+    <nav aria-label="Navigation">
+      <p class="label">Navigation</p>
+      <ul class="menu-links"><li>
+          <a href="/journal/de/" class="rollable">
+            <span class="roll"><span>journal.</span><span aria-hidden="true">journal.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/archive/" class="rollable">
+            <span class="roll"><span>archiv.</span><span aria-hidden="true">archiv.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/about/" class="rollable">
+            <span class="roll"><span>über mich.</span><span aria-hidden="true">über mich.</span></span>
+          </a>
+        </li><li>
+          <a href="https://wellyington.github.io/de/" target="_blank" rel="noopener" class="rollable">
+            <span class="roll"><span>hauptseite.</span><span aria-hidden="true">hauptseite.</span></span>
+          </a>
+        </li></ul>
+    </nav>
+
+    <div class="menu-latest">
+      <p class="label">Neueste Einträge</p><ol><li>
+          <a href="/journal/de/articles/ganz-schoen-wild/" class="menu-entry">
+            <span class="mono dim">Nr. 021</span>
+            <span>ganz schön wild<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/articles/ohne-eile-ankommen/" class="menu-entry">
+            <span class="mono dim">Nr. 020</span>
+            <span>ohne eile ankommen<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/articles/die-richtige-adresse/" class="menu-entry">
+            <span class="mono dim">Nr. 019</span>
+            <span>die richtige adresse<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/articles/nach-gewicht-von-hand/" class="menu-entry">
+            <span class="mono dim">Nr. 018</span>
+            <span>nach gewicht, von hand<span class="dot">.</span></span>
+          </a>
+        </li></ol></div>
+  </div>
+
+  <div class="menu-foot">
+    <nav class="lang-switch lang-switch--menu" aria-label="Sprache"><a href="/journal/en/articles/everything-in-its-place/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/cada-cosa-en-su-sitio/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/cada-coisa-no-seu-lugar/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/vsyo-na-svoikh-mestakh/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/alles-an-seinem-platz/" hreflang="de" lang="de" data-set-lang="de" aria-current="true" title="Deutsch">DE</a></nav>
+    <a class="label rollable" href="/journal/de/feed.xml"><span class="roll"><span>RSS-Feed →</span><span aria-hidden="true">RSS-Feed →</span></span></a>
+  </div>
+</div>
+
+
+  <main id="main" tabindex="-1">
+    <article class="entry">
+
+  <div class="rail entry-bar">
+    <a href="/journal/de/" class="entry-cell entry-back rollable"><span class="roll"><span>← journal</span><span aria-hidden="true">← journal</span></span></a>
+    <span class="entry-cell mono">Nr. 013</span>
+    <span class="entry-cell label">100 Tage</span>
+    <time class="entry-cell" datetime="2026-11-27T21:00:00+01:00">27. November 2026</time>
+    <span class="entry-cell">15 Min. Lesezeit</span>
+  </div>
+
+  <header class="rail entry-head">
+    <h1 class="entry-title">alles an seinem platz<span class="dot">.</span></h1><p class="entry-lede">Tag elf von hundert: ein einseitiges Website-Konzept für Elevate Admin Studio, eine virtuelle Assistentin in Leeds, gebaut, um so organisiert und verlässlich zu wirken wie der Service, den sie verkauft, mit den Preisen auf der Seite.</p></header>
+
+  <div class="rail entry-cover">
+    <div class="cover cover--lg"><img src="https://wellyington.github.io/images/journal/100-days-day-11/13-landscape.webp" alt="Titelbild der Fallstudie zum Website-Konzept für Elevate Admin Studio: Design Challenge Day 11, ein großer Bildschirm mit Virtual assistant support for busy business owners neben einer Strichzeichnung und ein Handy mit dem marineblauen Vollbildmenü." fetchpriority="high" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 013</span>
+</div>
+<p class="caption label">Tag elf. Ein Konzept für Elevate Admin Studio in Leeds.</p></div>
+
+  <div class="rail entry-grid">
+    <aside class="entry-aside" aria-label="auf dieser seite.">
+      <div class="entry-aside-inner">
+        <nav class="toc" data-toc hidden>
+          <p class="label">auf dieser seite.</p>
+          <ol data-toc-list></ol>
+        </nav>
+        <div class="share">
+          <p class="label">teilen.</p>
+          <button type="button" class="share-btn rollable" data-copy-link data-copied="kopiert."><span class="roll"><span>Link kopieren</span><span aria-hidden="true">Link kopieren</span></span></button>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://x.com/intent/post?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fde%2Farticles%2Falles-an-seinem-platz%2F&text=alles+an+seinem+platz"><span class="roll"><span>auf X posten</span><span aria-hidden="true">auf X posten</span></span></a>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fde%2Farticles%2Falles-an-seinem-platz%2F"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="prose" data-prose>
+      <p>Am 27. November habe ich die elfte Notiz dieser Reihe veröffentlicht, die Challenge, die Ramiah Trask gestellt hat: hundert Tage, hundert Unternehmen, hundert Websites. Tag eins war ein Familienbauunternehmen in der Marina Alta. <a href="https://wellyington.github.io/journal/de/articles/die-website-vor-dem-ja/">Die Seite ist hier.</a> Tag zwei war ein Theater in Málaga. <a href="https://wellyington.github.io/journal/de/articles/platz-fuer-eine-ganze-saison/">Hier ist sie.</a> Tag drei war ein Familienrestaurant in Estepona. <a href="https://wellyington.github.io/journal/de/articles/ein-platz-an-der-langen-tafel/">Hier ist sie.</a> Tag vier war eine private Immobilienberatung in Málaga. <a href="https://wellyington.github.io/journal/de/articles/urteil-statt-masse/">Hier ist sie.</a> Tag fünf war ein Restaurant mit Degustationsmenüs in Motril. <a href="https://wellyington.github.io/journal/de/articles/so-sorgfaeltig-wie-die-kueche/">Hier ist sie.</a> Tag sechs war ein Hähnchengrill in Estepona. <a href="https://wellyington.github.io/journal/de/articles/vom-tresen-zum-bon/">Hier ist sie.</a> Tag sieben war ein familiengeführtes Hotel in Kavos auf Korfu. <a href="https://wellyington.github.io/journal/de/articles/derselbe-pool-bei-nacht/">Hier ist sie.</a> Tag acht war drei Häuser in der Altstadt von Málaga. <a href="https://wellyington.github.io/journal/de/articles/drei-haeuser-eine-haustuer/">Hier ist sie.</a> Tag neun war eine Modelagentur in Marbella und London. <a href="https://wellyington.github.io/journal/de/articles/lass-die-fotos-sprechen/">Hier ist sie.</a> Tag zehn war ein Pilates-Studio in Marbella. <a href="https://wellyington.github.io/journal/de/articles/qualitaet-vor-trends/">Hier ist sie.</a></p>
+
+<p>Heute geht es um eine virtuelle Assistentin. Elevate Admin Studio ist das Unternehmen von Charlotte, ansässig in Leeds und für Unternehmer in ganz Großbritannien tätig. Sie bringt mehr als 22 Jahre in leitenden Positionen in Verwaltung und Projektunterstützung mit, fünf davon im NHS, dem britischen Gesundheitsdienst, auf nationaler Ebene, und bietet diese Erfahrung heute Coaches, Beratern, Kreativen, kleinen Unternehmen und wachsenden Teams an, die Hilfe im Hintergrund brauchen, aber noch nicht bereit sind, jemanden fest einzustellen. Die Arbeit umfasst Verwaltung, Postfächer und Kalender, soziale Medien, Finanzverwaltung, Veranstaltungen, Projekte sowie Dokumente und Daten. Ihre aktuelle Website ist unter <a href="https://elevateadminstudio.co.uk/">elevateadminstudio.co.uk</a> zu finden.</p>
+
+<p>Das Konzept ist hier: <a href="https://wellyington.github.io/challenge/day11/">Elevate Admin Studio, Tag elf</a>.</p>
+
+<h2 id="die-website-ist-die-erste-arbeitsprobe">die website ist die erste arbeitsprobe</h2>
+
+<p>Eine virtuelle Assistentin verkauft etwas, das schwer zu zeigen ist: Ordnung. Niemand sieht von außen ein gepflegtes Postfach, einen Kalender, der nie doppelt bucht, oder die Nachfass-E-Mail, die pünktlich rausging. Was ein möglicher Kunde sehen kann, bevor er je mit ihr spricht, ist die Website. Und er wird sie, bewusst oder nicht, als Arbeitsprobe lesen.</p>
+
+<p>Das bestimmt das Briefing. Ist die Website unübersichtlich, fragt sich der Besucher, ob die Verwaltung es auch sein wird. Sind die Preise hinter „melden Sie sich für ein Angebot“ versteckt, fragt er sich, was sonst noch vage bleibt. Ist der nächste Schritt unklar, fragt er sich, wie klar die wöchentlichen Updates sein werden. Eine Website für eine Assistentin muss das Gegenteil von alldem sein: aufgeräumt, ehrlich beim Geld und klar darüber, was als Nächstes passiert.</p>
+
+<p>Die Richtung war also eine ruhige, geordnete Website auf einer Seite. Eine Palette aus Marineblau, Creme und Gold, klassische Großbuchstaben für die Überschriften, eine leichte Grotesk zum Lesen, dünne Linien, die die Seite in klare Abschnitte teilen, und alles, was ein Kunde braucht, auf einer langen Seite, in der Reihenfolge, in der er es braucht.</p>
+
+<p><img src="/images/journal/100-days-day-11/01-cover.webp" alt="Design Challenge Day 11: Elevate Admin Studio, Leeds. Ein großer Bildschirm und ein Handy mit dem cremefarbenen Startbild, Virtual assistant support for busy business owners, mit Book a discovery call und View packages &amp; prices." />
+<em>Tag elf: eine einseitige Website für eine britische virtuelle Assistentin, mit Unterstützung bei Verwaltung, Projekten und sozialen Medien.</em></p>
+
+<h2 id="unterstützung-für-vielbeschäftigte-unternehmer">unterstützung für vielbeschäftigte unternehmer</h2>
+
+<p>Die Seite öffnet mit einem kurzen Ladebildschirm. Ein Zähler läuft bis hundert, während vier Wörter vorbeiziehen: organising, scheduling, delegating, ready. Organisieren, planen, delegieren, bereit. Dann eine Schaltfläche Enter site. Das ist ein kleines Stück Theater, und es sagt, was der Service tut, bevor ein einziger Satz gelesen wurde.</p>
+
+<p>Dahinter das Startbild. Links die Überschrift in hohen, gesperrten Großbuchstaben: virtual assistant support for busy business owners, virtuelle Assistenz für vielbeschäftigte Unternehmer. Darunter ein Satz: verlässliche Unterstützung bei Verwaltung, Projekten und sozialen Medien, die Ihnen hilft, Zeit zurückzugewinnen, Überforderung zu verringern und Ihr Unternehmen reibungslos am Laufen zu halten. Dann zwei Schaltflächen, eine goldene, um ein Kennenlerngespräch zu buchen, und eine umrandete, um Pakete und Preise anzusehen. Rechts ein kurzer Film in Schleife, eine Form aus feinen Linien, die sich langsam dreht.</p>
+
+<p>Und darunter eine ruhige Zeile, die viel leistet: über 22 Jahre in leitender Verwaltungs- und Projektunterstützung, ansässig in Leeds, für Unternehmer in ganz Großbritannien. Erfahrung, Ort und Reichweite, bevor jemand gescrollt hat.</p>
+
+<p><img src="/images/journal/100-days-day-11/02-hero.webp" alt="Die Startseite auf einem großen Bildschirm: das Elevate-Logo, die Links in der Kopfzeile und drei Blöcke, Get in touch, Packages &amp; Prices und Explore services, über der Überschrift Virtual assistant support for busy business owners und einem Film aus Strichzeichnungen in Schleife." />
+<em>Das Startbild: eine Überschrift, zwei Schaltflächen, ein Film aus Linien und die Zeile über 22 Jahre Erfahrung.</em></p>
+
+<h2 id="eine-kopfzeile-wie-ein-aktenschrank">eine kopfzeile wie ein aktenschrank</h2>
+
+<p>Die Kopfzeile ist wie ein Verzeichnis angelegt. Das Logo sitzt links in einem eigenen Feld. Rechts davon sind die Abschnitte in drei kleinen Spalten aufgeführt, so wie man Schubladen beschriftet: Virtuelle Assistenz, über mich, Leistungen; Pakete und Preise, Ablauf, Kundenstimmen; Kontakt und Kontakt aufnehmen. Darunter dienen drei Blöcke als Abkürzungen: Get in touch und Packages &amp; Prices in Marineblau, Explore services in Gold.</p>
+
+<p>Auf dem Handy und auf jedem Bildschirm, der schmaler als 1.025 Pixel ist, wird diese Kopfzeile zum Logo und einer Schaltfläche mit drei Strichen. Tippt man sie, gleitet in 0,8 Sekunden ein marineblaues Feld herein und füllt den Bildschirm, mit den sieben Abschnitten in einer einzigen Spalte, jeder auf eigener Linie: Home, About, Services, Packages &amp; Prices, Process, Testimonials, Contact. Die Zeilen sind groß genug, um sie ohne Zielen zu treffen, und das Kreuz zum Schließen sitzt dort, wo die Schaltfläche war.</p>
+
+<p>Auf einer einseitigen Website ist das Menü eigentlich ein Inhaltsverzeichnis. Es sollte sich auch so lesen.</p>
+
+<p><img src="/images/journal/100-days-day-11/03-menu.webp" alt="Das Menü auf einem großen Bildschirm und einem Handy: auf dem großen Bildschirm stehen die Links in der Kopfzeile; auf dem Handy läuft eine marineblaue Liste im Vollbild von Home bis Contact." />
+<em>Auf einem großen Bildschirm stehen die Links in der Kopfzeile; auf dem Handy eine marineblaue Liste im Vollbild.</em></p>
+
+<h2 id="hallo-ich-bin-charlotte">hallo, ich bin charlotte</h2>
+
+<p>Bei einem Ein-Personen-Unternehmen ist die Person das Produkt. Also stellt der erste Abschnitt nach dem Startbild sie vor, mit ihrer eigenen Stimme: Hi, I’m Charlotte, founder of Elevate. Hallo, ich bin Charlotte, Gründerin von Elevate. Daneben ein Porträt.</p>
+
+<p>Der Text ist kurz und konkret. Sie bietet ruhige, organisierte und verlässliche virtuelle Unterstützung für vielbeschäftigte Unternehmer, die Hilfe im Hintergrund brauchen. Sie arbeitet mit Menschen, die zu viel auf einmal jonglieren und verlässliche Unterstützung brauchen, um den Überblick zu behalten. Ob Verwaltung, soziale Medien, Projektkoordination oder die tägliche Organisation, sie kann helfen, mehr Ruhe, Klarheit und Struktur zu schaffen. Ein paar dieser Formulierungen sind kräftiger gesetzt, sodass ein überfliegendes Auge das Versprechen aufnimmt, ohne jedes Wort zu lesen.</p>
+
+<p>Darunter eine Liste, mit wem sie arbeitet: Coaches und Berater, Kreative und Dienstleister, Inhaber kleiner Unternehmen, wachsende Teams und Unternehmer, die bereit sind zu delegieren. Dann eine Frage: Bereit, Ihre Verwaltung mit gutem Gefühl abzugeben? Diese Liste ist wichtiger, als sie aussieht. Wer sich darin wiedererkennt, hört auf, sich zu fragen, ob das etwas für ihn ist.</p>
+
+<p><img src="/images/journal/100-days-day-11/04-about.webp" alt="Der Abschnitt über sie auf einem großen Bildschirm: Hi, I'm Charlotte, founder of Elevate, mit einer kurzen Vorstellung und einem Porträt von Charlotte." />
+<em>Hi, I’m Charlotte: eine kurze Vorstellung in ihren eigenen Worten, neben einem Porträt.</em></p>
+
+<h2 id="zwei-jahrzehnte-in-zahlen-und-in-werten">zwei jahrzehnte, in zahlen und in werten</h2>
+
+<p>Der nächste Abschnitt, meet Charlotte, trägt die Erfahrung. Über zwei Jahrzehnte ruhiger, fähiger Unterstützung. Zwei Absätze erklären, woher sie kommt: leitende Rollen in Verwaltung und Projekten, fünf Jahre im NHS auf nationaler Ebene, Unterstützung von Teams, Führungskräften und Programmen durch das Steuern von Prioritäten, das Koordinieren von Besprechungen, das Vorbereiten von Dokumenten und das Nachverfolgen von Aufgaben. Dann die Wendung zum Heute: diese Erfahrung für Unternehmer, die vertrauenswürdige Unterstützung brauchen, ohne gleich jemanden fest einzustellen.</p>
+
+<p>Unter dem Text drei Zahlen, die hochzählen, wenn sie ins Bild kommen: 22+ Jahre in leitender Verwaltungs- und Projektunterstützung, 5 Jahre im NHS auf nationaler Ebene und Leeds, dort ansässig, mit Kunden in ganz Großbritannien. Rechts beschreibt eine marineblaue Karte, wie es ist, mit ihr zu arbeiten, und was ein Kunde erwarten kann: klare Kommunikation, verlässliches Dranbleiben, organisierte Systeme, eine ruhige und professionelle Art, Unterstützung, die sich wie ein Teil des eigenen Unternehmens anfühlt, und Sorgfalt, Diskretion und Liebe zum Detail.</p>
+
+<p>Darunter fünf Karten mit Werten, jede mit einem kleinen goldenen Symbol und ein paar Zeilen: Verlässlichkeit, Sorgfalt und Professionalität, Ordnung und Klarheit, Vertrauen und Vertraulichkeit und partnerschaftliche Unterstützung. Abschnitte über Werte sind oft Füllstoff. Hier verdienen sie ihren Platz, denn für eine Assistentin, die Ihr Postfach, Ihre Rechnungen und die Daten Ihrer Kunden sieht, sind Vertrauen und Vertraulichkeit keine abstrakten Wörter. Sie sind die Frage, die sich jeder Kunde still stellt.</p>
+
+<p><img src="/images/journal/100-days-day-11/05-values.webp" alt="Der Abschnitt Meet Charlotte: Over two decades of calm, capable support, die Zahlen 22+, 5 und Leeds, eine marineblaue Karte mit dem, was man erwarten kann, und fünf Karten mit Werten von Reliability bis Supportive Partnership." />
+<em>22 Jahre, 5 davon im NHS, ansässig in Leeds, und fünf Werte, die die Frage nach Vertrauen beantworten.</em></p>
+
+<h2 id="sechs-leistungen-eine-nach-der-anderen">sechs leistungen, eine nach der anderen</h2>
+
+<p>Der Abschnitt mit den Leistungen wird dunkel. Er beginnt mit einem Foto eines Monatsplaners und Stiften und einer kurzen Einleitung: flexible Unterstützung, damit Sie sich organisierter fühlen, weniger überfordert und Ihre Arbeit besser im Griff haben, ob dauerhaft oder für bestimmte Aufgaben.</p>
+
+<p>Dann die sechs Leistungen als Akkordeon, immer nur eine geöffnet: Social Media Admin Support, Finance Admin Support, Event Admin Support, Project Support, Traditional PA/EA Support und Documents &amp; Data Support. Jede folgt beim Öffnen demselben Muster: eine Zeile Beschreibung, die Aufgaben, die dazugehören können, als kleine umrandete Etiketten, für wen sie ideal ist und ein Link, um genau nach dieser Leistung zu fragen.</p>
+
+<p>Social Media Admin Support ist am Anfang geöffnet. Die Etiketten umfassen Kommentare im Blick behalten, Postfächer verwalten, Nachrichten nach Vorgabe beantworten, Unterstützung bei Inhalten, Canva-Vorlagen und Grafiken, Formatierung von Bildtexten, Planung und wöchentliche Updates. Finance Admin umfasst Rechnungen, Zahlungserinnerungen, Nachfassen bei Angeboten, Erfassen von Ausgaben und Pflegen von Übersichten, und sagt klar, dass es die Finanzverwaltung unterstützt, aber keinen Steuerberater oder Buchhalter ersetzt. Diese eine Zeile ist die Art von Ehrlichkeit, die Vertrauen schafft, und sie erspart allen später ein unangenehmes Gespräch.</p>
+
+<p>Das Akkordeon verhindert, dass eine lange Liste von Leistungen zur Wand wird. Ein Besucher öffnet die, wegen der er gekommen ist, liest sie und schließt sie. Und jeder Anfragelink öffnet eine E-Mail mit der Leistung schon in der Betreffzeile, sodass Charlotte weiß, worum es geht, bevor sie sie öffnet.</p>
+
+<p>Am Ende des Abschnitts eine Zeile für Unentschlossene: Nicht sicher, welche Unterstützung Sie brauchen? Das ist völlig in Ordnung. Wir können über Ihre aktuelle Arbeitslast sprechen. Und eine Schaltfläche, um ein Kennenlerngespräch zu buchen.</p>
+
+<p><img src="/images/journal/100-days-day-11/06-services.webp" alt="Der Abschnitt mit den Leistungen auf dunklem Grund: ein Foto eines Monatsplaners und ein Akkordeon mit geöffnetem Social Media Admin Support und Etiketten wie Managing social media inboxes und Content scheduling." />
+<em>Sechs Leistungen in einem Akkordeon. Social Media Admin Support öffnet sich zuerst, mit seinen Aufgaben als Etiketten.</em></p>
+
+<h2 id="was-passiert-wenn-sie-anfragen">was passiert, wenn sie anfragen</h2>
+
+<p>Einer der stillen Gründe, warum Leute es aufschieben, sich Hilfe zu holen, ist, dass sie den Ablauf nicht kennen. Wird es ein harter Verkauf? Ein langes Formular? Ein Vertrag beim ersten Anruf? Der Abschnitt how it works nimmt diese Sorge in sechs Schritten, auf einer senkrechten Linie mit nummerierten Kreisen.</p>
+
+<p>Schritt eins, Anfrage, per E-Mail oder über soziale Medien, mit ein paar Worten zum Unternehmen. Man muss in diesem Moment noch nicht genau wissen, welche Unterstützung man braucht. Schritt zwei, ein Kennenlerngespräch: kurz und locker, ohne Druck und ohne Verpflichtung, weiterzumachen. Ein kleiner Link öffnet die Liste dessen, worüber gesprochen wird, von aktuellen Prioritäten bis dahin, welches Paket passen könnte. Schritt drei, ein Angebot, nach dem Gespräch geschickt, mit Zeit, es zu prüfen. Schritt vier, Buchungsformular, Vertrag und Rechnung, damit alles vereinbart ist, bevor die Arbeit beginnt. Schritt fünf, Einarbeitung: Zugang zu Systemen, gemeinsame Ordner, ein Trello-Board oder eine Aufgabenliste, Kommunikationswünsche und Hinweise zum Tonfall. Schritt sechs, die Unterstützung beginnt, mit klarer Kommunikation und regelmäßigen Updates.</p>
+
+<p>Sechs Schritte klingt nach viel. So dargestellt, liest es sich wie das Gegenteil: wie jemand, der das schon oft gemacht hat und ein System dafür hat. Genau dafür bezahlt ein Kunde.</p>
+
+<p><img src="/images/journal/100-days-day-11/07-process.webp" alt="Der Abschnitt How it works: Simple, clear and supportive from the very beginning, mit Step 1 Enquire und Step 2 Discovery call auf einer senkrechten nummerierten Linie." />
+<em>Sechs Schritte von der Anfrage bis zur Unterstützung, jeder auf einer nummerierten Linie.</em></p>
+
+<h2 id="die-preise-laut-ausgesprochen">die preise, laut ausgesprochen</h2>
+
+<p>Das ist der Teil, den ich am meisten richtig machen wollte. Viele Dienstleister verstecken ihre Preise, nach der Theorie, dass ein Anruf besser verkauft als eine Zahl. Bei einer virtuellen Assistentin halte ich das Gegenteil für richtig. Die Menschen, mit denen sie arbeitet, sind per Definition beschäftigt. Wer den Preis sieht, kann in einer Minute entscheiden, ob er das Gespräch bucht. Wer ihn nicht sieht, muss Zeit investieren, um ihn herauszufinden, und beschäftigte Menschen tun das oft nicht.</p>
+
+<p>Der Abschnitt beginnt mit dem Argument für eine virtuelle Assistentin in einem Satz: verlässliche, professionelle Unterstützung ohne die zusätzlichen Kosten einer Anstellung, wie Urlaubsgeld, Steuern, Sozialabgaben, Rente, Büroräume, Ausstattung oder Schulungen. Dann drei Reiter: Monatspakete, feste Pakete und nach Stunden oder nach Maß.</p>
+
+<p>Der Reiter mit den Monatspaketen ist der interaktive Teil. Statt sechs Karten nebeneinander gibt es einen Schieberegler: Wie viele Stunden Unterstützung im Monat? Er reicht von 12 bis 60 Stunden in sechs Stufen. Bewegt man ihn, ändert sich die Karte daneben: The Assistant, 12 Stunden, 420 £ im Monat; The Coordinator, 20 Stunden, 700 £; The Senior Support, 30 Stunden, 1.050 £; The Operations Partner, 40 Stunden, 1.400 £; The Executive Support, 50 Stunden, 1.750 £; und The Strategic Support, 60 Stunden, 2.100 £. Zu jedem gibt es eine Zeile, für wen es passt, und eine Schaltfläche zur Anfrage, die eine E-Mail mit dem Namen des Pakets schon im Betreff öffnet. Er startet bei The Coordinator.</p>
+
+<p>Der Regler kann etwas, das eine Tabelle nicht kann. Er lässt einen Besucher bei seiner eigenen Frage anfangen, wie viel Hilfe brauche ich, und die Antwort sehen, statt sechs Optionen zu lesen und rückwärts zu rechnen. Darunter stehen die nützlichen Details: Die Zeit wird auf die Viertelstunde genau erfasst, ungenutzte Stunden verfallen, die Stunden des Pakets enthalten Zeit für Absprachen und Kommunikation, eine Bindung von drei Monaten wird empfohlen, und die Kapazität ist begrenzt. Das sind die Bedingungen, die sonst erst im Vertrag auftauchen. Hier tauchen sie vor der ersten E-Mail auf.</p>
+
+<p><img src="/images/journal/100-days-day-11/08-retainers.webp" alt="Der Reiter mit den Monatspaketen: ein Schieberegler mit der Frage How many hours of support a month?, auf 20 Stunden gestellt, neben einer Karte für The Coordinator mit 700 £ im Monat." />
+<em>Von 12 bis 60 Stunden schieben, und die Karte ändert sich. Bei 20 Stunden: The Coordinator, 700 £ im Monat.</em></p>
+
+<h2 id="pakete-stunden-und-projekte">pakete, stunden und projekte</h2>
+
+<p>Der zweite Reiter ist für alle, die Hilfe bei einer Sache wollen. Drei feste Pakete, jedes auf einer eigenen Karte: Elevate Social Support für 450 £ im Monat, mit 10 Inhalten auf bis zu zwei Plattformen; Executive Support &amp; Project Coordination für 700 £ im Monat, das die Verwaltung von Postfach und Kalender mit Besprechungen, Tagesordnungen, Protokollen und dem Nachverfolgen von Aufgaben verbindet; und Elevate Inbox Management für 450 £ im Monat, vom Sortieren und Markieren bis zu Antwortentwürfen zur Freigabe und einem wöchentlichen Update zum Postfach. Jede Karte hat einen Link what’s included, der die ganze Liste öffnet, und einen eigenen Anfragelink.</p>
+
+<p>Der dritte Reiter ist für alles andere. Ad-Hoc Support kostet 35 £ pro Stunde, mit einer Mindestbuchung von fünf Stunden, für einmalige Aufgaben, Dokumente, Tabellen, das Aufräumen eines Postfachs und kurze Projekte. Bespoke Project Support hat einen Preis auf Anfrage, für Arbeit, die weder in Stunden noch in Monate passt, mit einem Preis nach Umfang, Dauer und vereinbartem Auftrag.</p>
+
+<p>Unter den Reitern steht ein Satz: Nicht sicher, welche Option zu Ihnen passt? Wir können es in einem Kennenlerngespräch besprechen. Die Preise geben den Leuten einen Ausgangspunkt. Das Gespräch ist weiterhin der Ort, an dem entschieden wird.</p>
+
+<p><img src="/images/journal/100-days-day-11/09-packages.webp" alt="Der Reiter mit festen Paketen: drei Karten für Elevate Social Support für 450 £, Executive Support &amp; Project Coordination für 700 £ und Elevate Inbox Management für 450 £ im Monat." />
+<em>Drei feste Pakete für gezielte Unterstützung in einem Bereich.</em></p>
+
+<p><img src="/images/journal/100-days-day-11/10-adhoc.webp" alt="Der Reiter nach Stunden und nach Maß: Ad-Hoc Support für 35 £ pro Stunde mit fünf Stunden Minimum und Bespoke Project Support mit Preis auf Anfrage." />
+<em>35 £ pro Stunde für einmalige Aufgaben oder ein Projekt nach Maß auf Angebot.</em></p>
+
+<h2 id="unterstützung-auf-die-man-sich-verlassen-kann">unterstützung, auf die man sich verlassen kann</h2>
+
+<p>Der Abschnitt mit den Kundenstimmen ist kurz, und das soll er sein. Es gibt zwei Zitate, in einer einzigen Karte mit Pfeilen zum Wechseln, beide von leitenden Personen, die über mehrere Jahre mit Charlotte gearbeitet haben.</p>
+
+<p>Ellie Gordon, früher Senior Nurse for Mental Health and Learning Disabilities bei NHS England, beschreibt sie als „herzlich, unterstützend und anpassungsfähig“. David Harling, BEM, National Deputy Director for Learning Disability Nursing, schreibt über nationale Projekte, enge Fristen und schriftliche Berichte auf hohem Niveau.</p>
+
+<p>Zwei Kundenstimmen können auf manchen Websites dünn wirken. Hier haben sie Gewicht, wegen derer, die sie geschrieben haben, und wegen dem, was sie beschreiben: Jahre der Arbeit, benannte Rollen, konkrete Dinge, die erledigt wurden. Ich zeige lieber zwei echte, konkrete Zitate mit vollem Namen als zehn anonyme.</p>
+
+<p><img src="/images/journal/100-days-day-11/11-testimonials.webp" alt="Der Abschnitt mit den Kundenstimmen: Support people can rely on, mit einem Zitat von Ellie Gordon, Former Senior Nurse for MH &amp; LD at NHS England, in einer Karte mit Pfeilen." />
+<em>Zwei Kundenstimmen mit Namen von leitenden Kolleginnen und Kollegen, eine Karte nach der anderen.</em></p>
+
+<h2 id="eine-adresse-zwei-schaltflächen">eine adresse, zwei schaltflächen</h2>
+
+<p>Die Seite endet dort, wohin jeder Abschnitt gezeigt hat. Get in touch: let’s make your workload feel lighter. Kontakt aufnehmen: Machen wir Ihre Arbeitslast leichter. Ein kurzer Absatz lädt den Besucher ein, ein wenig über sein Unternehmen und die gewünschte Unterstützung zu erzählen, und verspricht eine Antwort mit den nächsten Schritten.</p>
+
+<p>Es gibt kein Formular. Es gibt zwei Schaltflächen: Email Charlotte, die eine neue E-Mail öffnet, schon an sie adressiert, und Copy email address, die die Adresse kopiert und eine kleine Bestätigung zeigt, für alle, die Webmail nutzen oder lieber von einem anderen Gerät schreiben. Die Adresse selbst steht darunter, charlotte@elevateadminstudio.co.uk, als schlichter Text.</p>
+
+<p>Für ein Unternehmen, das darauf beruht, dass eine Person E-Mails gut beantwortet, fühlte sich das richtig an. Ein Formular fügt einen Schritt und eine Schicht zwischen Kunde und Assistentin ein. Eine E-Mail geht direkt in das Postfach, das sie beruflich verwaltet.</p>
+
+<p><img src="/images/journal/100-days-day-11/12-contact.webp" alt="Der Kontaktabschnitt auf einem großen Bildschirm und einem Handy: Let's make your workload feel lighter, mit den Schaltflächen Email Charlotte und Copy email address und der E-Mail-Adresse darunter." />
+<em>Charlotte schreiben oder die Adresse kopieren. Kein Formular dazwischen.</em></p>
+
+<h2 id="die-details">die details</h2>
+
+<p>Die Palette hat drei Farben: ein tiefes Marineblau, ein warmes Creme und ein gedämpftes Gold. Das Marineblau trägt die ernsten Teile, das Menü, die Leistungen und die Preise. Das Creme trägt die persönlichen Teile, die Vorstellung, die Werte und die Kundenstimmen. Das Gold ist für die Dinge reserviert, die man drücken kann: die Hauptschaltflächen, den aktiven Reiter, den Regler.</p>
+
+<p>Die Überschriften sind in Cinzel gesetzt, einer klassischen Versalschrift, die an eine gemeißelte Inschrift erinnert und einem kleinen Unternehmen eine stille Beständigkeit gibt. Der Lesetext ist Raleway, leicht und offen. Beide Schriften kommen von der Website selbst statt von Google, sodass das Laden der Seite niemandes Adresse an Dritte weitergibt.</p>
+
+<p>Die Bewegung ist sanft. Abschnitte blenden sich beim Scrollen ein und steigen an ihren Platz, ein Element kurz nach dem anderen, und das Scrollen selbst ist geglättet. Für Besucher, die ihr Gerät gebeten haben, Bewegung zu reduzieren, sind die Einblendeffekte abgeschaltet, und die Inhalte erscheinen einfach. Die ganze Website ist nur auf Englisch, weil ihre Kunden in Großbritannien sind.</p>
+
+<h2 id="was-das-konzept-ist-und-was-als-nächstes-kommt">was das konzept ist und was als nächstes kommt</h2>
+
+<p>Die Fakten im Konzept stammen von Elevate Admin Studio: die Leistungen und was jede umfasst, der Ablauf, die Monatspakete, festen Pakete und Stundensätze, Charlottes Werdegang und die zwei Kundenstimmen.</p>
+
+<p>Neu ist die Struktur: eine geordnete Seite, ein Menü, das sich wie ein Inhaltsverzeichnis liest, Leistungen in einem Akkordeon mit Anfragelinks, die die Leistung nennen, ein Ablauf Schritt für Schritt und Preise, die ein Besucher mit einem Regler erkunden kann, statt nach ihnen zu fragen.</p>
+
+<p>Ich habe keine Zahlen zu Anfragen, und ich erfinde keine. Aus dem Konzept eine funktionierende Website zu machen, bräuchte die praktischen Schritte: die Nutzungsbedingungen, Datenschutz- und Cookie-Richtlinien, auf die die Fußzeile verlinkt, geschrieben nach britischen Regeln; Links zu den Konten in sozialen Medien, die Schritt eins des Ablaufs erwähnt und die die Seite noch nicht hat; und ein Weg für Charlotte, die Preise selbst zu ändern, wenn sie sich ändern, damit die Seite nie den Preis vom letzten Jahr nennt.</p>
+
+<h2 id="elf-geschafft">elf geschafft</h2>
+
+<p>Die Website einer virtuellen Assistentin hat vor allem eine Aufgabe: der erste Beweis zu sein, dass sie organisiert ist. Der beste Weg dahin ist nicht, „organisiert“ in die Überschrift zu schreiben. Es ist, organisiert zu sein: zu sagen, für wen es ist, was enthalten ist, was es kostet und was als Nächstes passiert, und jedes davon an einen eigenen klaren Platz zu stellen.</p>
+
+<p>Wenn Sie eine Dienstleistung verkaufen statt eines Produkts, gilt dasselbe. Zeigen Sie den Menschen dahinter. Listen Sie auf, was enthalten ist und was nicht. Stellen Sie einen Preis auf die Seite, und sei es ein Einstiegspreis. Erklären Sie die Schritte von der ersten Nachricht bis zur ersten Arbeit. Und machen Sie den Weg, Kontakt aufzunehmen, zum Einfachsten auf der Seite.</p>
+
+<p>Ich bin Webdesigner in Estepona an der Costa del Sol und gestalte und baue Websites für Unternehmen in Spanien und darüber hinaus. Wenn das nach Ihrem Unternehmen klingt, schreiben Sie mir über <a href="https://wellyington.github.io/de/">die Hauptseite</a>. Sagen Sie mir, was Sie tun und wo, und ich antworte in klarer Sprache. Das Konzept ist <a href="https://wellyington.github.io/challenge/day11/">hier</a>, und die aktuelle Website von Elevate Admin Studio <a href="https://elevateadminstudio.co.uk/">hier</a>, damit Sie beide vergleichen können. Elf geschafft, noch neunundachtzig.</p>
+
+      <p class="fin" aria-label="Ende des Eintrags">ende.</p>
+    </div>
+  </div><div class="rail entry-tags">
+    <span class="label">abgelegt unter</span>
+    <ul class="chips"><li>100 tage</li><li>fallstudie</li><li>virtuelle assistenz</li><li>leeds</li><li>kleines unternehmen</li></ul>
+  </div><nav class="rail pager" aria-label="weitere einträge."><a class="pager-cell rollable" href="/journal/de/articles/qualitaet-vor-trends/">
+      <span class="label">← vorheriger</span>
+      <span class="pager-title">qualität vor trends<span class="dot">.</span></span>
+    </a><a class="pager-cell pager-cell--next rollable" href="/journal/de/articles/ein-ganzer-tag-am-meer/">
+      <span class="label">nächster →</span>
+      <span class="pager-title">ein ganzer tag am meer<span class="dot">.</span></span>
+    </a></nav>
+</article><section class="section section--last" aria-labelledby="more-title">
+  <div class="rail section-head">
+    <span class="label">Weiterlesen</span>
+    <h2 id="more-title" class="h-section">weitere einträge.</h2>
+  </div>
+  <div class="rail">
+    <ul class="cards"><li class="card"><a href="/journal/de/articles/ganz-schoen-wild/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-19/10-landscape.webp" alt="Titelbild der Fallstudie zur Website von Wild Doll Co.: Design Challenge Day 19, ein großer Bildschirm mit A little western. A lot of wild. neben einem Foto von zwei Frauen mit Cowboyhüten und Wild-Doll-Co.-Sweatshirts unter dem Schild der Boutique und ein Handy mit dem Vollbildmenü." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 021</span>
+</div>
+<span class="label">100 Tage · 06.12.26</span><span class="card-title">ganz schön wild<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/de/articles/ohne-eile-ankommen/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-18/10-landscape.webp" alt="Titelbild der Fallstudie zur Website von Marbella VIP Ride: Design Challenge Day 18, ein großer Bildschirm mit einem schwarzen Mercedes-Maybach mit eingeschalteten Scheinwerfern über goldenen Straßenlinien unter Arrive unhurried und ein Handy mit dem Vollbildmenü." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 020</span>
+</div>
+<span class="label">100 Tage · 05.12.26</span><span class="card-title">ohne eile ankommen<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/de/articles/die-richtige-adresse/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-17/10-landscape.webp" alt="Titelbild der Fallstudie zur Website von Marcco Imóveis: Design Challenge Day 17, ein großer Bildschirm mit einer gezeichneten Stadt bei Nacht mit erleuchteten Fenstern, Araukarien und einem gelben Ipê unter O endereço certo começa com confiança und ein Handy mit dem Vollbildmenü." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 019</span>
+</div>
+<span class="label">100 Tage · 05.12.26</span><span class="card-title">die richtige adresse<span class="dot">.</span></span></a></li></ul>
+  </div>
+</section>
+  </main>
+
+  <footer class="foot"><div class="foot-banner">
+    <img src="/images/footer-city.webp" alt="" loading="lazy" decoding="async">
+    <p class="label">Unabhängig aus Überzeugung · Öffentlich geschrieben</p>
+  </div><nav class="foot-nav" aria-label="Footer"><a href="/journal/de/" class="rollable"><span class="roll"><span>journal</span><span aria-hidden="true">journal</span></span>
+    </a><a href="/journal/de/archive/" class="rollable"><span class="roll"><span>archiv</span><span aria-hidden="true">archiv</span></span>
+    </a><a href="/journal/de/about/" class="rollable"><span class="roll"><span>über mich</span><span aria-hidden="true">über mich</span></span>
+    </a><a href="https://wellyington.github.io/de/" target="_blank" rel="noopener" class="rollable"><span class="roll"><span>hauptseite</span><span aria-hidden="true">hauptseite</span></span>
+    </a></nav>
+
+  <div class="rail rail--light">
+    <div class="foot-cols">
+      <div class="foot-col">
+        <p class="label">anderswo</p>
+        <ul class="foot-social"><li><a href="https://x.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>X</span><span aria-hidden="true">X</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://instagram.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>Instagram</span><span aria-hidden="true">Instagram</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://www.linkedin.com/in/wellyington/" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="/journal/de/feed.xml" class="rollable"><span class="roll"><span>RSS</span><span aria-hidden="true">RSS</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-col--right">
+        <p class="label">schreiben Sie mir</p>
+        <a class="foot-mail" href="mailto:welly.almeida@gmail.com">welly.almeida@gmail.com</a>
+        <p class="foot-small">Ich lese alle Antworten. Jede einzelne.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="wordmark-xl" aria-hidden="true">Wellyington</p><nav class="foot-legal" aria-label="Rechtliches">
+    <a href="/de/datenschutz/">Datenschutz</a>
+    <a href="/de/cookies/">Cookies</a>
+    <a href="/de/impressum/">Impressum</a>
+    <a href="#" data-cookie-settings>Cookie-Einstellungen</a>
+  </nav>
+
+  <div class="foot-colophon">
+    <span>© 2026 Wellyington</span>
+    <span>Gesetzt in Space Grotesk · Gebaut mit Jekyll</span>
+    <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
+  </div>
+</footer>
+
+
+  <div class="hover-peek" aria-hidden="true" data-peek><img alt=""></div>
+  <script src="/journal/assets/js/journal.js" defer></script>
+</body>
+</html>

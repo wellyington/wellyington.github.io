@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="de" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17484d">
+<script>
+  /* Set the theme before first paint — no flash. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("journal-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/journal/assets/css/journal.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="describedby" type="text/markdown" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Wellyington — Journal" href="/journal/de/feed.xml">
+<link rel="alternate" hreflang="en" href="https://wellyington.github.io/journal/en/articles/three-houses-one-front-door/">
+<link rel="alternate" hreflang="x-default" href="https://wellyington.github.io/journal/en/articles/three-houses-one-front-door/">
+<link rel="alternate" hreflang="es" href="https://wellyington.github.io/journal/es/articles/tres-casas-una-sola-puerta/">
+<link rel="alternate" hreflang="pt-BR" href="https://wellyington.github.io/journal/pt/articles/tres-casas-uma-so-porta/">
+<link rel="alternate" hreflang="ru" href="https://wellyington.github.io/journal/ru/articles/tri-doma-odna-dver/">
+<link rel="alternate" hreflang="de" href="https://wellyington.github.io/journal/de/articles/drei-haeuser-eine-haustuer/">
+<script src="/js/consent.js" data-ga="G-4XBY16BPLY" data-bg="rgb(var(--fg))" data-fg="rgb(var(--bg))" defer></script>
+<title>Hostel-Website mit Direktbuchung: The Lights, Málaga · Wellyington</title>
+<meta name="description" content="Ein Website-Konzept für The Lights in Málaga: eine Identität für Hostel, Suiten und ein Haus mit Garten, eine Buchungsleiste im Startbild, Gehzeiten, kostenl...">
+<meta name="keywords" content="Webdesign für ein Hostel, Website-Konzept für ein Boutique-Hostel, Website für ein Hostel mit mehreren Häusern, Website für Direktbuchungen eines Hostels, Hostel in der Altstadt von Málaga, Hostel neben dem Mercado Central in Málaga, Website für Sommerunterkünfte in Málaga, Hostel-Website mit hellem und dunklem Modus, Webdesigner an der Costa del Sol, Challenge 100 Tage 100 Websites">
+<meta name="author" content="Wellyington">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://wellyington.github.io/journal/de/articles/drei-haeuser-eine-haustuer/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wellyington — Journal">
+<meta property="og:title" content="Hostel-Website mit Direktbuchung: The Lights, Málaga">
+<meta property="og:description" content="Ein Website-Konzept für The Lights in Málaga: eine Identität für Hostel, Suiten und ein Haus mit Garten, eine Buchungsleiste im Startbild, Gehzeiten, kostenl...">
+<meta property="og:url" content="https://wellyington.github.io/journal/de/articles/drei-haeuser-eine-haustuer/">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:image" content="https://wellyington.github.io/images/journal/100-days-day-8/10-landscape.webp">
+<meta property="og:image:alt" content="Titelbild der Fallstudie zum Website-Konzept für The Lights Málaga: Design Challenge Day 8, Hostel, Suiten und Garten, ein großer Bildschirm mit dem sommerlichen Startbild über dem Hafen von Málaga und der Buchungsleiste und ein Handy mit dem Vollbildmenü.">
+<meta property="article:published_time" content="2026-11-25T08:00:00+01:00">
+<meta property="article:modified_time" content="2026-11-25T08:00:00+01:00">
+<meta property="article:author" content="https://wellyington.github.io/">
+<meta property="article:section" content="100 Tage">
+<meta property="article:tag" content="Webdesign für ein Hostel">
+<meta property="article:tag" content="Website-Konzept für ein Boutique-Hostel">
+<meta property="article:tag" content="Website für ein Hostel mit mehreren Häusern">
+<meta property="article:tag" content="Website für Direktbuchungen eines Hostels">
+<meta property="article:tag" content="Hostel in der Altstadt von Málaga">
+<meta property="article:tag" content="Hostel neben dem Mercado Central in Málaga">
+<meta property="article:tag" content="Website für Sommerunterkünfte in Málaga">
+<meta property="article:tag" content="Hostel-Website mit hellem und dunklem Modus">
+<meta property="article:tag" content="Webdesigner an der Costa del Sol">
+<meta property="article:tag" content="Challenge 100 Tage 100 Websites">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hostel-Website mit Direktbuchung: The Lights, Málaga">
+<meta name="twitter:description" content="Ein Website-Konzept für The Lights in Málaga: eine Identität für Hostel, Suiten und ein Haus mit Garten, eine Buchungsleiste im Startbild, Gehzeiten, kostenl...">
+<meta name="twitter:image" content="https://wellyington.github.io/images/journal/100-days-day-8/10-landscape.webp">
+<meta name="twitter:image:alt" content="Titelbild der Fallstudie zum Website-Konzept für The Lights Málaga: Design Challenge Day 8, Hostel, Suiten und Garten, ein großer Bildschirm mit dem sommerlichen Startbild über dem Hafen von Málaga und der Buchungsleiste und ein Handy mit dem Vollbildmenü.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://wellyington.github.io/journal/de/articles/drei-haeuser-eine-haustuer/#article",
+      "url": "https://wellyington.github.io/journal/de/articles/drei-haeuser-eine-haustuer/",
+      "mainEntityOfPage": "https://wellyington.github.io/journal/de/articles/drei-haeuser-eine-haustuer/",
+      "headline": "Hostel-Website mit Direktbuchung: The Lights, Málaga",
+      "alternativeHeadline": "drei häuser, eine haustür",
+      "description": "Ein Website-Konzept für The Lights in Málaga: eine Identität für Hostel, Suiten und ein Haus mit Garten, eine Buchungsleiste im Startbild, Gehzeiten, kostenl...",
+      "inLanguage": "de",
+      "datePublished": "2026-11-25T08:00:00+01:00",
+      "dateModified": "2026-11-25T08:00:00+01:00",
+      "articleSection": "100 Tage",
+      "keywords": "Webdesign für ein Hostel, Website-Konzept für ein Boutique-Hostel, Website für ein Hostel mit mehreren Häusern, Website für Direktbuchungen eines Hostels, Hostel in der Altstadt von Málaga, Hostel neben dem Mercado Central in Málaga, Website für Sommerunterkünfte in Málaga, Hostel-Website mit hellem und dunklem Modus, Webdesigner an der Costa del Sol, Challenge 100 Tage 100 Websites",
+      "image": { "@type": "ImageObject", "url": "https://wellyington.github.io/images/journal/100-days-day-8/10-landscape.webp", "caption": "Titelbild der Fallstudie zum Website-Konzept für The Lights Málaga: Design Challenge Day 8, Hostel, Suiten und Garten, ein großer Bildschirm mit dem sommerlichen Startbild über dem Hafen von Málaga und der Buchungsleiste und ein Handy mit dem Vollbildmenü." },
+      "about": {
+        "@type": "Hostel",
+        "name": "The Lights Málaga", "url": "https://www.thelights.es/", "address": { "@type": "PostalAddress", "addressLocality": "Málaga", "addressCountry": "ES" }
+      },
+      "isPartOf": { "@type": "CreativeWorkSeries", "name": "100 Tage", "url": "https://wellyington.github.io/journal/de/" },
+      "author": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" },
+      "publisher": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Journal", "item": "https://wellyington.github.io/journal/de/" },
+        { "@type": "ListItem", "position": 2, "name": "drei häuser, eine haustür", "item": "https://wellyington.github.io/journal/de/articles/drei-haeuser-eine-haustuer/" }
+      ]
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body class="layout-article">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <div class="grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="bar" data-header>
+  <a href="/journal/de/" class="bar-cell bar-brand" aria-label="Wellyington Journal">
+    <span class="wordmark">Wellyington</span>
+    <span class="wordmark-dot" aria-hidden="true"></span>
+    <span class="bar-kicker">/ journal</span>
+  </a>
+
+  <div class="bar-cell bar-ticker">
+    <p class="sr-only">Ortszeiten und woran ich gerade arbeite.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" data-marquee><span class="tick tick--home">
+          <span>Estepona</span>
+          <span class="mono" data-clock="Europe/Madrid">--:--:--</span>
+          <span class="dim">CET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>London</span>
+          <span class="mono" data-clock="Europe/London">--:--:--</span>
+          <span class="dim">GMT</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>New York</span>
+          <span class="mono" data-clock="America/New_York">--:--:--</span>
+          <span class="dim">ET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>Dubai</span>
+          <span class="mono" data-clock="Asia/Dubai">--:--:--</span>
+          <span class="dim">GST</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Schreibe gerade</span><span>Notizen über kleine Launches</span></span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Höre gerade</span><span>Wellyington — Studio-Entwürfe</span></span>
+        <span class="tick-sep">/</span></div>
+    </div>
+  </div>
+
+  <nav class="bar-cell lang-switch" aria-label="Sprache">
+    <a href="/journal/en/articles/three-houses-one-front-door/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/tres-casas-una-sola-puerta/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/tres-casas-uma-so-porta/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/tri-doma-odna-dver/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/drei-haeuser-eine-haustuer/" hreflang="de" lang="de" data-set-lang="de" aria-current="true" title="Deutsch">DE</a>
+  </nav>
+
+  <button type="button" class="bar-cell theme-toggle" data-theme-toggle aria-pressed="false"
+          aria-label="Zum dunklen Modus wechseln" data-label-dark="Zum dunklen Modus wechseln" data-label-light="Zum hellen Modus wechseln">
+    <span class="roll label"><span class="theme-word" data-light="Hell" data-dark="Dunkel"></span><span class="theme-word" data-light="Hell" data-dark="Dunkel" aria-hidden="true"></span></span>
+    <span class="theme-square" aria-hidden="true"><span></span></span>
+  </button><span class="progress" aria-hidden="true"><span data-progress></span></span></header>
+
+<button type="button" class="menu-btn" data-menu-btn aria-label="Menü öffnen" data-label-open="Menü öffnen" data-label-close="Menü schließen" aria-expanded="false" aria-controls="menu">
+  <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+</button>
+
+  <div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Navigation" aria-hidden="true" inert data-menu>
+  <div class="menu-grid">
+    <nav aria-label="Navigation">
+      <p class="label">Navigation</p>
+      <ul class="menu-links"><li>
+          <a href="/journal/de/" class="rollable">
+            <span class="roll"><span>journal.</span><span aria-hidden="true">journal.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/archive/" class="rollable">
+            <span class="roll"><span>archiv.</span><span aria-hidden="true">archiv.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/about/" class="rollable">
+            <span class="roll"><span>über mich.</span><span aria-hidden="true">über mich.</span></span>
+          </a>
+        </li><li>
+          <a href="https://wellyington.github.io/de/" target="_blank" rel="noopener" class="rollable">
+            <span class="roll"><span>hauptseite.</span><span aria-hidden="true">hauptseite.</span></span>
+          </a>
+        </li></ul>
+    </nav>
+
+    <div class="menu-latest">
+      <p class="label">Neueste Einträge</p><ol><li>
+          <a href="/journal/de/articles/ganz-schoen-wild/" class="menu-entry">
+            <span class="mono dim">Nr. 021</span>
+            <span>ganz schön wild<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/articles/ohne-eile-ankommen/" class="menu-entry">
+            <span class="mono dim">Nr. 020</span>
+            <span>ohne eile ankommen<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/articles/die-richtige-adresse/" class="menu-entry">
+            <span class="mono dim">Nr. 019</span>
+            <span>die richtige adresse<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/articles/nach-gewicht-von-hand/" class="menu-entry">
+            <span class="mono dim">Nr. 018</span>
+            <span>nach gewicht, von hand<span class="dot">.</span></span>
+          </a>
+        </li></ol></div>
+  </div>
+
+  <div class="menu-foot">
+    <nav class="lang-switch lang-switch--menu" aria-label="Sprache"><a href="/journal/en/articles/three-houses-one-front-door/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/tres-casas-una-sola-puerta/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/tres-casas-uma-so-porta/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/tri-doma-odna-dver/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/drei-haeuser-eine-haustuer/" hreflang="de" lang="de" data-set-lang="de" aria-current="true" title="Deutsch">DE</a></nav>
+    <a class="label rollable" href="/journal/de/feed.xml"><span class="roll"><span>RSS-Feed →</span><span aria-hidden="true">RSS-Feed →</span></span></a>
+  </div>
+</div>
+
+
+  <main id="main" tabindex="-1">
+    <article class="entry">
+
+  <div class="rail entry-bar">
+    <a href="/journal/de/" class="entry-cell entry-back rollable"><span class="roll"><span>← journal</span><span aria-hidden="true">← journal</span></span></a>
+    <span class="entry-cell mono">Nr. 009</span>
+    <span class="entry-cell label">100 Tage</span>
+    <time class="entry-cell" datetime="2026-11-25T08:00:00+01:00">25. November 2026</time>
+    <span class="entry-cell">13 Min. Lesezeit</span>
+  </div>
+
+  <header class="rail entry-head">
+    <h1 class="entry-title">drei häuser, eine haustür<span class="dot">.</span></h1><p class="entry-lede">Tag acht von hundert: ein Website-Konzept für The Lights, drei Häuser in der Altstadt von Málaga unter einem Namen, ein geselliges Hostel, Suiten auf Hotelniveau und ein hundert Jahre altes Haus mit Garten.</p></header>
+
+  <div class="rail entry-cover">
+    <div class="cover cover--lg"><img src="https://wellyington.github.io/images/journal/100-days-day-8/10-landscape.webp" alt="Titelbild der Fallstudie zum Website-Konzept für The Lights Málaga: Design Challenge Day 8, Hostel, Suiten und Garten, ein großer Bildschirm mit dem sommerlichen Startbild über dem Hafen von Málaga und der Buchungsleiste und ein Handy mit dem Vollbildmenü." fetchpriority="high" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 009</span>
+</div>
+<p class="caption label">Tag acht. Ein Konzept für The Lights in Málaga: drei Häuser, ein Willkommen.</p></div>
+
+  <div class="rail entry-grid">
+    <aside class="entry-aside" aria-label="auf dieser seite.">
+      <div class="entry-aside-inner">
+        <nav class="toc" data-toc hidden>
+          <p class="label">auf dieser seite.</p>
+          <ol data-toc-list></ol>
+        </nav>
+        <div class="share">
+          <p class="label">teilen.</p>
+          <button type="button" class="share-btn rollable" data-copy-link data-copied="kopiert."><span class="roll"><span>Link kopieren</span><span aria-hidden="true">Link kopieren</span></span></button>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://x.com/intent/post?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fde%2Farticles%2Fdrei-haeuser-eine-haustuer%2F&text=drei+h%C3%A4user%2C+eine+haust%C3%BCr"><span class="roll"><span>auf X posten</span><span aria-hidden="true">auf X posten</span></span></a>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fde%2Farticles%2Fdrei-haeuser-eine-haustuer%2F"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="prose" data-prose>
+      <p>Am 25. November habe ich die achte Notiz dieser Reihe veröffentlicht, die Challenge, die Ramiah Trask gestellt hat: hundert Tage, hundert Unternehmen, hundert Websites. Tag eins war ein Familienbauunternehmen in der Marina Alta. <a href="https://wellyington.github.io/journal/de/articles/die-website-vor-dem-ja/">Die Seite ist hier.</a> Tag zwei war ein Theater in Málaga. <a href="https://wellyington.github.io/journal/de/articles/platz-fuer-eine-ganze-saison/">Hier ist sie.</a> Tag drei war ein Familienrestaurant in Estepona. <a href="https://wellyington.github.io/journal/de/articles/ein-platz-an-der-langen-tafel/">Hier ist sie.</a> Tag vier war eine private Immobilienberatung in Málaga. <a href="https://wellyington.github.io/journal/de/articles/urteil-statt-masse/">Hier ist sie.</a> Tag fünf war ein Restaurant mit Degustationsmenüs in Motril. <a href="https://wellyington.github.io/journal/de/articles/so-sorgfaeltig-wie-die-kueche/">Hier ist sie.</a> Tag sechs war ein Hähnchengrill in Estepona. <a href="https://wellyington.github.io/journal/de/articles/vom-tresen-zum-bon/">Hier ist sie.</a> Tag sieben war ein familiengeführtes Hotel in Kavos auf Korfu. <a href="https://wellyington.github.io/journal/de/articles/derselbe-pool-bei-nacht/">Hier ist sie.</a></p>
+
+<p>Heute geht es zurück an die Costa del Sol, nach Málaga selbst. The Lights sind drei Unterkünfte in der Altstadt unter einem Namen. Das The Lights Hostel ist ein Boutique-Hostel in einem historischen andalusischen Gebäude. Die The Lights Suites sind private Zimmer auf Hotelniveau im selben Gebäude, manche mit Balkon über dem Mercado Central. Das The Lights Garden ist ein traditionelles andalusisches Haus, über hundert Jahre alt, ein paar Straßen weiter, mit eigenem Garten. Die aktuelle Website ist unter <a href="https://www.thelights.es/">thelights.es</a> zu finden.</p>
+
+<p>Das Konzept ist hier: <a href="https://wellyington.github.io/challenge/day8/">The Lights Málaga, Tag acht</a>.</p>
+
+<h2 id="drei-häuser-drei-gäste">drei häuser, drei gäste</h2>
+
+<p>Die Schwierigkeit liegt hier nicht im Design. Sie liegt im Briefing, das sich im Geschäft versteckt.</p>
+
+<p>Ein Hostel, eine Reihe von Suiten und ein ruhiges altes Haus sind drei verschiedene Produkte für drei verschiedene Menschen. Das Hostel ist für Alleinreisende und Freundesgruppen, die eine Terrasse wollen, ein gemeinsames Abendessen und jemanden, mit dem sie an den Strand gehen. Die Suiten sind für Paare und Familien, die ein privates Zimmer und einen Balkon wollen, zu einem besseren Preis als im Hotel. Das Haus mit Garten ist für Menschen, die nach einem langen Tag in der Sonne Ruhe wollen, und oft für längere Aufenthalte.</p>
+
+<p>Stellt man alle drei auf eine Website, ist das übliche Ergebnis eine Seite, die mit niemandem spricht. Der Hostelgast liest über stille Gärten. Die Familie liest über Stockbetten und Partys. Und niemand findet die Buchungsschaltfläche, weil es drei davon an drei verschiedenen Stellen gibt.</p>
+
+<p>Die Herausforderung war also, sie unter einer Identität zusammenzubringen, mit demselben Namen, demselben Team und denselben kostenlosen Extras, und dabei jedes Haus seinen eigenen Charakter behalten zu lassen. Und drei Dinge auf jedem Bildschirm unübersehbar zu machen: wo es ist, was für ein Zimmer man bekommt und wie man es direkt bucht.</p>
+
+<p><img src="/images/journal/100-days-day-8/01-cover.webp" alt="Design Challenge Day 8: The Lights Málaga, Hostel, Suiten und ein Garten. Ein großer Bildschirm mit dem sommerlichen Startbild über dem Hafen von Málaga im hellen Modus und ein Handy im dunklen Modus." />
+<em>Tag acht: drei Häuser im Herzen der Altstadt von Málaga, ein kurzer Spaziergang vom Meer entfernt.</em></p>
+
+<h2 id="eine-sommerliche-titelseite">eine sommerliche titelseite</h2>
+
+<p>Málaga verkauft Sommer. Die meisten, die ein Bett in der Altstadt buchen, kommen wegen der Sonne, des Meeres und langer Abende draußen, also sagt der erste Bildschirm genau das.</p>
+
+<p>Der Hintergrund ist ein Foto vom Hafen am Muelle Uno: Palmen, der Leuchtturm, Großsegler und das Wasser. Darüber, in einer großen Serifenschrift in tiefem Meeresblau, die Zeile your summer in Málaga starts here, Ihr Sommer in Málaga beginnt hier, die letzten zwei Wörter in terrakottafarbener Kursive. Eine kleine gezeichnete Sonne dreht sich langsam in der Ecke. Über der Überschrift drei Wörter in kleinen Großbuchstaben: hostel, suites, garden. Das ist das ganze Geschäft in drei Wörtern, bevor jemand gescrollt hat.</p>
+
+<p>Unter der Überschrift ein Satz: drei charmante Häuser im Herzen der Altstadt, neben dem Mercado Central und einen kurzen Spaziergang vom Meer entfernt. Dann zwei Schaltflächen, Verfügbarkeit prüfen und unsere Häuser entdecken.</p>
+
+<p>Das Logo ist das, das The Lights schon verwendet, ein rundes blaues Abzeichen mit einer Lampe, mittig in der Kopfzeile. Ich habe es nicht neu gezeichnet. Die Kopfzeile darum hat die sechs Abschnitte, die das Unternehmen schon nutzt, Home, Accommodations, Facilities, Offers, Blog und Contact Us, und rechts eine terrakottafarbene Schaltfläche Book now.</p>
+
+<p><img src="/images/journal/100-days-day-8/02-light-theme.webp" alt="Der helle Modus: das Startbild mit dem Hafen von Málaga, die Buchungsleiste und der Begrüßungsabschnitt mit einem Foto der Stierkampfarena und des Meeres, auf einem großen Bildschirm und einem Handy." />
+<em>Der helle Modus: cremefarbene Seiten, meeresblaue Schrift und terrakottafarbene Schaltflächen, mit dem Hafen und den drei Häusern ganz vorn.</em></p>
+
+<h2 id="die-buchungsleiste-kommt-zuerst">die buchungsleiste kommt zuerst</h2>
+
+<p>Direkt unter dem Startbild, über den unteren Rand des Fotos gelegt, gibt es eine Buchungsleiste. Wo, Anreise, Abreise, Gäste, Suchen. Sie ist das Erste auf der Seite, das man tatsächlich benutzen kann.</p>
+
+<p>Wo ist eine Auswahl aus den drei Häusern. Die Daten haben schon sinnvolle Voreinstellungen, morgen und drei Nächte später, sodass ein Besucher nur ändern muss, was anders ist. Gäste gehen von eins bis sechs und dann sieben oder mehr, eine Gruppe. Auf dem Handy stapelt sich die Leiste zu einem ordentlichen Formular, ein Feld über dem anderen, mit einer großen Suchschaltfläche unten.</p>
+
+<p>Unter der Leiste vier kurze Versprechen, jedes mit einem Haken: Bestpreisgarantie, kostenloses Frühstück, kostenlose Sangría, kostenloses WLAN. Das sind die vier Dinge, die ein Gast zwischen Buchungsportalen vergleicht, und hier stehen sie, bevor der Gast danach suchen muss.</p>
+
+<p>Um klar zu sagen, was das Konzept an dieser Stelle tut: Die Suchschaltfläche schickt Daten, Haus und Gästezahl an die aktuelle Website von The Lights. Jedes Haus hat sein eigenes Buchungssystem, und in einer echten Umsetzung würde die Schaltfläche das richtige öffnen, mit den Daten schon ausgefüllt. Diese Verbindung ist die erste Aufgabe auf der Liste, wenn das Konzept weitergeht.</p>
+
+<p><img src="/images/journal/100-days-day-8/08-booking.webp" alt="Die Buchungsleiste auf einem großen Bildschirm, mit Where, Arrival, Departure, Guests und einer Schaltfläche Search, und auf einem Handy im dunklen Modus mit The Lights Garden und drei Gästen ausgewählt." />
+<em>Ein Haus wählen, dann ein Datum. Die vier Versprechen stehen bei jedem Besuch unter der Suchleiste.</em></p>
+
+<h2 id="drei-häuser-ein-málaga">drei häuser, ein málaga</h2>
+
+<p>Das Herz der Seite ist ein Abschnitt namens three houses, one Málaga, drei Häuser, ein Málaga. Seine erste Zeile sagt, was die drei gemeinsam haben: dasselbe freundliche Team und dieselben kostenlosen Extras. Wählen Sie den Stil, der zu Ihrem Sommer passt.</p>
+
+<p>Dann drei Karten, auf dem Computer nebeneinander und auf dem Handy untereinander. Jede hat ein Foto in einem Bogenrahmen, eine Anspielung auf die Türen und Fenster alter andalusischer Häuser, eine eigene Farbe und eine Zeile, für wen sie gedacht ist.</p>
+
+<p>Das The Lights Hostel ist blau, für Alleinreisende und Freunde: ein Boutique-Hostel in einem markanten historischen andalusischen Gebäude, gesellig, zentral und leicht zu mögen, mit einer Terrasse, wie gemacht, um Leute kennenzulernen. Terrasse, Themenabende, Gepäckaufbewahrung.</p>
+
+<p>Die The Lights Suites sind terrakotta, für Paare und Familien: Komfort auf Hotelniveau zu Hostelpreisen, mit Superior-Zimmern, deren Balkone direkt auf den Mercado Central blicken. Private Zimmer, Balkone mit Blick auf den Markt, Frühstück.</p>
+
+<p>Das The Lights Garden ist olivgrün, für langsame, ruhige Aufenthalte: ein traditionelles andalusisches Haus, über hundert Jahre alt, in der historischen Altstadt, ein grünes, ruhiges Versteck nach einem langen Sonnentag. Ein hundertjähriges Haus, der Garten, lange Aufenthalte.</p>
+
+<p>Jede Karte endet mit ihrer eigenen Schaltfläche, Hostel buchen, Suiten buchen, Garden buchen, die einen zurück zur Buchungsleiste bringt, mit diesem Haus schon ausgewählt. Und unter jeder Schaltfläche die Adresse, weil sich zwei der Häuser eine teilen und der Garden eine andere hat. Wer den Garden bucht, sollte nie vor dem Hostel stehen.</p>
+
+<p>Diese drei Farben, Blau, Terrakotta und Oliv, ziehen sich durch die ganze Seite. Hat man sie einmal in den Karten gesehen, weiß man, um welches Haus es bei einer Schaltfläche oder einer Textzeile geht, ohne das Etikett zu lesen.</p>
+
+<p><img src="/images/journal/100-days-day-8/06-three-houses.webp" alt="Der Abschnitt Our houses auf einem großen Bildschirm, drei Karten für The Lights Hostel, The Lights Suites und The Lights Garden, jede mit einem Foto im Bogen, einer Farbe, ihren Merkmalen und eigener Buchungsschaltfläche, und derselbe Abschnitt auf einem Handy im dunklen Modus." />
+<em>Ein Hostel für Freunde, Suiten für Paare und Familien und ein hundert Jahre altes andalusisches Haus mit Garten.</em></p>
+
+<h2 id="die-kleinen-dinge-gehen-auf-uns">die kleinen dinge gehen auf uns</h2>
+
+<p>Hostels in Málaga konkurrieren über den Preis, und Preise auf einem Buchungsportal sehen immer ähnlich aus. Was sich unterscheidet, ist, was inbegriffen ist. Bei The Lights ist viel inbegriffen, und die aktuelle Website erwähnt es nur nebenbei.</p>
+
+<p>Also gibt es dafür einen Abschnitt, the little things are on us, die kleinen Dinge gehen auf uns, mit einer schlichten Zeile darunter: keine Aufpreise für die guten Sachen. Es folgen acht kleine Karten. Kostenlose Sangría, ein kaltes Willkommensglas bei jedem Aufenthalt. Kostenloses Frühstück, damit der Strandtag richtig beginnt. Kostenlose Themenabende, gemeinsame Tische und neue Freunde. Schnelles WLAN, kostenlos im ganzen Haus. Eine sonnige Terrasse, tagsüber Sonne und abends Sangría. Gepäckaufbewahrung, für den frühen Flug oder den späten Check-in. Karten und Tipps vom Team. Und Gruppen willkommen, mit Angeboten nach Maß für große Gruppen. Die ersten drei tragen ein kleines terrakottafarbenes Etikett free, weil das die sind, mit denen niemand rechnet.</p>
+
+<p>Auf dem Begrüßungsabschnitt klebt außerdem ein runder gelber Aufkleber mit free sangría, every guest, every stay, kostenlose Sangría, jeder Gast, jeder Aufenthalt, der sich langsam dreht wie ein Aufkleber auf einem Koffer. Es ist die freundlichste Zeile auf der Seite, also darf sie sich bewegen.</p>
+
+<h2 id="sonne-meer-und-die-stadt">sonne, meer und die stadt</h2>
+
+<p>Vor den Extras steht ein Foto über die volle Breite, das Schild an der Malagueta, dem Stadtstrand, und eine kurze Einladung: Lassen Sie das Auto stehen. Von der Haustür aus sind Málagas beste Sommertage alle zu Fuß erreichbar.</p>
+
+<p>Daneben die Gehzeiten, so aufgeschrieben, wie man einen Tag plant. Muelle Uno und der Hafen, etwa zwölf Minuten. Der Strand La Malagueta, etwa zwanzig. Die Strände von Pedregalejo und El Palo, eine kurze Busfahrt. Sonnenuntergang am Gibralfaro, etwa fünfundzwanzig Minuten zu Fuß. Das sind die Fragen, die man am ersten Morgen an der Rezeption stellt, beantwortet, bevor man ankommt.</p>
+
+<p><img src="/images/journal/100-days-day-8/07-summer-included.webp" alt="Der Sommerabschnitt mit einem Foto des Schildes La Malagueta am Strand, Gehzeiten zum Muelle Uno, nach La Malagueta, Pedregalejo und zum Gibralfaro und ein Handy mit den kostenlosen Extras: Sangría, Frühstück, Abendessen und WLAN." />
+<em>Gehzeiten zum Hafen, zum Strand und zum Gibralfaro und die kostenlose Sangría, das Frühstück und die Abendessen, die bei jedem Aufenthalt dabei sind.</em></p>
+
+<h2 id="die-beste-adresse-der-stadt">die beste adresse der stadt</h2>
+
+<p>Das stärkste Argument für The Lights ist die Lage, also versteckt sie sich nicht in der Fußzeile. Sie hat einen eigenen Abschnitt, the best address in town, die beste Adresse der Stadt.</p>
+
+<p>Auf der einen Seite ein Foto der Kathedrale, die die Leute in Málaga La Manquita nennen, die Einarmige, weil ihr zweiter Turm nie fertig wurde. Auf der anderen eine nummerierte Liste mit Gehzeiten von der Tür in der Calle Torregorda, jede in einem runden Abzeichen. Eine Minute zum Mercado Central de Atarazanas, für frischen Fisch, Obst und Tapasbars. Fünf Minuten zur Calle Larios, der wichtigsten Einkaufsstraße. Acht Minuten zur Kathedrale und zu den Plätzen der Altstadt. Zehn Minuten zum Picasso-Museum und zur Alcazaba. Zwanzig Minuten zum Strand La Malagueta. Ein kleiner Hinweis unten sagt, dass das ungefähre Angaben sind, und das sind sie.</p>
+
+<p>Die Zahlen übernehmen das Verkaufen. Eine Minute zum Markt sagt mehr über die Lage als jedes Adjektiv.</p>
+
+<p><img src="/images/journal/100-days-day-8/09-neighbourhood.webp" alt="Der Abschnitt zur Nachbarschaft im dunklen Modus mit einem Foto der Kathedrale von Málaga und Gehzeiten zum Mercado Central, zur Calle Larios, zur Kathedrale, zum Picasso-Museum und nach La Malagueta, neben einem Handy mit den beiden Adressen und Schaltflächen für Route, WhatsApp und E-Mail." />
+<em>Ein Wegweiser in Gehminuten zum Markt, zur Calle Larios und zum Strand, dazu beide Adressen, Telefonnummern und E-Mails.</em></p>
+
+<h2 id="direkt-buchen-und-sparen">direkt buchen und sparen</h2>
+
+<p>Jede Buchung, die ein Hostel über eine große Plattform bekommt, kostet es eine Provision. The Lights verspricht auf der eigenen Website schon den besten Preis und sagt das in kleiner Schrift in der Kopfzeile. Das Konzept sagt es in großer.</p>
+
+<p>Es gibt einen Abschnitt namens always the best price here, hier immer der beste Preis, mit einer ehrlichen Zeile: Lassen Sie die Buchungsplattformen aus; wenn Sie auf unserer eigenen Website buchen, bekommen Sie immer unseren niedrigsten Preis, dazu ein paar Extras, die nur wir bieten können. Dann vier Gründe. Bestpreisgarantie. Ein Rabatt für Follower, mit einem exklusiven Code für alle, die ihnen in den sozialen Netzwerken folgen. Gruppenangebote, ein Preis nach Maß für eine ganze Gruppe. Und Sondertarife für lange Aufenthalte in Málaga. Eine Schaltfläche, Verfügbarkeit prüfen, bringt einen zurück zur Buchungsleiste.</p>
+
+<p>Dasselbe Versprechen läuft auf jedem Bildschirm in der oberen Leiste, book on our website, best price guaranteed, in Gold. Und sobald man auf dem Handy an der Buchungsleiste vorbeigescrollt hat, erscheint unten auf dem Bildschirm eine schmale Leiste mit dem Namen, der Zeile best price, booked direct und einer Schaltfläche Book now. Sie bleibt, bis man die Seite verlässt.</p>
+
+<h2 id="wir-lassen-ihnen-ein-licht-an">wir lassen ihnen ein licht an</h2>
+
+<p>Der Kontaktabschnitt nimmt seinen Titel vom Namen des Unternehmens: we’ll leave a light on for you, wir lassen Ihnen ein Licht an. Das ist die Art Zeile, die ein kleines Hotel auf einen handgeschriebenen Zettel schreiben würde.</p>
+
+<p>Darunter zwei Karten, eine pro Adresse, weil The Lights an zwei Orten ist. Hostel und Suiten in der Calle Torregorda 3, mit Telefonnummer, E-Mail, einer Schaltfläche für die Route und einer für WhatsApp. Das Garden in der Calle Molinillo del Aceite 5, mit eigenem Telefon, eigener E-Mail und eigener Route. Jede Karte ist in der Farbe ihres Hauses gerandet, Blau für Hostel und Suiten, Grün für den Garden, damit die beiden nie verwechselt werden.</p>
+
+<h2 id="ein-menü-das-herunterfährt">ein menü, das herunterfährt</h2>
+
+<p>Auf dem Handy behält die Kopfzeile drei Dinge: die Menüschaltfläche, das Logo in der Mitte und Book now. Darüber eine dünne Leiste mit der Telefonnummer und dem Schalter für hell und dunkel.</p>
+
+<p>Tippt man das Menü, fährt es herunter, bis es den Bildschirm füllt, und die drei Striche der Schaltfläche werden zu einem Kreuz. Die sechs Abschnitte erscheinen in großer Serifenschrift, darunter eine Schaltfläche Book now über die volle Breite und unten, wo der Daumen sie erreicht, Adresse und Telefonnummer. In beiden Modi funktioniert es gleich.</p>
+
+<p><img src="/images/journal/100-days-day-8/05-mobile-menu.webp" alt="Zwei Handys mit dem Vollbildmenü, eines hell, eines dunkel, mit dem Logo, einem Kreuz zum Schließen, den sechs Abschnitten in großer Serifenschrift, einer Schaltfläche Book Now, der Adresse und der Telefonnummer." />
+<em>Große Schrift, eine Buchungsschaltfläche, die Adresse und die Telefonnummer.</em></p>
+
+<h2 id="dasselbe-willkommen-nach-sonnenuntergang">dasselbe willkommen nach sonnenuntergang</h2>
+
+<p>Wie das Hotel auf Korfu gestern hat The Lights einen hellen und einen dunklen Modus. Ein kleiner Schalter mit Sonne und Mond sitzt auf dem Computer neben Book now und auf dem Handy in der oberen Leiste.</p>
+
+<p>Der helle Modus ist ein Morgen in Málaga: creme- und sandfarbene Seiten, tiefe meeresblaue Schrift, terrakottafarbene Schaltflächen und Tupfer von Sonnengelb. Der dunkle Modus ist dieselbe Stadt nach Sonnenuntergang: tiefes Marineblau, cremefarbene Schrift, dasselbe Terrakotta, und das Gelb wird zu Gold. Beide wurden Abschnitt für Abschnitt gestaltet, nicht umgekehrt. Die Website merkt sich die Wahl für den nächsten Besuch, und hat ein Besucher den Schalter nie berührt, folgt sie dem, was sein Handy oder Computer schon eingestellt hat.</p>
+
+<p><img src="/images/journal/100-days-day-8/03-dark-theme.webp" alt="Der dunkle Modus auf einem großen Bildschirm und einem Handy: das Startbild über dem Hafen in Nachtfarben, die Buchungsleiste und der Begrüßungsabschnitt in tiefem Marineblau." />
+<em>Ein Schalter mit Sonne und Mond macht aus den cremefarbenen Seiten tiefes Marineblau, und die Website merkt sich die Wahl.</em></p>
+
+<p><img src="/images/journal/100-days-day-8/04-light-vs-dark.webp" alt="Zwei Handys nebeneinander mit dem Begrüßungsabschnitt, A sunny home in the heart of Málaga, mit dem Aufkleber für kostenlose Sangría, im hellen und im dunklen Modus." />
+<em>Ein Schalter ändert das Licht: beide Modi, nebeneinander.</em></p>
+
+<h2 id="die-details">die details</h2>
+
+<p>Die Schrift ist DM Serif Display für die Überschriften, groß gesetzt, mit Kursiven in Terrakotta für die wärmeren Wörter: starts here, one Málaga, light on. Jost, eine klare geometrische Grotesk, für alles, was man liest, in gesperrten Großbuchstaben für die kleinen Etiketten und Schaltflächen.</p>
+
+<p>Die Farben sind die der Stadt: das tiefe Blau des Meeres und des eigenen Logos von The Lights, Terrakotta von den Dächern, Sand und Creme von den Mauern der Altstadt, Sonnengelb und Olivgrün für den Garden. Eine dünne gestrichelte Linie in Blau und Gelb, wie der Rand eines Strandtuchs, trennt einige der Abschnitte.</p>
+
+<p>Beim Scrollen blendet sich alles sanft ein, das Foto im Startbild wandert ganz langsam, und die Sonne und der Sangría-Aufkleber drehen sich. Das alles hört auf für Besucher, die ihr Handy oder ihren Computer gebeten haben, Bewegung zu reduzieren, und die Seite funktioniert ohne sie genau gleich. Die Schriften kommen von meiner eigenen Website statt von Google, sodass das Laden der Seite die Adresse eines Besuchers an niemanden weitergibt.</p>
+
+<h2 id="was-das-konzept-ist-und-was-als-nächstes-kommt">was das konzept ist und was als nächstes kommt</h2>
+
+<p>Die Fakten auf der Seite, die drei Häuser, ihre Adressen, Telefonnummern und E-Mails, die kostenlosen Extras, die Angebote und das Bestpreisversprechen, stammen von der aktuellen Website von The Lights. Ihr Logo und die Abschnitte ihres Menüs sind so geblieben, wie sie sind. Die Gehzeiten sind ungefähre Angaben, und die Seite sagt das.</p>
+
+<p>Neu ist die Struktur: eine Identität, die drei verschiedene Häuser hält, eine Buchungsleiste, die vor allem anderen kommt, eine Farbe für jedes Haus, die Extras als Grund, direkt zu buchen, und ein Abschnitt zur Lage, der die Zahlen sprechen lässt.</p>
+
+<p>Ich habe keine Zahlen zu Buchungen, und ich erfinde keine. Aus dem Konzept eine funktionierende Website zu machen, bräuchte die praktischen Schritte: jedes Haus mit seinem eigenen Buchungssystem verbinden, damit die Daten mitkommen, eine spanische Fassung neben der englischen, die Seiten für Blog und Angebote und die eigenen Fotos des Teams überall dort, wo sie welche haben.</p>
+
+<h2 id="wenn-sie-mehr-als-einen-ort-betreiben">wenn sie mehr als einen ort betreiben</h2>
+
+<p>Vielleicht führen Sie kein Hostel. Viele Unternehmen an dieser Küste haben aber mehr als einen Ort unter einem Namen: eine Restaurantgruppe mit Strandbar und Stadtrestaurant, eine Ferienvermietung mit Apartments in drei Dörfern, ein Fitnessstudio mit zwei Standorten, eine Sprachschule mit Sommercampus.</p>
+
+<p>Es hilft dasselbe wie hier. Sagen Sie zuerst, was die Orte gemeinsam haben, und lassen Sie dann jeden seinen eigenen Charakter behalten. Geben Sie jedem eine Farbe und bleiben Sie dabei. Stellen Sie jede Adresse neben das, wozu sie gehört, nie nur in die Fußzeile. Machen Sie die Lage zu einem Grund, Sie zu wählen, mit echten Entfernungen statt Adjektiven. Und setzen Sie die Buchungsschaltfläche dorthin, wo die Leute zuerst hinschauen, nicht dorthin, wo noch Platz war.</p>
+
+<p>Ich bin Webdesigner in Estepona an der Costa del Sol und gestalte und baue Websites für Unternehmen in Spanien und darüber hinaus. Wenn das nach Ihrem Unternehmen klingt, schreiben Sie mir über <a href="https://wellyington.github.io/de/">die Hauptseite</a>. Sagen Sie mir, was Sie tun und wo, und ich antworte in klarer Sprache. Das Konzept ist <a href="https://wellyington.github.io/challenge/day8/">hier</a>, und die aktuelle Website von The Lights <a href="https://www.thelights.es/">hier</a>, damit Sie beide vergleichen können. Acht geschafft, noch zweiundneunzig.</p>
+
+      <p class="fin" aria-label="Ende des Eintrags">ende.</p>
+    </div>
+  </div><div class="rail entry-tags">
+    <span class="label">abgelegt unter</span>
+    <ul class="chips"><li>100 tage</li><li>fallstudie</li><li>hostel</li><li>málaga</li><li>direktbuchung</li></ul>
+  </div><nav class="rail pager" aria-label="weitere einträge."><a class="pager-cell rollable" href="/journal/de/articles/derselbe-pool-bei-nacht/">
+      <span class="label">← vorheriger</span>
+      <span class="pager-title">derselbe pool bei nacht<span class="dot">.</span></span>
+    </a><a class="pager-cell pager-cell--next rollable" href="/journal/de/articles/lass-die-fotos-sprechen/">
+      <span class="label">nächster →</span>
+      <span class="pager-title">lass die fotos sprechen<span class="dot">.</span></span>
+    </a></nav>
+</article><section class="section section--last" aria-labelledby="more-title">
+  <div class="rail section-head">
+    <span class="label">Weiterlesen</span>
+    <h2 id="more-title" class="h-section">weitere einträge.</h2>
+  </div>
+  <div class="rail">
+    <ul class="cards"><li class="card"><a href="/journal/de/articles/ganz-schoen-wild/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-19/10-landscape.webp" alt="Titelbild der Fallstudie zur Website von Wild Doll Co.: Design Challenge Day 19, ein großer Bildschirm mit A little western. A lot of wild. neben einem Foto von zwei Frauen mit Cowboyhüten und Wild-Doll-Co.-Sweatshirts unter dem Schild der Boutique und ein Handy mit dem Vollbildmenü." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 021</span>
+</div>
+<span class="label">100 Tage · 06.12.26</span><span class="card-title">ganz schön wild<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/de/articles/ohne-eile-ankommen/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-18/10-landscape.webp" alt="Titelbild der Fallstudie zur Website von Marbella VIP Ride: Design Challenge Day 18, ein großer Bildschirm mit einem schwarzen Mercedes-Maybach mit eingeschalteten Scheinwerfern über goldenen Straßenlinien unter Arrive unhurried und ein Handy mit dem Vollbildmenü." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 020</span>
+</div>
+<span class="label">100 Tage · 05.12.26</span><span class="card-title">ohne eile ankommen<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/de/articles/die-richtige-adresse/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-17/10-landscape.webp" alt="Titelbild der Fallstudie zur Website von Marcco Imóveis: Design Challenge Day 17, ein großer Bildschirm mit einer gezeichneten Stadt bei Nacht mit erleuchteten Fenstern, Araukarien und einem gelben Ipê unter O endereço certo começa com confiança und ein Handy mit dem Vollbildmenü." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 019</span>
+</div>
+<span class="label">100 Tage · 05.12.26</span><span class="card-title">die richtige adresse<span class="dot">.</span></span></a></li></ul>
+  </div>
+</section>
+  </main>
+
+  <footer class="foot"><div class="foot-banner">
+    <img src="/images/footer-city.webp" alt="" loading="lazy" decoding="async">
+    <p class="label">Unabhängig aus Überzeugung · Öffentlich geschrieben</p>
+  </div><nav class="foot-nav" aria-label="Footer"><a href="/journal/de/" class="rollable"><span class="roll"><span>journal</span><span aria-hidden="true">journal</span></span>
+    </a><a href="/journal/de/archive/" class="rollable"><span class="roll"><span>archiv</span><span aria-hidden="true">archiv</span></span>
+    </a><a href="/journal/de/about/" class="rollable"><span class="roll"><span>über mich</span><span aria-hidden="true">über mich</span></span>
+    </a><a href="https://wellyington.github.io/de/" target="_blank" rel="noopener" class="rollable"><span class="roll"><span>hauptseite</span><span aria-hidden="true">hauptseite</span></span>
+    </a></nav>
+
+  <div class="rail rail--light">
+    <div class="foot-cols">
+      <div class="foot-col">
+        <p class="label">anderswo</p>
+        <ul class="foot-social"><li><a href="https://x.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>X</span><span aria-hidden="true">X</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://instagram.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>Instagram</span><span aria-hidden="true">Instagram</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://www.linkedin.com/in/wellyington/" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="/journal/de/feed.xml" class="rollable"><span class="roll"><span>RSS</span><span aria-hidden="true">RSS</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-col--right">
+        <p class="label">schreiben Sie mir</p>
+        <a class="foot-mail" href="mailto:welly.almeida@gmail.com">welly.almeida@gmail.com</a>
+        <p class="foot-small">Ich lese alle Antworten. Jede einzelne.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="wordmark-xl" aria-hidden="true">Wellyington</p><nav class="foot-legal" aria-label="Rechtliches">
+    <a href="/de/datenschutz/">Datenschutz</a>
+    <a href="/de/cookies/">Cookies</a>
+    <a href="/de/impressum/">Impressum</a>
+    <a href="#" data-cookie-settings>Cookie-Einstellungen</a>
+  </nav>
+
+  <div class="foot-colophon">
+    <span>© 2026 Wellyington</span>
+    <span>Gesetzt in Space Grotesk · Gebaut mit Jekyll</span>
+    <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
+  </div>
+</footer>
+
+
+  <div class="hover-peek" aria-hidden="true" data-peek><img alt=""></div>
+  <script src="/journal/assets/js/journal.js" defer></script>
+</body>
+</html>

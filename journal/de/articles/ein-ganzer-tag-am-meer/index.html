@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="de" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17484d">
+<script>
+  /* Set the theme before first paint — no flash. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("journal-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/journal/assets/css/journal.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="describedby" type="text/markdown" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Wellyington — Journal" href="/journal/de/feed.xml">
+<link rel="alternate" hreflang="en" href="https://wellyington.github.io/journal/en/articles/a-whole-day-by-the-sea/">
+<link rel="alternate" hreflang="x-default" href="https://wellyington.github.io/journal/en/articles/a-whole-day-by-the-sea/">
+<link rel="alternate" hreflang="es" href="https://wellyington.github.io/journal/es/articles/un-dia-entero-junto-al-mar/">
+<link rel="alternate" hreflang="pt-BR" href="https://wellyington.github.io/journal/pt/articles/um-dia-inteiro-a-beira-mar/">
+<link rel="alternate" hreflang="ru" href="https://wellyington.github.io/journal/ru/articles/tselyi-den-u-morya/">
+<link rel="alternate" hreflang="de" href="https://wellyington.github.io/journal/de/articles/ein-ganzer-tag-am-meer/">
+<script src="/js/consent.js" data-ga="G-4XBY16BPLY" data-bg="rgb(var(--fg))" data-fg="rgb(var(--bg))" defer></script>
+<title>Website-Konzept für einen Beach Club: Nube Estepona, Playa del Cristo · Wellyington</title>
+<meta name="description" content="Ein einseitiges Website-Konzept für Nube Estepona, Beach Club und mediterranes Restaurant an der Playa del Cristo: ein Himmel, der dem Scrollen folgt, Küche ...">
+<meta name="keywords" content="Webdesign für einen Beach Club, Website für Beach Club und Restaurant, einseitige Restaurant-Website mit Öffnungszeiten in Echtzeit, Website mit animiertem Himmel beim Scrollen, Beach Club in Estepona, Restaurant an der Playa del Cristo in Estepona, Website für Dinnershow mit Kabarett und Flamenco, Website-Konzept für ein mediterranes Restaurant, Webdesigner in Estepona, Challenge 100 Tage 100 Websites">
+<meta name="author" content="Wellyington">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://wellyington.github.io/journal/de/articles/ein-ganzer-tag-am-meer/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wellyington — Journal">
+<meta property="og:title" content="Website-Konzept für einen Beach Club: Nube Estepona, Playa del Cristo">
+<meta property="og:description" content="Ein einseitiges Website-Konzept für Nube Estepona, Beach Club und mediterranes Restaurant an der Playa del Cristo: ein Himmel, der dem Scrollen folgt, Küche ...">
+<meta property="og:url" content="https://wellyington.github.io/journal/de/articles/ein-ganzer-tag-am-meer/">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:image" content="https://wellyington.github.io/images/journal/100-days-day-12/13-landscape.webp">
+<meta property="og:image:alt" content="Titelbild der Fallstudie zum Website-Konzept für Nube Estepona: Design Challenge Day 12, Closer to the sky, ein großer Bildschirm mit dem Nube-Logo über einem weichen Himmel und Meer und ein Handy mit dem Vollbildmenü.">
+<meta property="article:published_time" content="2026-11-28T21:00:00+01:00">
+<meta property="article:modified_time" content="2026-11-28T21:00:00+01:00">
+<meta property="article:author" content="https://wellyington.github.io/">
+<meta property="article:section" content="100 Tage">
+<meta property="article:tag" content="Webdesign für einen Beach Club">
+<meta property="article:tag" content="Website für Beach Club und Restaurant">
+<meta property="article:tag" content="einseitige Restaurant-Website mit Öffnungszeiten in Echtzeit">
+<meta property="article:tag" content="Website mit animiertem Himmel beim Scrollen">
+<meta property="article:tag" content="Beach Club in Estepona">
+<meta property="article:tag" content="Restaurant an der Playa del Cristo in Estepona">
+<meta property="article:tag" content="Website für Dinnershow mit Kabarett und Flamenco">
+<meta property="article:tag" content="Website-Konzept für ein mediterranes Restaurant">
+<meta property="article:tag" content="Webdesigner in Estepona">
+<meta property="article:tag" content="Challenge 100 Tage 100 Websites">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Website-Konzept für einen Beach Club: Nube Estepona, Playa del Cristo">
+<meta name="twitter:description" content="Ein einseitiges Website-Konzept für Nube Estepona, Beach Club und mediterranes Restaurant an der Playa del Cristo: ein Himmel, der dem Scrollen folgt, Küche ...">
+<meta name="twitter:image" content="https://wellyington.github.io/images/journal/100-days-day-12/13-landscape.webp">
+<meta name="twitter:image:alt" content="Titelbild der Fallstudie zum Website-Konzept für Nube Estepona: Design Challenge Day 12, Closer to the sky, ein großer Bildschirm mit dem Nube-Logo über einem weichen Himmel und Meer und ein Handy mit dem Vollbildmenü.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://wellyington.github.io/journal/de/articles/ein-ganzer-tag-am-meer/#article",
+      "url": "https://wellyington.github.io/journal/de/articles/ein-ganzer-tag-am-meer/",
+      "mainEntityOfPage": "https://wellyington.github.io/journal/de/articles/ein-ganzer-tag-am-meer/",
+      "headline": "Website-Konzept für einen Beach Club: Nube Estepona, Playa del Cristo",
+      "alternativeHeadline": "ein ganzer tag am meer",
+      "description": "Ein einseitiges Website-Konzept für Nube Estepona, Beach Club und mediterranes Restaurant an der Playa del Cristo: ein Himmel, der dem Scrollen folgt, Küche ...",
+      "inLanguage": "de",
+      "datePublished": "2026-11-28T21:00:00+01:00",
+      "dateModified": "2026-11-28T21:00:00+01:00",
+      "articleSection": "100 Tage",
+      "keywords": "Webdesign für einen Beach Club, Website für Beach Club und Restaurant, einseitige Restaurant-Website mit Öffnungszeiten in Echtzeit, Website mit animiertem Himmel beim Scrollen, Beach Club in Estepona, Restaurant an der Playa del Cristo in Estepona, Website für Dinnershow mit Kabarett und Flamenco, Website-Konzept für ein mediterranes Restaurant, Webdesigner in Estepona, Challenge 100 Tage 100 Websites",
+      "image": { "@type": "ImageObject", "url": "https://wellyington.github.io/images/journal/100-days-day-12/13-landscape.webp", "caption": "Titelbild der Fallstudie zum Website-Konzept für Nube Estepona: Design Challenge Day 12, Closer to the sky, ein großer Bildschirm mit dem Nube-Logo über einem weichen Himmel und Meer und ein Handy mit dem Vollbildmenü." },
+      "about": {
+        "@type": "Restaurant",
+        "name": "Nube Estepona", "url": "https://nubeestepona.es/", "address": { "@type": "PostalAddress", "addressLocality": "Estepona", "addressCountry": "ES" }
+      },
+      "isPartOf": { "@type": "CreativeWorkSeries", "name": "100 Tage", "url": "https://wellyington.github.io/journal/de/" },
+      "author": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" },
+      "publisher": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Journal", "item": "https://wellyington.github.io/journal/de/" },
+        { "@type": "ListItem", "position": 2, "name": "ein ganzer tag am meer", "item": "https://wellyington.github.io/journal/de/articles/ein-ganzer-tag-am-meer/" }
+      ]
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body class="layout-article">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <div class="grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="bar" data-header>
+  <a href="/journal/de/" class="bar-cell bar-brand" aria-label="Wellyington Journal">
+    <span class="wordmark">Wellyington</span>
+    <span class="wordmark-dot" aria-hidden="true"></span>
+    <span class="bar-kicker">/ journal</span>
+  </a>
+
+  <div class="bar-cell bar-ticker">
+    <p class="sr-only">Ortszeiten und woran ich gerade arbeite.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" data-marquee><span class="tick tick--home">
+          <span>Estepona</span>
+          <span class="mono" data-clock="Europe/Madrid">--:--:--</span>
+          <span class="dim">CET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>London</span>
+          <span class="mono" data-clock="Europe/London">--:--:--</span>
+          <span class="dim">GMT</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>New York</span>
+          <span class="mono" data-clock="America/New_York">--:--:--</span>
+          <span class="dim">ET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>Dubai</span>
+          <span class="mono" data-clock="Asia/Dubai">--:--:--</span>
+          <span class="dim">GST</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Schreibe gerade</span><span>Notizen über kleine Launches</span></span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Höre gerade</span><span>Wellyington — Studio-Entwürfe</span></span>
+        <span class="tick-sep">/</span></div>
+    </div>
+  </div>
+
+  <nav class="bar-cell lang-switch" aria-label="Sprache">
+    <a href="/journal/en/articles/a-whole-day-by-the-sea/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/un-dia-entero-junto-al-mar/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/um-dia-inteiro-a-beira-mar/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/tselyi-den-u-morya/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/ein-ganzer-tag-am-meer/" hreflang="de" lang="de" data-set-lang="de" aria-current="true" title="Deutsch">DE</a>
+  </nav>
+
+  <button type="button" class="bar-cell theme-toggle" data-theme-toggle aria-pressed="false"
+          aria-label="Zum dunklen Modus wechseln" data-label-dark="Zum dunklen Modus wechseln" data-label-light="Zum hellen Modus wechseln">
+    <span class="roll label"><span class="theme-word" data-light="Hell" data-dark="Dunkel"></span><span class="theme-word" data-light="Hell" data-dark="Dunkel" aria-hidden="true"></span></span>
+    <span class="theme-square" aria-hidden="true"><span></span></span>
+  </button><span class="progress" aria-hidden="true"><span data-progress></span></span></header>
+
+<button type="button" class="menu-btn" data-menu-btn aria-label="Menü öffnen" data-label-open="Menü öffnen" data-label-close="Menü schließen" aria-expanded="false" aria-controls="menu">
+  <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+</button>
+
+  <div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Navigation" aria-hidden="true" inert data-menu>
+  <div class="menu-grid">
+    <nav aria-label="Navigation">
+      <p class="label">Navigation</p>
+      <ul class="menu-links"><li>
+          <a href="/journal/de/" class="rollable">
+            <span class="roll"><span>journal.</span><span aria-hidden="true">journal.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/archive/" class="rollable">
+            <span class="roll"><span>archiv.</span><span aria-hidden="true">archiv.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/about/" class="rollable">
+            <span class="roll"><span>über mich.</span><span aria-hidden="true">über mich.</span></span>
+          </a>
+        </li><li>
+          <a href="https://wellyington.github.io/de/" target="_blank" rel="noopener" class="rollable">
+            <span class="roll"><span>hauptseite.</span><span aria-hidden="true">hauptseite.</span></span>
+          </a>
+        </li></ul>
+    </nav>
+
+    <div class="menu-latest">
+      <p class="label">Neueste Einträge</p><ol><li>
+          <a href="/journal/de/articles/ganz-schoen-wild/" class="menu-entry">
+            <span class="mono dim">Nr. 021</span>
+            <span>ganz schön wild<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/articles/ohne-eile-ankommen/" class="menu-entry">
+            <span class="mono dim">Nr. 020</span>
+            <span>ohne eile ankommen<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/articles/die-richtige-adresse/" class="menu-entry">
+            <span class="mono dim">Nr. 019</span>
+            <span>die richtige adresse<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/articles/nach-gewicht-von-hand/" class="menu-entry">
+            <span class="mono dim">Nr. 018</span>
+            <span>nach gewicht, von hand<span class="dot">.</span></span>
+          </a>
+        </li></ol></div>
+  </div>
+
+  <div class="menu-foot">
+    <nav class="lang-switch lang-switch--menu" aria-label="Sprache"><a href="/journal/en/articles/a-whole-day-by-the-sea/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/un-dia-entero-junto-al-mar/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/um-dia-inteiro-a-beira-mar/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/tselyi-den-u-morya/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/ein-ganzer-tag-am-meer/" hreflang="de" lang="de" data-set-lang="de" aria-current="true" title="Deutsch">DE</a></nav>
+    <a class="label rollable" href="/journal/de/feed.xml"><span class="roll"><span>RSS-Feed →</span><span aria-hidden="true">RSS-Feed →</span></span></a>
+  </div>
+</div>
+
+
+  <main id="main" tabindex="-1">
+    <article class="entry">
+
+  <div class="rail entry-bar">
+    <a href="/journal/de/" class="entry-cell entry-back rollable"><span class="roll"><span>← journal</span><span aria-hidden="true">← journal</span></span></a>
+    <span class="entry-cell mono">Nr. 014</span>
+    <span class="entry-cell label">100 Tage</span>
+    <time class="entry-cell" datetime="2026-11-28T21:00:00+01:00">28. November 2026</time>
+    <span class="entry-cell">14 Min. Lesezeit</span>
+  </div>
+
+  <header class="rail entry-head">
+    <h1 class="entry-title">ein ganzer tag am meer<span class="dot">.</span></h1><p class="entry-lede">Tag zwölf von hundert: ein einseitiges Website-Konzept für Nube Estepona, einen Beach Club mit mediterranem Restaurant an der Playa del Cristo, bei dem der Himmel über der Seite beim Scrollen vom Mittagessen bis Mitternacht wandert.</p></header>
+
+  <div class="rail entry-cover">
+    <div class="cover cover--lg"><img src="https://wellyington.github.io/images/journal/100-days-day-12/13-landscape.webp" alt="Titelbild der Fallstudie zum Website-Konzept für Nube Estepona: Design Challenge Day 12, Closer to the sky, ein großer Bildschirm mit dem Nube-Logo über einem weichen Himmel und Meer und ein Handy mit dem Vollbildmenü." fetchpriority="high" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 014</span>
+</div>
+<p class="caption label">Tag zwölf. Ein Konzept für Nube Estepona an der Playa del Cristo.</p></div>
+
+  <div class="rail entry-grid">
+    <aside class="entry-aside" aria-label="auf dieser seite.">
+      <div class="entry-aside-inner">
+        <nav class="toc" data-toc hidden>
+          <p class="label">auf dieser seite.</p>
+          <ol data-toc-list></ol>
+        </nav>
+        <div class="share">
+          <p class="label">teilen.</p>
+          <button type="button" class="share-btn rollable" data-copy-link data-copied="kopiert."><span class="roll"><span>Link kopieren</span><span aria-hidden="true">Link kopieren</span></span></button>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://x.com/intent/post?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fde%2Farticles%2Fein-ganzer-tag-am-meer%2F&text=ein+ganzer+tag+am+meer"><span class="roll"><span>auf X posten</span><span aria-hidden="true">auf X posten</span></span></a>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fde%2Farticles%2Fein-ganzer-tag-am-meer%2F"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="prose" data-prose>
+      <p>Am 28. November habe ich die zwölfte Notiz dieser Reihe veröffentlicht, die Challenge, die Ramiah Trask gestellt hat: hundert Tage, hundert Unternehmen, hundert Websites. Tag eins war ein Familienbauunternehmen in der Marina Alta. <a href="https://wellyington.github.io/journal/de/articles/die-website-vor-dem-ja/">Die Seite ist hier.</a> Tag zwei war ein Theater in Málaga. <a href="https://wellyington.github.io/journal/de/articles/platz-fuer-eine-ganze-saison/">Hier ist sie.</a> Tag drei war ein Familienrestaurant in Estepona. <a href="https://wellyington.github.io/journal/de/articles/ein-platz-an-der-langen-tafel/">Hier ist sie.</a> Tag vier war eine private Immobilienberatung in Málaga. <a href="https://wellyington.github.io/journal/de/articles/urteil-statt-masse/">Hier ist sie.</a> Tag fünf war ein Restaurant mit Degustationsmenüs in Motril. <a href="https://wellyington.github.io/journal/de/articles/so-sorgfaeltig-wie-die-kueche/">Hier ist sie.</a> Tag sechs war ein Hähnchengrill in Estepona. <a href="https://wellyington.github.io/journal/de/articles/vom-tresen-zum-bon/">Hier ist sie.</a> Tag sieben war ein familiengeführtes Hotel in Kavos auf Korfu. <a href="https://wellyington.github.io/journal/de/articles/derselbe-pool-bei-nacht/">Hier ist sie.</a> Tag acht war drei Häuser in der Altstadt von Málaga. <a href="https://wellyington.github.io/journal/de/articles/drei-haeuser-eine-haustuer/">Hier ist sie.</a> Tag neun war eine Modelagentur in Marbella und London. <a href="https://wellyington.github.io/journal/de/articles/lass-die-fotos-sprechen/">Hier ist sie.</a> Tag zehn war ein Pilates-Studio in Marbella. <a href="https://wellyington.github.io/journal/de/articles/qualitaet-vor-trends/">Hier ist sie.</a> Tag elf war eine virtuelle Assistentin in Leeds. <a href="https://wellyington.github.io/journal/de/articles/alles-an-seinem-platz/">Hier ist sie.</a></p>
+
+<p>Heute geht es nah an zu Hause. Nube ist ein Beach Club mit mediterranem Restaurant an der Playa del Cristo in Estepona, der Stadt, von der aus ich arbeite. Unter einem Dach passiert viel: Mittag- und Abendessen über offenem Feuer, Liegen am Pool und am Strand, eine Bar für Cocktails und Shisha zum Sonnenuntergang, Abende mit Kabarett und Flamenco zum Essen, im Winter eine Eisbahn unter freiem Himmel auf dem Dach und Hochzeiten, private Feiern und Firmenveranstaltungen. Die eigene Zeile für all das lautet closer to the sky, näher am Himmel. Die aktuelle Website ist unter <a href="https://nubeestepona.es/">nubeestepona.es</a> zu finden.</p>
+
+<p>Das Konzept ist hier: <a href="https://wellyington.github.io/challenge/day12/">Nube Estepona, Tag zwölf</a>.</p>
+
+<h2 id="ein-ort-ein-ganzer-tag">ein ort, ein ganzer tag</h2>
+
+<p>Ein Ort wie Nube hat im Netz ein besonderes Problem. Er ist nicht ein Unternehmen. Er ist ein Restaurant, ein Beach Club, eine Bar, eine Bühne für Shows, eine Winterattraktion und ein Ort für Veranstaltungen, und jedes davon hat sein eigenes Publikum. Die Familie, die ein Sonntagsessen sucht, das Paar, das eine Flamenco-Nacht sucht, und die Firma, die ein Weihnachtsessen plant, landen alle auf derselben Startseite.</p>
+
+<p>Die übliche Antwort ist ein Menü mit einem Dutzend Links und einer eigenen Seite für jeden. Das funktioniert, zerbricht aber genau das, was Nube einen Besuch wert macht: Man kann dort den ganzen Tag verbringen, und der Tag verändert sich, während er vergeht. Aus dem Mittagessen wird ein Nachmittag auf den Liegen, daraus ein Cocktail zum Sonnenuntergang, daraus Abendessen und eine Show.</p>
+
+<p>Also ist das Konzept um diesen Tag herum gebaut. Es ist eine lange Seite, und während man sie hinunterscrollt, wandert der Himmel dahinter vom frühen Nachmittag über die goldene Stunde bis in die Nacht. Jeder Teil von Nube erscheint zu der Tageszeit, zu der er gehört. Die Seite von oben nach unten zu lesen, ist ein bisschen wie einen Tag dort zu verbringen.</p>
+
+<p><img src="/images/journal/100-days-day-12/01-cover.webp" alt="Design Challenge Day 12: Nube Estepona, closer to the sky. Ein großer Bildschirm und ein Handy mit dem Nube-Logo über einem weich gemalten Himmel und einem ruhigen Meer." />
+<em>Tag zwölf: eine einseitige Website für einen Beach Club mit mediterranem Restaurant an der Playa del Cristo.</em></p>
+
+<h2 id="näher-am-himmel">näher am himmel</h2>
+
+<p>Die Seite öffnet auf dem Himmel selbst. Hinter allem liegt eine Szene, die live im Browser gezeichnet wird: ein Meer, das sich bewegt, weiche Wolken, die langsam vorbeiziehen, und eine Sonne, tief genug, um einen hellen Lichtpfad über das Wasser zu werfen. Es ist kein Video. Es wird gezeichnet, während man zusieht, also bewegt es sich ununterbrochen, statt immer denselben Clip abzuspielen.</p>
+
+<p>Darauf, zentriert, alles, was ein erster Besucher braucht. Eine kleine Zeile: Beach Club und mediterranes Restaurant. Das Nube-Logo, eine Wolke über den Buchstaben. Die Zeile closer to the sky in dünner Kursive. Ein Satz: Küche über offenem Feuer, frische mediterrane Zutaten und das Meer am Tisch, vom ersten Mittagessen bis zum letzten Song. Zwei Schaltflächen, Tisch reservieren und Nube entdecken. Und darunter ein kleiner grüner Punkt und eine Statuszeile, die sagt, ob Nube gerade geöffnet ist und bis wann, berechnet nach der Uhr in Estepona statt nach der des Besuchers, damit sie auch für jemanden stimmt, der aus London oder Madrid nachsieht.</p>
+
+<p>Ich wollte, dass der erste Bildschirm tut, was der Ort tut: einen für eine Sekunde innehalten und aufs Meer schauen lassen. Und dann einen Weg zum Buchen bieten, bevor man überhaupt gescrollt hat.</p>
+
+<p><img src="/images/journal/100-days-day-12/02-hero.webp" alt="Das Startbild auf einem großen Bildschirm: die Links in der Kopfzeile, das Nube-Logo und Closer to the sky über einem weichen Himmel und Meer, mit Reserve a table, Discover Nube und Open now until 01:00." />
+<em>Der erste Bildschirm: das Logo, ein Satz, zwei Schaltflächen und ob Nube gerade geöffnet ist.</em></p>
+
+<h2 id="eine-uhr-am-rand">eine uhr am rand</h2>
+
+<p>Sobald man zu scrollen beginnt, erscheint am linken Rand der Seite eine kleine Uhr, mit Zifferblatt und Beschriftung. Sie beginnt um 13:00 Uhr, Mittagessen am Meer. Während man die Seite hinuntergeht, rückt sie in Viertelstunden vor: Nachmittag auf den Liegen, goldene Stunde, Cocktails zum Sonnenuntergang, Abendessen und Show, Nächte im Nube, bis sie unten um ein Uhr morgens ankommt.</p>
+
+<p>Gleichzeitig ändert sich der Himmel mit ihr. Mittagsblau weicht einem warmen Nachmittag, dann Orange und Rosa, wenn die Sonne hinter den Abschnitten zu Restaurant und Bar untergeht, dann Violett für die Shows und schließlich eine dunkle Nacht mit Sternen für die Abschnitte zu Winter, Veranstaltungen und Besuch.</p>
+
+<p>Nichts davon verlangt etwas vom Besucher. Man scrollt einfach, wie auf jeder Website. Aber wenn man unten ankommt, hat man gesehen, wie ein ganzer Tag im Nube aussieht, in der richtigen Reihenfolge, mit einem Licht, das sich so ändert wie an der Küste.</p>
+
+<h2 id="das-menü-mit-der-adresse-darin">das menü, mit der adresse darin</h2>
+
+<p>Die Kopfzeile bleibt einfach. Auf einem großen Bildschirm stehen Restaurant, Bar und Shows links, Winter, Events und Visit rechts, das Logo in der Mitte und ganz rechts eine Schaltfläche Reserve. Die Kopfzeile ist zuerst durchsichtig über dem Himmel und wird beim Scrollen fest, damit die Links vor jeder Farbe lesbar bleiben.</p>
+
+<p>Unter 1.040 Pixeln klappen die Links in eine Schaltfläche Menu zusammen. Sie öffnet ein dunkles Vollbild mit sechs Zeilen in einer klassischen Serifenschrift: Restaurant, Bar &amp; Shisha, Cabaret &amp; Flamenco, Winter on the rooftop, Private events, Visit. Darunter die Dinge, die man auf dem Handy sucht: die Adresse, die Telefonnummer und die E-Mail für Reservierungen, jede antippbar.</p>
+
+<p>Die Schaltfläche Reserve bleibt auf jeder Bildschirmgröße oben in der Ecke, weil sie auf einer Website wie dieser die eine Handlung ist, für die die meisten kommen.</p>
+
+<p><img src="/images/journal/100-days-day-12/03-menu.webp" alt="Das Menü auf einem großen Bildschirm und einem Handy: auf dem großen Bildschirm stehen die Links in der Kopfzeile; auf dem Handy läuft eine dunkle Vollbildliste von Restaurant bis Visit, mit Adresse, Telefon und E-Mail für Reservierungen." />
+<em>Auf dem Handy öffnet sich das Menü im Vollbild, mit Adresse, Telefon und E-Mail unter den Links.</em></p>
+
+<h2 id="ein-tag-im-nube">ein tag im nube</h2>
+
+<p>Der erste Abschnitt nach dem Startbild ist der Tag im Kleinen. Eine helle Karte schwebt über dem Himmel, mit einem Satz in großer Serifenschrift: ein Ort, um den ganzen Tag am Meer zu verbringen, vom Mittagessen und den Liegen bis zu Cocktails beim Sonnenuntergang und Clubnächten.</p>
+
+<p>Darunter vier Fotos in einer Reihe, jedes mit einer Uhrzeit. 13:00, Mittagessen am Meer, mediterrane Küche über offenem Feuer. 16:00, Liegen, lange Nachmittage am Pool und am Strand. 19:30, Sonnenuntergang, Cocktails, während sich der Himmel färbt. 22:00, Nächte, Shows, Musik und Clubnächte.</p>
+
+<p>Es funktioniert als Inhaltsverzeichnis für den Rest der Seite, aber geschrieben als Fahrplan. Ein Besucher, der nur diesen Abschnitt liest, kennt schon die Form dessen, was Nube bietet, und ungefähr, wann man für welchen Teil hingeht.</p>
+
+<p><img src="/images/journal/100-days-day-12/04-day.webp" alt="Der Abschnitt A day at Nube: one place to spend the whole day by the sea, mit vier Fotos für 13:00 Lunch by the sea, 16:00 Loungers, 19:30 Sunset und 22:00 Nights." />
+<em>Vier Tageszeiten, vier Fotos: Mittagessen, Liegen, Sonnenuntergang und Nächte.</em></p>
+
+<h2 id="estepona-costa-del-sol">estepona, costa del sol</h2>
+
+<p>Als Nächstes der Ort. Ein breites Luftbild zeigt Nubes weiße Bögen über der Bucht, den Strand, der sich wegbiegt, und die Stadt auf dem Hügel dahinter. Eine kleine Karte liegt über der Ecke, mit der eigenen Beschreibung des Clubs: Essen, Kunst, Musik und Unterhaltung kommen an einem Ort an der Mittelmeerküste zusammen. Vom Familienessen bis zur Abendshow, vom intimen Date bis zur großen Feier: Entdecken Sie Ihr eigenes Nube.</p>
+
+<p>Für alle, die die Gegend nicht kennen, beantwortet dieses Foto die Frage, wo das ist und wie es aussieht, besser als jede Karte. Für alle, die sie kennen, ist es eine Erinnerung an den Blick.</p>
+
+<p><img src="/images/journal/100-days-day-12/05-setting.webp" alt="Der Abschnitt zum Ort: ein Luftbild von Nube über der Bucht an der Playa del Cristo, mit einer Karte Dining, art, music and entertainment come together in one place on the Mediterranean coast." />
+<em>Die Bucht an der Playa del Cristo und Nubes eigene Beschreibung dessen, was dort passiert.</em></p>
+
+<h2 id="über-offener-flamme-gegart">über offener flamme gegart</h2>
+
+<p>Der Abschnitt zum Restaurant liegt im Licht des frühen Nachmittags. Links ein großes Foto eines Tisches mit Brot vom Feuer, Dips und kleinen Tellern, mit einem kleineren Foto des Speiseraums darin. Rechts die Überschrift: cooked over an open flame, über offener Flamme gegart.</p>
+
+<p>Der Text ist kurz: frische mediterrane Zutaten, unerwartete Kombinationen und das langsame Vergnügen einer langen Tafel am Wasser. Jedes Mittag- und Abendessen ist eine Gelegenheit, langsamer zu werden und das Leben am Meer zu genießen. Darunter vier Anlässe in einem ordentlichen Raster, Familienessen, romantische Abendessen, Treffen mit Freunden, Tische mit Blick aufs Meer, damit jeder Besucher seinen eigenen Grund zum Reservieren findet.</p>
+
+<p>Dann zwei Schaltflächen: Tisch reservieren und die Karten. Die Reservierungsschaltflächen auf der ganzen Seite führen zum bestehenden Online-Reservierungssystem von Nube, damit hinter den Kulissen nichts Neues eingerichtet werden muss, und der Link zu den Karten führt zu den Karten auf Nubes eigener Website.</p>
+
+<p><img src="/images/journal/100-days-day-12/06-restaurant.webp" alt="Der Abschnitt zum Restaurant: ein Foto mit Brot, Dips und kleinen Tellern und einem kleineren Foto des Speiseraums, neben Cooked over an open flame, vier Anlässen und den Schaltflächen Book a table und The menus." />
+<em>Mittag- und Abendessen über offenem Feuer, mit vier Anlässen und zwei Schaltflächen.</em></p>
+
+<h2 id="wenn-der-himmel-golden-wird">wenn der himmel golden wird</h2>
+
+<p>Wenn man die Bar erreicht, ist der Himmel hinter der Seite zum Sonnenuntergang geworden, Rosa und Orange, und der Abschnitt übernimmt dieses Licht in seine eigenen Farben. Die Überschrift: when the sky turns gold, wenn der Himmel golden wird.</p>
+
+<p>Der Text stellt die Szene in zwei Sätzen: Cocktails, Weine und eine entspannte Stimmung am Meer. Nehmen Sie Platz, während die Sonne über dem Mittelmeer untergeht, bleiben Sie auf eine Shisha und lassen Sie den Abend sich selbst entscheiden. Vier Wörter in einem Raster, Cocktails, Weine, Shisha, Blick auf den Sonnenuntergang, und eine Schaltfläche für die Bar- und Weinkarte.</p>
+
+<p>Die Fotos zeigen zwei Gläser, die erhoben werden, und einen Gast mit Shisha auf der Terrasse. Das ist der Abschnitt, der die Stunde zwischen Nachmittag und Abend verkauft, und oft entscheidet genau diese Stunde, ob die Leute zum Abendessen bleiben.</p>
+
+<p><img src="/images/journal/100-days-day-12/07-bar.webp" alt="Der Abschnitt Bar &amp; Shisha vor einem Abendhimmel: When the sky turns gold, mit Cocktails, Weinen, Shisha und Blick auf den Sonnenuntergang und einem Foto von zwei erhobenen Cocktails." />
+<em>Goldene Stunde an der Bar, und der eigene Himmel der Seite färbt sich dahinter rosa.</em></p>
+
+<h2 id="erst-das-essen-dann-die-show">erst das essen, dann die show</h2>
+
+<p>Dann wird der Himmel violett, und der Abend beginnt. Der Abschnitt mit den Shows öffnet mit einer zentrierten Überschrift, dinner, then the show, erst das Essen, dann die Show, und einer einzigen Zeile: Essen, Kunst, Musik und Unterhaltung an einem Ort an der Küste.</p>
+
+<p>Darunter zwei große Fotos nebeneinander, jedes mit eigener Karte. Kabarett: Gesang und Tanz, zum Abendessen serviert, eine Abendshow mit Livegesang und Tanz in eleganter Umgebung. Flamenco: Flamenco live, zu den Rhythmen Spaniens, Abendessen mit Live-Flamenco, Gitarre, Stimme und Tanz, ein paar Schritte vom Meer. Jede hat einen Link, um den Abend zu buchen, der direkt zur Seite mit den Erlebnissen in Nubes Buchungssystem führt statt zur allgemeinen Tischsuche.</p>
+
+<p>Shows sind auf Restaurant-Websites oft vergraben, auf einer Veranstaltungsseite oder in einem Social-Media-Beitrag. Hier bekommen sie einen eigenen Abschnitt, zu der Nachtzeit, zu der sie stattfinden, weil sie für viele der Grund sind, Nube dem Restaurant nebenan vorzuziehen.</p>
+
+<p><img src="/images/journal/100-days-day-12/08-shows.webp" alt="Der Abschnitt Evenings: Dinner, then the show, mit zwei Fotos, einer Kabarettvorstellung und einer Flamencotänzerin, jedes mit Book the evening." />
+<em>Kabarett und Flamenco, jedes mit eigener Karte und eigenem Buchungslink.</em></p>
+
+<h2 id="winter-auf-dem-dach">winter auf dem dach</h2>
+
+<p>Die Website eines Beach Clubs hat von November bis März meist ein Problem: Alle Fotos zeigen Sommer. Nube hat darauf eine gute Antwort, und das Konzept stellt sie in den Mittelpunkt.</p>
+
+<p>Der Winterabschnitt liegt unter einem Nachthimmel. Die Überschrift ist winter on the rooftop, Winter auf dem Dach, mit Pfeilen, um durch drei Karten zu blättern. Eisbahn unter freiem Himmel: Schlittschuhlaufen über dem Mittelmeer, eine Eisbahn auf Nubes Dach mit Blick aufs Meer. Weihnachten: Weihnachten im Nube feiern, festliche Tische am Meer für Familie, Freunde und Kollegen. 31. Dezember: Silvester, ein festliches Abendessen mit Unterhaltungsprogramm, um das Jahr am Meer zu verabschieden. Und eine Schaltfläche zu den saisonalen Erlebnissen.</p>
+
+<p>Dieser Abschnitt wird sich von Jahr zu Jahr am meisten ändern, deshalb ist er als Reihe von Karten gebaut: Die Veranstaltungen der nächsten Saison lassen sich hinzufügen oder austauschen, ohne den Rest der Seite anzufassen.</p>
+
+<p><img src="/images/journal/100-days-day-12/09-winter.webp" alt="Der Abschnitt This season: Winter on the rooftop, mit drei Karten für die Eisbahn unter freiem Himmel, Weihnachten im Nube und Silvester und einer Schaltfläche Seasonal experiences." />
+<em>Eine Eisbahn auf dem Dach, Weihnachten am Meer und Silvester, in einer Reihe von Karten.</em></p>
+
+<h2 id="ihre-feier-am-meer">ihre feier, am meer</h2>
+
+<p>Als Nächstes die privaten Veranstaltungen, noch unter dem Nachthimmel, der jetzt Sterne hat. Auf der einen Seite ein Foto einer Hochzeitstafel unter einem Bogen aus weißen Blumen bei Sonnenuntergang. Auf der anderen die Überschrift your celebration, by the sea, Ihre Feier, am Meer, und das Versprechen: vom intimen Abendessen bis zur großen Feier gestaltet das Team von Nube den Anlass um Sie herum, das Menü, den Raum, die Musik und die Show.</p>
+
+<p>Dann eine Schaltfläche, um eine Veranstaltung zu planen, die eine E-Mail an das Veranstaltungsteam mit schon ausgefülltem Betreff öffnet, die Adresse für Veranstaltungen darunter und drei Arten von Feiern in einem Akkordeon. Hochzeiten: Ja sagen mit dem Mittelmeer im Rücken, dann essen, tanzen und feiern bis spät in die Nacht. Private Feiern: Geburtstage, Jahrestage und Familientreffen, mit Küche über offenem Feuer und auf Wunsch einer Abendshow. Firmenveranstaltungen: Teamessen, Abendessen mit Kunden und Firmenfeiern an einem Ort, an den sich Ihre Gäste erinnern werden.</p>
+
+<p>Anfragen für Veranstaltungen gehören zu den wertvollsten Nachrichten, die ein Ort bekommt, und sie brauchen meist ein Gespräch statt eines Buchungsformulars. Also schickt dieser Abschnitt sie an einen Menschen, an eine eigene Adresse, statt ins System für Tischreservierungen.</p>
+
+<p><img src="/images/journal/100-days-day-12/10-events.webp" alt="Der Abschnitt Private events unter einem Sternenhimmel: ein Hochzeitsfoto neben Your celebration, by the sea, eine Schaltfläche Plan an event, die E-Mail für Veranstaltungen und ein Akkordeon mit geöffneten Weddings." />
+<em>Hochzeiten, private Feiern und Firmenveranstaltungen, jede mit eigener Zeile, und eine E-Mail für alle.</em></p>
+
+<h2 id="machen-wir-ihren-besuch-unvergesslich">machen wir ihren besuch unvergesslich</h2>
+
+<p>Die Seite endet um ein Uhr morgens, mit den praktischen Angaben. Die Überschrift: let us make your visit memorable, machen wir Ihren Besuch unvergesslich, mit einer weiteren Schaltfläche Reserve daneben.</p>
+
+<p>Darunter drei Spalten. Die Öffnungszeiten des Restaurants für jeden Wochentag: montags und dienstags geschlossen, mittwochs bis donnerstags und sonntags von 13:00 bis 23:00 Uhr und freitags und samstags von 13:00 bis 01:00 Uhr. Die Zeile von heute ist markiert, berechnet nach der Zeit in Estepona. Dann find us, die Adresse: C. Playa del Cristo, 1V, 29680 Estepona, Málaga, mit einem Link für die Route und dem Telefon, +34 610 133 121. Dann write to us, mit drei getrennten Adressen für drei Arten von Nachrichten: Reservierungen und Anfragen, Veranstaltungen und private Buchungen sowie Marketing und Kooperationen. Und die Links zu Instagram, Facebook und TikTok.</p>
+
+<p>Die E-Mails zu trennen, ist eine Kleinigkeit, die allen hilft. Eine Braut muss sich nicht fragen, ob ihre Nachricht bei der Person landet, die Tischreservierungen beantwortet, und ein Veranstalter verstopft nicht das Postfach für Reservierungen.</p>
+
+<p>Auf dem Handy stapeln sich die drei Spalten, mit den Öffnungszeiten zuerst, weil die meisten genau das nachsehen.</p>
+
+<p><img src="/images/journal/100-days-day-12/11-hours.webp" alt="Der Abschnitt Visit: Let us make your visit memorable, mit den Öffnungszeiten des Restaurants für jeden Tag und Samstag als heute markiert, Adresse und Telefon und drei E-Mail-Adressen für Reservierungen, Veranstaltungen und Marketing." />
+<em>Öffnungszeiten mit dem heutigen Tag markiert, die Adresse, das Telefon und drei Adressen für drei Arten von Nachrichten.</em></p>
+
+<p><img src="/images/journal/100-days-day-12/12-contact.webp" alt="Der Abschnitt Visit auf einem großen Bildschirm und einem Handy: auf dem Handy kommen die Öffnungszeiten zuerst, mit Samstag als heute markiert." />
+<em>Auf dem Handy kommen die Öffnungszeiten zuerst.</em></p>
+
+<h2 id="die-details">die details</h2>
+
+<p>Die Schrift kombiniert eine klassische Serifenschrift, Cormorant Garamond, für Überschriften und Menü mit einer klaren geometrischen Grotesk, Jost, in kleinen gesperrten Großbuchstaben für die Etiketten und in leichten Strichstärken zum Lesen. Die Serifenschrift gibt den Abendabschnitten etwas Festliches. Die Grotesk hält die praktischen Teile schlicht.</p>
+
+<p>Es gibt kein festes Farbschema. Die Farben kommen vom Himmel: Karten, Text und Schaltflächen nehmen ihren Ton von der Tageszeit dahinter, hell und kühl zur Mittagszeit, warm zum Sonnenuntergang, dunkel in der Nacht. Kann ein Gerät die Live-Szene nicht zeichnen, greift die Seite auf einen gemalten Verlauf zurück, der sich trotzdem mit dem Scrollen ändert.</p>
+
+<p>Auf Handys zeichnet die Szene weniger Wolken und in geringerer Auflösung, damit sie flüssig bleibt und den Akku nicht leert. Für Besucher, die ihr Gerät gebeten haben, Bewegung zu reduzieren, werden Meer und Wolken fast bis zum Stillstand langsamer, das weiche Scrollen ist abgeschaltet, und der Himmel ändert sich einfach beim Scrollen. Die Schriften und die 3D-Bibliothek kommen von meiner eigenen Website statt von Google oder einem öffentlichen CDN, sodass das Laden der Seite niemandes Adresse an Dritte weitergibt.</p>
+
+<h2 id="was-das-konzept-ist-und-was-als-nächstes-kommt">was das konzept ist und was als nächstes kommt</h2>
+
+<p>Die Fakten im Konzept stammen von Nube: das Restaurant, die Bar, die Shows, das Winterprogramm und die Veranstaltungen, die Öffnungszeiten, die Adresse, das Telefon und die E-Mail-Adressen.</p>
+
+<p>Neu ist die Struktur: eine Seite, die einem Tag im Nube vom Mittagessen bis nach Mitternacht folgt, ein Live-Himmel, der sich mit ihm ändert, eine Uhr, die sagt, wo man gerade ist, jeder Teil des Unternehmens in seinem eigenen Abschnitt zu seiner eigenen Zeit, ein Öffnungsstatus, der immer stimmt, und jede Buchungsschaltfläche, die auf das Reservierungssystem zeigt, das Nube schon nutzt.</p>
+
+<p>Ich habe keine Zahlen zu Buchungen, und ich erfinde keine. Aus dem Konzept eine funktionierende Website zu machen, bräuchte die praktischen Schritte: eine spanische Fassung neben der englischen, weil viele Gäste von Nube von hier sind; die Karten als Seiten auf der Website selbst, damit man sie auf dem Handy lesen kann, ohne sie zu verlassen; und ein einfacher Weg für das Team, die Winterkarten und die Öffnungszeiten selbst zu aktualisieren, weil sich beide mit den Jahreszeiten ändern.</p>
+
+<h2 id="zwölf-geschafft">zwölf geschafft</h2>
+
+<p>Manche Unternehmen sind eine Sache, und ihre Website sollte diese eine Sache klar sagen. Andere sind mehrere Dinge gleichzeitig, und das Schwierige ist, alle zu zeigen, ohne dass die Website zur Linkliste wird. Bei Nube ist der Faden, der alles zusammenhält, die Zeit: Mittagessen, Nachmittag, Sonnenuntergang, Show, Nacht. Die Website um den Tag herum zu ordnen, machte es möglich, alles an einem Ort zu zeigen, in einer Reihenfolge, die Sinn ergibt.</p>
+
+<p>Wenn Ihr Unternehmen mehr als eine Sache tut, suchen Sie diesen Faden. Es kann ein Tag sein, eine Saison, eine Reise oder ein Ablauf. Bauen Sie die Seite darum herum und geben Sie jedem Teil des Unternehmens seinen eigenen Platz auf dem Weg. Und was auch immer sonst auf der Seite steht: Machen Sie die Schaltfläche zum Buchen oder Kaufen auf jedem Bildschirm zum am leichtesten Auffindbaren.</p>
+
+<p>Ich bin Webdesigner in Estepona an der Costa del Sol und gestalte und baue Websites für Unternehmen in Spanien und darüber hinaus. Wenn das nach Ihrem Unternehmen klingt, schreiben Sie mir über <a href="https://wellyington.github.io/de/">die Hauptseite</a>. Sagen Sie mir, was Sie tun und wo, und ich antworte in klarer Sprache. Das Konzept ist <a href="https://wellyington.github.io/challenge/day12/">hier</a>, und die aktuelle Website von Nube <a href="https://nubeestepona.es/">hier</a>, damit Sie beide vergleichen können. Zwölf geschafft, noch achtundachtzig.</p>
+
+      <p class="fin" aria-label="Ende des Eintrags">ende.</p>
+    </div>
+  </div><div class="rail entry-tags">
+    <span class="label">abgelegt unter</span>
+    <ul class="chips"><li>100 tage</li><li>fallstudie</li><li>beach club</li><li>restaurant</li><li>estepona</li></ul>
+  </div><nav class="rail pager" aria-label="weitere einträge."><a class="pager-cell rollable" href="/journal/de/articles/alles-an-seinem-platz/">
+      <span class="label">← vorheriger</span>
+      <span class="pager-title">alles an seinem platz<span class="dot">.</span></span>
+    </a><a class="pager-cell pager-cell--next rollable" href="/journal/de/articles/eine-marke-in-bewegung/">
+      <span class="label">nächster →</span>
+      <span class="pager-title">eine marke in bewegung<span class="dot">.</span></span>
+    </a></nav>
+</article><section class="section section--last" aria-labelledby="more-title">
+  <div class="rail section-head">
+    <span class="label">Weiterlesen</span>
+    <h2 id="more-title" class="h-section">weitere einträge.</h2>
+  </div>
+  <div class="rail">
+    <ul class="cards"><li class="card"><a href="/journal/de/articles/ganz-schoen-wild/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-19/10-landscape.webp" alt="Titelbild der Fallstudie zur Website von Wild Doll Co.: Design Challenge Day 19, ein großer Bildschirm mit A little western. A lot of wild. neben einem Foto von zwei Frauen mit Cowboyhüten und Wild-Doll-Co.-Sweatshirts unter dem Schild der Boutique und ein Handy mit dem Vollbildmenü." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 021</span>
+</div>
+<span class="label">100 Tage · 06.12.26</span><span class="card-title">ganz schön wild<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/de/articles/ohne-eile-ankommen/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-18/10-landscape.webp" alt="Titelbild der Fallstudie zur Website von Marbella VIP Ride: Design Challenge Day 18, ein großer Bildschirm mit einem schwarzen Mercedes-Maybach mit eingeschalteten Scheinwerfern über goldenen Straßenlinien unter Arrive unhurried und ein Handy mit dem Vollbildmenü." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 020</span>
+</div>
+<span class="label">100 Tage · 05.12.26</span><span class="card-title">ohne eile ankommen<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/de/articles/die-richtige-adresse/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-17/10-landscape.webp" alt="Titelbild der Fallstudie zur Website von Marcco Imóveis: Design Challenge Day 17, ein großer Bildschirm mit einer gezeichneten Stadt bei Nacht mit erleuchteten Fenstern, Araukarien und einem gelben Ipê unter O endereço certo começa com confiança und ein Handy mit dem Vollbildmenü." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 019</span>
+</div>
+<span class="label">100 Tage · 05.12.26</span><span class="card-title">die richtige adresse<span class="dot">.</span></span></a></li></ul>
+  </div>
+</section>
+  </main>
+
+  <footer class="foot"><div class="foot-banner">
+    <img src="/images/footer-city.webp" alt="" loading="lazy" decoding="async">
+    <p class="label">Unabhängig aus Überzeugung · Öffentlich geschrieben</p>
+  </div><nav class="foot-nav" aria-label="Footer"><a href="/journal/de/" class="rollable"><span class="roll"><span>journal</span><span aria-hidden="true">journal</span></span>
+    </a><a href="/journal/de/archive/" class="rollable"><span class="roll"><span>archiv</span><span aria-hidden="true">archiv</span></span>
+    </a><a href="/journal/de/about/" class="rollable"><span class="roll"><span>über mich</span><span aria-hidden="true">über mich</span></span>
+    </a><a href="https://wellyington.github.io/de/" target="_blank" rel="noopener" class="rollable"><span class="roll"><span>hauptseite</span><span aria-hidden="true">hauptseite</span></span>
+    </a></nav>
+
+  <div class="rail rail--light">
+    <div class="foot-cols">
+      <div class="foot-col">
+        <p class="label">anderswo</p>
+        <ul class="foot-social"><li><a href="https://x.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>X</span><span aria-hidden="true">X</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://instagram.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>Instagram</span><span aria-hidden="true">Instagram</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://www.linkedin.com/in/wellyington/" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="/journal/de/feed.xml" class="rollable"><span class="roll"><span>RSS</span><span aria-hidden="true">RSS</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-col--right">
+        <p class="label">schreiben Sie mir</p>
+        <a class="foot-mail" href="mailto:welly.almeida@gmail.com">welly.almeida@gmail.com</a>
+        <p class="foot-small">Ich lese alle Antworten. Jede einzelne.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="wordmark-xl" aria-hidden="true">Wellyington</p><nav class="foot-legal" aria-label="Rechtliches">
+    <a href="/de/datenschutz/">Datenschutz</a>
+    <a href="/de/cookies/">Cookies</a>
+    <a href="/de/impressum/">Impressum</a>
+    <a href="#" data-cookie-settings>Cookie-Einstellungen</a>
+  </nav>
+
+  <div class="foot-colophon">
+    <span>© 2026 Wellyington</span>
+    <span>Gesetzt in Space Grotesk · Gebaut mit Jekyll</span>
+    <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
+  </div>
+</footer>
+
+
+  <div class="hover-peek" aria-hidden="true" data-peek><img alt=""></div>
+  <script src="/journal/assets/js/journal.js" defer></script>
+</body>
+</html>

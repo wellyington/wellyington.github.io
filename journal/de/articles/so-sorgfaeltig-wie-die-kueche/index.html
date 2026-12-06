@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="de" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17484d">
+<script>
+  /* Set the theme before first paint — no flash. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("journal-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/journal/assets/css/journal.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="describedby" type="text/markdown" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Wellyington — Journal" href="/journal/de/feed.xml">
+<link rel="alternate" hreflang="en" href="https://wellyington.github.io/journal/en/articles/as-careful-as-the-kitchen/">
+<link rel="alternate" hreflang="x-default" href="https://wellyington.github.io/journal/en/articles/as-careful-as-the-kitchen/">
+<link rel="alternate" hreflang="es" href="https://wellyington.github.io/journal/es/articles/tan-cuidada-como-la-cocina/">
+<link rel="alternate" hreflang="pt-BR" href="https://wellyington.github.io/journal/pt/articles/tao-cuidadoso-quanto-a-cozinha/">
+<link rel="alternate" hreflang="ru" href="https://wellyington.github.io/journal/ru/articles/tak-zhe-tshchatelno-kak-na-kukhne/">
+<link rel="alternate" hreflang="de" href="https://wellyington.github.io/journal/de/articles/so-sorgfaeltig-wie-die-kueche/">
+<script src="/js/consent.js" data-ga="G-4XBY16BPLY" data-bg="rgb(var(--fg))" data-fg="rgb(var(--bg))" defer></script>
+<title>Website-Konzept für ein Fine-Dining-Restaurant: Espacio IME, Motril · Wellyington</title>
+<meta name="description" content="Ein Website-Konzept für Espacio IME in Motril: Degustationsmenüs mit Preisen, regionale Produkte, ein Weinkeller, Gutscheine und eine Reservierungsanfrage, h...">
+<meta name="keywords" content="Website-Design für ein Fine-Dining-Restaurant, Website-Konzept für ein Restaurant mit Degustationsmenü, Restaurant-Website in Granada gestalten, Website von Espacio IME in Motril, Restaurant-Website an der Costa Tropical, Restaurant-Website mit Degustationsmenüs und Preisen, Restaurant-Website mit Gutscheinen und Weinkarte, zweisprachige Restaurant-Website auf Spanisch und Englisch, Webdesigner an der Costa del Sol, Challenge 100 Tage 100 Websites">
+<meta name="author" content="Wellyington">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://wellyington.github.io/journal/de/articles/so-sorgfaeltig-wie-die-kueche/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wellyington — Journal">
+<meta property="og:title" content="Website-Konzept für ein Fine-Dining-Restaurant: Espacio IME, Motril">
+<meta property="og:description" content="Ein Website-Konzept für Espacio IME in Motril: Degustationsmenüs mit Preisen, regionale Produkte, ein Weinkeller, Gutscheine und eine Reservierungsanfrage, h...">
+<meta property="og:url" content="https://wellyington.github.io/journal/de/articles/so-sorgfaeltig-wie-die-kueche/">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:image" content="https://wellyington.github.io/images/journal/100-days-day-5/09-landscape.webp">
+<meta property="og:image:alt" content="Titelbild der Fallstudie zum Website-Konzept für Espacio IME: Design Challenge Day 5, die dunkle Startseite auf einem großen Bildschirm mit der Überschrift Un viaje por los sabores de la Costa Tropical und ein Handy im hellen Modus mit den regionalen Produkten.">
+<meta property="article:published_time" content="2026-11-21T16:30:00+01:00">
+<meta property="article:modified_time" content="2026-11-21T16:30:00+01:00">
+<meta property="article:author" content="https://wellyington.github.io/">
+<meta property="article:section" content="100 Tage">
+<meta property="article:tag" content="Website-Design für ein Fine-Dining-Restaurant">
+<meta property="article:tag" content="Website-Konzept für ein Restaurant mit Degustationsmenü">
+<meta property="article:tag" content="Restaurant-Website in Granada gestalten">
+<meta property="article:tag" content="Website von Espacio IME in Motril">
+<meta property="article:tag" content="Restaurant-Website an der Costa Tropical">
+<meta property="article:tag" content="Restaurant-Website mit Degustationsmenüs und Preisen">
+<meta property="article:tag" content="Restaurant-Website mit Gutscheinen und Weinkarte">
+<meta property="article:tag" content="zweisprachige Restaurant-Website auf Spanisch und Englisch">
+<meta property="article:tag" content="Webdesigner an der Costa del Sol">
+<meta property="article:tag" content="Challenge 100 Tage 100 Websites">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Website-Konzept für ein Fine-Dining-Restaurant: Espacio IME, Motril">
+<meta name="twitter:description" content="Ein Website-Konzept für Espacio IME in Motril: Degustationsmenüs mit Preisen, regionale Produkte, ein Weinkeller, Gutscheine und eine Reservierungsanfrage, h...">
+<meta name="twitter:image" content="https://wellyington.github.io/images/journal/100-days-day-5/09-landscape.webp">
+<meta name="twitter:image:alt" content="Titelbild der Fallstudie zum Website-Konzept für Espacio IME: Design Challenge Day 5, die dunkle Startseite auf einem großen Bildschirm mit der Überschrift Un viaje por los sabores de la Costa Tropical und ein Handy im hellen Modus mit den regionalen Produkten.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://wellyington.github.io/journal/de/articles/so-sorgfaeltig-wie-die-kueche/#article",
+      "url": "https://wellyington.github.io/journal/de/articles/so-sorgfaeltig-wie-die-kueche/",
+      "mainEntityOfPage": "https://wellyington.github.io/journal/de/articles/so-sorgfaeltig-wie-die-kueche/",
+      "headline": "Website-Konzept für ein Fine-Dining-Restaurant: Espacio IME, Motril",
+      "alternativeHeadline": "so sorgfältig wie die küche",
+      "description": "Ein Website-Konzept für Espacio IME in Motril: Degustationsmenüs mit Preisen, regionale Produkte, ein Weinkeller, Gutscheine und eine Reservierungsanfrage, h...",
+      "inLanguage": "de",
+      "datePublished": "2026-11-21T16:30:00+01:00",
+      "dateModified": "2026-11-21T16:30:00+01:00",
+      "articleSection": "100 Tage",
+      "keywords": "Website-Design für ein Fine-Dining-Restaurant, Website-Konzept für ein Restaurant mit Degustationsmenü, Restaurant-Website in Granada gestalten, Website von Espacio IME in Motril, Restaurant-Website an der Costa Tropical, Restaurant-Website mit Degustationsmenüs und Preisen, Restaurant-Website mit Gutscheinen und Weinkarte, zweisprachige Restaurant-Website auf Spanisch und Englisch, Webdesigner an der Costa del Sol, Challenge 100 Tage 100 Websites",
+      "image": { "@type": "ImageObject", "url": "https://wellyington.github.io/images/journal/100-days-day-5/09-landscape.webp", "caption": "Titelbild der Fallstudie zum Website-Konzept für Espacio IME: Design Challenge Day 5, die dunkle Startseite auf einem großen Bildschirm mit der Überschrift Un viaje por los sabores de la Costa Tropical und ein Handy im hellen Modus mit den regionalen Produkten." },
+      "about": {
+        "@type": "Restaurant",
+        "name": "Espacio IME", "url": "https://www.espacioime.es/", "address": { "@type": "PostalAddress", "addressLocality": "Motril", "addressCountry": "ES" }
+      },
+      "isPartOf": { "@type": "CreativeWorkSeries", "name": "100 Tage", "url": "https://wellyington.github.io/journal/de/" },
+      "author": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" },
+      "publisher": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Journal", "item": "https://wellyington.github.io/journal/de/" },
+        { "@type": "ListItem", "position": 2, "name": "so sorgfältig wie die küche", "item": "https://wellyington.github.io/journal/de/articles/so-sorgfaeltig-wie-die-kueche/" }
+      ]
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body class="layout-article">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <div class="grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="bar" data-header>
+  <a href="/journal/de/" class="bar-cell bar-brand" aria-label="Wellyington Journal">
+    <span class="wordmark">Wellyington</span>
+    <span class="wordmark-dot" aria-hidden="true"></span>
+    <span class="bar-kicker">/ journal</span>
+  </a>
+
+  <div class="bar-cell bar-ticker">
+    <p class="sr-only">Ortszeiten und woran ich gerade arbeite.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" data-marquee><span class="tick tick--home">
+          <span>Estepona</span>
+          <span class="mono" data-clock="Europe/Madrid">--:--:--</span>
+          <span class="dim">CET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>London</span>
+          <span class="mono" data-clock="Europe/London">--:--:--</span>
+          <span class="dim">GMT</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>New York</span>
+          <span class="mono" data-clock="America/New_York">--:--:--</span>
+          <span class="dim">ET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>Dubai</span>
+          <span class="mono" data-clock="Asia/Dubai">--:--:--</span>
+          <span class="dim">GST</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Schreibe gerade</span><span>Notizen über kleine Launches</span></span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Höre gerade</span><span>Wellyington — Studio-Entwürfe</span></span>
+        <span class="tick-sep">/</span></div>
+    </div>
+  </div>
+
+  <nav class="bar-cell lang-switch" aria-label="Sprache">
+    <a href="/journal/en/articles/as-careful-as-the-kitchen/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/tan-cuidada-como-la-cocina/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/tao-cuidadoso-quanto-a-cozinha/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/tak-zhe-tshchatelno-kak-na-kukhne/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/so-sorgfaeltig-wie-die-kueche/" hreflang="de" lang="de" data-set-lang="de" aria-current="true" title="Deutsch">DE</a>
+  </nav>
+
+  <button type="button" class="bar-cell theme-toggle" data-theme-toggle aria-pressed="false"
+          aria-label="Zum dunklen Modus wechseln" data-label-dark="Zum dunklen Modus wechseln" data-label-light="Zum hellen Modus wechseln">
+    <span class="roll label"><span class="theme-word" data-light="Hell" data-dark="Dunkel"></span><span class="theme-word" data-light="Hell" data-dark="Dunkel" aria-hidden="true"></span></span>
+    <span class="theme-square" aria-hidden="true"><span></span></span>
+  </button><span class="progress" aria-hidden="true"><span data-progress></span></span></header>
+
+<button type="button" class="menu-btn" data-menu-btn aria-label="Menü öffnen" data-label-open="Menü öffnen" data-label-close="Menü schließen" aria-expanded="false" aria-controls="menu">
+  <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+</button>
+
+  <div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Navigation" aria-hidden="true" inert data-menu>
+  <div class="menu-grid">
+    <nav aria-label="Navigation">
+      <p class="label">Navigation</p>
+      <ul class="menu-links"><li>
+          <a href="/journal/de/" class="rollable">
+            <span class="roll"><span>journal.</span><span aria-hidden="true">journal.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/archive/" class="rollable">
+            <span class="roll"><span>archiv.</span><span aria-hidden="true">archiv.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/about/" class="rollable">
+            <span class="roll"><span>über mich.</span><span aria-hidden="true">über mich.</span></span>
+          </a>
+        </li><li>
+          <a href="https://wellyington.github.io/de/" target="_blank" rel="noopener" class="rollable">
+            <span class="roll"><span>hauptseite.</span><span aria-hidden="true">hauptseite.</span></span>
+          </a>
+        </li></ul>
+    </nav>
+
+    <div class="menu-latest">
+      <p class="label">Neueste Einträge</p><ol><li>
+          <a href="/journal/de/articles/ganz-schoen-wild/" class="menu-entry">
+            <span class="mono dim">Nr. 021</span>
+            <span>ganz schön wild<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/articles/ohne-eile-ankommen/" class="menu-entry">
+            <span class="mono dim">Nr. 020</span>
+            <span>ohne eile ankommen<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/articles/die-richtige-adresse/" class="menu-entry">
+            <span class="mono dim">Nr. 019</span>
+            <span>die richtige adresse<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/articles/nach-gewicht-von-hand/" class="menu-entry">
+            <span class="mono dim">Nr. 018</span>
+            <span>nach gewicht, von hand<span class="dot">.</span></span>
+          </a>
+        </li></ol></div>
+  </div>
+
+  <div class="menu-foot">
+    <nav class="lang-switch lang-switch--menu" aria-label="Sprache"><a href="/journal/en/articles/as-careful-as-the-kitchen/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/tan-cuidada-como-la-cocina/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/tao-cuidadoso-quanto-a-cozinha/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/tak-zhe-tshchatelno-kak-na-kukhne/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/so-sorgfaeltig-wie-die-kueche/" hreflang="de" lang="de" data-set-lang="de" aria-current="true" title="Deutsch">DE</a></nav>
+    <a class="label rollable" href="/journal/de/feed.xml"><span class="roll"><span>RSS-Feed →</span><span aria-hidden="true">RSS-Feed →</span></span></a>
+  </div>
+</div>
+
+
+  <main id="main" tabindex="-1">
+    <article class="entry">
+
+  <div class="rail entry-bar">
+    <a href="/journal/de/" class="entry-cell entry-back rollable"><span class="roll"><span>← journal</span><span aria-hidden="true">← journal</span></span></a>
+    <span class="entry-cell mono">Nr. 006</span>
+    <span class="entry-cell label">100 Tage</span>
+    <time class="entry-cell" datetime="2026-11-21T16:30:00+01:00">21. November 2026</time>
+    <span class="entry-cell">13 Min. Lesezeit</span>
+  </div>
+
+  <header class="rail entry-head">
+    <h1 class="entry-title">so sorgfältig wie die küche<span class="dot">.</span></h1><p class="entry-lede">Tag fünf von hundert: ein Website-Konzept für Espacio IME, das Restaurant mit Degustationsmenüs von Iván Mateo in Motril, gebaut, um neben seinen Einträgen in den Restaurantführern nicht fehl am Platz zu wirken.</p></header>
+
+  <div class="rail entry-cover">
+    <div class="cover cover--lg"><img src="https://wellyington.github.io/images/journal/100-days-day-5/09-landscape.webp" alt="Titelbild der Fallstudie zum Website-Konzept für Espacio IME: Design Challenge Day 5, die dunkle Startseite auf einem großen Bildschirm mit der Überschrift Un viaje por los sabores de la Costa Tropical und ein Handy im hellen Modus mit den regionalen Produkten." fetchpriority="high" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 006</span>
+</div>
+<p class="caption label">Tag fünf. Ein Konzept für Espacio IME in Motril, dunkel auf dem großen Bildschirm und hell auf dem Handy.</p></div>
+
+  <div class="rail entry-grid">
+    <aside class="entry-aside" aria-label="auf dieser seite.">
+      <div class="entry-aside-inner">
+        <nav class="toc" data-toc hidden>
+          <p class="label">auf dieser seite.</p>
+          <ol data-toc-list></ol>
+        </nav>
+        <div class="share">
+          <p class="label">teilen.</p>
+          <button type="button" class="share-btn rollable" data-copy-link data-copied="kopiert."><span class="roll"><span>Link kopieren</span><span aria-hidden="true">Link kopieren</span></span></button>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://x.com/intent/post?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fde%2Farticles%2Fso-sorgfaeltig-wie-die-kueche%2F&text=so+sorgf%C3%A4ltig+wie+die+k%C3%BCche"><span class="roll"><span>auf X posten</span><span aria-hidden="true">auf X posten</span></span></a>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fde%2Farticles%2Fso-sorgfaeltig-wie-die-kueche%2F"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="prose" data-prose>
+      <p>Am 21. November habe ich die fünfte Notiz dieser Reihe veröffentlicht, die Challenge, die Ramiah Trask gestellt hat: hundert Tage, hundert Unternehmen, hundert Websites. Tag eins war ein Familienbauunternehmen in der Marina Alta. <a href="https://wellyington.github.io/journal/de/articles/die-website-vor-dem-ja/">Die Seite ist hier.</a> Tag zwei war ein Theater in Málaga. <a href="https://wellyington.github.io/journal/de/articles/platz-fuer-eine-ganze-saison/">Hier ist sie.</a> Tag drei war ein Familienrestaurant in Estepona. <a href="https://wellyington.github.io/journal/de/articles/ein-platz-an-der-langen-tafel/">Hier ist sie.</a> Tag vier war eine private Immobilienberatung in Málaga. <a href="https://wellyington.github.io/journal/de/articles/urteil-statt-masse/">Hier ist sie.</a> Heute geht es wieder um ein Restaurant, aber um ein ganz anderes.</p>
+
+<p>Espacio IME ist ein kleines Restaurant mit Degustationsmenüs in Motril, an der Costa Tropical, dem Küstenstreifen der Provinz Granada, wo Mangos, Avocados und Cherimoyas ein paar Minuten vom Meer entfernt wachsen. Der Koch ist Iván Mateo. Er kam nach elf Jahren in Restaurantküchen in ganz Spanien nach Motril zurück und führt das IME seit Dezember 2021. Seine Küche baut auf regionalen Produkten auf: Fisch vom Markt in Motril, die subtropischen Früchte der Küste, Weine aus Granada.</p>
+
+<p>Die Restaurantführer haben es bemerkt. Espacio IME ist ein empfohlenes Restaurant im Repsol-Führer 2026. Es steht in der Auswahl des Guide Michelin. Macarfi, der Führer, der Restaurants nach Küche, Ambiente und Service bewertet, gibt ihm eine eigene Karte und hebt einen Reis mit Garnelen aus Motril hervor, der allein schon die Reise wert sei.</p>
+
+<p>Manche Restaurants verdienen Websites, die so gut sind wie das Essen, das sie servieren. Das Konzept ist hier: <a href="https://wellyington.github.io/challenge/day5/">Espacio IME, Tag fünf</a>. Die eigene Website des Restaurants ist unter <a href="https://www.espacioime.es/">espacioime.es</a> zu finden, und sein Instagram ist <a href="https://www.instagram.com/espacioime/">@espacioime</a>.</p>
+
+<p>Das ist ein unabhängiges Designkonzept. Es ist keine Zusammenarbeit mit Espacio IME, niemand dort hat mich darum gebeten, und nichts auf der Seite bedeutet, dass sie es gutgeheißen haben. Wie die vier davor liegt es vorerst unter meiner eigenen Adresse.</p>
+
+<h2 id="eine-website-die-neben-die-auszeichnungen-gehört">eine website, die neben die auszeichnungen gehört</h2>
+
+<p>Überlegen Sie, wie Menschen zu einem Restaurant wie diesem kommen. Kaum jemand findet ein Degustationsmenü in Motril, indem er vorbeiläuft. Man liest in einem Führer davon, sieht einen Teller auf Instagram, hört von einem Freund, der aus Granada heruntergefahren ist. Dann sucht man es. Die Website ist der zweite Eindruck, und sie kommt direkt nachdem ein Führer gesagt hat, dass dieser Ort eine eigene Reise wert ist.</p>
+
+<p>Wenn die Website dann wie eine Vorlage aussieht, mit Stockfotos und einem Kontaktformular in einer Ecke, spürt der Besucher die Lücke. Nicht weil eine Vorlage ein Verbrechen wäre, sondern weil alles andere an diesem Ort Sorgfalt ausstrahlt: die Produkte, das Anrichten, die kurze Weinkarte, der kleine Raum. Die Website ist der einzige Teil des Erlebnisses, den das Restaurant umsonst verschenkt, an alle, bevor sie irgendetwas probiert haben.</p>
+
+<p>Also habe ich mir ein einfaches Briefing gegeben. Die Website soll dieselbe Sorgfalt zeigen wie die Küche. Eine klare Reihenfolge, die Produkte vorn, die Menüs mit ihren Preisen, der Wein, das Geschenk und ein ruhiger Weg, einen Tisch anzufragen. Nichts, was schreit.</p>
+
+<h2 id="eine-reise-durch-die-aromen-der-küste">eine reise durch die aromen der küste</h2>
+
+<p>Die Website öffnet im Speisesaal. Ein breites Foto des Raums füllt den Bildschirm, abgedunkelt, damit der Text bequem darauf liegt: Holztische, senffarbene Stühle, eine Vase mit Trockenblumen.</p>
+
+<p>Die Überschrift steht in einer hohen, schmalen Serifenschrift: un viaje por los sabores de la Costa Tropical, eine Reise durch die Aromen der Costa Tropical. Die letzten zwei Wörter sind kursiv und in einem weichen Gold. Darüber eine kleine Zeile, cocina de autor, Motril, Granada, so wie ein Führer den Ort beschreiben würde. Darunter ein Satz: das intime Restaurant von Iván Mateo, in dem Kunst und Essen zusammenleben, mit Fisch vom Markt, subtropischen Früchten und dem Meer in jedem Gang.</p>
+
+<p>Dann zwei Schaltflächen: Tisch reservieren oder die Menüs entdecken. Am unteren Rand des Bildschirms steigt ein weißer Teller ins Bild, mit einer Textzeile, die um seinen Rand läuft wie der Rand eines Keramikstempels: Costa Tropical, Motril, cocina de autor, Iván Mateo.</p>
+
+<p>Direkt unter dem Anfang steht eine ruhige Reihe mit den drei Anerkennungen: Guide Michelin 2026, Repsol-Führer 2026 und Macarfi. Sie sind klein und in derselben Schrift gesetzt wie alles andere, und die Fußzeile verlinkt auf die Seiten des Restaurants im Michelin- und im Repsol-Führer. Auszeichnungen wirken am besten, wenn man sie leicht überprüfen kann und sie nicht herausgeschrien werden.</p>
+
+<p><img src="/images/journal/100-days-day-5/01-split.webp" alt="Das Konzept für Espacio IME auf einem großen Bildschirm, mit der Überschrift Un viaje por los sabores de la Costa Tropical über einem Foto des Speisesaals, und zwei Handys mit dem Abschnitt zum Erlebnis im hellen und im dunklen Modus." />
+<em>Der Anfang auf einem großen Bildschirm und der Abschnitt zum Erlebnis auf zwei Handys.</em></p>
+
+<h2 id="jeder-teller-beginnt-mit-dem-land">jeder teller beginnt mit dem land</h2>
+
+<p>Der erste Abschnitt nach dem Anfang handelt vom Koch, nicht von der Karte. Seine Überschrift lautet: cada plato nace de la tierra, la estación y el amor por el oficio. Jeder Teller beginnt mit dem Land, der Jahreszeit und der Liebe zum Handwerk.</p>
+
+<p>Daneben ein Zitat aus der Küche, groß und kursiv gesetzt, mit einer dünnen goldenen Linie daneben: Unsere Küche ist nicht nur Technik, sie ist eine Lebensweise. Dann ein kurzer Absatz. Nach elf Jahren in Restaurantküchen in ganz Spanien kehrte Iván Mateo in seine Heimatstadt zurück. Hier arbeitet er mit frischen, regionalen, saisonalen Produkten von vertrauten Lieferanten aus der Nähe, mit Präzision, Ordnung und größtem Respekt vor dem Produkt.</p>
+
+<p>Drei Zahlen schließen den Abschnitt. 2021, geöffnet seit Dezember. 4, neue Menüs jedes Jahr. 11, Jahre in Küchen in ganz Spanien. Ich ziehe solche Zahlen Adjektiven vor. Ein Gast kann jede davon überprüfen, und zusammen sagen sie mehr über den Ort als „außergewöhnlich“ es je könnte.</p>
+
+<h2 id="die-produkte-beim-namen-genannt">die produkte, beim namen genannt</h2>
+
+<p>Ein Degustationsmenü ist im Voraus schwer zu beschreiben, weil es sich ändert. Was sich nicht ändert, ist, woher es kommt. Also liegt zwischen der Geschichte und den Menüs ein Band mit Zutaten, mit einer kleinen Zeichnung für jede und einer Zeile darunter.</p>
+
+<p>Quisquilla de Motril, die Garnele der Gegend, das Juwel der Küste. Fisch vom Markt, aus dem Hafen von Motril. Mango, an der Costa Tropical gewachsen. Avocado, subtropisch und von hier. Chirimoya, die Cherimoya, die süße Frucht Granadas. Und die Weine Granadas, eine kurze und persönliche Auswahl.</p>
+
+<p>Dieselben Namen laufen weiter oben als langsames Band über den Bildschirm, in goldener Kursive, einer nach dem anderen. Ein Besucher aus Madrid oder London weiß vielleicht nicht, was eine Quisquilla ist. Nach dieser Seite wird er eine probieren wollen.</p>
+
+<h2 id="zwei-reisen-eine-küste">zwei reisen, eine küste</h2>
+
+<p>Als Nächstes kommen die Menüs, unter der Überschrift dos viajes, una misma costa: zwei Reisen, eine Küste. Eine Zeile erklärt, wie die Küche arbeitet. Die Karte ändert sich viermal im Jahr komplett und teilweise jedes Mal, wenn der Markt etwas Neues bringt.</p>
+
+<p>Es gibt zwei Menüs, nebeneinander, jedes auf einer eigenen Karte, der Preis groß in der Ecke, so wie eine gedruckte Speisekarte ihn zeigen würde.</p>
+
+<p>Aromas de la Costa, für 35 Euro, ist der kürzere Weg: die Aromen des Meeres und tropischer Früchte, das Wesentliche des IME auf einer kürzeren Reise. Aufgeführt sind Fisch vom Markt und Produkte der Costa Tropical, Brot aus einer Bäckerei in der Nähe und Optionen für Menschen mit Zöliakie.</p>
+
+<p>Senda, für 80 Euro, ist das lange Menü: das ganze IME-Erlebnis, Gang für Gang, vom Ufer bis zum Gemüsegarten. Es umfasst die ganze saisonale Route, eine Weinbegleitung mit Weinen aus Granada und dieselbe Sorgfalt für Gäste mit Zöliakie. Im hellen Modus ist diese Karte dunkel, im dunklen hat sie einen goldenen Rand, damit das Auge weiß, welche das volle Erlebnis ist, ohne dass man es sagen muss.</p>
+
+<p>Jede Karte endet mit einer Schaltfläche: dieses Menü reservieren. Eine Zeile unter beiden sagt, dass die Preise pro Person gelten, Getränke nicht inbegriffen sind und Allergien oder Unverträglichkeiten bei der Reservierung genannt werden sollten.</p>
+
+<p>Die Preise zu zeigen war eine bewusste Entscheidung. Manche Restaurants auf diesem Niveau verstecken sie, und der Besucher muss eine E-Mail schreiben, um sie zu erfahren. Das schreckt genau die Menschen ab, die vielleicht einen Geburtstag oder einen Jahrestag planen und wissen wollen, was sie erwartet. Klare Preise sind eine Form von Gastfreundschaft.</p>
+
+<p><img src="/images/journal/100-days-day-5/02-light.webp" alt="Der Abschnitt mit den Degustationsmenüs im hellen Modus, mit Aromas de la Costa für 35 Euro auf einer weißen Karte und Senda für 80 Euro auf einer dunklen Karte, neben einem Handy mit dem Eingang des Restaurants bei Nacht." />
+<em>Der helle Modus: Leinen, Tinte und Gold, für die Menüs, die Produkte und das Reservierungsformular.</em></p>
+
+<h2 id="standardmäßig-bei-kerzenlicht">standardmäßig bei kerzenlicht</h2>
+
+<p>Jede Website dieser Reihe hatte bisher einen hellen und einen dunklen Modus. Diese ist die erste, bei der Dunkel der Ausgangspunkt ist.</p>
+
+<p>Ein Degustationsmenü ist meistens ein Abendessen, und der Raum ist gedämpft beleuchtet. Also öffnet die Website in ihrer dunklen Fassung: fast schwarz, #0B0A09, warmer gebrochen weißer Text, #F2ECE4, und ein gedämpftes Gold, #C49664, für alles, was man drücken kann. Der helle Modus ist Leinen und Tinte, #FAF8F4 und #17130F, mit einem tieferen Gold, #A0733F. Eine kleine Schaltfläche mit Sonne und Mond in der Kopfzeile wechselt zwischen beiden, und die Website merkt sich Ihre Wahl beim nächsten Besuch.</p>
+
+<p>Die Schrift ist eine Paarung, die ich schon länger einsetzen wollte: Instrument Serif, eine schmale Serifenschrift mit einer wunderschönen Kursive, für Überschriften, Menüs und Preise, und Manrope, eine klare Grotesk, für alles andere. Das Logo ist ein dünnes, handgeschriebenes ime in Gold.</p>
+
+<p><img src="/images/journal/100-days-day-5/03-dark.webp" alt="Der Abschnitt mit den Degustationsmenüs im dunklen Modus, fast schwarz mit goldenen Details, neben einem Handy im dunklen Modus mit dem Eingang des Restaurants." />
+<em>Dunkel ist der Standard. Die Schaltfläche mit Mond und Sonne wechselt den Modus und merkt sich die Wahl.</em></p>
+
+<h2 id="der-keller-und-das-geschenk">der keller und das geschenk</h2>
+
+<p>Es folgen zwei kleinere Abschnitte, und beide sind wichtiger, als ihre Größe vermuten lässt.</p>
+
+<p>Der erste ist der Keller, bodega. Überschrift: una carta breve, elegida con intención, eine kurze Karte, mit Absicht gewählt. Der Text erklärt, dass die Auswahl aus jahrelanger Erfahrung im Weinbau stammt: Weine mit Persönlichkeit, die Weinberge Granadas vorneweg, ausgewählt, um zu jedem Gang zu passen. Daneben ein Foto eines Glases Rotwein zwischen den Reben. Es gibt keine lange Tabelle mit Flaschen und Jahrgängen. Die kurze Auswahl ist der Punkt, und die Schaltfläche sagt einfach: nach der Weinbegleitung fragen.</p>
+
+<p>Der zweite ist das Geschenk. Regala IME, verschenken Sie IME. Die Überschrift lautet regala una noche para recordar, verschenken Sie einen Abend, an den man sich erinnert. Jedes der Degustationsmenüs lässt sich in ein Geschenk verwandeln, zum Geburtstag, zum Jahrestag oder einfach als Dankeschön. Links ein Gutschein, gezeichnet wie ein Gegenstand, dunkel mit der goldenen IME-Signatur und den Worten un viaje para regalar, eine Reise zum Verschenken. Die Schaltfläche, Gutschein kaufen, führt direkt zur Geschenkseite, die das Restaurant schon betreibt. Ich habe keinen neuen Shop gebaut. Der bestehende funktioniert, und die Aufgabe des Konzepts ist, ihn leichter auffindbar zu machen.</p>
+
+<p>Gutscheine sind für viele gute Restaurants ein stiller Teil des Geschäfts. Wer irgendwo Besonderes gegessen hat, möchte seine Eltern, seine Freunde, seinen besten Kunden dorthin schicken. Ein sichtbarer, gut präsentierter Geschenkbereich gibt ihnen einen Grund dazu.</p>
+
+<p><img src="/images/journal/100-days-day-5/04-produce-cellar-gift.webp" alt="Drei Abschnitte des Konzepts für Espacio IME: das Band mit regionalen Produkten im hellen Modus, der Weinkeller im dunklen Modus mit einem Glas Rotwein zwischen den Reben und der Gutscheinbereich im hellen Modus." />
+<em>Die Produkte, der Keller und der Gutschein, jedes mit eigenem Raum.</em></p>
+
+<h2 id="erst-die-öffnungszeiten-dann-ein-tisch">erst die öffnungszeiten, dann ein tisch</h2>
+
+<p>Der letzte Abschnitt der Seite heißt visítanos, besuchen Sie uns, und stellt die Öffnungszeiten an den Anfang. Montag bis Mittwoch geschlossen. Donnerstag bis Samstag Mittagessen von 13:30 bis 16:00 Uhr und Abendessen von 20:30 bis 23:00 Uhr. Sonntag nur Mittagessen, von 13:30 bis 16:00 Uhr. Sonntags im Juli und August Abendessen von 20:30 bis 23:00 Uhr. Unter den Öffnungszeiten die Adresse, Calle Francisco Díaz Cardona 2 in Motril, die sich in Karten öffnet, die Telefonnummer und die E-Mail-Adresse.</p>
+
+<p>Neben den Öffnungszeiten steht die Reservierungsanfrage, reserva tu mesa. Zuerst Datum und Zahl der Gäste. Sobald ein Datum gewählt ist, bietet das Formular nur die Uhrzeiten an, zu denen die Küche an diesem Tag wirklich serviert, in halbstündigen Schritten für Mittag, Abend oder beides. Wählt man Montag, Dienstag oder Mittwoch, sagt es höflich, dass das Restaurant geschlossen ist, und schlägt Donnerstag bis Sonntag vor. Wählt man einen Sonntag im August, bietet es Abendessen statt Mittagessen an. Dann das Menü: Aromas de la Costa, Senda oder wir entscheiden am Tisch. Dann Name, Telefon und ein Feld für Allergien, Feiern oder alles andere, was die Küche wissen sollte.</p>
+
+<p>Die Schaltfläche sagt Reservierung anfragen, und genau das tut sie. Sie bereitet eine E-Mail an das Restaurant vor, mit allem ausgefüllt, bereit zum Senden. Das Restaurant bestätigt. Ich habe nicht so getan, als wäre das Konzept ein vollständiges Reservierungssystem. Ein kleines Restaurant mit einer Handvoll Tischen sieht meist lieber jede Anfrage selbst und beantwortet sie persönlich, und die Seite respektiert das.</p>
+
+<p><img src="/images/journal/100-days-day-5/05-booking.webp" alt="Der Abschnitt zu Besuch und Reservierung im dunklen Modus, mit Öffnungszeiten, Adresse und Telefon links und dem Reservierungsformular rechts, neben demselben Abschnitt auf einem Handy im hellen Modus." />
+<em>Die Öffnungszeiten kommen zuerst. Das Formular bietet nur Uhrzeiten an, zu denen die Küche am gewählten Tag geöffnet hat.</em></p>
+
+<h2 id="auf-dem-handy">auf dem handy</h2>
+
+<p>Die meisten werden sich diese Website auf dem Handy ansehen, oft am selben Tag, an dem sie reservieren wollen. Auf einem kleinen Bildschirm stapelt sich alles in derselben Reihenfolge: die Geschichte, die Produkte, die Menüs, der Keller, das Geschenk, die Öffnungszeiten.</p>
+
+<p>Zwei Schaltflächen bleiben die ganze Zeit am unteren Bildschirmrand fixiert: anrufen und Tisch reservieren. Sie sind in Daumenreichweite, wo immer man auf der Seite ist. Wer sich schon entschieden hat, muss nicht bis zum Ende scrollen, um das Formular zu finden.</p>
+
+<p>Das Menü öffnet sich über den ganzen Bildschirm mit einer kreisförmigen Bewegung, die an der Menüschaltfläche in der Ecke beginnt, wie ein Vorhang, der von einer Seite aufgezogen wird. Darin die fünf Abschnitte, groß in der Serifenschrift: Erlebnis, Menüs, Keller, IME verschenken, Besuch. Darunter die Schaltfläche zum Reservieren, die Öffnungszeiten in einer kurzen Zeile, die Telefonnummer und Instagram. Alles, was ein Gast braucht, um sich zu entscheiden, passt auf diesen einen Bildschirm.</p>
+
+<p><img src="/images/journal/100-days-day-5/06-mobile.webp" alt="Zwei Handys mit dem Abschnitt der Degustationsmenüs, eines im hellen, eines im dunklen Modus, mit den am unteren Rand fixierten Schaltflächen Anrufen und Tisch reservieren." />
+<em>Die Menüs auf dem Handy, in beiden Modi, mit Anrufen und Reservieren immer in Reichweite.</em></p>
+
+<p><img src="/images/journal/100-days-day-5/07-menu.webp" alt="Drei Handys: die Startseite mit geschlossenem Menü und das Vollbildmenü im hellen und im dunklen Modus, mit fünf Abschnitten, einer Schaltfläche zum Reservieren, den Öffnungszeiten und der Telefonnummer." />
+<em>Das Vollbildmenü öffnet sich kreisförmig: Abschnitte, Reservierung, Öffnungszeiten und Kontakt.</em></p>
+
+<h2 id="zuerst-spanisch-englisch-einen-tipper-entfernt">zuerst spanisch, englisch einen tipper entfernt</h2>
+
+<p>Die eigene Website des IME ist auf Spanisch, und das Konzept auch, zuerst. Aber an die Costa Tropical kommen auch Besucher aus dem Ausland, und viele, die an dieser Küste leben, lesen Englisch leichter als Spanisch.</p>
+
+<p>Also gibt es in der Kopfzeile eine Schaltfläche EN. Drückt man sie, wechselt jeder Text auf der Seite ins Englische: die Überschriften, die Menüs, die Öffnungszeiten, die Formularbeschriftungen, die Schaltflächen. Das ist keine maschinelle Übersetzung, die obendrauf gelegt wurde. Jede Zeile hat ihre englische Fassung neben der spanischen geschrieben bekommen, damit sich beide richtig lesen.</p>
+
+<h2 id="warum-ich-finde-dass-sich-ein-blick-lohnt">warum ich finde, dass sich ein blick lohnt</h2>
+
+<p>Jeder Tag dieser Reihe hat seine eigene Aufgabe. Ein Bauunternehmer brauchte eine erste klare Seite. Ein Theater brauchte eine Reihenfolge. Ein Familienrestaurant musste viele Gründe zeigen, hereinzukommen. Eine Immobilienpraxis musste einen Menschen nach vorn stellen.</p>
+
+<p>Espacio IME brauchte etwas, das näher an der Küche selbst ist: Zurückhaltung, gute Materialien und Aufmerksamkeit für kleine Dinge. Eine goldene Linie neben einem Zitat. Ein Teller, der am Fuß des ersten Bildschirms aufsteigt. Preise, gesetzt wie auf einer gedruckten Karte. Ein Reservierungsformular, das weiß, dass die Küche dienstags geschlossen ist.</p>
+
+<p>Ich sage es offen: Ich finde, diese Seite verdient einen Blick von Awwwards. Wenn sie ihn bekommt, gut. Wenn nicht, tut die Seite trotzdem, wofür sie gemacht wurde, nämlich neben einem Eintrag im Michelin zu stehen, ohne fehl am Platz zu wirken.</p>
+
+<p><img src="/images/journal/100-days-day-5/08-toggle.webp" alt="Der Abschnitt zum Keller, geteilt zwischen hellem und dunklem Modus, mit der Überschrift Una carta breve, elegida con intención und einem Glas Rotwein zwischen den Reben." />
+<em>Eine Schaltfläche in der Kopfzeile, beim nächsten Besuch gespeichert.</em></p>
+
+<h2 id="ein-unabhängiges-konzept">ein unabhängiges konzept</h2>
+
+<p>Espacio IME hat mich nicht beauftragt, und das ist nicht ihre Website. Die Geschichte des Kochs, die Menüs und Preise, die Produkte, die Öffnungszeiten, die Adresse und die Einträge in den Führern stammen aus dem, was das Restaurant und die Führer schon veröffentlichen. Ich habe keine Fakten geändert. Geändert habe ich die Reihenfolge, die Schrift, den Ton und wie sich die Seite auf dem Handy verhält.</p>
+
+<p>Ich habe keine Zahlen zu Reservierungen oder Besuchen, und ich erfinde keine. Wenn niemand im IME das will, bleibt das Konzept als Tag fünf, wo es ist. Wenn sie es wollen, ist der Rest praktisch: ihre Worte, wo ich ergänzt habe, neue Fotos für das Menü jeder Saison, die Reservierungsanfragen dorthin geschickt, wo sie sie haben wollen, und die Website auf espacioime.es umgezogen.</p>
+
+<h2 id="wenn-ihre-küche-besser-ist-als-ihre-website">wenn ihre küche besser ist als ihre website</h2>
+
+<p>Vielleicht führen Sie kein Restaurant mit Degustationsmenü. Viele kleine Unternehmen an dieser Küste sind aber in derselben Lage: Was sie herstellen, ist besser als ihr Auftritt im Netz. Eine Bäckerei, die Preise gewinnt und eine zweizeilige Website hat. Ein Weingut mit einem wunderschönen Keller und einer Seite, die vor allem aus einer Telefonnummer besteht. Ein Hotel mit zehn perfekten Zimmern und einem Buchungs-Widget von 2015.</p>
+
+<p>Es hilft dasselbe wie hier. Stellen Sie die Menschen und die Produkte an den Anfang. Zeigen Sie die Preise, wenn Sie können. Geben Sie dem Gast einen ruhigen Weg, nach dem zu fragen, was er möchte. Lassen Sie das Design so sorgfältig sein wie die Arbeit.</p>
+
+<p>Ich bin Webdesigner in Estepona an der Costa del Sol und baue Websites wie diese für Unternehmen in ganz Spanien. Wenn das nach Ihrem Unternehmen klingt, schreiben Sie mir über <a href="https://wellyington.github.io/de/">die Hauptseite</a>. Sagen Sie mir, was Sie tun und wo, und ich antworte in klarer Sprache. Das Konzept ist <a href="https://wellyington.github.io/challenge/day5/">hier</a>, und die eigene Website von Espacio IME <a href="https://www.espacioime.es/">hier</a>, damit Sie beide vergleichen können. Fünf geschafft, noch fünfundneunzig.</p>
+
+      <p class="fin" aria-label="Ende des Eintrags">ende.</p>
+    </div>
+  </div><div class="rail entry-tags">
+    <span class="label">abgelegt unter</span>
+    <ul class="chips"><li>100 tage</li><li>fallstudie</li><li>restaurant</li><li>fine dining</li><li>motril</li></ul>
+  </div><nav class="rail pager" aria-label="weitere einträge."><a class="pager-cell rollable" href="/journal/de/articles/die-website-die-sich-selbst-pflegt/">
+      <span class="label">← vorheriger</span>
+      <span class="pager-title">die website, die sich selbst pflegt<span class="dot">.</span></span>
+    </a><a class="pager-cell pager-cell--next rollable" href="/journal/de/articles/vom-tresen-zum-bon/">
+      <span class="label">nächster →</span>
+      <span class="pager-title">vom tresen zum bon<span class="dot">.</span></span>
+    </a></nav>
+</article><section class="section section--last" aria-labelledby="more-title">
+  <div class="rail section-head">
+    <span class="label">Weiterlesen</span>
+    <h2 id="more-title" class="h-section">weitere einträge.</h2>
+  </div>
+  <div class="rail">
+    <ul class="cards"><li class="card"><a href="/journal/de/articles/ganz-schoen-wild/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-19/10-landscape.webp" alt="Titelbild der Fallstudie zur Website von Wild Doll Co.: Design Challenge Day 19, ein großer Bildschirm mit A little western. A lot of wild. neben einem Foto von zwei Frauen mit Cowboyhüten und Wild-Doll-Co.-Sweatshirts unter dem Schild der Boutique und ein Handy mit dem Vollbildmenü." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 021</span>
+</div>
+<span class="label">100 Tage · 06.12.26</span><span class="card-title">ganz schön wild<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/de/articles/ohne-eile-ankommen/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-18/10-landscape.webp" alt="Titelbild der Fallstudie zur Website von Marbella VIP Ride: Design Challenge Day 18, ein großer Bildschirm mit einem schwarzen Mercedes-Maybach mit eingeschalteten Scheinwerfern über goldenen Straßenlinien unter Arrive unhurried und ein Handy mit dem Vollbildmenü." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 020</span>
+</div>
+<span class="label">100 Tage · 05.12.26</span><span class="card-title">ohne eile ankommen<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/de/articles/die-richtige-adresse/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-17/10-landscape.webp" alt="Titelbild der Fallstudie zur Website von Marcco Imóveis: Design Challenge Day 17, ein großer Bildschirm mit einer gezeichneten Stadt bei Nacht mit erleuchteten Fenstern, Araukarien und einem gelben Ipê unter O endereço certo começa com confiança und ein Handy mit dem Vollbildmenü." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 019</span>
+</div>
+<span class="label">100 Tage · 05.12.26</span><span class="card-title">die richtige adresse<span class="dot">.</span></span></a></li></ul>
+  </div>
+</section>
+  </main>
+
+  <footer class="foot"><div class="foot-banner">
+    <img src="/images/footer-city.webp" alt="" loading="lazy" decoding="async">
+    <p class="label">Unabhängig aus Überzeugung · Öffentlich geschrieben</p>
+  </div><nav class="foot-nav" aria-label="Footer"><a href="/journal/de/" class="rollable"><span class="roll"><span>journal</span><span aria-hidden="true">journal</span></span>
+    </a><a href="/journal/de/archive/" class="rollable"><span class="roll"><span>archiv</span><span aria-hidden="true">archiv</span></span>
+    </a><a href="/journal/de/about/" class="rollable"><span class="roll"><span>über mich</span><span aria-hidden="true">über mich</span></span>
+    </a><a href="https://wellyington.github.io/de/" target="_blank" rel="noopener" class="rollable"><span class="roll"><span>hauptseite</span><span aria-hidden="true">hauptseite</span></span>
+    </a></nav>
+
+  <div class="rail rail--light">
+    <div class="foot-cols">
+      <div class="foot-col">
+        <p class="label">anderswo</p>
+        <ul class="foot-social"><li><a href="https://x.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>X</span><span aria-hidden="true">X</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://instagram.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>Instagram</span><span aria-hidden="true">Instagram</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://www.linkedin.com/in/wellyington/" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="/journal/de/feed.xml" class="rollable"><span class="roll"><span>RSS</span><span aria-hidden="true">RSS</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-col--right">
+        <p class="label">schreiben Sie mir</p>
+        <a class="foot-mail" href="mailto:welly.almeida@gmail.com">welly.almeida@gmail.com</a>
+        <p class="foot-small">Ich lese alle Antworten. Jede einzelne.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="wordmark-xl" aria-hidden="true">Wellyington</p><nav class="foot-legal" aria-label="Rechtliches">
+    <a href="/de/datenschutz/">Datenschutz</a>
+    <a href="/de/cookies/">Cookies</a>
+    <a href="/de/impressum/">Impressum</a>
+    <a href="#" data-cookie-settings>Cookie-Einstellungen</a>
+  </nav>
+
+  <div class="foot-colophon">
+    <span>© 2026 Wellyington</span>
+    <span>Gesetzt in Space Grotesk · Gebaut mit Jekyll</span>
+    <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
+  </div>
+</footer>
+
+
+  <div class="hover-peek" aria-hidden="true" data-peek><img alt=""></div>
+  <script src="/journal/assets/js/journal.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="de" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17484d">
+<script>
+  /* Set the theme before first paint — no flash. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("journal-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/journal/assets/css/journal.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="describedby" type="text/markdown" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Wellyington — Journal" href="/journal/de/feed.xml">
+<link rel="alternate" hreflang="en" href="https://wellyington.github.io/journal/en/articles/the-website-that-looks-after-itself/">
+<link rel="alternate" hreflang="x-default" href="https://wellyington.github.io/journal/en/articles/the-website-that-looks-after-itself/">
+<link rel="alternate" hreflang="es" href="https://wellyington.github.io/journal/es/articles/la-web-que-se-cuida-sola/">
+<link rel="alternate" hreflang="pt-BR" href="https://wellyington.github.io/journal/pt/articles/o-site-que-cuida-de-si-mesmo/">
+<link rel="alternate" hreflang="ru" href="https://wellyington.github.io/journal/ru/articles/sait-kotoryi-sledit-za-soboi/">
+<link rel="alternate" hreflang="de" href="https://wellyington.github.io/journal/de/articles/die-website-die-sich-selbst-pflegt/">
+<script src="/js/consent.js" data-ga="G-4XBY16BPLY" data-bg="rgb(var(--fg))" data-fg="rgb(var(--bg))" defer></script>
+<title>Statische Website oder Website, die sich selbst aktualisiert · Wellyington</title>
+<meta name="description" content="Ein verständlicher Leitfaden für kleine Unternehmen: warum Prospekt-Websites veralten, was eine API und eine autonome Website ist und wofür sich Geld lohnt.">
+<meta name="keywords" content="braucht mein kleines Unternehmen noch eine Website, warum ist meine Firmenwebsite veraltet, statische und dynamische Website einfach erklärt, was ist eine API einfach erklärt, Website, die sich automatisch aktualisiert, Website-Wartung mit KI für kleine Unternehmen, Öffnungszeiten auf der Website aktuell halten, Fragen an den Webdesigner vor der Bezahlung, Website-Betreuung für kleine Unternehmen, Webdesigner an der Costa del Sol">
+<meta name="author" content="Wellyington">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://wellyington.github.io/journal/de/articles/die-website-die-sich-selbst-pflegt/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wellyington — Journal">
+<meta property="og:title" content="Statische Website oder Website, die sich selbst aktualisiert">
+<meta property="og:description" content="Ein verständlicher Leitfaden für kleine Unternehmen: warum Prospekt-Websites veralten, was eine API und eine autonome Website ist und wofür sich Geld lohnt.">
+<meta property="og:url" content="https://wellyington.github.io/journal/de/articles/die-website-die-sich-selbst-pflegt/">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:image" content="https://wellyington.github.io/images/journal/living-website/de/01-cover.webp">
+<meta property="og:image:alt" content="Illustration: links ein gedruckter Prospekt mit durchgestrichenen Öffnungszeiten, rechts ein Handy mit einer Website, die jetzt geöffnet anzeigt und die heute Morgen aktualisierten Tagesgerichte.">
+<meta property="article:published_time" content="2026-11-21T10:00:00+01:00">
+<meta property="article:modified_time" content="2026-11-21T10:00:00+01:00">
+<meta property="article:author" content="https://wellyington.github.io/">
+<meta property="article:section" content="Notizen">
+<meta property="article:tag" content="braucht mein kleines Unternehmen noch eine Website">
+<meta property="article:tag" content="warum ist meine Firmenwebsite veraltet">
+<meta property="article:tag" content="statische und dynamische Website einfach erklärt">
+<meta property="article:tag" content="was ist eine API einfach erklärt">
+<meta property="article:tag" content="Website, die sich automatisch aktualisiert">
+<meta property="article:tag" content="Website-Wartung mit KI für kleine Unternehmen">
+<meta property="article:tag" content="Öffnungszeiten auf der Website aktuell halten">
+<meta property="article:tag" content="Fragen an den Webdesigner vor der Bezahlung">
+<meta property="article:tag" content="Website-Betreuung für kleine Unternehmen">
+<meta property="article:tag" content="Webdesigner an der Costa del Sol">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Statische Website oder Website, die sich selbst aktualisiert">
+<meta name="twitter:description" content="Ein verständlicher Leitfaden für kleine Unternehmen: warum Prospekt-Websites veralten, was eine API und eine autonome Website ist und wofür sich Geld lohnt.">
+<meta name="twitter:image" content="https://wellyington.github.io/images/journal/living-website/de/01-cover.webp">
+<meta name="twitter:image:alt" content="Illustration: links ein gedruckter Prospekt mit durchgestrichenen Öffnungszeiten, rechts ein Handy mit einer Website, die jetzt geöffnet anzeigt und die heute Morgen aktualisierten Tagesgerichte.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://wellyington.github.io/journal/de/articles/die-website-die-sich-selbst-pflegt/#article",
+      "url": "https://wellyington.github.io/journal/de/articles/die-website-die-sich-selbst-pflegt/",
+      "mainEntityOfPage": "https://wellyington.github.io/journal/de/articles/die-website-die-sich-selbst-pflegt/",
+      "headline": "Statische Website oder Website, die sich selbst aktualisiert",
+      "alternativeHeadline": "die website, die sich selbst pflegt",
+      "description": "Ein verständlicher Leitfaden für kleine Unternehmen: warum Prospekt-Websites veralten, was eine API und eine autonome Website ist und wofür sich Geld lohnt.",
+      "inLanguage": "de",
+      "datePublished": "2026-11-21T10:00:00+01:00",
+      "dateModified": "2026-11-21T10:00:00+01:00",
+      "articleSection": "Notizen",
+      "keywords": "braucht mein kleines Unternehmen noch eine Website, warum ist meine Firmenwebsite veraltet, statische und dynamische Website einfach erklärt, was ist eine API einfach erklärt, Website, die sich automatisch aktualisiert, Website-Wartung mit KI für kleine Unternehmen, Öffnungszeiten auf der Website aktuell halten, Fragen an den Webdesigner vor der Bezahlung, Website-Betreuung für kleine Unternehmen, Webdesigner an der Costa del Sol",
+      "image": { "@type": "ImageObject", "url": "https://wellyington.github.io/images/journal/living-website/de/01-cover.webp", "caption": "Illustration: links ein gedruckter Prospekt mit durchgestrichenen Öffnungszeiten, rechts ein Handy mit einer Website, die jetzt geöffnet anzeigt und die heute Morgen aktualisierten Tagesgerichte." },
+      "about": {
+        "@type": "Thing",
+        "name": "Websites für kleine Unternehmen"
+      },
+      "isPartOf": { "@type": "CreativeWorkSeries", "name": "Notizen", "url": "https://wellyington.github.io/journal/de/" },
+      "author": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" },
+      "publisher": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Journal", "item": "https://wellyington.github.io/journal/de/" },
+        { "@type": "ListItem", "position": 2, "name": "die website, die sich selbst pflegt", "item": "https://wellyington.github.io/journal/de/articles/die-website-die-sich-selbst-pflegt/" }
+      ]
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body class="layout-article">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <div class="grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="bar" data-header>
+  <a href="/journal/de/" class="bar-cell bar-brand" aria-label="Wellyington Journal">
+    <span class="wordmark">Wellyington</span>
+    <span class="wordmark-dot" aria-hidden="true"></span>
+    <span class="bar-kicker">/ journal</span>
+  </a>
+
+  <div class="bar-cell bar-ticker">
+    <p class="sr-only">Ortszeiten und woran ich gerade arbeite.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" data-marquee><span class="tick tick--home">
+          <span>Estepona</span>
+          <span class="mono" data-clock="Europe/Madrid">--:--:--</span>
+          <span class="dim">CET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>London</span>
+          <span class="mono" data-clock="Europe/London">--:--:--</span>
+          <span class="dim">GMT</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>New York</span>
+          <span class="mono" data-clock="America/New_York">--:--:--</span>
+          <span class="dim">ET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>Dubai</span>
+          <span class="mono" data-clock="Asia/Dubai">--:--:--</span>
+          <span class="dim">GST</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Schreibe gerade</span><span>Notizen über kleine Launches</span></span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Höre gerade</span><span>Wellyington — Studio-Entwürfe</span></span>
+        <span class="tick-sep">/</span></div>
+    </div>
+  </div>
+
+  <nav class="bar-cell lang-switch" aria-label="Sprache">
+    <a href="/journal/en/articles/the-website-that-looks-after-itself/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/la-web-que-se-cuida-sola/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/o-site-que-cuida-de-si-mesmo/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/sait-kotoryi-sledit-za-soboi/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/die-website-die-sich-selbst-pflegt/" hreflang="de" lang="de" data-set-lang="de" aria-current="true" title="Deutsch">DE</a>
+  </nav>
+
+  <button type="button" class="bar-cell theme-toggle" data-theme-toggle aria-pressed="false"
+          aria-label="Zum dunklen Modus wechseln" data-label-dark="Zum dunklen Modus wechseln" data-label-light="Zum hellen Modus wechseln">
+    <span class="roll label"><span class="theme-word" data-light="Hell" data-dark="Dunkel"></span><span class="theme-word" data-light="Hell" data-dark="Dunkel" aria-hidden="true"></span></span>
+    <span class="theme-square" aria-hidden="true"><span></span></span>
+  </button><span class="progress" aria-hidden="true"><span data-progress></span></span></header>
+
+<button type="button" class="menu-btn" data-menu-btn aria-label="Menü öffnen" data-label-open="Menü öffnen" data-label-close="Menü schließen" aria-expanded="false" aria-controls="menu">
+  <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+</button>
+
+  <div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Navigation" aria-hidden="true" inert data-menu>
+  <div class="menu-grid">
+    <nav aria-label="Navigation">
+      <p class="label">Navigation</p>
+      <ul class="menu-links"><li>
+          <a href="/journal/de/" class="rollable">
+            <span class="roll"><span>journal.</span><span aria-hidden="true">journal.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/archive/" class="rollable">
+            <span class="roll"><span>archiv.</span><span aria-hidden="true">archiv.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/about/" class="rollable">
+            <span class="roll"><span>über mich.</span><span aria-hidden="true">über mich.</span></span>
+          </a>
+        </li><li>
+          <a href="https://wellyington.github.io/de/" target="_blank" rel="noopener" class="rollable">
+            <span class="roll"><span>hauptseite.</span><span aria-hidden="true">hauptseite.</span></span>
+          </a>
+        </li></ul>
+    </nav>
+
+    <div class="menu-latest">
+      <p class="label">Neueste Einträge</p><ol><li>
+          <a href="/journal/de/articles/ganz-schoen-wild/" class="menu-entry">
+            <span class="mono dim">Nr. 021</span>
+            <span>ganz schön wild<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/articles/ohne-eile-ankommen/" class="menu-entry">
+            <span class="mono dim">Nr. 020</span>
+            <span>ohne eile ankommen<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/articles/die-richtige-adresse/" class="menu-entry">
+            <span class="mono dim">Nr. 019</span>
+            <span>die richtige adresse<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/articles/nach-gewicht-von-hand/" class="menu-entry">
+            <span class="mono dim">Nr. 018</span>
+            <span>nach gewicht, von hand<span class="dot">.</span></span>
+          </a>
+        </li></ol></div>
+  </div>
+
+  <div class="menu-foot">
+    <nav class="lang-switch lang-switch--menu" aria-label="Sprache"><a href="/journal/en/articles/the-website-that-looks-after-itself/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/la-web-que-se-cuida-sola/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/o-site-que-cuida-de-si-mesmo/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/sait-kotoryi-sledit-za-soboi/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/die-website-die-sich-selbst-pflegt/" hreflang="de" lang="de" data-set-lang="de" aria-current="true" title="Deutsch">DE</a></nav>
+    <a class="label rollable" href="/journal/de/feed.xml"><span class="roll"><span>RSS-Feed →</span><span aria-hidden="true">RSS-Feed →</span></span></a>
+  </div>
+</div>
+
+
+  <main id="main" tabindex="-1">
+    <article class="entry">
+
+  <div class="rail entry-bar">
+    <a href="/journal/de/" class="entry-cell entry-back rollable"><span class="roll"><span>← journal</span><span aria-hidden="true">← journal</span></span></a>
+    <span class="entry-cell mono">Nr. 005</span>
+    <span class="entry-cell label">Notizen</span>
+    <time class="entry-cell" datetime="2026-11-21T10:00:00+01:00">21. November 2026</time>
+    <span class="entry-cell">14 Min. Lesezeit</span>
+  </div>
+
+  <header class="rail entry-head">
+    <h1 class="entry-title">die website, die sich selbst pflegt<span class="dot">.</span></h1><p class="entry-lede">Warum die Website als Prospekt ausstirbt, was gemeint ist, wenn es heißt, eine Website könne sich jetzt selbst pflegen, und wofür sich das Geld lohnt, ohne Fachchinesisch erklärt.</p></header>
+
+  <div class="rail entry-cover">
+    <div class="cover cover--lg"><img src="https://wellyington.github.io/images/journal/living-website/de/01-cover.webp" alt="Illustration: links ein gedruckter Prospekt mit durchgestrichenen Öffnungszeiten, rechts ein Handy mit einer Website, die jetzt geöffnet anzeigt und die heute Morgen aktualisierten Tagesgerichte." fetchpriority="high" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 005</span>
+</div>
+<p class="caption label">Vom Prospekt in der Schublade zu einer Seite, die weiß, welcher Tag heute ist.</p></div>
+
+  <div class="rail entry-grid">
+    <aside class="entry-aside" aria-label="auf dieser seite.">
+      <div class="entry-aside-inner">
+        <nav class="toc" data-toc hidden>
+          <p class="label">auf dieser seite.</p>
+          <ol data-toc-list></ol>
+        </nav>
+        <div class="share">
+          <p class="label">teilen.</p>
+          <button type="button" class="share-btn rollable" data-copy-link data-copied="kopiert."><span class="roll"><span>Link kopieren</span><span aria-hidden="true">Link kopieren</span></span></button>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://x.com/intent/post?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fde%2Farticles%2Fdie-website-die-sich-selbst-pflegt%2F&text=die+website%2C+die+sich+selbst+pflegt"><span class="roll"><span>auf X posten</span><span aria-hidden="true">auf X posten</span></span></a>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fde%2Farticles%2Fdie-website-die-sich-selbst-pflegt%2F"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="prose" data-prose>
+      <p>Eine Frage, die mir fast jeder Kunde stellt, meist gegen Ende des ersten Gesprächs: „Wenn die Website fertig ist, dann ist das erledigt, oder? Ich muss danach nicht weiter dafür bezahlen?“</p>
+
+<p>Die Frage ist berechtigt. Zwanzig Jahre lang lautete die Antwort mehr oder weniger ja. Man bezahlte jemanden für den Bau, bekam die Seite übergeben, und dann stand sie da wie ein gedruckter Prospekt. Manchmal wurde sie aktualisiert. Öfter wurde sie vergessen.</p>
+
+<p>Diese Woche habe ich auf DataDrivenInvestor einen Text mit dem Titel <a href="https://medium.datadriveninvestor.com/the-slow-death-of-the-static-website-why-autonomous-apis-are-finally-fixing-the-small-business-web-4b79db5da819">The Slow Death of the Static Website</a> gelesen. Seine These, kurz gefasst: Die Website eines kleinen Unternehmens wandelt sich von einem Prospekt, der ständig Handarbeit braucht, zu etwas, das eher einem System gleicht, das sich selbst auf dem Laufenden hält, weil es jetzt mit den Werkzeugen verbunden ist, die das Unternehmen ohnehin nutzt. Der Text richtet sich an Leute, die Websites bauen, und steckt voller Begriffe wie APIs, Content-Management-Systeme und autonome Agenten.</p>
+
+<p>Diese Notiz ist die Fassung, die ich einem Kunden am Tisch geben würde. Kein Code, keine Abkürzung ohne Erklärung, und eine ehrliche Trennlinie zwischen dem, was heute funktioniert, dem, was noch vor allem Verkaufsgespräch ist, und dem, was Sie weiterhin selbst tun sollten.</p>
+
+<h2 id="der-prospekt-in-der-schublade">der prospekt in der schublade</h2>
+
+<p>Denken Sie an den letzten gedruckten Prospekt Ihres Unternehmens. An dem Tag, als er aus der Druckerei kam, war er perfekt. Die Preise stimmten, die Fotos waren neu, die Öffnungszeiten richtig.</p>
+
+<p>Sechs Monate später war ein Preis gestiegen. Ein Jahr später zeigte das Teamfoto jemanden, der nicht mehr da war. Zwei Jahre später lag der Karton mit den Prospekten in einer Schublade, und niemand verteilte sie mehr, weil sie an drei kleinen Stellen falsch waren und alle das wussten.</p>
+
+<p>Die meisten Websites kleiner Unternehmen haben dasselbe Leben. Der Unterschied ist, dass niemand eine Website in eine Schublade legt. Sie bleibt online, öffentlich, und beantwortet um drei Uhr morgens Fragen in Ihrem Namen, mit den falschen Antworten.</p>
+
+<p>Eine so gebaute Website nennen die Leute in meinem Beruf statisch. Das Wort ist ein Fachbegriff, und ich komme darauf zurück, weil es für Verwirrung sorgt. Verstehen Sie statisch vorerst im Alltagssinn: Die Seite bleibt so, wie sie am Tag der Fertigstellung war, bis sich ein Mensch hinsetzt und sie ändert.</p>
+
+<h2 id="wie-eine-website-still-und-leise-veraltet">wie eine website still und leise veraltet</h2>
+
+<p>Niemand beschließt, seine Website verkommen zu lassen. Es passiert in kleinen Schritten, und meistens merken es die Kunden vor dem Inhaber.</p>
+
+<p>In den ersten Monaten ändern sich die Öffnungszeiten für den Sommer, und niemand passt die Seite an. Jemand steht vor einer verschlossenen Tür. Dann entfernen sich die Preise auf der Speisekarte oder der Leistungsseite von den Preisen an der Kasse. Dann wechseln Sie zu einem neuen Buchungssystem, und der alte „Jetzt buchen“-Knopf führt noch zum alten. Dann fehlt ein Foto, oder ein Link zu einem Partner funktioniert nicht mehr, weil der seine eigene Seite umgebaut hat.</p>
+
+<p>Darunter passieren Dinge, die Sie nicht sehen. Die Software-Bausteine, auf denen die Seite beruht, brauchen Updates, und wenn sie keine bekommen, lässt sich die Seite leichter angreifen. Zusätze sammeln sich an: eine Chat-Blase, ein Cookie-Banner, drei Tracking-Werkzeuge von drei verschiedenen Marketingleuten. Jeder davon macht die Seite auf dem Handy ein wenig langsamer, und langsame Seiten verlieren Besucher und rutschen bei Google ab. Der Originaltext nennt das stillen technischen Verfall, und der Name passt. An keinem einzelnen Tag ist etwas kaputt. Es wird nur jeden Monat ein bisschen schlechter.</p>
+
+<p>Auch die Suche spielt mit. Googles Vorstellung davon, wie eine gute Seite aussieht, verschiebt sich ständig. Eine Seite, die im ersten Jahr gut lief, kann abrutschen, ohne dass jemand sie anfasst, einfach weil andere Seiten besser wurden und diese nicht. Suchmaschinenpflege galt früher als Liste, die man vor dem Start abhakt. In der Praxis hört sie nie auf.</p>
+
+<p>Das Unangenehme ist, dass der Inhaber seine Website fast nie so sieht wie ein Kunde. Sie kennen die richtigen Öffnungszeiten, also gleitet Ihr Blick über die falschen hinweg. Ein Kunde hat nur die Seite. Für ihn ist das, was dort steht, die Wahrheit über Ihr Unternehmen, bis er vor einer verschlossenen Tür steht oder an der Theke über einen Preis diskutiert. Dann hat die Website Sie bereits etwas gekostet, und niemand kann den Tag benennen, an dem es passiert ist.</p>
+
+<p>Schuld daran ist niemand. Inhaber kleiner Unternehmen sind damit beschäftigt, das Unternehmen zu führen. Die Website ist der eine Mitarbeiter, der nie um etwas bittet, und deshalb wird er vergessen.</p>
+
+<p><img src="/images/journal/living-website/de/02-slow-rot.webp" alt="Illustration: eine Zeitleiste einer Website nach dem Start. Beim Start ist alles in Ordnung. Nach drei Monaten stimmen die Öffnungszeiten nicht, nach sechs sind die Preise veraltet, nach neun ist der Buchungslink kaputt, und nach einem Jahr ist die Seite auf dem Handy langsam und hat Sicherheitsupdates verpasst." />
+<em>Wie eine Website veraltet: nie auf einmal, immer ein kleines Stück nach dem anderen.</em></p>
+
+<h2 id="was-eine-api-ist-ohne-fachchinesisch">was eine api ist, ohne fachchinesisch</h2>
+
+<p>Der ganze Artikel stützt sich auf ein Wort, das die meisten Unternehmer nie lernen müssen, deshalb hier die Kurzfassung.</p>
+
+<p>Eine API ist ein Weg, auf dem zwei Programme miteinander sprechen, ohne dass ein Mensch Dinge von einem ins andere kopiert. Das einfachste Bild ist ein Kellner. Die Küche kommt nicht an Ihren Tisch, und Sie gehen nicht in die Küche. Der Kellner trägt eine klare Bestellung in die eine Richtung und eine klare Antwort in die andere.</p>
+
+<p>Sie nutzen bereits Dienste, die so einen Kellner haben, auch wenn Sie ihn nie gesehen haben. Ihr Buchungskalender hat einen. Ihr Google-Unternehmensprofil, der Kasten, der auf Google Maps mit Ihren Öffnungszeiten und Bewertungen erscheint, hat einen. Onlineshops, Lagerlisten, Bewertungsportale, Newsletter-Werkzeuge und Zahlungsanbieter haben welche. Sogar das Wetter hat einen.</p>
+
+<p>Wenn eine Website mit diesen Diensten verbunden ist, ist sie keine Kopie Ihrer Informationen mehr, sondern liest direkt an der Quelle. Ändern Sie Ihre Öffnungszeiten an einer Stelle, zeigt die Website die neuen an. Ist der letzte Tisch für Samstag im Buchungssystem vergeben, bietet die Website ihn nicht mehr an. Ist die letzte Wohnung in einem Gebäude verkauft, verschwindet sie aus der Liste.</p>
+
+<p>Das ist die erste und nützlichste Hälfte des Wandels, den der Artikel beschreibt. Dafür braucht es überhaupt keine künstliche Intelligenz. Es ist vor allem sorgfältige Installationsarbeit.</p>
+
+<p><img src="/images/journal/living-website/de/03-connections.webp" alt="Illustration: eine Website in der Mitte, mit Linien verbunden zu den Werkzeugen, die ein kleines Unternehmen bereits nutzt: Buchungskalender, Google-Profil, Öffnungszeiten, Speisekarte und Preise, Bewertungen, Angebote und Lagerbestand, Besuche und Anfragen." />
+<em>Die Website liest dort, wo Ihre Informationen ohnehin liegen, statt eine eigene Kopie zu führen.</em></p>
+
+<h2 id="eine-stelle-zum-ändern">eine stelle zum ändern</h2>
+
+<p>Das Ziel, das ich mit Kunden verfolge, ist schnell gesagt: Jede Information sollte nur an einer einzigen Stelle eingetippt werden.</p>
+
+<p>Am dritten Tag meiner Hundert-Tage-Challenge habe ich ein Homepage-Konzept für Los Arcos entworfen, eine Familienbar mit Restaurant hier in Estepona. Ein solches Lokal hat drei verschiedene Öffnungszeiten: das Restaurant, die Bar und das Morgencafé. Auf der Seite liegen sie in Reitern, und die große Zeile links beantwortet die einzige Frage, die die meisten Leute haben, nämlich ob jetzt geöffnet ist. Ein kleiner grüner Punkt in der Navigation zeigt an, wenn das Café geöffnet hat.</p>
+
+<p>Ehrlich gesagt zum Stand dieses Konzepts: Die Öffnungszeiten stehen dort einmal in der Seite, und den Rest rechnet die Seite anhand der Uhr aus. Der nächste Schritt, wenn Los Arcos ihn wollte, wäre, diese Zeiten an derselben Stelle auszulesen, an der sie schon für Google gepflegt werden, sodass eine Änderung für Weihnachten einmal passiert und überall erscheint. Genau diese Art Verbindung meine ich. Sie ist nicht glamourös, und sie erspart echten Menschen einen umsonst gemachten Weg.</p>
+
+<p><img src="/images/journal/100-days-day-3/04-kitchen-hours.webp" alt="Der Öffnungszeiten-Bereich des Los-Arcos-Konzepts, mit Reitern für Restaurant, Bar und Café, einer Zeile, wann heute geöffnet wird, und der Woche mit markiertem heutigen Tag." />
+<em>Aus dem Los-Arcos-Konzept: drei Öffnungszeiten und eine klare Antwort auf „Haben Sie jetzt geöffnet?“</em></p>
+
+<p>Ein kleineres Beispiel gibt es auf genau dieser Website. Die Startseite von wellyington.github.io zeigt jetzt die neuesten Einträge aus diesem Journal, in jeder ihrer Sprachen. Niemand pflegt diesen Bereich von Hand. Wenn ich einen Artikel veröffentliche, baut sich die Startseite eine Minute später neu, und der neue Eintrag steht oben. Eine Kleinigkeit, aber genau die Idee: einmal schreiben, der Rest folgt.</p>
+
+<p><img src="/images/journal/living-website/de/06-homepage-entries.webp" alt="Der Bereich mit den neuesten Einträgen auf der Startseite von wellyington.github.io, mit drei aktuellen Journal-Artikeln samt Titelbild, Datum und Titel." />
+<em>Die Startseite dieser Website listet die neuesten Journal-Einträge von selbst auf. Einmal veröffentlichen, und sie erscheinen auch dort.</em></p>
+
+<h2 id="von-verbunden-zu-autonom">von verbunden zu „autonom“</h2>
+
+<p>Die zweite Hälfte des Artikels geht weiter, und hier kommen die großen Worte ins Spiel. Die Idee ist, dass eine Software, meist auf derselben Art künstlicher Intelligenz aufgebaut wie die Chat-Werkzeuge, die heute viele nutzen, über all diesen Verbindungen sitzt und mit ihnen arbeitet. Sie liest nicht nur Ihre Öffnungszeiten, sondern bemerkt Probleme und behebt sie, schreibt neue Seiten und veröffentlicht sie.</p>
+
+<p>Der Artikel zählt auf, womit ein solches System verbunden ist: dem Teil der Website, in dem Texte bearbeitet werden, der Google Search Console, der Besucherstatistik, dem Buchungs- oder Lagersystem und einem Speicher mit allem, was das Unternehmen über sich selbst weiß, seinem Ton, seinen Produkten, seinen Regeln.</p>
+
+<p>Die Google Search Console braucht einen Satz Erklärung, weil sie in jedem Gespräch darüber auftaucht. Sie ist ein kostenloser Bericht von Google, der Ihnen sagt, bei welchen Suchanfragen Ihre Website erscheint, welche Seiten Google lesen kann und welche nicht, und was schiefläuft. Stellen Sie sie sich als das Zeugnis vor, das Ihre Website von Google bekommt. Die meisten kleinen Unternehmen haben ihres nie geöffnet, und viele haben es nie eingerichtet.</p>
+
+<p>Ein System mit Zugriff auf diesen Bericht, Ihre Besucherzahlen und Ihre Buchungen kann im Prinzip sehen, dass eine Seite letzte Woche aus den Suchergebnissen verschwunden ist, herausfinden, warum, und eine Lösung vorschlagen, bevor Sie es je bemerkt hätten. Das ist das Versprechen. Manches davon ist heute real. Manches ist noch eine Vorführung.</p>
+
+<h2 id="was-das-schon-heute-gut-kann">was das schon heute gut kann</h2>
+
+<p>Hier ist, was ich Software auf der Website eines kleinen Unternehmens heute mit sehr geringem Risiko überlassen würde.</p>
+
+<p>Jede Woche prüfen, ob jeder Link auf der Seite noch irgendwohin führt, und Ihnen in klaren Worten Bescheid geben, wenn einer kaputt ist. Messen, wie schnell die wichtigsten Seiten auf dem Handy laden, und warnen, wenn ein neuer Zusatz sie langsam gemacht hat. Den Search-Console-Bericht im Blick behalten und Ihnen einmal im Monat eine kurze Zusammenfassung schicken, geschrieben für einen Menschen und nicht für einen Entwickler: welche Suchanfragen Leute hergebracht haben, welche Seiten abrutschen, was sich zu beheben lohnt.</p>
+
+<p>Listen im Gleichschritt mit ihrer Quelle halten: Veranstaltungen aus einem Kalender, Zimmer oder Tische aus einem Buchungssystem, Immobilien aus einer Angebotsdatei, Öffnungszeiten aus Ihrem Google-Profil. Einen ersten Entwurf für eine Neuigkeit oder eine Veranstaltungsseite aus Ihren eigenen Notizen vorbereiten, damit Sie ihn lesen und korrigieren. Die erste Fassung einer Übersetzung erstellen, damit Ihre spanisch-, englisch- oder russischsprachigen Besucher nicht außen vor bleiben, wiederum zur Prüfung durch einen Menschen. Bessere Titel und Beschreibungen für Seiten vorschlagen, die in der Suche gefunden, aber selten angeklickt werden.</p>
+
+<p>Keine dieser Aufgaben ist raffiniert. Alle gehören zu der Sorte, die von der Liste eines beschäftigten Menschen fällt und dann still Geld kostet.</p>
+
+<h2 id="was-es-nicht-allein-tun-sollte">was es nicht allein tun sollte</h2>
+
+<p>Dieselbe Software, die einen kaputten Link reparieren kann, kann auch in Sekunden und mit voller Überzeugung einen falschen Preis für jeden Besucher veröffentlichen. Diesen Teil der Geschichte lassen begeisterte Artikel gern weg.</p>
+
+<p>Es gibt einen guten Bericht darüber von den Leuten, die solche Systeme bauen. Ein Designmagazin hat kürzlich einen Text der Macher einer Plattform für autonome Websites veröffentlicht. Sie wollten Websites bauen, die komplett von selbst laufen, in der Annahme, dass Inhaber genau das wollen. Als echte Inhaber das System nutzten, zögerten sie. Fast niemand, so stellte sich heraus, will eine Website, die sich vollständig selbst verändert, ohne zu fragen.</p>
+
+<p>Das deckt sich mit dem, was ich erlebe. Ein Unternehmer lässt Software gern nachts einen kaputten Link reparieren. Er ist nicht glücklich, wenn er morgens aufwacht und einen neuen Absatz über seine Preise, seine Garantien oder seine Öffnung am Feiertag vorfindet, den er nie geschrieben hat. Und er hat recht. Manches auf einer Website ist ein Versprechen, und Versprechen sollten von einem Menschen kommen.</p>
+
+<p>Meine Regel ist deshalb einfach. Software darf bemerken, messen und vorbereiten. Ein Mensch gibt alles frei, was ändert, was das Unternehmen sagt: Preise, Angebote, Zusagen, Öffnung an besonderen Tagen, alles zu Gesundheit, Geld oder Recht, alles über eine andere Person und alles in der eigenen Stimme des Unternehmens. Die Freigabe kann ein Tippen auf dem Handy sein. Wichtig ist, dass es sie gibt.</p>
+
+<p><img src="/images/journal/living-website/de/04-loop.webp" alt="Illustration: ein Kreislauf aus vier Schritten. Die Website bemerkt etwas, bereitet einen Vorschlag vor, Sie geben ihn frei, und er wird veröffentlicht. Dann misst sie, ob die Änderung geholfen hat, und der Kreislauf beginnt von vorn." />
+<em>Software bemerkt und bereitet vor. Sie geben frei. Dann wird veröffentlicht und geprüft, ob die Änderung geholfen hat.</em></p>
+
+<h2 id="statisch-ist-nicht-der-feind">statisch ist nicht der feind</h2>
+
+<p>Nun zu dem Wort, auf das ich zurückkommen wollte. In meinem Beruf hat statisch neben der Alltagsbedeutung auch eine technische. Eine technisch statische Website ist eine, bei der jede Seite vorab vorbereitet und dem Besucher als fertige Datei übergeben wird, statt bei jedem Aufruf aus einer Datenbank zusammengesetzt zu werden.</p>
+
+<p>Diese Art statisch stirbt nicht. Sie ist schnell, günstig zu hosten, schwer anzugreifen und freundlich zu Handys mit schwachem Empfang. Dieses Journal ist so gebaut. Die Hundert-Tage-Konzepte ebenso. Statisch in diesem Sinn und veraltet sind zwei verschiedene Dinge.</p>
+
+<p>Was stirbt, ist der verlassene Prospekt: einmal gebaut, nie wieder angeschaut, langsam von der Wahrheit abgedriftet. Das lässt sich vermeiden, mit schnellen, einfachen Seiten, die mit den Orten verbunden sind, an denen Ihre Informationen liegen, die neu gebaut werden, sobald sich etwas ändert, und die regelmäßig von etwas oder jemandem geprüft werden. Die Technik hinter dem Vorhang zählt viel weniger als die Frage, ob irgendjemand, oder irgendetwas, aufpasst.</p>
+
+<h2 id="was-das-fürs-geld-bedeutet">was das fürs geld bedeutet</h2>
+
+<p>Hier die ehrliche Antwort auf die Frage vom Anfang.</p>
+
+<p>Das alte Modell war ein großer Betrag für den Bau und danach nichts. Oder eine monatliche Gebühr, die das Hosting bezahlte und sehr wenig sonst. Keines von beiden bezahlte das, was eine Website tatsächlich nützlich hält, nämlich dass jemand bemerkt, wenn sie abgedriftet ist.</p>
+
+<p>Sinnvoll ist heute meist ein kleinerer Bau, weil einfache, schnelle Seiten kein Vermögen kosten müssen, gefolgt von einem bescheidenen monatlichen Betrag, der echte, sichtbare Arbeit bezahlt. Die Prüfungen laufen jede Woche. Die Verbindungen zu Ihrem Buchungssystem, Ihrem Google-Profil und Ihren Listen werden funktionsfähig gehalten. Sie bekommen einen kurzen Bericht in klaren Worten. Und es gibt einen Menschen, den Sie anrufen können, wenn Sie eine Änderung brauchen, die man keiner Maschine überlassen sollte.</p>
+
+<p>Wenn Ihnen jemand einen Monatsplan anbietet, fragen Sie, was in einem normalen Monat passiert. Lautet die Antwort „wir halten sie online“, bezahlen Sie für einen Prospekt in der Schublade. Ist die Antwort eine Liste von Dingen, die geprüft, aktualisiert und Ihnen berichtet werden, bezahlen Sie für eine Website, um die sich jemand kümmert.</p>
+
+<p>Noch etwas zum Geld: Stellen Sie sicher, dass Ihnen gehört, wofür Sie bezahlen. Die Webadresse, die Texte, die Fotos und die Liste der Kundenanfragen sollten Ihnen gehören, und Sie sollten sie mitnehmen können, wenn Sie gehen. Eine Website, die sich selbst pflegt, ist nur dann eine gute Nachricht, wenn sie noch Ihre ist.</p>
+
+<h2 id="fragen-bevor-sie-jemanden-bezahlen">fragen, bevor sie jemanden bezahlen</h2>
+
+<p>Wenn Sie gerade eine Website in Auftrag geben wollen oder mit Ihrer jetzigen unzufrieden sind, verraten Ihnen diese Fragen das meiste, was Sie wissen müssen. Die technischen Antworten müssen Sie nicht verstehen. Sie müssen nur hören, ob sie klar sind.</p>
+
+<p>Wem gehört die Webadresse, und läuft sie auf meinen Namen? Wenn ich meine Öffnungszeiten oder Preise ändere, wo ändere ich sie, und an wie vielen Stellen? Ist die Seite mit dem Buchungssystem, dem Shop oder dem Kalender verbunden, den ich schon nutze, oder führt sie eine eigene Kopie? Was macht die Seite von selbst, und was fragt sie mich, bevor sie etwas ändert? Bekomme ich regelmäßig einen Bericht, den ich verstehe, und wie oft? Wie schnell ist sie auf einem Handy mit schwachem Empfang? Funktioniert sie richtig in den Sprachen meiner Kunden? Und wenn ich nicht mehr mit Ihnen arbeite, was nehme ich mit?</p>
+
+<p>Eine gute Antwort auf die Frage nach der Freigabe ist mehr wert als alles andere auf dieser Liste.</p>
+
+<p><img src="/images/journal/living-website/de/05-checklist.webp" alt="Illustration: eine Checkliste mit acht Fragen, die man vor der Bezahlung einer Website stellen sollte, zu Eigentum, dem Ort, an dem Informationen geändert werden, Verbindungen, Freigabe, Berichten, Geschwindigkeit auf dem Handy, Sprachen und dem, was man beim Wechsel mitnimmt." />
+<em>Acht Fragen. Den technischen Antworten müssen Sie nicht folgen können, Sie müssen nur hören, ob sie klar sind.</em></p>
+
+<h2 id="wie-ich-dafür-baue">wie ich dafür baue</h2>
+
+<p>Für die Unternehmen, mit denen ich an dieser Küste arbeite, sieht die praktische Fassung so aus.</p>
+
+<p>Die Seiten sind schnell und einfach und vorab vorbereitet, damit sie auf dem Handy an der Bushaltestelle zügig laden. Die Informationen, die sich ändern, also Öffnungszeiten, Veranstaltungen, Speisekarten, Angebote und Preise, kommen von einer einzigen Stelle, idealerweise einer, die das Unternehmen schon nutzt. Jede Änderung an diesen Informationen baut die Seite innerhalb von Minuten neu. Kleine Prüfungen laufen jede Woche und melden sich bei mir, die wichtigen auch beim Inhaber. Alles, was ändert, was das Unternehmen verspricht, sieht ein Mensch, bevor es online geht.</p>
+
+<p>Nichts davon braucht das Wort autonom. Es ähnelt eher einem gut geführten Laden: Die Regale werden aus dem Lager nachgefüllt, jemand geht jeden Morgen durch den Verkaufsraum, und der Inhaber zeichnet die Preise ab.</p>
+
+<h2 id="stirbt-die-statische-website-also">stirbt die statische website also?</h2>
+
+<p>Die Prospekt-Website, um die sich niemand kümmert, verschwindet, und ich werde sie nicht vermissen. Sie schickt Kunden vor verschlossene Türen und nennt die Preise vom letzten Jahr, und das, während sie für den Inhaber, der sie selten besucht, völlig in Ordnung aussieht.</p>
+
+<p>Was an ihre Stelle tritt, muss kein geheimnisvolles System sein, das Ihr Unternehmen für Sie führt. Für die meisten kleinen Unternehmen ist es etwas Bescheideneres und Nützlicheres: eine schnelle Website, die an denselben Stellen liest, an denen Sie Ihre Informationen ohnehin pflegen, die Ihnen sagt, wenn etwas nicht stimmt, die die langweilige Arbeit vorbereitet und auf Ihr Ja wartet, bevor sie in Ihrem Namen etwas Neues sagt.</p>
+
+<p>Im Warten und Bemerken ist die Software gut geworden. Das Jasagen bleibt Ihre Aufgabe, und ich finde, so sollte es auch bleiben.</p>
+
+<p>Ich bin Webdesigner in Estepona an der Costa del Sol und baue Websites wie diese für Unternehmen in ganz Spanien. Wenn Sie wissen möchten, was Ihre jetzige Seite bräuchte, um nicht mehr zu veralten, schreiben Sie mir über <a href="https://wellyington.github.io/de/">die Hauptseite</a>. Sagen Sie mir, was Sie tun und wo, und ich antworte in klarer Sprache. Der Artikel, mit dem diese Notiz begann, ist <a href="https://medium.datadriveninvestor.com/the-slow-death-of-the-static-website-why-autonomous-apis-are-finally-fixing-the-small-business-web-4b79db5da819">The Slow Death of the Static Website</a> auf DataDrivenInvestor, falls Sie die technische Fassung möchten.</p>
+
+      <p class="fin" aria-label="Ende des Eintrags">ende.</p>
+    </div>
+  </div><div class="rail entry-tags">
+    <span class="label">abgelegt unter</span>
+    <ul class="chips"><li>notizen</li><li>kleine unternehmen</li><li>websites</li><li>wartung</li></ul>
+  </div><nav class="rail pager" aria-label="weitere einträge."><a class="pager-cell rollable" href="/journal/de/articles/urteil-statt-masse/">
+      <span class="label">← vorheriger</span>
+      <span class="pager-title">urteil statt masse<span class="dot">.</span></span>
+    </a><a class="pager-cell pager-cell--next rollable" href="/journal/de/articles/so-sorgfaeltig-wie-die-kueche/">
+      <span class="label">nächster →</span>
+      <span class="pager-title">so sorgfältig wie die küche<span class="dot">.</span></span>
+    </a></nav>
+</article><section class="section section--last" aria-labelledby="more-title">
+  <div class="rail section-head">
+    <span class="label">Weiterlesen</span>
+    <h2 id="more-title" class="h-section">weitere einträge.</h2>
+  </div>
+  <div class="rail">
+    <ul class="cards"><li class="card"><a href="/journal/de/articles/warum-ihre-website-keine-kunden-bringt/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/ten-reasons/de/01-cover.webp" alt="Infografik: zehn Gründe, warum Ihre Website keine Kunden bringt, vom unklaren Nutzenversprechen bis zur fehlenden Messung." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 011</span>
+</div>
+<span class="label">Notizen · 26.11.26</span><span class="card-title">zehn gründe, warum ihre website keine kunden bringt<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/de/articles/ganz-schoen-wild/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-19/10-landscape.webp" alt="Titelbild der Fallstudie zur Website von Wild Doll Co.: Design Challenge Day 19, ein großer Bildschirm mit A little western. A lot of wild. neben einem Foto von zwei Frauen mit Cowboyhüten und Wild-Doll-Co.-Sweatshirts unter dem Schild der Boutique und ein Handy mit dem Vollbildmenü." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 021</span>
+</div>
+<span class="label">100 Tage · 06.12.26</span><span class="card-title">ganz schön wild<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/de/articles/ohne-eile-ankommen/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-18/10-landscape.webp" alt="Titelbild der Fallstudie zur Website von Marbella VIP Ride: Design Challenge Day 18, ein großer Bildschirm mit einem schwarzen Mercedes-Maybach mit eingeschalteten Scheinwerfern über goldenen Straßenlinien unter Arrive unhurried und ein Handy mit dem Vollbildmenü." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 020</span>
+</div>
+<span class="label">100 Tage · 05.12.26</span><span class="card-title">ohne eile ankommen<span class="dot">.</span></span></a></li></ul>
+  </div>
+</section>
+  </main>
+
+  <footer class="foot"><div class="foot-banner">
+    <img src="/images/footer-city.webp" alt="" loading="lazy" decoding="async">
+    <p class="label">Unabhängig aus Überzeugung · Öffentlich geschrieben</p>
+  </div><nav class="foot-nav" aria-label="Footer"><a href="/journal/de/" class="rollable"><span class="roll"><span>journal</span><span aria-hidden="true">journal</span></span>
+    </a><a href="/journal/de/archive/" class="rollable"><span class="roll"><span>archiv</span><span aria-hidden="true">archiv</span></span>
+    </a><a href="/journal/de/about/" class="rollable"><span class="roll"><span>über mich</span><span aria-hidden="true">über mich</span></span>
+    </a><a href="https://wellyington.github.io/de/" target="_blank" rel="noopener" class="rollable"><span class="roll"><span>hauptseite</span><span aria-hidden="true">hauptseite</span></span>
+    </a></nav>
+
+  <div class="rail rail--light">
+    <div class="foot-cols">
+      <div class="foot-col">
+        <p class="label">anderswo</p>
+        <ul class="foot-social"><li><a href="https://x.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>X</span><span aria-hidden="true">X</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://instagram.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>Instagram</span><span aria-hidden="true">Instagram</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://www.linkedin.com/in/wellyington/" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="/journal/de/feed.xml" class="rollable"><span class="roll"><span>RSS</span><span aria-hidden="true">RSS</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-col--right">
+        <p class="label">schreiben Sie mir</p>
+        <a class="foot-mail" href="mailto:welly.almeida@gmail.com">welly.almeida@gmail.com</a>
+        <p class="foot-small">Ich lese alle Antworten. Jede einzelne.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="wordmark-xl" aria-hidden="true">Wellyington</p><nav class="foot-legal" aria-label="Rechtliches">
+    <a href="/de/datenschutz/">Datenschutz</a>
+    <a href="/de/cookies/">Cookies</a>
+    <a href="/de/impressum/">Impressum</a>
+    <a href="#" data-cookie-settings>Cookie-Einstellungen</a>
+  </nav>
+
+  <div class="foot-colophon">
+    <span>© 2026 Wellyington</span>
+    <span>Gesetzt in Space Grotesk · Gebaut mit Jekyll</span>
+    <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
+  </div>
+</footer>
+
+
+  <div class="hover-peek" aria-hidden="true" data-peek><img alt=""></div>
+  <script src="/journal/assets/js/journal.js" defer></script>
+</body>
+</html>
