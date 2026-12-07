@@ -139,7 +139,7 @@ body:not(.loaded) .hdr{opacity:0;transform:translateY(-14px)}
 .book select,.book input{border:0;background:transparent;padding:6px 0 0;font-size:clamp(18px,1.5vw,22px);font-family:var(--serif);outline:none;width:100%;appearance:none;-webkit-appearance:none;cursor:pointer;color:var(--ink)}
 .book .btn{height:auto;min-height:88px;border:0;padding:0 clamp(26px,3vw,48px);background:var(--deep-2);font-size:12px}
 .book .btn{--sweep:var(--ink)}
-.book-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:16px;font-size:13px;color:rgba(255,255,255,.85)}
+.book-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px;font-size:13px;color:rgba(255,255,255,.85)}
 .book-foot a{border-bottom:1px solid rgba(255,255,255,.5)}
 .book-foot a:hover{border-color:#fff}
 .hdr:not(.solid){color:#fff}
@@ -365,7 +365,8 @@ footer{background:var(--ink);color:rgba(247,252,253,.6);padding:0 var(--pad) 32p
 @media (max-width:820px){
   .logo{height:38px}.hdr.solid .logo{height:32px}
   .hero{min-height:100svh;padding-top:100px;padding-bottom:20px}
-  .hero .lede,.hero-cap,.book-foot span+span{display:none}
+  .hero .lede,.hero-cap{display:none}
+  .book-foot{flex-direction:column-reverse;align-items:flex-start;gap:10px}
   .hero h1{font-size:clamp(32px,8.8vw,46px);line-height:1.04;margin:0}
   .bookwrap{margin-top:22px}
   .book-tab{padding:9px 14px;font-size:9px;letter-spacing:.2em}
@@ -458,6 +459,18 @@ footer{background:var(--ink);color:rgba(247,252,253,.6);padding:0 var(--pad) 32p
   .d-top{padding:12px 20px}
 }
 
+
+.ti{display:inline-flex;align-items:center;gap:12px;padding:9px 16px;background:rgba(3,4,94,.35);border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font-size:12.5px;white-space:nowrap}
+.ti b{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+.ti .st{color:#F7B500;font-size:15px;letter-spacing:2px;line-height:1}
+.ti .tn{font-weight:500}
+.ti .tl{display:inline-flex;align-items:center;gap:6px;font-weight:600;padding-left:12px;border-left:1px solid rgba(255,255,255,.22)}
+.ti svg{width:15px;height:15px}
+@media (max-width:820px){
+  .ti{width:100%;justify-content:space-between;gap:6px;padding:8px 10px;font-size:11px}
+  .ti b{font-size:9.5px;letter-spacing:.1em}.ti .st{font-size:11px;letter-spacing:1px}
+  .ti .tl{padding-left:8px;gap:5px}.ti svg{width:13px;height:13px}
+}
 /* ——— premium details ——— */
 img{opacity:0;transition:opacity .9s var(--ease)}
 img.ok{opacity:1}
@@ -578,7 +591,7 @@ body:not(.loaded) .bookwrap{opacity:0;transform:translateY(40px)}
     </form>
     <div class="book-foot">
       <span>Request first — no payment until your dates are confirmed.</span>
-      <span><a href="#owners">Own a property? Let us host it</a></span>
+      <div class="ti" role="img" aria-label="Rated Excellent: 5 out of 5 stars from 35 reviews on Trustindex"><b>Excellent</b><span class="st" aria-hidden="true">★★★★★</span><span class="tn">35 reviews</span><span class="tl"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#1F9D6B"/><path d="M5.6 10.3l3 3 5.8-6.2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="square"/></svg>Trustindex</span></div>
     </div>
   </div>
 </section>
