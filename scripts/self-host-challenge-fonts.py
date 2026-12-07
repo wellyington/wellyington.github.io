@@ -29,10 +29,10 @@ FAMILIES = {
     "Plus Jakarta Sans": ("@fontsource/plus-jakarta-sans", ["400", "500", "600"]),
     "Montserrat": ("@fontsource/montserrat", ["300", "400", "500", "600", "500-italic"]),
     "Instrument Serif": ("@fontsource/instrument-serif", ["400", "400-italic"]),
-    "Hanken Grotesk": ("@fontsource/hanken-grotesk", ["400", "500", "600"]),
+    "Hanken Grotesk": ("@fontsource/hanken-grotesk", ["300", "400", "500", "600"]),
     "Cormorant Garamond": ("@fontsource/cormorant-garamond", ["300", "400", "500", "300-italic", "400-italic", "500-italic"]),
     "Jost": ("@fontsource/jost", ["300", "400", "500", "600"]),
-    "Manrope": ("@fontsource/manrope", ["400", "500", "600", "700"]),
+    "Manrope": ("@fontsource/manrope", ["300", "400", "500", "600", "700"]),
     "Bricolage Grotesque": ("@fontsource-variable/bricolage-grotesque", ["opsz"]),
     "Inter": ("@fontsource/inter", ["400", "500", "600", "700"]),
     "Space Mono": ("@fontsource/space-mono", ["400", "700"]),
@@ -83,6 +83,7 @@ PAGES = {
     17: {"Montserrat": ["500", "600", "500-italic"], "Inter": ["400", "500", "600", "700"]},
     18: {"Cormorant Garamond": ["300", "400", "500", "300-italic", "400-italic"], "Jost": ["300", "400", "500"]},
     19: {"Instrument Serif": ["400", "400-italic"], "Geist": ["300", "400", "500", "600"]},
+    20: {"Manrope": ["300", "400", "500"], "Hanken Grotesk": ["300", "400", "500", "600"]},
 }
 
 BLOCK = re.compile(r"/\*\s*([^*]+?)\s*\*/\s*(@font-face\s*\{[^}]*\})", re.S)
