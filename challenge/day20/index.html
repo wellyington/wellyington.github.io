@@ -743,7 +743,7 @@ const bIn=document.getElementById('bIn'),bOut=document.getElementById('bOut');
 const iso=d=>d.toISOString().slice(0,10);
 const today=new Date();bIn.min=iso(today);bOut.min=iso(new Date(+today+864e5));
 bIn.onchange=()=>{const n=new Date(bIn.value);n.setDate(n.getDate()+1);bOut.min=iso(n);if(!bOut.value||bOut.value<=bIn.value){n.setDate(n.getDate()+6);bOut.value=iso(n)}};
-document.querySelectorAll('.book .f').forEach(f=>f.addEventListener('click',e=>{const el=f.querySelector('input,select');if(e.target!==el){el.focus();el.showPicker&&el.showPicker()}}));
+document.querySelectorAll('.book .f').forEach(f=>f.addEventListener('click',e=>{const el=f.querySelector('input,select');if(e.target!==el){el.focus();try{el.showPicker&&el.showPicker()}catch(_){}}}));
 document.getElementById('book').onsubmit=e=>{
   e.preventDefault();fArea=document.getElementById('bArea').value;fG=+document.getElementById('bG').value;
   document.getElementById('dIn').value=bIn.value;document.getElementById('dOut').value=bOut.value;document.getElementById('dG').value=fG;
