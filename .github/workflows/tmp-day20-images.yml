@@ -14,15 +14,9 @@ jobs:
         run: |
           rm -rf tmp-img; mkdir -p tmp-img && cd tmp-img
           UA="Mozilla/5.0 (logo fetch for client site)"
-          for n in "Airbnb_Logo_Bélo.svg" "Booking.com_logo.svg" "Vrbo_logo.svg" "VRBO_logo.svg" "Vrbo-logo.svg" "Tripadvisor_logo.svg" "TripAdvisor_Logo.svg" "Tripadvisor_Logo_horizontal.svg" "Tripadvisor_logo_2020.svg" "Micazu_logo.svg"; do
+          for n in "Vrbo.svg" "Tripadvisor_2025_Logo.svg" "TripAdvisor_Logo.svg"; do
             curl -fsSL -A "$UA" -o "c_$n" "https://commons.wikimedia.org/wiki/Special:FilePath/$n" && echo "OK $n" || echo "MISS $n"
           done
-          for q in "vrbo logo" "tripadvisor logo" "micazu"; do
-            curl -fsSL -A "$UA" "https://commons.wikimedia.org/w/api.php?action=query&list=search&srnamespace=6&format=json&srlimit=15&srsearch=$(echo $q | sed 's/ /%20/g')" >> search.txt; echo >> search.txt
-          done
-          U=https://marbellasuperhost.com/wp-content/uploads/2018/10
-          for f in logo-4-2.jpg logo-5-1.jpg logo-6-1.jpg logo2.jpg logo-3-1.jpg; do curl -fsSL -A "Mozilla/5.0" -o "p_$f" "$U/$f" || echo "MISS $f"; done
-          curl -fsSL -A "Mozilla/5.0" -o micazu.html https://www.micazu.nl/ || echo "MISS micazu"
           ls -la
       - name: Commit
         run: |
