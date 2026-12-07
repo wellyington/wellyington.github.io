@@ -12,13 +12,13 @@ jobs:
         with: { ref: tmp/day20-images }
       - name: Download images
         run: |
-          mkdir -p tmp-img && cd tmp-img
+          rm -rf tmp-img; mkdir -p tmp-img && cd tmp-img
           U=https://marbellasuperhost.com/wp-content/uploads
-          for p in 2026/07/WhatsApp-Image-2025-09-21-at-18.43.05-6.jpeg 2026/07/ChatGPT-Image-8-iun.-2026-17_04_55.png 2026/07/blue-bedroom.png 2026/05/Marbella_4B_Beach-2.jpg 2025/03/Atalaya-Superhost-10.jpg 2025/04/DSC0602-HDR-Edit-Edit-Edit.png 2025/04/Andi_Vee_facilo.es_Las_Chapas-63.jpg 2025/04/Andi_Vee_facilo.es_Mijas-67.jpg 2025/04/Andi_Vee_facilo.es_Mijas-1.jpg 2026/07/WhatsApp-Image-2025-09-21-at-18.43.05-5.jpeg 2026/05/Marbella_4B_Beach-31.jpg 2026/07/WhatsApp-Image-2025-09-21-at-18.43.04-10.jpeg; do
+          for p in 2023/07/4alb-mob.png 2023/07/logo-mic-alb-test.png; do
             curl -fsSL -A "Mozilla/5.0" -o "$(basename "$p")" "$U/$p" || echo "FAILED $p"
           done
           ls -la
       - name: Commit
         run: |
           git config user.name "github-actions" && git config user.email "actions@github.com"
-          git add tmp-img && git commit -m "tmp: fetched images" && git push
+          git add -A tmp-img && git commit -m "tmp: fetched images" && git push
