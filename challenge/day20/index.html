@@ -8,7 +8,7 @@
 <meta name="description" content="Hand-picked villas, penthouses and townhouses between Marbella and Estepona, and full-service holiday rental management for owners. Hosting since 2008.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500&family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   /* palette: #03045E #023E8A #0077B6 #0096C7 #00B4D8 #48CAE4 #90E0EF #ADE8F4 #CAF0F8 */
@@ -24,7 +24,7 @@
   --bronze-lt:#90E0EF;
   --sky:#00B4D8;
   --aqua:#48CAE4;
-  --serif:'Instrument Serif','Times New Roman',serif;
+  --serif:'Manrope',system-ui,sans-serif;
   --sans:'Hanken Grotesk',system-ui,sans-serif;
   --pad:clamp(20px,4.2vw,64px);
   --ease:cubic-bezier(.2,.7,.1,1);
@@ -43,9 +43,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 .eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;color:var(--ink-2);display:flex;align-items:center;gap:14px}
 .eyebrow::before{content:"";width:28px;height:1px;background:currentColor;opacity:.6}
 .eyebrow.plain::before{display:none}
-h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.005em;line-height:1.04}
+h1,h2,h3{font-family:var(--serif);font-weight:300;margin:0;letter-spacing:-.03em;line-height:1.04}
+h3{letter-spacing:-.02em;font-weight:400}
 h2{font-size:clamp(38px,5.4vw,84px)}
-h2 em,h1 em{font-style:italic;color:var(--bronze)}
+h2 em,h1 em{font-style:normal;font-weight:400;color:var(--bronze)}
 .lede{font-size:clamp(17px,1.35vw,20px);color:var(--ink-2);max-width:46ch;font-weight:300}
 
 /* buttons */
@@ -95,7 +96,7 @@ h2 em,h1 em{font-style:italic;color:var(--bronze)}
 .hero-bg figure.on img{transform:scale(1.01)}
 .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,4,94,.55) 0%,rgba(3,4,94,0) 22%,rgba(3,4,94,0) 45%,rgba(3,4,94,.72) 100%),linear-gradient(90deg,rgba(3,4,94,.45) 0%,rgba(3,4,94,0) 60%)}
 .hero-in{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end}
-.hero h1{font-size:clamp(46px,5.6vw,92px);line-height:.98;margin:0 0 18px;letter-spacing:-.01em;text-shadow:0 2px 30px rgba(3,4,94,.25)}
+.hero h1{font-size:clamp(40px,5vw,82px);line-height:1.02;margin:0 0 20px;letter-spacing:-.03em;text-shadow:0 2px 30px rgba(3,4,94,.25)}
 .hero h1 em{color:var(--bronze-lt)}
 .hero h1 .row{display:block;overflow:hidden}
 .hero h1 .row>span{display:inline-block;transform:translateY(105%);transition:transform 1.3s var(--ease)}
@@ -185,7 +186,7 @@ section{position:relative}
 .arow .nm{font-family:var(--serif);font-size:clamp(26px,2.6vw,40px);line-height:1.1}
 .arow .ct{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
 .arow.on{padding-left:18px}
-.arow.on .nm{font-style:italic;color:var(--bronze)}
+.arow.on .nm{color:var(--bronze)}
 .aview{position:sticky;top:110px}
 .aview .frame{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--paper)}
 .aview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s var(--ease)}
@@ -264,7 +265,7 @@ section{position:relative}
 .jitem:last-child{border-right:0}
 .jitem .k{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--bronze);font-weight:600}
 .jitem h3{font-size:clamp(22px,2vw,30px);line-height:1.15;flex:1}
-.jitem:hover h3{font-style:italic}
+.jitem:hover h3{color:var(--bronze)}
 
 /* contact */
 .contact{background:var(--ink);color:var(--paper)}
@@ -338,6 +339,7 @@ footer{background:var(--ink);color:rgba(247,252,253,.6);padding:0 var(--pad) 36p
 @media (max-width:820px){
   .logo{height:38px}.hdr.solid .logo{height:32px}
   .hero{min-height:0;padding-top:118px}
+  .hero-bg::after{background:linear-gradient(180deg,rgba(3,4,94,.6) 0%,rgba(3,4,94,.45) 40%,rgba(3,4,94,.8) 100%)}
   .hero-in{grid-template-columns:1fr;gap:22px}
   .hero-cap{align-items:flex-start;text-align:left}
   .hero-cap .m,.hero-cap .t{display:none}
