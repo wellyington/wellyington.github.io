@@ -74,15 +74,22 @@ h2 em,h1 em{font-style:normal;font-weight:400;color:var(--bronze)}
 .hdr-r{display:flex;justify-content:flex-end;align-items:center;gap:26px}
 .hdr-r .tel{font-size:13px;opacity:.8}
 .hdr .btn{height:44px;padding:0 20px;font-size:11px}
-.burger{display:none;width:44px;height:44px;border:1px solid currentColor;color:inherit;background:none;cursor:pointer;position:relative}
-.burger span{position:absolute;left:12px;right:12px;height:1px;background:currentColor;transition:transform .4s var(--ease),top .4s var(--ease)}
-.burger span:nth-child(1){top:17px}.burger span:nth-child(2){top:25px}
-.menu-open .burger span:nth-child(1){top:21px;transform:rotate(45deg)}
-.menu-open .burger span:nth-child(2){top:21px;transform:rotate(-45deg)}
+.burger{display:none;align-items:center;gap:12px;height:44px;padding:0 0 0 6px;border:0;color:inherit;background:none;cursor:pointer}
+.burger .bl{font-style:normal;font-size:10px;letter-spacing:.26em;text-transform:uppercase;font-weight:600;line-height:1}
+.burger .bl::before{content:"Menu"}
+.menu-open .burger .bl::before{content:"Close"}
+.burger .bi{position:relative;width:24px;height:12px;display:block}
+.burger .bi span{position:absolute;right:0;height:1.5px;background:currentColor;transition:transform .5s var(--ease),top .5s var(--ease),width .5s var(--ease)}
+.burger .bi span:nth-child(1){top:1px;width:24px}
+.burger .bi span:nth-child(2){top:9px;width:14px}
+.burger:hover .bi span:nth-child(2){width:24px}
+.menu-open .burger .bi span{width:20px!important;top:5px}
+.menu-open .burger .bi span:nth-child(1){transform:rotate(45deg)}
+.menu-open .burger .bi span:nth-child(2){transform:rotate(-45deg)}
 .mmenu{position:fixed;inset:0;z-index:80;background:var(--deep);color:var(--paper);padding:120px var(--pad) 40px;display:flex;flex-direction:column;justify-content:space-between;clip-path:inset(0 0 100% 0);transition:clip-path .7s var(--ease)}
 .menu-open .mmenu{clip-path:inset(0 0 0 0)}
 .menu-open .hdr{background:transparent;border-color:transparent;color:var(--paper)}
-.menu-open .hdr .burger{border-color:var(--paper)}.menu-open .burger span{background:var(--paper)}
+
 .mmenu nav a{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--serif);font-size:clamp(36px,9vw,56px);line-height:1.25;border-bottom:1px solid rgba(247,252,253,.14);padding:10px 0}
 .mmenu nav a span{font-family:var(--sans);font-size:11px;letter-spacing:.2em;color:var(--bronze-lt)}
 .mmenu .mfoot{font-size:14px;color:rgba(247,252,253,.7);display:grid;gap:6px}
@@ -336,7 +343,7 @@ footer{background:var(--ink);color:rgba(247,252,253,.6);padding:0 var(--pad) 36p
   .nav,.hdr-r .tel{display:none}
   .hdr{grid-template-columns:auto 1fr auto}
   .brand{align-items:flex-start}
-  .burger{display:block}
+  .burger{display:inline-flex}
   .hdr-r{gap:12px}
   .card{grid-column:span 6}.card.wide{grid-column:span 6}
   .book{grid-template-columns:1fr 1fr 1fr}
@@ -426,7 +433,7 @@ footer{background:var(--ink);color:rgba(247,252,253,.6);padding:0 var(--pad) 36p
   <div class="hdr-r">
     <a class="tel" href="tel:+34624032077">+34 624 032 077</a>
     <a class="btn" href="#stays">Book a stay</a>
-    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><em class="bl" aria-hidden="true"></em><i class="bi" aria-hidden="true"><span></span><span></span></i></button>
   </div>
 </header>
 
