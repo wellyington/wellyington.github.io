@@ -10,15 +10,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { ref: tmp/day20-images }
-      - name: Download images
+      - name: Fetch logos
         run: |
           rm -rf tmp-img; mkdir -p tmp-img && cd tmp-img
-          U=https://marbellasuperhost.com/wp-content/uploads
-          for p in 2025/01/Elviria-apartment-for-rent-35.jpg 2025/04/Andi_Vee_facilo.es_Las_Chapas-1-8.jpg 2023/11/2d4laqalbda.jpg 2023/11/Screenshot-2023-11-19-154721.png 2023/11/puerto-banus-1.jpg; do
-            curl -fsSL -A "Mozilla/5.0" -o "$(basename "$p")" "$U/$p" || echo "FAILED $p"
+          UA="Mozilla/5.0 (logo fetch for client site)"
+          for n in "Airbnb_Logo_Bélo.svg" "Booking.com_logo.svg" "Vrbo_logo.svg" "VRBO_logo.svg" "Vrbo-logo.svg" "Tripadvisor_logo.svg" "TripAdvisor_Logo.svg" "Tripadvisor_Logo_horizontal.svg" "Tripadvisor_logo_2020.svg" "Micazu_logo.svg"; do
+            curl -fsSL -A "$UA" -o "c_$n" "https://commons.wikimedia.org/wiki/Special:FilePath/$n" && echo "OK $n" || echo "MISS $n"
           done
+          for q in "vrbo logo" "tripadvisor logo" "micazu"; do
+            curl -fsSL -A "$UA" "https://commons.wikimedia.org/w/api.php?action=query&list=search&srnamespace=6&format=json&srlimit=15&srsearch=$(echo $q | sed 's/ /%20/g')" >> search.txt; echo >> search.txt
+          done
+          U=https://marbellasuperhost.com/wp-content/uploads/2018/10
+          for f in logo-4-2.jpg logo-5-1.jpg logo-6-1.jpg logo2.jpg logo-3-1.jpg; do curl -fsSL -A "Mozilla/5.0" -o "p_$f" "$U/$f" || echo "MISS $f"; done
+          curl -fsSL -A "Mozilla/5.0" -o micazu.html https://www.micazu.nl/ || echo "MISS micazu"
           ls -la
       - name: Commit
         run: |
           git config user.name "github-actions" && git config user.email "actions@github.com"
-          git add -A tmp-img && git commit -m "tmp: fetched images" && git push
+          git add -A tmp-img && git commit -m "tmp: logos" && git push
