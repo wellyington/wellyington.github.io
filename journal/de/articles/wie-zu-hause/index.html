@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="de" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17484d">
+<script>
+  /* Set the theme before first paint — no flash. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("journal-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/journal/assets/css/journal.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="describedby" type="text/markdown" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Wellyington — Journal" href="/journal/de/feed.xml">
+<link rel="alternate" hreflang="en" href="https://wellyington.github.io/journal/en/articles/hosted-like-home/">
+<link rel="alternate" hreflang="x-default" href="https://wellyington.github.io/journal/en/articles/hosted-like-home/">
+<link rel="alternate" hreflang="es" href="https://wellyington.github.io/journal/es/articles/como-en-casa/">
+<link rel="alternate" hreflang="pt-BR" href="https://wellyington.github.io/journal/pt/articles/como-em-casa/">
+<link rel="alternate" hreflang="ru" href="https://wellyington.github.io/journal/ru/articles/kak-doma/">
+<link rel="alternate" hreflang="de" href="https://wellyington.github.io/journal/de/articles/wie-zu-hause/">
+<script src="/js/consent.js" data-ga="G-4XBY16BPLY" data-bg="rgb(var(--fg))" data-fg="rgb(var(--bg))" defer></script>
+<title>Website für Ferienvermietung: Marbella Superhost, Costa del Sol · Wellyington</title>
+<meta name="description" content="Eine einseitige Website für Marbella Superhost, Ferienhäuser und Vermietungsverwaltung zwischen Marbella und Estepona: Suche auf der Startseite, neun Häuser ...">
+<meta name="keywords" content="Website für Ferienvermietung in Marbella, Website für eine Ferienvermietungs-Verwaltung, Buchungsanfrage für Ferienhaus ohne Onlinezahlung, Website für Villenvermietung mit Verfügbarkeitssuche, Website für Airbnb-Verwaltung für Eigentümer, Formular für kostenlose Mietertragseinschätzung, Ferienhäuser zwischen Marbella und Estepona, FAQ für Gäste und Eigentümer, Webdesigner an der Costa del Sol, Challenge 100 Tage 100 Websites">
+<meta name="author" content="Wellyington">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://wellyington.github.io/journal/de/articles/wie-zu-hause/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wellyington — Journal">
+<meta property="og:title" content="Website für Ferienvermietung: Marbella Superhost, Costa del Sol">
+<meta property="og:description" content="Eine einseitige Website für Marbella Superhost, Ferienhäuser und Vermietungsverwaltung zwischen Marbella und Estepona: Suche auf der Startseite, neun Häuser ...">
+<meta property="og:url" content="https://wellyington.github.io/journal/de/articles/wie-zu-hause/">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:image" content="https://wellyington.github.io/images/journal/100-days-day-20/10-landscape.webp">
+<meta property="og:image:alt" content="Titelbild der Fallstudie Marbella Superhost: Design Challenge Day 20, hosted like home, ein Computer mit einer weißen Villa über einem Infinity-Pool und einem Suchformular, daneben ein Handy mit dem blauen Vollbildmenü.">
+<meta property="article:published_time" content="2026-12-07T13:00:00+01:00">
+<meta property="article:modified_time" content="2026-12-07T13:00:00+01:00">
+<meta property="article:author" content="https://wellyington.github.io/">
+<meta property="article:section" content="100 Tage">
+<meta property="article:tag" content="Website für Ferienvermietung in Marbella">
+<meta property="article:tag" content="Website für eine Ferienvermietungs-Verwaltung">
+<meta property="article:tag" content="Buchungsanfrage für Ferienhaus ohne Onlinezahlung">
+<meta property="article:tag" content="Website für Villenvermietung mit Verfügbarkeitssuche">
+<meta property="article:tag" content="Website für Airbnb-Verwaltung für Eigentümer">
+<meta property="article:tag" content="Formular für kostenlose Mietertragseinschätzung">
+<meta property="article:tag" content="Ferienhäuser zwischen Marbella und Estepona">
+<meta property="article:tag" content="FAQ für Gäste und Eigentümer">
+<meta property="article:tag" content="Webdesigner an der Costa del Sol">
+<meta property="article:tag" content="Challenge 100 Tage 100 Websites">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Website für Ferienvermietung: Marbella Superhost, Costa del Sol">
+<meta name="twitter:description" content="Eine einseitige Website für Marbella Superhost, Ferienhäuser und Vermietungsverwaltung zwischen Marbella und Estepona: Suche auf der Startseite, neun Häuser ...">
+<meta name="twitter:image" content="https://wellyington.github.io/images/journal/100-days-day-20/10-landscape.webp">
+<meta name="twitter:image:alt" content="Titelbild der Fallstudie Marbella Superhost: Design Challenge Day 20, hosted like home, ein Computer mit einer weißen Villa über einem Infinity-Pool und einem Suchformular, daneben ein Handy mit dem blauen Vollbildmenü.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://wellyington.github.io/journal/de/articles/wie-zu-hause/#article",
+      "url": "https://wellyington.github.io/journal/de/articles/wie-zu-hause/",
+      "mainEntityOfPage": "https://wellyington.github.io/journal/de/articles/wie-zu-hause/",
+      "headline": "Website für Ferienvermietung: Marbella Superhost, Costa del Sol",
+      "alternativeHeadline": "wie zu hause",
+      "description": "Eine einseitige Website für Marbella Superhost, Ferienhäuser und Vermietungsverwaltung zwischen Marbella und Estepona: Suche auf der Startseite, neun Häuser ...",
+      "inLanguage": "de",
+      "datePublished": "2026-12-07T13:00:00+01:00",
+      "dateModified": "2026-12-07T13:00:00+01:00",
+      "articleSection": "100 Tage",
+      "keywords": "Website für Ferienvermietung in Marbella, Website für eine Ferienvermietungs-Verwaltung, Buchungsanfrage für Ferienhaus ohne Onlinezahlung, Website für Villenvermietung mit Verfügbarkeitssuche, Website für Airbnb-Verwaltung für Eigentümer, Formular für kostenlose Mietertragseinschätzung, Ferienhäuser zwischen Marbella und Estepona, FAQ für Gäste und Eigentümer, Webdesigner an der Costa del Sol, Challenge 100 Tage 100 Websites",
+      "image": { "@type": "ImageObject", "url": "https://wellyington.github.io/images/journal/100-days-day-20/10-landscape.webp", "caption": "Titelbild der Fallstudie Marbella Superhost: Design Challenge Day 20, hosted like home, ein Computer mit einer weißen Villa über einem Infinity-Pool und einem Suchformular, daneben ein Handy mit dem blauen Vollbildmenü." },
+      "about": {
+        "@type": "LodgingBusiness",
+        "name": "Marbella Superhost", "url": "https://marbellasuperhost.com/"
+      },
+      "isPartOf": { "@type": "CreativeWorkSeries", "name": "100 Tage", "url": "https://wellyington.github.io/journal/de/" },
+      "author": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" },
+      "publisher": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Journal", "item": "https://wellyington.github.io/journal/de/" },
+        { "@type": "ListItem", "position": 2, "name": "wie zu hause", "item": "https://wellyington.github.io/journal/de/articles/wie-zu-hause/" }
+      ]
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body class="layout-article">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <div class="grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="bar" data-header>
+  <a href="/journal/de/" class="bar-cell bar-brand" aria-label="Wellyington Journal">
+    <span class="wordmark">Wellyington</span>
+    <span class="wordmark-dot" aria-hidden="true"></span>
+    <span class="bar-kicker">/ journal</span>
+  </a>
+
+  <div class="bar-cell bar-ticker">
+    <p class="sr-only">Ortszeiten und woran ich gerade arbeite.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" data-marquee><span class="tick tick--home">
+          <span>Estepona</span>
+          <span class="mono" data-clock="Europe/Madrid">--:--:--</span>
+          <span class="dim">CET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>London</span>
+          <span class="mono" data-clock="Europe/London">--:--:--</span>
+          <span class="dim">GMT</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>New York</span>
+          <span class="mono" data-clock="America/New_York">--:--:--</span>
+          <span class="dim">ET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>Dubai</span>
+          <span class="mono" data-clock="Asia/Dubai">--:--:--</span>
+          <span class="dim">GST</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Schreibe gerade</span><span>Notizen über kleine Launches</span></span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Höre gerade</span><span>Wellyington — Studio-Entwürfe</span></span>
+        <span class="tick-sep">/</span></div>
+    </div>
+  </div>
+
+  <nav class="bar-cell lang-switch" aria-label="Sprache">
+    <a href="/journal/en/articles/hosted-like-home/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/como-en-casa/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/como-em-casa/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/kak-doma/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/wie-zu-hause/" hreflang="de" lang="de" data-set-lang="de" aria-current="true" title="Deutsch">DE</a>
+  </nav>
+
+  <button type="button" class="bar-cell theme-toggle" data-theme-toggle aria-pressed="false"
+          aria-label="Zum dunklen Modus wechseln" data-label-dark="Zum dunklen Modus wechseln" data-label-light="Zum hellen Modus wechseln">
+    <span class="roll label"><span class="theme-word" data-light="Hell" data-dark="Dunkel"></span><span class="theme-word" data-light="Hell" data-dark="Dunkel" aria-hidden="true"></span></span>
+    <span class="theme-square" aria-hidden="true"><span></span></span>
+  </button><span class="progress" aria-hidden="true"><span data-progress></span></span></header>
+
+<button type="button" class="menu-btn" data-menu-btn aria-label="Menü öffnen" data-label-open="Menü öffnen" data-label-close="Menü schließen" aria-expanded="false" aria-controls="menu">
+  <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+</button>
+
+  <div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Navigation" aria-hidden="true" inert data-menu>
+  <div class="menu-grid">
+    <nav aria-label="Navigation">
+      <p class="label">Navigation</p>
+      <ul class="menu-links"><li>
+          <a href="/journal/de/" class="rollable">
+            <span class="roll"><span>journal.</span><span aria-hidden="true">journal.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/archive/" class="rollable">
+            <span class="roll"><span>archiv.</span><span aria-hidden="true">archiv.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/about/" class="rollable">
+            <span class="roll"><span>über mich.</span><span aria-hidden="true">über mich.</span></span>
+          </a>
+        </li><li>
+          <a href="https://wellyington.github.io/de/" target="_blank" rel="noopener" class="rollable">
+            <span class="roll"><span>hauptseite.</span><span aria-hidden="true">hauptseite.</span></span>
+          </a>
+        </li></ul>
+    </nav>
+
+    <div class="menu-latest">
+      <p class="label">Neueste Einträge</p><ol><li>
+          <a href="/journal/de/articles/wie-zu-hause/" class="menu-entry">
+            <span class="mono dim">Nr. 022</span>
+            <span>wie zu hause<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/articles/ganz-schoen-wild/" class="menu-entry">
+            <span class="mono dim">Nr. 021</span>
+            <span>ganz schön wild<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/articles/ohne-eile-ankommen/" class="menu-entry">
+            <span class="mono dim">Nr. 020</span>
+            <span>ohne eile ankommen<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/articles/die-richtige-adresse/" class="menu-entry">
+            <span class="mono dim">Nr. 019</span>
+            <span>die richtige adresse<span class="dot">.</span></span>
+          </a>
+        </li></ol></div>
+  </div>
+
+  <div class="menu-foot">
+    <nav class="lang-switch lang-switch--menu" aria-label="Sprache"><a href="/journal/en/articles/hosted-like-home/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/como-en-casa/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/como-em-casa/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/kak-doma/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/wie-zu-hause/" hreflang="de" lang="de" data-set-lang="de" aria-current="true" title="Deutsch">DE</a></nav>
+    <a class="label rollable" href="/journal/de/feed.xml"><span class="roll"><span>RSS-Feed →</span><span aria-hidden="true">RSS-Feed →</span></span></a>
+  </div>
+</div>
+
+
+  <main id="main" tabindex="-1">
+    <article class="entry">
+
+  <div class="rail entry-bar">
+    <a href="/journal/de/" class="entry-cell entry-back rollable"><span class="roll"><span>← journal</span><span aria-hidden="true">← journal</span></span></a>
+    <span class="entry-cell mono">Nr. 022</span>
+    <span class="entry-cell label">100 Tage</span>
+    <time class="entry-cell" datetime="2026-12-07T13:00:00+01:00">7. Dezember 2026</time>
+    <span class="entry-cell">14 Min. Lesezeit</span>
+  </div>
+
+  <header class="rail entry-head">
+    <h1 class="entry-title">wie zu hause<span class="dot">.</span></h1><p class="entry-lede">Tag zwanzig von hundert: eine Website für Marbella Superhost, ein kleines Team aus Estepona, das Gäste in neun privaten Häusern zwischen Marbella und Estepona empfängt und Ferienvermietungen für Eigentümer verwaltet, mit einer Suche als Erstem, was man sieht, einer Kollektion zum Filtern, einer kostenlosen Einschätzung in drei Schritten und einer Anfrage, die nie eine Zahlung ist.</p></header>
+
+  <div class="rail entry-cover">
+    <div class="cover cover--lg"><img src="https://wellyington.github.io/images/journal/100-days-day-20/10-landscape.webp" alt="Titelbild der Fallstudie Marbella Superhost: Design Challenge Day 20, hosted like home, ein Computer mit einer weißen Villa über einem Infinity-Pool und einem Suchformular, daneben ein Handy mit dem blauen Vollbildmenü." fetchpriority="high" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 022</span>
+</div>
+<p class="caption label">Tag zwanzig. Eine Website für Marbella Superhost.</p></div>
+
+  <div class="rail entry-grid">
+    <aside class="entry-aside" aria-label="auf dieser seite.">
+      <div class="entry-aside-inner">
+        <nav class="toc" data-toc hidden>
+          <p class="label">auf dieser seite.</p>
+          <ol data-toc-list></ol>
+        </nav>
+        <div class="share">
+          <p class="label">teilen.</p>
+          <button type="button" class="share-btn rollable" data-copy-link data-copied="kopiert."><span class="roll"><span>Link kopieren</span><span aria-hidden="true">Link kopieren</span></span></button>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://x.com/intent/post?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fde%2Farticles%2Fwie-zu-hause%2F&text=wie+zu+hause"><span class="roll"><span>auf X posten</span><span aria-hidden="true">auf X posten</span></span></a>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fde%2Farticles%2Fwie-zu-hause%2F"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="prose" data-prose>
+      <p>Am 7. Dezember habe ich die zwanzigste Notiz dieser Reihe veröffentlicht, die Challenge, die Ramiah Trask gestellt hat: hundert Tage, hundert Unternehmen, hundert Websites. Tag eins war ein Familienbauunternehmen in der Marina Alta. <a href="https://wellyington.github.io/journal/de/articles/die-website-vor-dem-ja/">Die Seite ist hier.</a> Tag zwei war ein Theater in Málaga. <a href="https://wellyington.github.io/journal/de/articles/platz-fuer-eine-ganze-saison/">Hier ist sie.</a> Tag drei war ein Familienrestaurant in Estepona. <a href="https://wellyington.github.io/journal/de/articles/ein-platz-an-der-langen-tafel/">Hier ist sie.</a> Tag vier war eine private Immobilienberatung in Málaga. <a href="https://wellyington.github.io/journal/de/articles/urteil-statt-masse/">Hier ist sie.</a> Tag fünf war ein Restaurant mit Degustationsmenüs in Motril. <a href="https://wellyington.github.io/journal/de/articles/so-sorgfaeltig-wie-die-kueche/">Hier ist sie.</a> Tag sechs war ein Hähnchengrill in Estepona. <a href="https://wellyington.github.io/journal/de/articles/vom-tresen-zum-bon/">Hier ist sie.</a> Tag sieben war ein familiengeführtes Hotel in Kavos auf Korfu. <a href="https://wellyington.github.io/journal/de/articles/derselbe-pool-bei-nacht/">Hier ist sie.</a> Tag acht war drei Häuser in der Altstadt von Málaga. <a href="https://wellyington.github.io/journal/de/articles/drei-haeuser-eine-haustuer/">Hier ist sie.</a> Tag neun war eine Modelagentur in Marbella und London. <a href="https://wellyington.github.io/journal/de/articles/lass-die-fotos-sprechen/">Hier ist sie.</a> Tag zehn war ein Pilates-Studio in Marbella. <a href="https://wellyington.github.io/journal/de/articles/qualitaet-vor-trends/">Hier ist sie.</a> Tag elf war eine virtuelle Assistentin in Leeds. <a href="https://wellyington.github.io/journal/de/articles/alles-an-seinem-platz/">Hier ist sie.</a> Tag zwölf war ein Beach Club in Estepona. <a href="https://wellyington.github.io/journal/de/articles/ein-ganzer-tag-am-meer/">Hier ist sie.</a> Tag dreizehn war eine Kreativagentur in Riad und Fudschaira. <a href="https://wellyington.github.io/journal/de/articles/eine-marke-in-bewegung/">Hier ist sie.</a> Tag vierzehn war ein Installateur für Klimaanlagen in Estepona. <a href="https://wellyington.github.io/journal/de/articles/die-luft-gestalten/">Hier ist sie.</a> Tag fünfzehn war ein DJ aus Málaga. <a href="https://wellyington.github.io/journal/de/articles/ordnung-im-mix/">Hier ist sie.</a> Tag sechzehn war eine Boutique für belgische Schokolade in Marbella. <a href="https://wellyington.github.io/journal/de/articles/nach-gewicht-von-hand/">Hier ist sie.</a> Tag siebzehn war eine Immobilienagentur in São José dos Pinhais, Brasilien. <a href="https://wellyington.github.io/journal/de/articles/die-richtige-adresse/">Hier ist sie.</a> Tag achtzehn war ein privater Chauffeurservice in Marbella. <a href="https://wellyington.github.io/journal/de/articles/ohne-eile-ankommen/">Hier ist sie.</a> Tag neunzehn war ein kleiner Laden für Western-Mode nach Maß. <a href="https://wellyington.github.io/journal/de/articles/ganz-schoen-wild/">Hier ist sie.</a></p>
+
+<p>Heute bleibt es nah, im wörtlichsten Sinn. Marbella Superhost ist ein kleines Gastgeber-Team mit Sitz in Estepona, geleitet von Simona. Es kümmert sich um private Häuser an der Küste, vom Gartenstudio in Cabopino bis zur Villa mit fünf Schlafzimmern in Nueva Andalucía, und vermietet sie an Gäste für den Urlaub und für längere Aufenthalte. Außerdem verwaltet es Ferienvermietungen für Eigentümer, die im Ausland leben oder einfach nicht um zwei Uhr nachts ans Telefon gehen wollen. Die aktuelle Website ist unter <a href="https://marbellasuperhost.com/">marbellasuperhost.com</a>.</p>
+
+<p>Die Website ist hier: <a href="https://wellyington.github.io/challenge/day20/">Marbella Superhost, Tag zwanzig</a>.</p>
+
+<h2 id="zwei-arten-von-besuchern-eine-seite">zwei arten von besuchern, eine seite</h2>
+
+<p>Die Website eines Vermietungsbetriebs muss zwei Menschen dienen, die sehr Verschiedenes wollen. Der erste ist ein Gast. Er hat Daten im Kopf, eine Personenzahl, vielleicht einen Teil der Küste, und eine Frage: Gibt es ein Haus für uns, und was kostet es? Der zweite ist ein Eigentümer. Er hat ein Haus oder eine Wohnung, und seine Frage ist langsamer und ernster: Kann ich diesen Leuten mein Zuhause anvertrauen, und was würde es einbringen?</p>
+
+<p>Die meisten Vermietungsseiten entscheiden sich für einen und verstecken den anderen. Manche sehen aus wie ein Buchungsportal, die Seite für Eigentümer steckt im Fußbereich. Andere lesen sich wie ein Prospekt für die Verwaltung, und der Gast muss nach den Häusern suchen. Beide verlieren die Hälfte ihrer Besucher.</p>
+
+<p>Die Vorgabe war klar. Modernes Design, ein hochwertiges Gefühl, ein Erlebnis ohne Reibung und keine einzige abgerundete Ecke. Simona bat außerdem um eine Sache: Die Buchungssuche sollte das Erste sein, was man sieht. Also öffnet sich die Seite für den Gast, macht dann Platz für den Eigentümer und beantwortet danach beide. Und alle Fotos, und das Logo, gehören Marbella Superhost.</p>
+
+<p><img src="/images/journal/100-days-day-20/01-cover.webp" alt="Design Challenge Day 20: Homes kept like hotels, hosted like home. Ein Computer mit einer weißen Villa über einem Infinity-Pool und einem Suchformular am unteren Rand, darunter der Bereich mit der Kollektion, und ein Handy mit derselben Startansicht." />
+<em>Tag zwanzig: neun Häuser an der Costa del Sol, und die Menschen, die sich um sie kümmern.</em></p>
+
+<h2 id="häuser-gepflegt-wie-hotels">häuser gepflegt wie hotels</h2>
+
+<p>Wenn Sie die Seite zum ersten Mal öffnen, zeigt ein tiefblauer Bildschirm das Logo von Marbella Superhost, die Worte Costa del Sol, eine dünne Linie und einen Zähler bis hundert. Er wartet auf das erste Foto und die Schriften, damit die Seite nie halb aufgebaut erscheint, und gibt nach wenigen Sekunden auf, was auch passiert, damit niemand bei langsamer Verbindung warten muss.</p>
+
+<p>Dann kommt die Startansicht: ein bildschirmfüllendes Foto eines ihrer Häuser und die Überschrift, die in zwei Zeilen aufsteigt. Homes kept like hotels, hosted like home, Häuser gepflegt wie Hotels, Gastfreundschaft wie zu Hause, das Wort hotels in Himmelblau. Darunter ein Satz: handverlesene Villen, Penthäuser und Reihenhäuser zwischen Marbella und Estepona, vorbereitet, betreut und gepflegt von einem lokalen Team seit 2008.</p>
+
+<p>Das Foto ist eine Bildfolge aus fünf Aufnahmen ihrer eigenen Inserate: die Villa in La Mairena bei Tag, bei Sonnenuntergang und bei Nacht, der Strand von Marbella und das VIME-Reihenhaus in Las Chapas. Jedes Bild bleibt sieben Sekunden, und eine dünne Linie unter den Pfeilen füllt sich währenddessen. In der Ecke sagt eine Bildunterschrift, welches Haus Sie sehen und was es kostet, zum Beispiel La Mairena, Ojén, ab 2.200 € pro Nacht. Ein Klick auf den Namen öffnet das Haus.</p>
+
+<h2 id="zuerst-die-suche">zuerst die suche</h2>
+
+<p>Am unteren Rand der Startansicht sitzt das Formular, um das Simona gebeten hat. Verfügbarkeit prüfen: wo, Anreise, Abreise, Gäste und ein blauer Knopf mit der Aufschrift Häuser suchen. Wo kann irgendwo an der Küste sein oder eine von fünf Gegenden. Gäste geht von eins bis acht. Das Abreisedatum kann nicht vor der Anreise liegen, und wenn Sie eine Anreise wählen, schlägt das Formular eine Woche Aufenthalt vor, bis Sie es ändern.</p>
+
+<p>Häuser suchen führt nicht auf eine andere Seite. Es filtert die Kollektion darunter nach Gegend und Gruppengröße, scrollt dorthin und nimmt Ihre Daten mit, sodass sie schon eingetragen sind, wenn Sie ein Haus öffnen.</p>
+
+<p>Unter dem Knopf eine Zeile, die den Ton der ganzen Website setzt: erst anfragen, keine Zahlung, bevor Ihre Daten bestätigt sind. Und daneben die Bewertung, die der Betrieb schon hat: Excellent, fünf Sterne, 35 Bewertungen auf Trustindex.</p>
+
+<p>Auf dem Handy stapelt sich das Formular zu einer Spalte. Wo nimmt die volle Breite ein, Anreise und Abreise teilen sich eine Zeile, Gäste steht darunter, und der Suchknopf zieht sich über den unteren Rand, groß genug für einen Daumen.</p>
+
+<p>Unter der Startansicht vier Fakten in einer Reihe, jeder mit einer großen Zahl: 2008, Verwaltung von Häusern an der Costa del Sol; 14+, Jahre in der Ferienvermietung; Superhost, ein Airbnb-Status, Gast für Gast verdient; und 24/7, lokale Betreuung während des Aufenthalts.</p>
+
+<h2 id="aufenthalte-gegenden-eigentümer">aufenthalte, gegenden, eigentümer</h2>
+
+<p>Auf dem Computer trägt die Kopfzeile das Logo in der Mitte, fünf Bereiche links und rechts die Telefonnummer und einen Knopf zum Buchen. Sie beginnt durchsichtig über dem Foto und wird fest, sobald Sie scrollen. Beim Herunterscrollen verschwindet sie und kommt zurück, sobald Sie nach oben scrollen, und eine dünne himmelblaue Linie oben am Bildschirm zeigt, wie weit Sie auf der Seite sind.</p>
+
+<p>Unter 1100 Pixeln klappen die Links in einen Menüknopf. Er öffnet ein blaues Vollbildmenü mit sechs nummerierten Bereichen, Stays, Areas, Owners, Journal, FAQ und Contact, und unten die Telefonnummer, Simonas E-Mail-Adresse und das Büro in Estepona.</p>
+
+<p><img src="/images/journal/100-days-day-20/02-menu.webp" alt="Das geöffnete Menü auf einem Handy: Stays, Areas, Owners, Journal, FAQ und Contact, nummeriert von 01 bis 06, auf blauem Vollbildhintergrund, unten Telefonnummer, E-Mail und Büro." />
+<em>Sechs Bereiche, und unten ein Weg zu einem Menschen.</em></p>
+
+<h2 id="neun-häuser-jedes-in--und-auswendig-bekannt">neun häuser, jedes in- und auswendig bekannt</h2>
+
+<p>Die Kollektion beginnt mit dem Satz, der das ganze Geschäft erklärt: Wir inserieren nur Häuser, die wir selbst verwalten, also liegen die Bettwäsche, der Pool, der Empfang und der Anruf um zwei Uhr nachts in unserer Verantwortung.</p>
+
+<p>Dann neun Häuser. Vier Reiter filtern sie nach Art: alle, Villen, Reihenhäuser, sowie Penthäuser und Wohnungen. Ein kleiner Zähler rechts sagt, wie viele Häuser passen. Wenn Sie von der Suche kommen, nennt er auch die Gegend und die Gruppengröße, mit einem Knopf zum Zurücksetzen. Und wenn nichts passt, bleibt die Seite nicht einfach leer. Sie sagt, dass noch nichts passt und dass das Team oft Häuser hat, die nicht öffentlich inseriert sind, mit einem Link zum Nachfragen.</p>
+
+<p>Jede Karte hat ein großes Foto, ein Etikett mit der Art, den Ort in kleinen Versalien, den Namen des Hauses, den Ab-Preis und drei kleine Fakten: Schlafzimmer, Bäder und für wie viele Personen. Die Preise reichen von 119 € pro Nacht für das Gartenstudio am Hafen von Cabopino bis 2.500 € für die moderne Villa im Golftal. Dazwischen: das Duplex-Penthouse in Aloha Pueblo für 245 €, die Residenz mit vier Schlafzimmern am Strand im Zentrum von Marbella für 568 €, das neue Reihenhaus in El Campanario für 190 € und weitere.</p>
+
+<p><img src="/images/journal/100-days-day-20/03-stays.webp" alt="Der Bereich der Kollektion: Nine homes. Each one known by heart. Filter für alle Häuser, Villen, Reihenhäuser sowie Penthäuser und Wohnungen, über Karten der modernen Villa mit beheiztem Infinity-Pool und der modernen Villa im Golftal, und drei kleineren Karten für ein Penthouse, eine Residenz und ein Reihenhaus." />
+<em>Jedes Haus mit Gegend, Preis und Platz für wie viele.</em></p>
+
+<p>Auf dem Computer wird der Mauszeiger über einer Karte zu einem kleinen Kreis mit dem Wort view. Auf dem Handy gibt es keinen Zeiger, also ist die ganze Karte der Knopf.</p>
+
+<p>Öffnet man ein Haus, schiebt sich von rechts ein Panel herein: das Foto, Art und Ort, der Name und vier Zahlen, Preis pro Nacht ab, Schlafzimmer, Bäder und Gäste. Dann eine kurze Beschreibung in einfachen Worten und vier Dinge, die bei jedem Aufenthalt dabei sind: persönlicher Check-in, Bettwäsche und Handtücher in Hotelqualität, professionelle Reinigung und lokale Betreuung rund um die Uhr.</p>
+
+<p>Unten ein kleines Formular: Anreise, Abreise, Gäste und Ihr Name. Sobald beide Daten eingetragen sind, rechnet eine Zeile die Nächte und eine unverbindliche Summe aus, zum Beispiel sieben Nächte, unverbindlich ab 1.260 € für das VIME-Reihenhaus. Das Gästefeld geht nicht über die Kapazität des Hauses hinaus. Verfügbarkeit anfragen öffnet eine E-Mail an Simona, in der Haus, Daten, Personenzahl und Name schon stehen. Und die letzte Zeile sagt es noch einmal, damit niemand rätseln muss: jetzt keine Zahlung, Simona bestätigt Verfügbarkeit und Endpreis persönlich.</p>
+
+<p><img src="/images/journal/100-days-day-20/09-more-stays.webp" alt="Mehr aus der Kollektion: das Reihenhaus in Guadalmina ab 250 €, das VIME-Reihenhaus in Las Chapas ab 180 €, die Wohnung mit einem Schlafzimmer Monte B in Miraflores ab 140 € und das Gartenstudio am Hafen von Cabopino ab 119 €." />
+<em>Vom Studio für zwei bis zum Reihenhaus für acht.</em></p>
+
+<h2 id="sechs-ecken-der-küste">sechs ecken der küste</h2>
+
+<p>Viele Besucher der Costa del Sol kennen den Unterschied zwischen Nueva Andalucía und Cabopino nicht, oder wissen nicht, warum jemand in den Hügeln über Marbella statt am Strand wohnen sollte. Deshalb bekommen die Gegenden einen eigenen Bereich.</p>
+
+<p>Links eine Liste mit sechs: La Mairena und Ojén, Nueva Andalucía, Marbella-Zentrum, die Goldene Meile und Guadalmina, Cabopino und Marbella-Ost, und Estepona. Jede Zeile zeigt, wie viele Häuser das Team dort hat. Rechts ein hohes Foto aus einem dieser Häuser und darunter zwei Zeilen über die Gegend. La Mairena: ruhige Hügel fünfzehn Minuten oberhalb von Marbella, mit kühleren Abenden, Natur vor der Tür und einigen der weitesten Meerblicke der Küste. Zeigen Sie auf eine Zeile oder gehen Sie mit der Tastatur dorthin, und Foto und Beschreibung wechseln.</p>
+
+<p>Ein Klick auf eine Gegend filtert die Kollektion danach und scrollt dorthin. Estepona funktioniert anders, weil dort noch keine Häuser inseriert sind. Es ist ihr Standort, und die Zeile sagt: fragen Sie uns. Ein Klick führt zum Kontaktformular, mit der Nachricht schon begonnen: Hallo, ich interessiere mich für einen Aufenthalt in Estepona.</p>
+
+<p><img src="/images/journal/100-days-day-20/04-areas.webp" alt="Der Bereich der Gegenden: Six corners of the coast. Eine Liste mit sechs Gegenden und der Zahl der Häuser in jeder, neben dem Foto eines zum Mittagessen gedeckten Terrassentischs und einer kurzen Beschreibung von La Mairena und Ojén." />
+<em>Sechs Gegenden, die Häuser in jeder und zwei Zeilen darüber, wie es sich dort wohnt.</em></p>
+
+<h2 id="ihr-zuhause-verdient-sie-besitzen-es-einfach">ihr zuhause verdient, sie besitzen es einfach</h2>
+
+<p>In der Mitte wird die Seite tiefblau und spricht den zweiten Besucher an. Für Eigentümer: Ihr Zuhause verdient. Sie besitzen es einfach. Rundum-Verwaltung von Ferienvermietungen für Eigentümer, die im Ausland oder an der Küste leben, ein Boutique-Team, ein Ansprechpartner.</p>
+
+<p>Der Service steht in fünf nummerierten Zeilen, die sich einzeln öffnen. Marketing und Inserate: professionelle Fotografie, sorgfältig geschriebene Inserate und Verbreitung über Airbnb, Booking.com, Vrbo und weitere. Dynamische Preise und Ertrag: Preise täglich an Saison, Veranstaltungen und Nachfrage angepasst. Gäste, Check-in und Betreuung rund um die Uhr. Reinigung, Wäsche und Instandhaltung. Und Lizenzen und Schlüsselverwahrung, einschließlich Hilfe bei der Registrierung der Ferienvermietungslizenz. Daneben das Foto eines Esszimmers in einem ihrer Reihenhäuser, mit einer Karte: seit 2008, Betreuung von Wohnbauprojekten und Beratung von Investoren an der Küste.</p>
+
+<p>Darunter vier Schritte über die ganze Breite: Einschätzung, Vorbereitung, Start und Gastgeben. Der letzte endet mit dem Satz, den ein Eigentümer am liebsten liest: Sie erhalten klare Abrechnungen und ein Zuhause, das in besserem Zustand ist als vorher.</p>
+
+<p>Dann die kostenlose Einschätzung. Erzählen Sie uns von Ihrem Zuhause. Zwei Minuten, unverbindlich. Es sind drei kurze Schritte mit einem Balken, der sich beim Vorankommen füllt. Erstens, welche Art Immobilie es ist: Villa, Reihenhaus, Penthouse, Wohnung, Studio oder etwas anderes. Wählen Sie eins, und der nächste Schritt öffnet sich von selbst. Zweitens die Gegend, die Zahl der Schlafzimmer und wie das Haus heute genutzt wird: noch nicht vermietet, ich vermiete selbst, mit einer anderen Verwaltung oder langfristig vermietet. Drittens Ihr Name, Ihre E-Mail-Adresse und, wenn Sie möchten, eine Telefonnummer für WhatsApp. Am Ende öffnen sich die Antworten in Ihrem E-Mail-Programm, schon an Simona adressiert, mit einem WhatsApp-Knopf für alle, die lieber einfach reden.</p>
+
+<p><img src="/images/journal/100-days-day-20/05-owners.webp" alt="Der Bereich für Eigentümer auf tiefblauem Hintergrund: Your home earns. You simply own it. Fünf Leistungen, Marketing und Inserate geöffnet, neben einem Foto mit der Karte Since 2008, vier Schritte von der Einschätzung bis zum Gastgeben und die kostenlose Einschätzung mit der Frage nach der Art der Immobilie." />
+<em>Fünf Leistungen, vier Schritte und eine Einschätzung, die zwei Minuten dauert.</em></p>
+
+<p>Unter dem Formular eine Reihe Logos: gelistet und geschätzt auf Airbnb, Booking.com, Vrbo, Tripadvisor und Micazu. Sie sind in einer einzigen Farbe gezeichnet, damit fünf Marken nicht mit der Seite streiten.</p>
+
+<h2 id="notizen-von-der-küste">notizen von der küste</h2>
+
+<p>Marbella Superhost schreibt schon nützliche Artikel für Eigentümer und für Menschen, die in die Gegend ziehen. Sie verdienten mehr als eine Linkliste. Also zeigt der Journal-Bereich sechs davon. Eine große Karte für den neuesten, über Airbnb-Verwaltung in Marbella und alles, was Eigentümer wissen müssen. Zwei daneben, ein vollständiger Leitfaden zur Immobilienverwaltung in Marbella für 2026 und 2027 und ein Umzugsratgeber für Familien und Eigentümer. Und drei ältere Texte in einer Reihe darunter. Jeder öffnet den ganzen Artikel in ihrem eigenen Blog.</p>
+
+<p><img src="/images/journal/100-days-day-20/06-journal.webp" alt="Der Journal-Bereich: Notes from the coast. Eine große Karte über Airbnb-Verwaltung in Marbella, zwei kleinere Karten für den Leitfaden zur Immobilienverwaltung und den Umzugsratgeber, und drei ältere Artikel in einer Reihe darunter." />
+<em>Ihre eigenen Artikel, mit Platz, um gelesen zu werden.</em></p>
+
+<h2 id="fragen-beantwortet">fragen, beantwortet</h2>
+
+<p>Die FAQ haben zwei Reiter, für Gäste und für Eigentümer. Der Gäste-Reiter beantwortet fünf Fragen: wie man einen Aufenthalt bucht, ob während des Aufenthalts jemand hilft, was inbegriffen ist, ob längere Aufenthalte möglich sind und welche Gegenden abgedeckt werden. Die erste Antwort ist offen: Wählen Sie ein Haus, ergänzen Sie Daten und Gäste und senden Sie eine Anfrage; Simona bestätigt Verfügbarkeit und Endpreis persönlich, und gezahlt wird erst, wenn Ihre Daten bestätigt sind.</p>
+
+<p>Der Eigentümer-Reiter beantwortet zehn, und die Antworten stammen von ihrer eigenen Seite zur Immobilienverwaltung. Welche Leistungen es gibt, wie ein Haus sicher bleibt, die Regeln für Vermietung in Marbella und Estepona, Instandhaltung, wie der Mietpreis festgelegt wird, wie Eigentümer Buchungen und Einnahmen verfolgen, ob man das eigene Haus weiter nutzen kann, wie Schäden geregelt werden, ob es einen langfristigen Vertrag gibt und wie man anfängt.</p>
+
+<p>Neben den Fragen eine kurze Zeile für alles andere: Nicht gefunden, was Sie suchen? Sprechen Sie mit Simona. Alle fünfzehn Fragen und Antworten stehen außerdem als strukturierte Daten in der Seite, dem Format, das Suchmaschinen und KI-Assistenten lesen, sodass die Antworten weiter reisen können als die Seite selbst.</p>
+
+<p><img src="/images/journal/100-days-day-20/07-faq.webp" alt="Der FAQ-Bereich: Questions, answered. Reiter für Gäste und Eigentümer, mit How do I book a stay? geöffnet und beantwortet, neben einem Handy mit demselben Bereich." />
+<em>Zwei Reiter, fünfzehn Antworten und ein Name, an den man schreiben kann.</em></p>
+
+<h2 id="sprechen-sie-mit-simona">sprechen sie mit Simona</h2>
+
+<p>Viele Betriebe verstecken sich hinter „unserem Team“. Dieser hat eine Person, und die Website nennt ihren Namen. Der Kontaktbereich sagt es ganz direkt: Sprechen Sie mit Simona. Links Telefon, WhatsApp, E-Mail und das Büro in Estepona, jedes in einer eigenen Zeile. Rechts ein kurzes Formular: Name, E-Mail, worum es geht (ein Urlaubsaufenthalt, die Verwaltung einer Immobilie, eine Langzeitmiete oder etwas anderes) und eine Nachricht. Anfrage senden öffnet eine E-Mail an Simona mit bereits ausgefülltem Betreff. Unter dem Knopf: Wir antworten persönlich, meist noch am selben Tag.</p>
+
+<p><img src="/images/journal/100-days-day-20/08-contact.webp" alt="Der Kontaktbereich auf dunkelblauem Hintergrund: Speak with Simona. Telefon, WhatsApp, E-Mail und Büro links und ein Anfrageformular rechts, neben einem Handy mit denselben Angaben." />
+<em>Eine Telefonnummer, ein WhatsApp-Link, eine E-Mail, ein Büro und ein echter Name.</em></p>
+
+<h2 id="die-details">die details</h2>
+
+<p>Die Farben kommen von der Küste und vom Logo: ein tiefes Marineblau für Text und dunkle Bereiche, ein leicht bläuliches Weiß für die Seite, zwei blasse Aquatöne für die ruhigeren Bereiche, und ein Ozeanblau und ein Himmelblau für Knöpfe, Links und kursive Wörter. Wie die Vorgabe verlangte, gibt es auf der ganzen Website keine einzige abgerundete Ecke. Knöpfe, Felder, Karten, Reiter, das Menü und das Panel jedes Hauses sind eckig, und das ist ein Grund, warum sich die Seite mehr nach Hotel anfühlt als nach App.</p>
+
+<p>Überschriften stehen in Manrope, leicht und groß, alles andere in Hanken Grotesk, einer klaren Grotesk, die auch klein gut lesbar bleibt. Beide Schriften kommen von der Website selbst, nicht von Google. Kleine Beschriftungen stehen in weit gesperrten Versalien, so wie ein gutes Hotel seine Flure beschildert.</p>
+
+<p>Bereichsüberschriften steigen Zeile für Zeile an ihren Platz, wenn sie ins Bild kommen, Karten erscheinen sanft gestaffelt, und das Foto der Startansicht wandert beim Scrollen langsam mit, als läge es etwas tiefer als die Seite. Für alle, die ihr Gerät gebeten haben, Bewegung zu reduzieren, läuft die Bildfolge weiter, und alles andere erscheint einfach an seinem Platz.</p>
+
+<h2 id="was-die-website-ist-und-was-als-nächstes-kommt">was die website ist und was als nächstes kommt</h2>
+
+<p>Die Fakten auf der Seite gehören Marbella Superhost: die Häuser, ihre Fotos, Beschreibungen und Preise, die Gegenden, die Leistungen und Schritte für Eigentümer, die FAQ-Antworten, die Bewertungen, die Plattformen, die Artikel, Telefonnummer, E-Mail und Büro.</p>
+
+<p>Neu ist, wie alles zusammenpasst: eine Suche, die direkt zu den Häusern führt, eine Kollektion, die sich selbst filtert, eine Anfrage, die die E-Mail für Sie schreibt, ein Eigentümerbereich mit einer Einschätzung statt eines vagen Kontaktformulars, und Antworten für beide Arten von Besuchern an einem Ort.</p>
+
+<p>Ich habe keine Zahlen zu Buchungen oder Anfragen, und ich werde keine erfinden. Um die Website fertigzustellen, braucht es die praktischen Schritte: den Kalender anbinden, damit die Suche echte Verfügbarkeit zeigt statt aller Häuser; die Preise im Gleichschritt mit den Inseraten halten, denn sie ändern sich mit der Saison; prüfen, ob die Seite die Zahlen so nennt, wie Simona es möchte, seit 2008 und vierzehn Jahre in der Ferienvermietung; eine Seite für jedes Haus und jede Gegend, damit jemand, der eine Villa in Nueva Andalucía sucht, eine findet; Übersetzungen ins Spanische und in die Sprachen ihrer Gäste; und ein Datenschutzhinweis für das, was die Formulare erfassen.</p>
+
+<h2 id="zwanzig-geschafft">zwanzig geschafft</h2>
+
+<p>Eine Vermietungswebsite kann man leicht in beide Richtungen falsch machen. Für Gäste gebaut, sieht sie am Ende aus wie ein Portal, und Eigentümer vertrauen ihr ihr Haus nicht an. Für Eigentümer gebaut, liest sie sich wie ein Verkaufsgespräch, und Gäste suchen die Häuser lieber auf Airbnb.</p>
+
+<p>Wenn Ihr Unternehmen zwei Arten von Kunden hat, geben Sie jeder ihren eigenen Weg durch dieselbe Seite. Lassen Sie den Gast zuerst suchen und echte Preise sehen. Lassen Sie den Eigentümer den Service verstehen und in zwei Minuten etwas über sein Haus sagen. Setzen Sie dann den Namen eines echten Menschen ans Ende, und sagen Sie allen genau, was passiert, nachdem sie auf Senden gedrückt haben.</p>
+
+<p>Ich bin Webdesigner in Estepona an der Costa del Sol und gestalte und baue Websites für Unternehmen in Spanien und darüber hinaus. Wenn das nach Ihrem Unternehmen klingt, schreiben Sie mir über <a href="https://wellyington.github.io/de/">die Hauptseite</a>. Sagen Sie mir, was Sie tun und wo, und ich antworte in klarer Sprache. Die Website ist <a href="https://wellyington.github.io/challenge/day20/">hier</a>, und die aktuelle Website von Marbella Superhost <a href="https://marbellasuperhost.com/">hier</a>. Zwanzig geschafft, noch achtzig.</p>
+
+      <p class="fin" aria-label="Ende des Eintrags">ende.</p>
+    </div>
+  </div><div class="rail entry-tags">
+    <span class="label">abgelegt unter</span>
+    <ul class="chips"><li>100 tage</li><li>fallstudie</li><li>ferienvermietung</li><li>immobilienverwaltung</li><li>costa del sol</li></ul>
+  </div><nav class="rail pager" aria-label="weitere einträge."><a class="pager-cell rollable" href="/journal/de/articles/ganz-schoen-wild/">
+      <span class="label">← vorheriger</span>
+      <span class="pager-title">ganz schön wild<span class="dot">.</span></span>
+    </a><span class="pager-cell pager-cell--next pager-cell--empty"><span class="label">der neueste eintrag.</span></span></nav>
+</article><section class="section section--last" aria-labelledby="more-title">
+  <div class="rail section-head">
+    <span class="label">Weiterlesen</span>
+    <h2 id="more-title" class="h-section">weitere einträge.</h2>
+  </div>
+  <div class="rail">
+    <ul class="cards"><li class="card"><a href="/journal/de/articles/ganz-schoen-wild/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-19/10-landscape.webp" alt="Titelbild der Fallstudie zur Website von Wild Doll Co.: Design Challenge Day 19, ein großer Bildschirm mit A little western. A lot of wild. neben einem Foto von zwei Frauen mit Cowboyhüten und Wild-Doll-Co.-Sweatshirts unter dem Schild der Boutique und ein Handy mit dem Vollbildmenü." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 021</span>
+</div>
+<span class="label">100 Tage · 06.12.26</span><span class="card-title">ganz schön wild<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/de/articles/ohne-eile-ankommen/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-18/10-landscape.webp" alt="Titelbild der Fallstudie zur Website von Marbella VIP Ride: Design Challenge Day 18, ein großer Bildschirm mit einem schwarzen Mercedes-Maybach mit eingeschalteten Scheinwerfern über goldenen Straßenlinien unter Arrive unhurried und ein Handy mit dem Vollbildmenü." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 020</span>
+</div>
+<span class="label">100 Tage · 05.12.26</span><span class="card-title">ohne eile ankommen<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/de/articles/die-richtige-adresse/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-17/10-landscape.webp" alt="Titelbild der Fallstudie zur Website von Marcco Imóveis: Design Challenge Day 17, ein großer Bildschirm mit einer gezeichneten Stadt bei Nacht mit erleuchteten Fenstern, Araukarien und einem gelben Ipê unter O endereço certo começa com confiança und ein Handy mit dem Vollbildmenü." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 019</span>
+</div>
+<span class="label">100 Tage · 05.12.26</span><span class="card-title">die richtige adresse<span class="dot">.</span></span></a></li></ul>
+  </div>
+</section>
+  </main>
+
+  <footer class="foot"><div class="foot-banner">
+    <img src="/images/footer-city.webp" alt="" loading="lazy" decoding="async">
+    <p class="label">Unabhängig aus Überzeugung · Öffentlich geschrieben</p>
+  </div><nav class="foot-nav" aria-label="Footer"><a href="/journal/de/" class="rollable"><span class="roll"><span>journal</span><span aria-hidden="true">journal</span></span>
+    </a><a href="/journal/de/archive/" class="rollable"><span class="roll"><span>archiv</span><span aria-hidden="true">archiv</span></span>
+    </a><a href="/journal/de/about/" class="rollable"><span class="roll"><span>über mich</span><span aria-hidden="true">über mich</span></span>
+    </a><a href="https://wellyington.github.io/de/" target="_blank" rel="noopener" class="rollable"><span class="roll"><span>hauptseite</span><span aria-hidden="true">hauptseite</span></span>
+    </a></nav>
+
+  <div class="rail rail--light">
+    <div class="foot-cols">
+      <div class="foot-col">
+        <p class="label">anderswo</p>
+        <ul class="foot-social"><li><a href="https://x.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>X</span><span aria-hidden="true">X</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://instagram.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>Instagram</span><span aria-hidden="true">Instagram</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://www.linkedin.com/in/wellyington/" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="/journal/de/feed.xml" class="rollable"><span class="roll"><span>RSS</span><span aria-hidden="true">RSS</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-col--right">
+        <p class="label">schreiben Sie mir</p>
+        <a class="foot-mail" href="mailto:welly.almeida@gmail.com">welly.almeida@gmail.com</a>
+        <p class="foot-small">Ich lese alle Antworten. Jede einzelne.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="wordmark-xl" aria-hidden="true">Wellyington</p><nav class="foot-legal" aria-label="Rechtliches">
+    <a href="/de/datenschutz/">Datenschutz</a>
+    <a href="/de/cookies/">Cookies</a>
+    <a href="/de/impressum/">Impressum</a>
+    <a href="#" data-cookie-settings>Cookie-Einstellungen</a>
+  </nav>
+
+  <div class="foot-colophon">
+    <span>© 2026 Wellyington</span>
+    <span>Gesetzt in Space Grotesk · Gebaut mit Jekyll</span>
+    <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
+  </div>
+</footer>
+
+
+  <div class="hover-peek" aria-hidden="true" data-peek><img alt=""></div>
+  <script src="/journal/assets/js/journal.js" defer></script>
+</body>
+</html>
