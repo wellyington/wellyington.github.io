@@ -284,14 +284,64 @@ section{position:relative}
 .chan li{font-family:var(--serif);font-size:clamp(18px,1.7vw,26px);text-align:center;padding:10px 8px;border-right:1px solid var(--line);color:var(--ink-2)}
 
 /* journal */
-.jgrid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink)}
-.jitem{padding:30px 30px 34px 0;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:20px;min-height:280px;transition:background .4s}
-.jitem+.jitem{padding-left:30px}
-.jitem:last-child{border-right:0}
-.jitem .k{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--bronze);font-weight:600}
-.jitem h3{font-size:clamp(22px,2vw,30px);line-height:1.15;flex:1}
-.jitem:hover h3{color:var(--bronze)}
-
+.jl{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,3.4vw,56px)}
+.jside{display:grid;gap:clamp(28px,3vw,44px);align-content:start}
+.jc{display:block;color:inherit}
+.jc .ph{position:relative;overflow:hidden;background:var(--stone);clip-path:inset(100% 0 0 0);transition:clip-path 1.4s cubic-bezier(.76,0,.24,1)}
+.jc.in .ph{clip-path:inset(0)}
+.jc .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.2);transition:transform 1.8s var(--ease),opacity .8s}
+.jc.in .ph img{transform:scale(1)}
+.jc.in:hover .ph img{transform:scale(1.05);transition-duration:1.2s}
+.jc .k{display:flex;gap:14px;align-items:center;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--bronze);margin:20px 0 12px}
+.jc .k time{color:var(--ink-2);font-weight:500}
+.jc .k time::before{content:"";display:inline-block;width:18px;height:1px;background:var(--line);vertical-align:middle;margin-right:14px}
+.jc h3{font-size:clamp(20px,1.7vw,26px);line-height:1.18;transition:color .3s}
+.jc:hover h3{color:var(--bronze)}
+.jc p{color:var(--ink-2);margin:12px 0 0;font-size:15px;max-width:56ch}
+.jc .rd{display:inline-flex;align-items:center;gap:12px;margin-top:18px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
+.jc .rd i{width:18px;height:1px;background:currentColor;transition:width .4s var(--ease)}
+.jc:hover .rd i{width:32px}
+.jc.big .ph{aspect-ratio:4/3}
+.jc.big h3{font-size:clamp(26px,2.4vw,36px)}
+.jc.row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:22px;align-items:start}
+.jc.row .ph{aspect-ratio:4/5}
+.jc.row .k{margin-top:2px}
+.jc.row p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}
+.jmore{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(48px,5vw,80px);border-top:1px solid var(--ink)}
+.jmore .jc{display:grid;grid-template-columns:88px minmax(0,1fr);gap:18px;padding:26px 26px 26px 0;border-right:1px solid var(--line)}
+.jmore .jc+.jc{padding-left:26px}
+.jmore .jc:last-child{border-right:0}
+.jmore .ph{aspect-ratio:1}
+.jmore .k{margin:0 0 8px}
+.jmore h3{font-size:17px;line-height:1.3}
+/* faq */
+.faq{background:var(--paper);border-top:1px solid var(--line)}
+.faq-wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,6vw,110px);align-items:start}
+.faq-side{position:sticky;top:120px;display:grid;gap:36px}
+.ftabs{display:flex;border:1px solid var(--ink);width:max-content}
+.ftabs button{border:0;background:none;padding:14px 22px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;cursor:pointer;transition:background .3s,color .3s}
+.ftabs button+button{border-left:1px solid var(--ink)}
+.ftabs button.on{background:var(--ink);color:var(--paper)}
+.ftabs button:not(.on):hover{background:var(--stone)}
+.faq-ask p{margin:0 0 10px;color:var(--ink-2)}
+.faq-list{border-top:1px solid var(--ink)}
+.fq{border-bottom:1px solid var(--line)}
+.fq button{width:100%;display:grid;grid-template-columns:40px minmax(0,1fr) 18px;gap:14px;align-items:baseline;padding:24px 0;background:none;border:0;text-align:left;cursor:pointer;color:inherit}
+.fq .n{font-size:11px;letter-spacing:.16em;color:var(--bronze);font-weight:600}
+.fq .q{font-family:var(--serif);font-size:clamp(18px,1.5vw,22px);line-height:1.3;transition:color .3s}
+.fq button:hover .q{color:var(--bronze)}
+.fq .pm{position:relative;width:14px;height:14px;align-self:center}
+.fq .pm::before,.fq .pm::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:currentColor;transition:transform .45s var(--ease)}
+.fq .pm::after{transform:rotate(90deg)}
+.fq.open .pm::after{transform:rotate(0)}
+.fq .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease)}
+.fq.open .a{grid-template-rows:1fr}
+.fq .a>div{overflow:hidden}
+.fq .a p{margin:0 0 26px 54px;color:var(--ink-2);max-width:60ch}
+.faq-list.swap{animation:fade .6s var(--ease)}
+@media (max-width:1100px){.jl{grid-template-columns:minmax(0,1fr)}.jside{grid-template-columns:repeat(2,minmax(0,1fr))}.jc.row{grid-template-columns:minmax(0,1fr)}.jc.row .ph{aspect-ratio:4/3}.jc.row .k{margin-top:18px}}
+@media (max-width:820px){.faq-wrap{grid-template-columns:minmax(0,1fr)}.faq-side{position:static;gap:24px}.jmore{grid-template-columns:minmax(0,1fr)}.jmore .jc,.jmore .jc+.jc{padding:20px 0;border-right:0;border-bottom:1px solid var(--line)}}
+@media (max-width:600px){.jside{grid-template-columns:minmax(0,1fr)}.jc.row{grid-template-columns:110px minmax(0,1fr);gap:16px}.jc.row .ph{aspect-ratio:1}.jc.row .k{margin:0 0 8px}.jc.row p{display:none}.jc h3,.jc.big h3{font-size:20px}.jc.big p{font-size:14px}.fq button{grid-template-columns:30px minmax(0,1fr) 14px;padding:20px 0;gap:10px}.fq .q{font-size:17px}.fq .a p{margin-left:0;font-size:15px}.ftabs{width:100%}.ftabs button{flex:1;padding:14px 10px}}
 /* contact */
 .contact{background:var(--ink);color:var(--paper)}
 .contact .eyebrow{color:rgba(247,252,253,.65)}
@@ -520,6 +570,7 @@ body:not(.loaded) .bookwrap{opacity:0;transform:translateY(40px)}
     <a href="#areas">Areas</a>
     <a href="#owners">Owners</a>
     <a href="#journal">Journal</a>
+    <a href="#faq">FAQ</a>
   </nav>
   <a href="#top" class="brand" aria-label="Marbella Superhost, home">
     <svg class="logo" viewBox="40 40 3176 958" role="img" aria-label="Marbella Superhost"><use href="#logo"/></svg>
@@ -537,7 +588,8 @@ body:not(.loaded) .bookwrap{opacity:0;transform:translateY(40px)}
     <a href="#areas">Areas <span>02</span></a>
     <a href="#owners">Owners <span>03</span></a>
     <a href="#journal">Journal <span>04</span></a>
-    <a href="#contact">Contact <span>05</span></a>
+    <a href="#faq">FAQ <span>05</span></a>
+    <a href="#contact">Contact <span>06</span></a>
   </nav>
   <div class="mfoot">
     <a href="tel:+34624032077">+34 624 032 077</a>
@@ -736,12 +788,29 @@ body:not(.loaded) .bookwrap{opacity:0;transform:translateY(40px)}
       <p class="eyebrow">Journal</p>
       <h2 style="margin-top:22px">Notes from<br><em>the coast.</em></h2>
     </div>
-    <p class="lede rv">Practical guides for owners, investors and anyone thinking of making the Costa del Sol home.</p>
+    <p class="lede rv">Practical guides for owners, investors and families thinking of making the Costa del Sol home — written by the team that hosts here every day.</p>
   </div>
-  <div class="jgrid">
-    <a class="jitem rv" href="https://marbellasuperhost.com/blog/" target="_blank" rel="noopener"><span class="k">For owners</span><h3>The Marbella property management guide, 2026–2027</h3><span class="link" style="align-self:flex-start">Read</span></a>
-    <a class="jitem rv" href="https://marbellasuperhost.com/blog/" target="_blank" rel="noopener"><span class="k">Investing</span><h3>Marbella as an investment for U.S. buyers</h3><span class="link" style="align-self:flex-start">Read</span></a>
-    <a class="jitem rv" href="https://marbellasuperhost.com/blog/" target="_blank" rel="noopener"><span class="k">Relocation</span><h3>Moving to the Costa del Sol: a relocation guide</h3><span class="link" style="align-self:flex-start">Read</span></a>
+  <div class="jl" id="jl"></div>
+  <div class="jmore" id="jmore"></div>
+</section>
+
+<section class="sec faq" id="faq">
+  <div class="faq-wrap">
+    <div class="faq-side">
+      <div class="rv">
+        <p class="eyebrow">FAQ</p>
+        <h2 style="margin-top:22px">Questions,<br><em>answered.</em></h2>
+      </div>
+      <div class="ftabs rv" role="tablist" aria-label="FAQ audience">
+        <button role="tab" class="on" aria-selected="true" data-t="guests">For guests</button>
+        <button role="tab" aria-selected="false" data-t="owners">For owners</button>
+      </div>
+      <div class="faq-ask rv">
+        <p>Can't find what you're looking for?</p>
+        <a class="link" href="#contact">Speak with Simona</a>
+      </div>
+    </div>
+    <div class="faq-list rv" id="faqList" role="tabpanel"></div>
   </div>
 </section>
 
@@ -775,7 +844,7 @@ body:not(.loaded) .bookwrap{opacity:0;transform:translateY(40px)}
   <div class="frow">
     <span>© <span id="yr"></span> Marbella Superhost · Estepona, Spain</span>
     <nav aria-label="Footer">
-      <a href="#stays">Stays</a><a href="#owners">Owners</a><a href="#journal">Journal</a><a href="#contact">Contact</a>
+      <a href="#stays">Stays</a><a href="#owners">Owners</a><a href="#journal">Journal</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
     </nav>
     <span>Website by <a href="https://wellyington.github.io/" target="_blank" rel="noopener" style="color:var(--paper)">Wellyington</a></span>
   </div>
@@ -971,13 +1040,63 @@ const onS=()=>hdr.classList.toggle('solid',scrollY>40);addEventListener('scroll'
 burger.onclick=()=>{const o=body.classList.toggle('menu-open');burger.setAttribute('aria-expanded',o);mmenu.setAttribute('aria-hidden',!o)};
 mmenu.querySelectorAll('a').forEach(a=>a.onclick=()=>{body.classList.remove('menu-open');burger.setAttribute('aria-expanded','false')});
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(body.classList.contains('d-open'))closeD();body.classList.remove('menu-open')}});
-const secs=['stays','areas','owners','journal'].map(id=>document.getElementById(id));
+const secs=['stays','areas','owners','journal','faq'].map(id=>document.getElementById(id));
 addEventListener('scroll',()=>{let c=null;secs.forEach(s=>{if(s.getBoundingClientRect().top<200)c=s.id});document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+c))},{passive:true});
 
 /* reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
 document.querySelectorAll('.rv,.card').forEach((el,i)=>{if(el.classList.contains('card'))el.style.transitionDelay=(i%3)*90+'ms';io.observe(el)});
 document.getElementById('yr').textContent=new Date().getFullYear();
+
+/* journal — articles from their own blog */
+{
+const B='https://marbellasuperhost.com/';
+const posts=[
+ {u:'airbnb-management-marbella',img:'j-airbnb',k:'For owners',d:'2026-07',t:'Airbnb management in Marbella: everything owners need to know',p:'How Airbnb management works on the coast, what’s included, what it costs — and how professional hosting can lift your rental income.'},
+ {u:'property-management-marbella-guide',img:'j-guide',k:'Guide',d:'2026-07',t:'Property management in Marbella: the complete 2026–27 guide',p:'The real costs, platform fees, management commissions, expected income and hidden expenses — read before you rent your home.'},
+ {u:'moving-to-marbella-relocation-guide',img:'marbella-beach',k:'Relocation',d:'2026-07',t:'Moving to Marbella: a relocation guide for families and owners',p:'Renting, schools, healthcare, cost of living, visas and family life — everything for a smooth move to the Costa del Sol.'},
+ {u:'why-use-a-property-manager',img:'j-manager',k:'For owners',d:'2023-11',t:'Why use a property manager?'},
+ {u:'americans-are-buying-homes-in-spain-more-than-ever',img:'j-americans',k:'Market',d:'2023-11',t:'Americans are buying homes in Spain more than ever'},
+ {u:'marbella-the-ideal-investment-for-u-s-citizens',img:'j-banus',k:'Investing',d:'2023-11',t:'Marbella: the ideal investment destination for U.S. citizens'}
+];
+const mo=d=>new Date(d+'-15').toLocaleDateString('en-GB',{month:'short',year:'numeric'});
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const card=(x,cls)=>`<a class="jc ${cls}" href="${B+x.u}/" target="_blank" rel="noopener"><div class="ph"><img src="${src(x.img)}" alt="" loading="lazy"></div><div><div class="k"><span>${x.k}</span><time datetime="${x.d}">${mo(x.d)}</time></div><h3>${esc(x.t)}</h3>${x.p?`<p>${esc(x.p)}</p>`:''}${cls!=='sm'?'<span class="rd">Read article <i></i></span>':''}</div></a>`;
+document.getElementById('jl').innerHTML=card(posts[0],'big')+`<div class="jside">${card(posts[1],'row')+card(posts[2],'row')}</div>`;
+document.getElementById('jmore').innerHTML=posts.slice(3).map(x=>card(x,'sm')).join('');
+document.querySelectorAll('.jc').forEach((el,i)=>{el.style.transitionDelay=(i%3)*80+'ms';io.observe(el)});
+}
+
+/* FAQ — owner answers from their property-management page */
+{
+const F={guests:[
+ ['How do I book a stay?','Choose a home, add your dates and number of guests, and send a request. Simona personally confirms availability and the final rate — there is no payment until your dates are confirmed.'],
+ ['Is there someone to help during my stay?','Yes. Our local team is on hand 24/7 for anything you need, from arrival to departure.'],
+ ['What is included with every stay?','A personal check-in, professional cleaning and round-the-clock local support. Each home’s page lists its bedrooms, bathrooms and how many guests it sleeps.'],
+ ['Do you offer longer stays?','Yes. Alongside holiday stays we also arrange long-term rentals on the coast — tell us your dates and we’ll suggest the right home.'],
+ ['Which areas do you cover?','Homes between Marbella and Estepona: La Mairena & Ojén, Nueva Andalucía, Marbella Centre, the Golden Mile & Guadalmina, Cabopino & Marbella East, and Estepona, where our office is.']
+],owners:[
+ ['What services do you offer property owners?','A complete management service: guest management, cleaning, maintenance and marketing your property to the right renters.'],
+ ['How do you keep my property secure?','We carry out regular inspections, install security systems if needed and make sure only verified guests have access to your home.'],
+ ['Are there regulations for renting in Marbella and Estepona?','Yes — both have specific rules for short-term rentals. We make sure your property complies with local law and obtain the necessary licences for you.'],
+ ['How do you handle maintenance and repairs?','A dedicated maintenance team carries out regular checks and deals with any issue promptly, keeping your home in top condition.'],
+ ['How do you set the rental price?','We analyse location, size, amenities and current demand across Marbella and Estepona, pricing your home competitively to maximise occupancy and revenue.'],
+ ['How can I keep track of bookings and earnings?','Owners get a dashboard to follow bookings, guest reviews and earnings in real time.'],
+ ['Can I still use my home myself?','Of course. Tell us the dates you’d like to keep for personal use and we’ll block them from bookings.'],
+ ['How are guest disputes or damages handled?','Our team handles disputes professionally. For damages there is a security deposit system and an insurance policy covering significant damage.'],
+ ['Is there a long-term contract?','No. We work on a flexible model — you choose how long you’d like our services.'],
+ ['How do I get started?','Contact our team or request a free assessment above, and we’ll guide you through onboarding until your home is ready for its first guests.']
+]};
+const list=document.getElementById('faqList');
+function renderF(t){list.innerHTML=F[t].map(([q,a],i)=>`<div class="fq${i===0?' open':''}"><button aria-expanded="${i===0}" id="fq-${t}-${i}"><span class="n">${String(i+1).padStart(2,'0')}</span><span class="q">${q}</span><span class="pm"></span></button><div class="a" role="region" aria-labelledby="fq-${t}-${i}"><div><p>${a}</p></div></div></div>`).join('');
+  list.classList.remove('swap');void list.offsetWidth;list.classList.add('swap');
+  list.querySelectorAll('.fq button').forEach(b=>b.onclick=()=>{const it=b.parentElement,o=it.classList.toggle('open');b.setAttribute('aria-expanded',o)})}
+document.querySelectorAll('.ftabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.ftabs button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});renderF(b.dataset.t)});
+renderF('guests');
+const ld={"@context":"https://schema.org","@type":"FAQPage","mainEntity":[...F.guests,...F.owners].map(([q,a])=>({"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}}))};
+const sc=document.createElement('script');sc.type='application/ld+json';sc.textContent=JSON.stringify(ld);document.head.appendChild(sc);
+}
+
 /* image fade-in */
 const markOk=i=>{if(i.complete&&i.naturalWidth)i.classList.add('ok')};
 document.addEventListener('load',e=>{if(e.target.tagName==='IMG')e.target.classList.add('ok')},true);
