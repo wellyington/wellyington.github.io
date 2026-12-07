@@ -338,8 +338,16 @@ footer{background:var(--ink);color:rgba(247,252,253,.6);padding:0 var(--pad) 36p
 }
 @media (max-width:820px){
   .logo{height:38px}.hdr.solid .logo{height:32px}
-  .hero{min-height:0;padding-top:118px}
-  .hero-bg::after{background:linear-gradient(180deg,rgba(3,4,94,.6) 0%,rgba(3,4,94,.45) 40%,rgba(3,4,94,.8) 100%)}
+  .hero{min-height:100svh;padding-top:100px;padding-bottom:20px}
+  .hero .lede,.hero-cap,.book-foot span+span{display:none}
+  .hero h1{font-size:clamp(32px,8.8vw,46px);line-height:1.04;margin:0}
+  .bookwrap{margin-top:22px}
+  .book-tab{padding:10px 16px;font-size:10px}
+  .book .f{padding:13px 16px 12px}
+  .book select,.book input{font-size:17px;padding-top:4px}
+  .book .btn{min-height:58px}
+  .book-foot{margin-top:12px;font-size:12px}
+  .hero-bg::after{background:linear-gradient(180deg,rgba(3,4,94,.5) 0%,rgba(3,4,94,.12) 30%,rgba(3,4,94,.55) 55%,rgba(3,4,94,.85) 100%)}
   .hero-in{grid-template-columns:1fr;gap:22px}
   .hero-cap{align-items:flex-start;text-align:left}
   .hero-cap .m,.hero-cap .t{display:none}
