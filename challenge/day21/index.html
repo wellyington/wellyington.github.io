@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#012A4A">
+<title>Skypro 360 — Limpieza de fachadas con dron en altura · Estepona</title>
+<meta name="description" content="Skypro 360 limpia, protege e inspecciona fachadas, cristales e infraestructuras con dron hasta 120 metros. Sin andamios, sin personal en altura. Autorización AESA. Estepona, Málaga — toda España.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preload" href="fonts/sora-latin-200-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{
+  /* palette: #012A4A #013A63 #01497C #014F86 #2A6F97 #2C7DA0 #468FAF #61A5C2 #89C2D9 #A9D6E5 */
+  --n9:#012A4A;--n8:#013A63;--n7:#01497C;--n6:#014F86;
+  --b5:#2A6F97;--b45:#2C7DA0;--b4:#468FAF;--b3:#61A5C2;--b2:#89C2D9;--b1:#A9D6E5;
+  --paper:#F1F6F8;--paper-2:#E4EEF2;
+  --on-dark:#EAF4F8;--on-dark-2:rgba(169,214,229,.72);--hair-d:rgba(169,214,229,.18);
+  --ink:#012A4A;--ink-2:#2A5674;--hair-l:rgba(1,42,74,.14);
+  --sans:'Sora',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;
+  --pad:clamp(20px,4vw,64px);--ease:cubic-bezier(.2,.75,.1,1);
+  --sky-top:#012A4A;
+}
+*,*::before,*::after{box-sizing:border-box;border-radius:0!important}
+html{-webkit-text-size-adjust:100%}
+html[lang=es] .en,html[lang=en] .es{display:none!important}
+body{margin:0;background:var(--n9);color:var(--on-dark);font-family:var(--sans);font-weight:300;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+::selection{background:var(--b1);color:var(--n9)}
+:focus-visible{outline:1px solid var(--b1);outline-offset:3px}
+.paper :focus-visible{outline-color:var(--n7)}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;z-index:300;background:var(--b1);color:var(--n9);padding:10px 14px}
+.wrap{max-width:1480px;margin:0 auto;padding:0 var(--pad) 0 max(var(--pad),76px)}
+@media (max-width:1024px){.wrap{padding:0 var(--pad)}}
+
+/* ---------- type ---------- */
+.mono{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:400}
+.tag{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--b2);display:flex;align-items:center;gap:12px}
+.tag b{font-weight:500;color:var(--b1)}
+.tag::before{content:"";width:22px;height:1px;background:currentColor}
+.paper .tag{color:var(--b5)}.paper .tag b{color:var(--n7)}
+h1,h2,h3{font-weight:200;letter-spacing:-.035em;line-height:1.02;margin:0}
+h1{font-size:clamp(44px,6.2vw,104px)}
+h2{font-size:clamp(36px,5vw,80px)}
+h3{font-size:clamp(22px,2vw,30px);font-weight:300;letter-spacing:-.02em}
+.dim{color:var(--b3)}
+.paper .dim{color:var(--b5)}
+.lede{font-size:clamp(16px,1.25vw,19px);color:var(--on-dark-2);max-width:50ch;line-height:1.65}
+.paper .lede{color:var(--ink-2)}
+
+/* ---------- buttons ---------- */
+.btn{position:relative;display:inline-flex;align-items:center;gap:14px;height:54px;padding:0 26px;font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;border:1px solid var(--b1);background:var(--b1);color:var(--n9);cursor:pointer;overflow:hidden;isolation:isolate;transition:color .4s var(--ease),border-color .4s}
+.btn::before{content:"";position:absolute;inset:0;background:#fff;transform:translateY(101%);transition:transform .55s var(--ease);z-index:-1}
+.btn:hover::before{transform:none}
+.btn .arr{width:18px;height:1px;background:currentColor;position:relative;transition:width .4s var(--ease)}
+.btn .arr::after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
+.btn:hover .arr{width:28px}
+.btn.ghost{background:transparent;color:var(--on-dark);border-color:var(--hair-d)}
+.btn.ghost::before{background:var(--b1)}
+.btn.ghost:hover{color:var(--n9);border-color:var(--b1)}
+.paper .btn{background:var(--n9);color:#fff;border-color:var(--n9)}
+.paper .btn::before{background:var(--n6)}
+
+/* ---------- 3D stage + sky ---------- */
+#skybg{position:fixed;inset:0;z-index:-2;background:linear-gradient(180deg,var(--sky-top) 0%,var(--n9) 78%)}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:block;pointer-events:none}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- loader ---------- */
+#loader{position:fixed;inset:0;z-index:400;background:var(--n9);display:grid;place-items:center;transition:opacity .8s var(--ease),visibility .8s}
+#loader.done{opacity:0;visibility:hidden}
+#loader .box{display:grid;justify-items:center;gap:26px}
+#loader img{width:74px;height:auto}
+#loader .bar{width:200px;height:1px;background:var(--hair-d);position:relative;overflow:hidden}
+#loader .bar i{position:absolute;inset:0;background:var(--b1);transform:scaleX(var(--p,0));transform-origin:left;transition:transform .3s}
+#loader .mono{color:var(--b2)}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;height:78px;display:flex;align-items:center;transition:background .5s,border-color .5s,transform .5s var(--ease);border-bottom:1px solid transparent}
+.nav.solid{background:rgba(1,42,74,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom-color:var(--hair-d)}
+.nav.hide{transform:translateY(-100%)}
+.nav .wrap{width:100%;display:flex;align-items:center;justify-content:space-between;gap:28px}
+.brand{display:flex;align-items:center;gap:14px;flex-shrink:0}
+.brand .mk{height:38px;width:auto}
+.brand .wm{height:14px;width:auto}
+.brand .sep{width:1px;height:26px;background:var(--hair-d)}
+.brand .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--b2);line-height:1.35}
+.nav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0}
+.nav ul a{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--on-dark-2);position:relative;padding:6px 0;transition:color .3s}
+.nav ul a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--b1);transition:right .45s var(--ease)}
+.nav ul a:hover,.nav ul a.on{color:var(--on-dark)}
+.nav ul a:hover::after,.nav ul a.on::after{right:0}
+.nav .right{display:flex;align-items:center;gap:18px}
+.lang{display:flex;border:1px solid var(--hair-d)}
+.lang button{background:none;border:0;padding:8px 10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--on-dark-2);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--b1);color:var(--n9)}
+.nav .btn{height:42px;padding:0 18px}
+.burger{display:none;width:44px;height:44px;border:1px solid var(--hair-d);background:none;cursor:pointer;position:relative}
+.burger i{position:absolute;left:12px;right:12px;height:1px;background:var(--on-dark);transition:transform .4s var(--ease),top .4s var(--ease)}
+.burger i:nth-child(1){top:17px}.burger i:nth-child(2){top:26px}
+.menu-open .burger i:nth-child(1){top:21px;transform:rotate(45deg)}
+.menu-open .burger i:nth-child(2){top:21px;transform:rotate(-45deg)}
+.drawer{position:fixed;inset:78px 0 0 0;z-index:99;background:var(--n9);border-top:1px solid var(--hair-d);padding:30px var(--pad);display:flex;flex-direction:column;gap:6px;transform:translateY(-12px);opacity:0;visibility:hidden;transition:all .45s var(--ease)}
+.menu-open .drawer{transform:none;opacity:1;visibility:visible}
+.drawer a.big{font-size:34px;font-weight:200;letter-spacing:-.03em;padding:12px 0;border-bottom:1px solid var(--hair-d);display:flex;justify-content:space-between;align-items:baseline}
+.drawer a.big span.mono{color:var(--b3)}
+.drawer .foot{margin-top:auto;display:grid;gap:8px;padding-bottom:30px}
+
+/* ---------- HUD ---------- */
+.hud{position:fixed;z-index:60;pointer-events:none;mix-blend-mode:difference;color:#fff}
+.alt{left:16px;top:50%;transform:translateY(-50%);display:flex;gap:12px;align-items:center}
+.alt .scale{position:relative;width:12px;height:min(46vh,420px);border-left:1px solid rgba(255,255,255,.5)}
+.alt .scale i{position:absolute;left:0;height:1px;width:6px;background:rgba(255,255,255,.5)}
+.alt .scale i.l{width:12px;background:#fff}
+.alt .cur{position:absolute;left:-1px;width:18px;height:1px;background:#fff;transition:none}
+.alt .cur::after{content:"";position:absolute;right:-6px;top:-3px;border-left:6px solid #fff;border-top:3.5px solid transparent;border-bottom:3.5px solid transparent}
+.alt .read{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;line-height:1.8;writing-mode:vertical-rl;transform:rotate(180deg)}
+.sect{right:var(--pad);bottom:28px;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;display:flex;gap:14px;align-items:center}
+.sect .ln{width:36px;height:1px;background:#fff;opacity:.6}
+
+/* ---------- sections ---------- */
+section{position:relative}
+.dark{color:var(--on-dark)}
+.paper{background:var(--paper);color:var(--ink);position:relative;z-index:2}
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}.rv.d4{transition-delay:.32s}
+
+/* hero */
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-top:120px}
+.hero .wrap{width:100%}
+.hero .copy{max-width:980px;padding-left:clamp(0px,3vw,56px)}
+.hero h1{margin:26px 0 30px}
+.hero h1 .l2{display:block;color:var(--b3)}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:38px}
+.strip{margin-top:clamp(48px,8vh,90px);display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--hair-d)}
+.strip div{padding:18px 18px 26px 0;border-right:1px solid var(--hair-d);display:grid;gap:6px}
+.strip div+div{padding-left:18px}
+.strip div:last-child{border-right:0}
+.strip .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--b3);text-transform:uppercase}
+.strip .v{font-size:15px;font-weight:400}
+.strip .v em{font-style:normal;color:var(--b1)}
+.cue{position:absolute;right:var(--pad);top:50%;display:flex;flex-direction:column;align-items:center;gap:14px;font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--b2);writing-mode:vertical-rl}
+.cue i{width:1px;height:70px;background:linear-gradient(var(--b1),transparent);animation:cue 2.4s var(--ease) infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* manifesto */
+.manifesto{min-height:170vh;display:flex;align-items:flex-start;padding-top:20vh}
+.manifesto .wrap{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.manifesto .txt{grid-column:2;position:sticky;top:max(110px,16vh);padding:30px 0}
+.manifesto h2{font-size:clamp(26px,2.7vw,44px);line-height:1.16;margin:26px 0 30px;letter-spacing:-.03em}
+.manifesto h2 .w{opacity:.16;transition:opacity .35s}
+.manifesto h2 .w.on{opacity:1}
+.manifesto h2 .hl{color:var(--b1)}
+.disc{display:grid;grid-template-columns:repeat(5,auto);gap:0;border-top:1px solid var(--hair-d);margin-top:40px;justify-content:start}
+.disc span{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--b2);padding:14px 18px 0 0;margin-right:18px;border-right:1px solid var(--hair-d)}
+.disc span:last-child{border:0}
+
+/* figures */
+.figures{min-height:130vh;display:flex;flex-direction:column;justify-content:space-between;padding:16vh 0 8vh}
+.figures .head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end}
+.figures h2{max-width:13ch}
+.figures .head p{justify-self:end;max-width:36ch}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--hair-d);background:linear-gradient(180deg,rgba(1,42,74,0),rgba(1,42,74,.65));margin-top:50vh}
+.stat{padding:28px 24px 10px 0;border-right:1px solid var(--hair-d)}
+.stat+.stat{padding-left:24px}
+.stat:last-child{border:0}
+.stat .n{font-size:clamp(54px,6.4vw,108px);font-weight:200;letter-spacing:-.05em;line-height:1;display:flex;align-items:baseline;gap:4px}
+.stat .n small{font-size:.36em;color:var(--b3);letter-spacing:-.02em}
+.stat .t{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--b1);margin:18px 0 6px}
+.stat p{margin:0;font-size:14px;color:var(--on-dark-2);max-width:26ch}
+
+/* modules (pinned) */
+.modules{height:360vh}
+.modules .pin,.sectors .pin{background:linear-gradient(90deg,rgba(1,42,74,.92) 0%,rgba(1,42,74,.72) 30%,rgba(1,42,74,0) 56%)}
+.modules .pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;padding-top:40px}
+.modules .wrap{width:100%;display:grid;grid-template-columns:minmax(0,560px) 1fr;gap:40px}
+.mod-nav{display:flex;gap:0;margin:30px 0 44px;border-bottom:1px solid var(--hair-d)}
+.mod-nav button{flex:1;background:none;border:0;text-align:left;padding:0 0 14px;cursor:pointer;color:var(--on-dark-2);font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;position:relative;transition:color .3s}
+.mod-nav button i{position:absolute;left:0;bottom:-1px;height:1px;background:var(--b1);width:calc(var(--p,0)*100%)}
+.mod-nav button.on{color:var(--on-dark)}
+.mod-stage{position:relative;min-height:470px}
+.mod{position:absolute;inset:0;opacity:0;visibility:hidden;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease),visibility .6s}
+.mod.on{opacity:1;visibility:visible;transform:none}
+.mod h3{font-size:clamp(48px,5.6vw,92px);font-weight:200;letter-spacing:-.05em;line-height:.95}
+.mod h3 sup{font-family:var(--mono);font-size:12px;letter-spacing:.14em;vertical-align:top;margin-left:10px;color:var(--b3);font-weight:400}
+.mod .sub{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--b1);margin:16px 0 22px}
+.mod p{color:var(--on-dark-2);max-width:46ch;margin:0 0 26px}
+.spec{width:100%;border-collapse:collapse;max-width:500px}
+.spec td{padding:11px 0;border-top:1px solid var(--hair-d);font-size:14px}
+.spec td:first-child{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--b3);width:44%}
+.spec tr:last-child td{border-bottom:1px solid var(--hair-d)}
+.replaces{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px 18px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--on-dark-2)}
+.replaces s{text-decoration-color:var(--b3)}
+.replaces b{font-weight:400;color:var(--b2)}
+.readout{position:absolute;right:var(--pad);top:120px;text-align:right;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--b2);line-height:2}
+.readout b{color:var(--on-dark);font-weight:400}
+
+/* pre-flight (paper) */
+.check{padding:clamp(90px,14vh,160px) 0}
+.check .top{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:70px}
+.check .top h2{max-width:12ch;margin-top:24px}
+.check .top .lede{justify-self:end}
+.list{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--hair-l)}
+.item{display:grid;grid-template-columns:64px 1fr 30px;gap:18px;padding:28px 0;border-bottom:1px solid var(--hair-l);align-items:start}
+.list .item:nth-child(odd){padding-right:40px;border-right:1px solid var(--hair-l)}
+.list .item:nth-child(even){padding-left:40px}
+.item .ix{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--b5);padding-top:6px}
+.item h3{font-size:20px;font-weight:400;letter-spacing:-.015em;line-height:1.3}
+.item p{margin:8px 0 0;color:var(--ink-2);font-size:14.5px;max-width:44ch}
+.item .ok{width:22px;height:22px;border:1px solid var(--n7);position:relative;margin-top:3px}
+.item .ok::after{content:"";position:absolute;left:7px;top:3px;width:5px;height:10px;border-right:1px solid var(--n7);border-bottom:1px solid var(--n7);transform:rotate(45deg) scale(0);transition:transform .5s var(--ease) .2s}
+.item.in .ok::after{transform:rotate(45deg) scale(1)}
+.sysline{margin-top:34px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--b5)}
+.sysline b{color:var(--n7);font-weight:500}
+.sysline b::before{content:"";display:inline-block;width:7px;height:7px;background:var(--b45);margin-right:10px;animation:blink 1.6s steps(2) infinite}
+@keyframes blink{50%{opacity:.15}}
+
+/* operations (paper) */
+.ops{padding:0 0 clamp(90px,14vh,160px);background:var(--paper-2)}
+.ops .top{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding-top:clamp(90px,14vh,160px);margin-bottom:60px;align-items:end}
+.ops .top h2{margin-top:24px}
+.ops .top .lede{justify-self:end}
+.reel{display:grid;grid-template-columns:1.05fr .9fr 1.05fr;gap:clamp(12px,1.6vw,24px);align-items:start}
+.frame{position:relative;background:var(--n9);overflow:hidden;cursor:pointer;border:0;padding:0;text-align:left;width:100%}
+.frame video,.frame img{width:100%;aspect-ratio:9/16;object-fit:cover;transition:transform 1.4s var(--ease),filter .6s}
+.frame img{aspect-ratio:582/900}
+.frame:hover video,.frame:hover img{transform:scale(1.04)}
+.frame .cap{position:absolute;left:0;right:0;bottom:0;padding:16px 18px;display:flex;justify-content:space-between;align-items:flex-end;background:linear-gradient(transparent,rgba(1,42,74,.85));color:#fff}
+.frame .cap .mono{font-size:10.5px}
+.frame .cap .mono:first-child{color:var(--b1)}
+.frame .rec{position:absolute;top:16px;left:18px;display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:#fff}
+.frame .rec::before{content:"";width:7px;height:7px;background:#fff;animation:blink 1.4s steps(2) infinite}
+.frame .exp{position:absolute;top:12px;right:12px;width:34px;height:34px;border:1px solid rgba(255,255,255,.5);display:grid;place-items:center;opacity:0;transition:opacity .3s}
+.frame:hover .exp{opacity:1}
+.frame .exp::before{content:"";width:10px;height:10px;border:1px solid #fff;border-left:0;border-bottom:0;transform:translate(-1px,1px)}
+.reel .mid{margin-top:clamp(40px,10vw,140px)}
+.reel .note{margin-top:22px;font-size:14px;color:var(--ink-2);max-width:34ch}
+.lb{position:fixed;inset:0;z-index:500;background:rgba(1,26,46,.96);display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.lb.on{opacity:1;visibility:visible}
+.lb .in{max-height:88vh;max-width:min(92vw,560px)}
+.lb video,.lb img{max-height:88vh;width:auto;margin:0 auto}
+.lb .x{position:absolute;top:22px;right:var(--pad);height:44px;padding:0 16px;background:none;border:1px solid var(--hair-d);color:#fff;font-family:var(--mono);font-size:11px;letter-spacing:.16em;cursor:pointer}
+
+/* sectors (orbit) */
+.sectors{height:280vh}
+.sectors .pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center}
+.sectors .wrap{width:100%;display:grid;grid-template-columns:minmax(0,600px) 1fr;gap:40px}
+.sectors h2{margin:24px 0 44px;max-width:11ch}
+.sec-list{border-top:1px solid var(--hair-d)}
+.sec{display:grid;grid-template-columns:70px 1fr auto;gap:10px;padding:20px 0;border-bottom:1px solid var(--hair-d);opacity:.38;transition:opacity .5s}
+.sec.on{opacity:1}
+.sec .ix{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--b3);padding-top:9px}
+.sec h3{font-size:clamp(24px,2.4vw,36px);font-weight:200;letter-spacing:-.03em}
+.sec p{margin:0;max-height:0;overflow:hidden;color:var(--on-dark-2);font-size:14.5px;max-width:44ch;transition:max-height .6s var(--ease),margin .6s var(--ease)}
+.sec.on p{max-height:90px;margin-top:10px}
+.sec .deg{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--b2);padding-top:9px}
+.orbit-read{position:absolute;right:var(--pad);bottom:12vh;text-align:right}
+.orbit-read .big{font-size:clamp(60px,7vw,120px);font-weight:200;letter-spacing:-.05em;line-height:1}
+.orbit-read .mono{color:var(--b2)}
+
+/* mission process + clients (paper) */
+.mission{padding:clamp(90px,14vh,160px) 0}
+.mission .top{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:70px}
+.mission .top h2{margin-top:24px;max-width:12ch}
+.mission .top .lede{justify-self:end}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);position:relative}
+.step{padding:30px 28px 10px 0;position:relative}
+.step+.step{padding-left:28px;border-left:1px solid var(--hair-l)}
+.step .ix{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--b5);display:flex;justify-content:space-between}
+.step h3{font-size:24px;font-weight:300;margin:30px 0 12px}
+.step p{margin:0;color:var(--ink-2);font-size:14.5px}
+.step::before{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;background:var(--ink)}
+.step+.step::before{left:-4px}
+.brandrow{margin-top:clamp(90px,12vh,140px);display:grid;grid-template-columns:minmax(260px,.8fr) 1.6fr;border:1px solid var(--hair-l);background:#fff}
+.brandrow .logo{padding:clamp(30px,4vw,60px);border-right:1px solid var(--hair-l);display:grid;place-items:center;background:#fff}
+.brandrow .logo img{width:min(220px,70%);height:auto}
+.brandrow .cl{display:grid;grid-template-rows:auto 1fr}
+.brandrow .cl .h{padding:26px 30px;border-bottom:1px solid var(--hair-l);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.brandrow .cl .h h3{font-size:24px;font-weight:300}
+.logos{display:grid;grid-template-columns:repeat(3,1fr)}
+.logos div{display:grid;place-items:center;padding:40px 24px;border-right:1px solid var(--hair-l);min-height:170px}
+.logos div:last-child{border:0}
+.logos img{max-height:58px;max-width:150px;width:auto;filter:grayscale(1) contrast(1.1);opacity:.75;transition:filter .5s,opacity .5s}
+.logos div:hover img{filter:none;opacity:1}
+
+/* contact */
+.contact{padding:clamp(120px,16vh,180px) 0 clamp(70px,10vh,120px);min-height:100vh}
+.contact .wrap{display:grid;grid-template-columns:1fr minmax(0,620px);gap:clamp(30px,5vw,90px)}
+.contact h2{margin:24px 0 26px}
+.cinfo{margin-top:42px;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--hair-d);max-width:560px}
+.cinfo div{padding:18px 18px 18px 0;border-bottom:1px solid var(--hair-d)}
+.cinfo div:nth-child(even){padding-left:18px;border-left:1px solid var(--hair-d)}
+.cinfo .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--b3);display:block;margin-bottom:6px}
+.cinfo a,.cinfo span.v{font-size:15px;font-weight:400}
+.cinfo a:hover{color:var(--b1)}
+form.mission-form{background:rgba(1,58,99,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--hair-d);padding:clamp(24px,3vw,44px);align-self:start}
+.form-h{display:flex;justify-content:space-between;align-items:center;padding-bottom:20px;border-bottom:1px solid var(--hair-d);margin-bottom:8px}
+.form-h .mono{color:var(--b2)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+.field{position:relative;padding-top:18px}
+.field label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--b3);margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--hair-d);padding:8px 0 11px;font-size:15px;font-weight:300;color:var(--on-dark);outline:none;transition:border-color .3s;-webkit-appearance:none;appearance:none}
+.field select{background-image:linear-gradient(45deg,transparent 50%,var(--b2) 50%),linear-gradient(135deg,var(--b2) 50%,transparent 50%);background-position:calc(100% - 10px) 50%,calc(100% - 5px) 50%;background-size:5px 5px;background-repeat:no-repeat;cursor:pointer}
+.field select option{background:var(--n8);color:#fff}
+.field textarea{resize:vertical;min-height:96px}
+.field input:focus,.field select:focus,.field textarea:focus{border-bottom-color:var(--b1)}
+.field input::placeholder,.field textarea::placeholder{color:rgba(169,214,229,.35)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.chips label{margin:0;cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;padding:9px 14px;border:1px solid var(--hair-d);font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--on-dark-2);transition:all .3s}
+.chips input:checked+span{background:var(--b1);border-color:var(--b1);color:var(--n9)}
+.chips input:focus-visible+span{outline:1px solid var(--b1);outline-offset:2px}
+.consent{display:flex;gap:12px;margin:24px 0 26px;font-size:12.5px;color:var(--on-dark-2);line-height:1.55;cursor:pointer}
+.consent input{appearance:none;-webkit-appearance:none;width:18px;height:18px;border:1px solid var(--b3);flex-shrink:0;margin-top:2px;cursor:pointer;position:relative}
+.consent input:checked{background:var(--b1);border-color:var(--b1)}
+.consent input:checked::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border-right:1.5px solid var(--n9);border-bottom:1.5px solid var(--n9);transform:rotate(45deg)}
+.form-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.form-foot .mono{color:var(--b3);font-size:10.5px}
+.form-msg{margin-top:16px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--b1);min-height:1em}
+
+/* footer */
+footer{position:relative;z-index:2;background:#011f37;border-top:1px solid var(--hair-d);padding:70px 0 34px}
+.f-top{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:40px;padding-bottom:60px;border-bottom:1px solid var(--hair-d)}
+.f-brand img.mk{height:64px;width:auto}
+.f-brand img.wm{height:18px;width:auto;margin-top:18px}
+.f-brand p{color:var(--on-dark-2);font-size:14px;max-width:34ch;margin:20px 0 0}
+footer h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--b3);font-weight:400;margin:6px 0 18px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+footer ul a{font-size:14.5px;color:var(--on-dark-2);transition:color .3s}
+footer ul a:hover{color:#fff}
+.f-bot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:28px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--b3)}
+.f-bot a{color:var(--on-dark)}
+.f-bot a:hover{color:var(--b1)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1180px){
+  .nav ul{display:none}
+  .burger{display:block}
+  .nav .btn{display:none}
+}
+@media (max-width:1024px){
+  .alt,.sect,.cue{display:none}
+  .strip{grid-template-columns:repeat(3,1fr)}
+  .strip div:nth-child(3){border-right:0}
+  .strip div:nth-child(4){padding-left:0}
+  .strip div:nth-child(n+4){border-top:1px solid var(--hair-d)}
+  .manifesto .wrap{grid-template-columns:1fr}
+  .manifesto .txt{grid-column:1;top:auto;position:relative;background:linear-gradient(90deg,rgba(1,42,74,.85),rgba(1,42,74,.4));padding:30px 0}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(3){padding-left:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--hair-d)}
+  .figures .head,.check .top,.ops .top,.mission .top{grid-template-columns:1fr}
+  .figures .head p,.check .top .lede,.ops .top .lede,.mission .top .lede{justify-self:start}
+  .modules .wrap,.sectors .wrap{grid-template-columns:1fr}
+  .modules .pin,.sectors .pin{align-items:flex-end;padding-bottom:5vh}
+  .mod-stage{min-height:420px}
+  .mod-wrap,.sectors .copy{background:linear-gradient(180deg,rgba(1,42,74,0),rgba(1,42,74,.92) 18%);padding-top:40px}
+  .readout,.orbit-read{display:none}
+  .contact .wrap{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .step:nth-child(3){padding-left:0;border-left:0}
+  .step:nth-child(n+3){border-top:1px solid var(--hair-l);margin-top:10px}
+  .step:nth-child(3)::before{left:0}
+  .brandrow{grid-template-columns:1fr}
+  .brandrow .logo{border-right:0;border-bottom:1px solid var(--hair-l)}
+  .f-top{grid-template-columns:1fr 1fr}
+}
+@media (max-width:720px){
+  .brand .sep,.brand .lbl{display:none}
+  .nav .lang{display:none}
+  .strip{grid-template-columns:1fr 1fr}
+  .strip div{padding-left:0!important;border-right:0!important;border-top:1px solid var(--hair-d)}
+  .strip div:nth-child(odd){padding-right:14px!important;border-right:1px solid var(--hair-d)!important}
+  .strip div:nth-child(even){padding-left:14px!important}
+  .strip div:last-child{grid-column:1/-1;border-right:0!important}
+  .disc{grid-template-columns:1fr 1fr}
+  .stats{margin-top:40vh}
+  .stat .n{font-size:52px}
+  .list{grid-template-columns:1fr}
+  .list .item:nth-child(odd){padding-right:0;border-right:0}
+  .list .item:nth-child(even){padding-left:0}
+  .item{grid-template-columns:44px 1fr 26px}
+  .reel{grid-template-columns:1fr 1fr}
+  .reel .mid{margin-top:0}
+  .reel .c3{grid-column:1/-1}
+  .reel .c3 .frame video{aspect-ratio:4/5}
+  .steps{grid-template-columns:1fr}
+  .step,.step+.step{padding:26px 0 10px;border-left:0}
+  .step+.step::before{left:0}
+  .step:nth-child(n+2){border-top:1px solid var(--hair-l);margin-top:0}
+  .logos{grid-template-columns:1fr}
+  .logos div{border-right:0;border-bottom:1px solid var(--hair-l);min-height:120px}
+  .grid2{grid-template-columns:1fr}
+  .cinfo{grid-template-columns:1fr}
+  .cinfo div:nth-child(even){padding-left:0;border-left:0}
+  .f-top{grid-template-columns:1fr}
+  .sysline{flex-direction:column;gap:10px}
+  .mod h3{font-size:52px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition-duration:.01s!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main"><span class="es">Saltar al contenido</span><span class="en">Skip to content</span></a>
+
+<div id="loader" aria-hidden="true">
+  <div class="box">
+    <img src="img/skypro-mark-white-web.png" alt="">
+    <div class="bar"><i></i></div>
+    <div class="mono"><span class="es">Comprobación previa al vuelo</span><span class="en">Pre-flight check</span> · <span id="ld">000</span>%</div>
+  </div>
+</div>
+
+<div id="skybg"></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="grain"></div>
+
+<!-- HUD -->
+<div class="hud alt" aria-hidden="true">
+  <div class="scale" id="altScale"><span class="cur" id="altCur"></span></div>
+  <div class="read">ALT <span id="altVal">009</span> M · AGL</div>
+</div>
+<div class="hud sect" aria-hidden="true"><span id="sectIx">01</span><span class="ln"></span><span id="sectName">Despegue</span></div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Skypro 360 — inicio">
+      <img class="mk" src="img/skypro-mark-white-web.png" alt="" width="360" height="427">
+      <img class="wm" src="img/skypro-wordmark-white-web.png" alt="Skypro" width="520" height="88">
+      <span class="sep"></span>
+      <span class="lbl">DRONE &amp; DATA<br>AS A SERVICE</span>
+    </a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#sistema" data-nav><span class="es">Sistema</span><span class="en">System</span></a></li>
+        <li><a href="#modulos" data-nav><span class="es">Servicios</span><span class="en">Services</span></a></li>
+        <li><a href="#operaciones" data-nav><span class="es">Operaciones</span><span class="en">Operations</span></a></li>
+        <li><a href="#sectores" data-nav><span class="es">Sectores</span><span class="en">Sectors</span></a></li>
+        <li><a href="#mision" data-nav><span class="es">Proceso</span><span class="en">Process</span></a></li>
+      </ul>
+    </nav>
+    <div class="right">
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button type="button" data-lang="es" aria-pressed="true">ES</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="btn" href="#contacto"><span class="es">Solicitar misión</span><span class="en">Request a mission</span><span class="arr"></span></a>
+      <button class="burger" type="button" aria-label="Menú" aria-expanded="false" id="burger"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+<div class="drawer" id="drawer">
+  <a class="big" href="#sistema"><span><span class="es">Sistema</span><span class="en">System</span></span><span class="mono">01</span></a>
+  <a class="big" href="#modulos"><span><span class="es">Servicios</span><span class="en">Services</span></span><span class="mono">02</span></a>
+  <a class="big" href="#operaciones"><span><span class="es">Operaciones</span><span class="en">Operations</span></span><span class="mono">03</span></a>
+  <a class="big" href="#sectores"><span><span class="es">Sectores</span><span class="en">Sectors</span></span><span class="mono">04</span></a>
+  <a class="big" href="#contacto"><span><span class="es">Contacto</span><span class="en">Contact</span></span><span class="mono">05</span></a>
+  <div class="foot">
+    <div class="lang" role="group" aria-label="Idioma / Language" style="width:max-content">
+      <button type="button" data-lang="es" aria-pressed="true">ES</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <a class="mono" href="tel:+34678481501">+34 678 481 501</a>
+    <a class="mono" href="mailto:info@skypro360.es">info@skypro360.es</a>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- 01 HERO -->
+<section class="hero dark" id="top" data-scene="hero" data-label="01|Despegue|Take-off">
+  <div class="wrap">
+    <div class="copy">
+      <div class="tag rv"><b>DaaS²</b> <span class="es">Drone and Data as a Service · Estepona</span><span class="en">Drone and Data as a Service · Estepona</span></div>
+      <h1 class="rv d1"><span class="es">Limpieza en altura.<span class="l2">Sin andamios.</span></span><span class="en">High-rise cleaning.<span class="l2">No scaffolding.</span></span></h1>
+      <p class="lede rv d2"><span class="es">Drones de limpieza técnica que trabajan en fachadas, cristales y estructuras de hasta 120&nbsp;metros. Sin personal expuesto en altura, hasta diez veces más rápido y con la mitad de agua.</span><span class="en">Technical cleaning drones for façades, glazing and structures up to 120&nbsp;metres. No one working at height, up to ten times faster, and half the water.</span></p>
+      <div class="ctas rv d3">
+        <a class="btn" href="#contacto"><span class="es">Solicitar misión</span><span class="en">Request a mission</span><span class="arr"></span></a>
+        <a class="btn ghost" href="#operaciones"><span class="es">Ver operaciones reales</span><span class="en">See real operations</span></a>
+      </div>
+    </div>
+    <div class="strip rv d4">
+      <div><span class="k">Base</span><span class="v">Estepona, Málaga</span></div>
+      <div><span class="k"><span class="es">Cobertura</span><span class="en">Coverage</span></span><span class="v"><span class="es">Toda España</span><span class="en">All of Spain</span></span></div>
+      <div><span class="k"><span class="es">Presión</span><span class="en">Pressure</span></span><span class="v"><span class="es">Hasta</span><span class="en">Up to</span> <em>300 bar</em></span></div>
+      <div><span class="k"><span class="es">Alcance</span><span class="en">Reach</span></span><span class="v"><span class="es">Hasta</span><span class="en">Up to</span> <em>120 m</em></span></div>
+      <div><span class="k">AESA</span><span class="v"><span class="es">Autorizado · entorno urbano</span><span class="en">Authorised · urban areas</span></span></div>
+    </div>
+  </div>
+  <div class="cue" aria-hidden="true"><span class="es">DESLIZA PARA DESPEGAR</span><span class="en">SCROLL TO TAKE OFF</span><i></i></div>
+</section>
+
+<!-- 02 MANIFESTO -->
+<section class="manifesto dark" id="sistema" data-scene="manifesto" data-label="02|Sistema DaaS²|DaaS² system">
+  <div class="wrap">
+    <div class="txt">
+      <div class="tag"><b>01</b> <span class="es">El sistema</span><span class="en">The system</span></div>
+      <h2 class="words es">No somos una empresa de limpieza. Somos <span class="hl">tecnología aeroespacial</span> aplicada a la gestión, el mantenimiento y la protección de infraestructuras.</h2>
+      <h2 class="words en">We are not a cleaning company. We are <span class="hl">aerospace technology</span> applied to the management, maintenance and protection of infrastructure.</h2>
+      <p class="lede"><span class="es">Un único proveedor para todo el ciclo: desde la operación en fachada hasta la documentación digital de cada intervención.</span><span class="en">One provider for the whole cycle: from the operation on the façade to the digital record of every intervention.</span></p>
+      <div class="disc" aria-label="Disciplinas">
+        <span><span class="es">Ingeniería</span><span class="en">Engineering</span></span>
+        <span><span class="es">Pilotaje</span><span class="en">Piloting</span></span>
+        <span><span class="es">Química</span><span class="en">Chemistry</span></span>
+        <span><span class="es">IA</span><span class="en">AI</span></span>
+        <span><span class="es">Normativa</span><span class="en">Compliance</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 FIGURES -->
+<section class="figures dark" data-scene="figures" data-label="03|Rendimiento|Performance">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="rv"><span class="es">El mantenimiento vertical, <span class="dim">recalculado.</span></span><span class="en">Vertical maintenance, <span class="dim">recalculated.</span></span></h2>
+      <p class="lede rv d1"><span class="es">La actividad del edificio continúa durante toda la operación. Sin cortes, sin evacuaciones, sin estructuras en la acera.</span><span class="en">The building keeps working throughout the operation. No shutdowns, no evacuations, no structures on the pavement.</span></p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat rv"><div class="n"><span data-count="0">0</span></div><div class="t"><span class="es">Riesgos laborales</span><span class="en">Work-at-height risk</span></div><p><span class="es">Ningún operario expuesto en puntos elevados.</span><span class="en">No operator exposed at elevated points.</span></p></div>
+      <div class="stat rv d1"><div class="n"><span data-count="10">0</span><small>×</small></div><div class="t"><span class="es">Más rápido</span><span class="en">Faster</span></div><p><span class="es">Frente a andamios o plataformas elevadoras.</span><span class="en">Compared with scaffolding or aerial platforms.</span></p></div>
+      <div class="stat rv d2"><div class="n"><span data-count="50">0</span><small>%</small></div><div class="t"><span class="es">Ahorro de agua</span><span class="en">Less water</span></div><p><span class="es">Agua osmotizada a presión controlada, sin residuos.</span><span class="en">Osmosis-treated water at controlled pressure, residue-free.</span></p></div>
+      <div class="stat rv d3"><div class="n"><span data-count="120">0</span><small>m</small></div><div class="t"><span class="es">Altura máxima</span><span class="en">Maximum height</span></div><p><span class="es">De operación certificada, sin limitación de estructura.</span><span class="en">Of certified operation, whatever the structure.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 MODULES (pinned) -->
+<section class="modules dark" id="modulos" data-scene="wash,guard,smart" data-label="04|Módulos|Modules">
+  <div class="pin">
+    <div class="wrap">
+      <div class="mod-wrap">
+        <div class="tag"><b>02</b> <span class="es">Tres capacidades. Un solo proveedor.</span><span class="en">Three capabilities. One provider.</span></div>
+        <div class="mod-nav" role="tablist">
+          <button type="button" data-mod="0" class="on">01 Skywash<i></i></button>
+          <button type="button" data-mod="1">02 Skyguard<i></i></button>
+          <button type="button" data-mod="2">03 Skysmart<i></i></button>
+        </div>
+        <div class="mod-stage">
+          <article class="mod on" data-i="0">
+            <h3>Skywash<sup>M·01</sup></h3>
+            <div class="sub"><span class="es">Limpieza técnica en altura</span><span class="en">Technical high-rise cleaning</span></div>
+            <p><span class="es">Dron de alta presión con agua caliente y osmotizada para un acabado sin marcas. Química 100% biodegradable y protocolos propios para cada tipo de superficie.</span><span class="en">A high-pressure drone using hot, osmosis-treated water for a streak-free finish. 100% biodegradable chemistry and in-house protocols for every type of surface.</span></p>
+            <table class="spec">
+              <tr><td><span class="es">Presión</span><span class="en">Pressure</span></td><td><span class="es">Hasta 300 bar</span><span class="en">Up to 300 bar</span></td></tr>
+              <tr><td><span class="es">Alcance vertical</span><span class="en">Vertical reach</span></td><td><span class="es">Hasta 120 metros</span><span class="en">Up to 120 metres</span></td></tr>
+              <tr><td><span class="es">Agua</span><span class="en">Water</span></td><td><span class="es">Caliente + osmotizada</span><span class="en">Hot + osmosis-treated</span></td></tr>
+              <tr><td><span class="es">Química</span><span class="en">Chemistry</span></td><td><span class="es">100% biodegradable</span><span class="en">100% biodegradable</span></td></tr>
+            </table>
+            <div class="replaces"><b><span class="es">Sustituye</span><span class="en">Replaces</span></b><s><span class="es">Andamios</span><span class="en">Scaffolding</span></s><s><span class="es">Descuelgues verticales</span><span class="en">Rope access</span></s><s><span class="es">Plataformas elevadoras</span><span class="en">Aerial platforms</span></s></div>
+          </article>
+          <article class="mod" data-i="1">
+            <h3>Skyguard<sup>M·02</sup></h3>
+            <div class="sub"><span class="es">Protección superficial</span><span class="en">Surface protection</span></div>
+            <p><span class="es">Tras la limpieza, el mismo sistema aéreo aplica tratamientos de protección sobre la superficie, para que el acabado dure más y el siguiente mantenimiento sea más ligero.</span><span class="en">After cleaning, the same aerial system applies protective treatments to the surface, so the finish lasts longer and the next maintenance cycle is lighter.</span></p>
+            <table class="spec">
+              <tr><td><span class="es">Momento</span><span class="en">When</span></td><td><span class="es">Tras cada operación Skywash</span><span class="en">After each Skywash operation</span></td></tr>
+              <tr><td><span class="es">Aplicación</span><span class="en">Application</span></td><td><span class="es">Aérea, sin andamios</span><span class="en">Aerial, no scaffolding</span></td></tr>
+              <tr><td><span class="es">Objetivo</span><span class="en">Goal</span></td><td><span class="es">Acabado más duradero</span><span class="en">A longer-lasting finish</span></td></tr>
+            </table>
+          </article>
+          <article class="mod" data-i="2">
+            <h3>Skysmart<sup>M·03</sup></h3>
+            <div class="sub"><span class="es">Inteligencia operacional</span><span class="en">Operational intelligence</span></div>
+            <p><span class="es">Inspección asistida por inteligencia artificial y reporting digital: cada intervención queda documentada, con datos útiles para planificar el mantenimiento del inmueble.</span><span class="en">AI-assisted inspection and digital reporting: every intervention is documented, with data you can use to plan the building's maintenance.</span></p>
+            <table class="spec">
+              <tr><td><span class="es">Inspección</span><span class="en">Inspection</span></td><td><span class="es">Visual, asistida por IA</span><span class="en">Visual, AI-assisted</span></td></tr>
+              <tr><td><span class="es">Entregable</span><span class="en">Deliverable</span></td><td><span class="es">Informe digital por intervención</span><span class="en">Digital report per intervention</span></td></tr>
+              <tr><td><span class="es">Uso</span><span class="en">Use</span></td><td><span class="es">Planificación del mantenimiento</span><span class="en">Maintenance planning</span></td></tr>
+            </table>
+          </article>
+        </div>
+      </div>
+    </div>
+    <div class="readout" aria-hidden="true">
+      <div>MODE <b id="roMode">SKYWASH</b></div>
+      <div>ALT <b id="roAlt">052</b> M</div>
+      <div>FACADE <b id="roClean">000</b>% </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 PRE-FLIGHT -->
+<section class="check paper" id="ventajas" data-scene="check" data-label="05|Ventajas|Advantages">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="tag rv"><b>03</b> Pre-flight check</div>
+        <h2 class="rv d1"><span class="es">Por qué Skypro&nbsp;360</span><span class="en">Why Skypro&nbsp;360</span></h2>
+      </div>
+      <p class="lede rv d2"><span class="es">Ocho verificaciones que cualquier administrador de fincas, facility manager o propietario debería exigir antes de autorizar un trabajo en altura.</span><span class="en">Eight checks every property manager, facility manager or owner should demand before signing off any work at height.</span></p>
+    </div>
+    <div class="list">
+      <div class="item rv"><span class="ix">01</span><div><h3><span class="es">Autorización AESA para entornos urbanos</span><span class="en">AESA authorisation for urban areas</span></h3><p><span class="es">Habilitación específica para operar con dron en zonas urbanas.</span><span class="en">Specific clearance to fly drones in built-up areas.</span></p></div><span class="ok"></span></div>
+      <div class="item rv d1"><span class="ix">02</span><div><h3><span class="es">Patente de utilidad registrada</span><span class="en">Registered utility patent</span></h3><p><span class="es">Tecnología propia y protegida. Innovación real, no una adaptación.</span><span class="en">Proprietary, protected technology. Real innovation, not an adaptation.</span></p></div><span class="ok"></span></div>
+      <div class="item rv"><span class="ix">03</span><div><h3><span class="es">Cero riesgos laborales en altura</span><span class="en">Zero work-at-height risk</span></h3><p><span class="es">Sin personal expuesto en puntos elevados.</span><span class="en">No staff exposed at elevated points.</span></p></div><span class="ok"></span></div>
+      <div class="item rv d1"><span class="ix">04</span><div><h3><span class="es">Hasta 10 veces más rápido</span><span class="en">Up to 10× faster</span></h3><p><span class="es">Plazos de ejecución mucho más cortos y menos tiempo de afección al inmueble.</span><span class="en">Much shorter lead times and less disruption to the property.</span></p></div><span class="ok"></span></div>
+      <div class="item rv"><span class="ix">05</span><div><h3><span class="es">50% menos consumo de agua</span><span class="en">50% less water</span></h3><p><span class="es">Agua osmotizada con presión controlada. Máxima eficiencia, mínimo impacto.</span><span class="en">Osmosis-treated water at controlled pressure. Maximum efficiency, minimum impact.</span></p></div><span class="ok"></span></div>
+      <div class="item rv d1"><span class="ix">06</span><div><h3><span class="es">Sin interrupciones en el inmueble</span><span class="en">No disruption to the building</span></h3><p><span class="es">La actividad continúa durante toda la operación. Sin cortes, sin evacuaciones.</span><span class="en">Activity continues throughout. No shutdowns, no evacuations.</span></p></div><span class="ok"></span></div>
+      <div class="item rv"><span class="ix">07</span><div><h3><span class="es">Equipo multidisciplinar</span><span class="en">Multidisciplinary team</span></h3><p><span class="es">Ingeniería, pilotaje profesional, química, IA y normativa, integrados.</span><span class="en">Engineering, professional piloting, chemistry, AI and regulation, integrated.</span></p></div><span class="ok"></span></div>
+      <div class="item rv d1"><span class="ix">08</span><div><h3><span class="es">Cumplimiento normativo total</span><span class="en">Full regulatory compliance</span></h3><p><span class="es">Regulación española y europea vigente. Certificaciones, seguros y protocolos al día.</span><span class="en">Current Spanish and EU regulation. Certifications, insurance and protocols up to date.</span></p></div><span class="ok"></span></div>
+    </div>
+    <div class="sysline"><span><span class="es">Verificación completada · 8 / 8</span><span class="en">Check complete · 8 / 8</span></span><b><span class="es">Estado del sistema: listo para misión</span><span class="en">System status: mission ready</span></b></div>
+  </div>
+</section>
+
+<!-- 06 OPERATIONS -->
+<section class="ops paper" id="operaciones" data-scene="ops" data-label="06|Operaciones|Operations">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="tag rv"><b>04</b> <span class="es">Evidencia de campo</span><span class="en">Field evidence</span></div>
+        <h2 class="rv d1"><span class="es">No son renders. <span class="dim">Son operaciones reales.</span></span><span class="en">Not renders. <span class="dim">Real operations.</span></span></h2>
+      </div>
+      <p class="lede rv d2"><span class="es">Grabaciones de nuestras intervenciones en fachadas acristaladas de gran altura. Toca cualquier pieza para verla a pantalla completa.</span><span class="en">Footage from our interventions on high-rise glazed façades. Tap any piece to view it full-screen.</span></p>
+    </div>
+    <div class="reel">
+      <div class="rv">
+        <button class="frame" type="button" data-lb="v" data-src="https://d1yei2z3i6k35z.cloudfront.net/14112423/6a458d0b901013.93212220_video-1.mp4" aria-label="Ver vídeo: Skywash en fachada acristalada">
+          <video muted loop playsinline preload="metadata" data-auto src="https://d1yei2z3i6k35z.cloudfront.net/14112423/6a458d0b901013.93212220_video-1.mp4#t=0.5"></video>
+          <span class="rec">REC · OP-01</span><span class="exp"></span>
+          <span class="cap"><span class="mono">Skywash</span><span class="mono"><span class="es">Fachada acristalada</span><span class="en">Glazed façade</span></span></span>
+        </button>
+      </div>
+      <div class="mid rv d1">
+        <button class="frame" type="button" data-lb="i" data-src="https://d1yei2z3i6k35z.cloudfront.net/14112423/6a458d0b706f60.18667860_imagen-1.jpg" aria-label="Ver foto: dron Skypro 360 limpiando fachada">
+          <img src="https://d1yei2z3i6k35z.cloudfront.net/14112423/6a458d0b706f60.18667860_imagen-1.jpg" alt="Dron Skypro 360 proyectando agua a presión sobre una fachada de vidrio" loading="lazy" width="582" height="900">
+          <span class="exp"></span>
+          <span class="cap"><span class="mono">300 bar</span><span class="mono"><span class="es">Proyección a presión</span><span class="en">Pressure jet</span></span></span>
+        </button>
+        <p class="note"><span class="es">Agua caliente y osmotizada, proyectada desde el dron y alimentada desde tierra a través de manguera: sin tanques en el aire, sin límite de autonomía de agua.</span><span class="en">Hot, osmosis-treated water sprayed from the drone and fed from the ground by hose — no tank in the air, no water-supply limit.</span></p>
+      </div>
+      <div class="c3 rv d2">
+        <button class="frame" type="button" data-lb="v" data-src="https://d1yei2z3i6k35z.cloudfront.net/14112423/6a458d0b94bfb2.16730246_video-2.mp4" aria-label="Ver vídeo: intervención técnica en torre">
+          <video muted loop playsinline preload="metadata" data-auto src="https://d1yei2z3i6k35z.cloudfront.net/14112423/6a458d0b94bfb2.16730246_video-2.mp4#t=0.5"></video>
+          <span class="rec">REC · OP-02</span><span class="exp"></span>
+          <span class="cap"><span class="mono"><span class="es">Intervención</span><span class="en">Intervention</span></span><span class="mono"><span class="es">Torre · gran altura</span><span class="en">Tower · high-rise</span></span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 SECTORS (orbit 360°) -->
+<section class="sectors dark" id="sectores" data-scene="sectA,sectB" data-label="07|Sectores 360°|Sectors 360°">
+  <div class="pin">
+    <div class="wrap">
+      <div class="copy">
+        <div class="tag"><b>05</b> <span class="es">Ámbitos de operación</span><span class="en">Fields of operation</span></div>
+        <h2><span class="es">Una vuelta completa. <span class="dim">Cuatro sectores.</span></span><span class="en">One full orbit. <span class="dim">Four sectors.</span></span></h2>
+        <div class="sec-list">
+          <div class="sec on"><span class="ix">01</span><div><h3><span class="es">Edificios</span><span class="en">Buildings</span></h3><p><span class="es">Fachadas, cristales, revestimientos, cubiertas y terrazas de todo tipo de inmueble.</span><span class="en">Façades, glazing, cladding, roofs and terraces on every type of property.</span></p></div><span class="deg">000°</span></div>
+          <div class="sec"><span class="ix">02</span><div><h3><span class="es">Infraestructuras</span><span class="en">Infrastructure</span></h3><p><span class="es">Puentes, viaductos, torres de comunicación y estructuras industriales de gran altura.</span><span class="en">Bridges, viaducts, telecom towers and tall industrial structures.</span></p></div><span class="deg">090°</span></div>
+          <div class="sec"><span class="ix">03</span><div><h3><span class="es">Energías renovables</span><span class="en">Renewable energy</span></h3><p><span class="es">Paneles fotovoltaicos y aerogeneradores. Máximo rendimiento, mínima intervención.</span><span class="en">Solar PV and wind turbines. Maximum yield, minimum intervention.</span></p></div><span class="deg">180°</span></div>
+          <div class="sec"><span class="ix">04</span><div><h3><span class="es">Embarcaciones</span><span class="en">Vessels</span></h3><p><span class="es">Cascos, superestructuras y cubiertas de todo tipo de embarcación.</span><span class="en">Hulls, superstructures and decks on every type of vessel.</span></p></div><span class="deg">270°</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="orbit-read" aria-hidden="true"><div class="big"><span id="orbDeg">000</span>°</div><div class="mono">Orbit · 360</div></div>
+  </div>
+</section>
+
+<!-- 08 MISSION PROCESS + CLIENTS -->
+<section class="mission paper" id="mision" data-scene="mission" data-label="08|Misión|Mission">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="tag rv"><b>06</b> <span class="es">Protocolo de misión</span><span class="en">Mission protocol</span></div>
+        <h2 class="rv d1"><span class="es">Del briefing <span class="dim">al informe.</span></span><span class="en">From briefing <span class="dim">to report.</span></span></h2>
+      </div>
+      <p class="lede rv d2"><span class="es">Operamos en toda España peninsular e islas desde nuestra base en Estepona. Así es una misión, de principio a fin.</span><span class="en">We operate across mainland Spain and the islands from our base in Estepona. This is a mission, start to finish.</span></p>
+    </div>
+    <div class="steps">
+      <div class="step rv"><div class="ix"><span>T−03</span><span>01</span></div><h3>Briefing</h3><p><span class="es">Nos cuentas el inmueble, la superficie y la altura. Respondemos con una primera valoración.</span><span class="en">Tell us about the property, surface and height. We reply with a first assessment.</span></p></div>
+      <div class="step rv d1"><div class="ix"><span>T−02</span><span>02</span></div><h3><span class="es">Plan de vuelo</span><span class="en">Flight plan</span></h3><p><span class="es">Visita técnica, protocolo según superficie y gestión de autorizaciones.</span><span class="en">Site survey, surface-specific protocol and authorisations handled.</span></p></div>
+      <div class="step rv d2"><div class="ix"><span>T−00</span><span>03</span></div><h3><span class="es">Operación</span><span class="en">Operation</span></h3><p><span class="es">Limpieza y protección en altura sin detener la actividad del edificio.</span><span class="en">Cleaning and protection at height without stopping the building.</span></p></div>
+      <div class="step rv d3"><div class="ix"><span>T+01</span><span>04</span></div><h3><span class="es">Informe</span><span class="en">Report</span></h3><p><span class="es">Documentación digital de la intervención con Skysmart, lista para tu archivo.</span><span class="en">A digital record of the intervention via Skysmart, ready for your files.</span></p></div>
+    </div>
+
+    <div class="brandrow rv">
+      <div class="logo"><img src="img/skypro-logo-web.png" alt="Skypro 360" width="520" height="704" loading="lazy"></div>
+      <div class="cl">
+        <div class="h"><h3><span class="es">Clientes en órbita</span><span class="en">Clients in orbit</span></h3><span class="tag"><span class="es">Ya operan con nuestra tecnología</span><span class="en">Already flying with us</span></span></div>
+        <div class="logos">
+          <div><img src="https://d1yei2z3i6k35z.cloudfront.net/14112423/6a458d0b64fcb4.81650333_imagen-3.png" alt="Clece" loading="lazy" width="280" height="56"></div>
+          <div><img src="https://d1yei2z3i6k35z.cloudfront.net/14112423/6a458cebd633b4.24764414_imagen-4.png" alt="ISS" loading="lazy" width="140" height="128"></div>
+          <div><img src="https://d1yei2z3i6k35z.cloudfront.net/14112423/6a458d0b71f0e3.03914288_imagen-5.png" alt="Ayuntamiento de Estepona" loading="lazy" width="201" height="74"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 CONTACT -->
+<section class="contact dark" id="contacto" data-scene="contact" data-label="09|Aterrizaje|Landing">
+  <div class="wrap">
+    <div>
+      <div class="tag rv"><b>07</b> <span class="es">Iniciar misión</span><span class="en">Start a mission</span></div>
+      <h2 class="rv d1"><span class="es">¿Qué necesita <span class="dim">tu fachada?</span></span><span class="en">What does <span class="dim">your façade need?</span></span></h2>
+      <p class="lede rv d2"><span class="es">Cuéntanos el inmueble y te respondemos con una valoración. Sin compromiso.</span><span class="en">Tell us about the property and we'll come back with an assessment. No obligation.</span></p>
+      <div class="cinfo rv d3">
+        <div><span class="k">Email</span><a href="mailto:info@skypro360.es">info@skypro360.es</a></div>
+        <div><span class="k"><span class="es">Teléfono</span><span class="en">Phone</span></span><a href="tel:+34678481501">+34 678 481 501</a></div>
+        <div><span class="k"><span class="es">Base operativa</span><span class="en">Operating base</span></span><span class="v">Estepona, Málaga</span></div>
+        <div><span class="k"><span class="es">Teléfono 2</span><span class="en">Phone 2</span></span><a href="tel:+34617243643">+34 617 243 643</a></div>
+      </div>
+    </div>
+
+    <form class="mission-form rv d2" id="mform" novalidate>
+      <div class="form-h"><span class="mono"><span class="es">Solicitud de misión</span><span class="en">Mission request</span></span><span class="mono">SKY-<span id="mid">0000</span></span></div>
+      <div class="field">
+        <label><span class="es">Servicio</span><span class="en">Service</span></label>
+        <div class="chips">
+          <label><input type="checkbox" name="svc" value="Skywash" checked><span>Skywash</span></label>
+          <label><input type="checkbox" name="svc" value="Skyguard"><span>Skyguard</span></label>
+          <label><input type="checkbox" name="svc" value="Skysmart"><span>Skysmart</span></label>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label for="f-name"><span class="es">Nombre</span><span class="en">Name</span></label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="f-co"><span class="es">Empresa / comunidad</span><span class="en">Company / building</span></label><input id="f-co" name="company" autocomplete="organization"></div>
+        <div class="field"><label for="f-mail">Email</label><input id="f-mail" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="f-tel"><span class="es">Teléfono</span><span class="en">Phone</span></label><input id="f-tel" name="phone" type="tel" autocomplete="tel"></div>
+        <div class="field"><label for="f-sec"><span class="es">Tipo de inmueble</span><span class="en">Property type</span></label>
+          <select id="f-sec" name="sector">
+            <option value="Edificio" data-en="Building">Edificio</option>
+            <option value="Infraestructura" data-en="Infrastructure">Infraestructura</option>
+            <option value="Renovables" data-en="Renewables">Renovables</option>
+            <option value="Embarcación" data-en="Vessel">Embarcación</option>
+          </select></div>
+        <div class="field"><label for="f-h"><span class="es">Altura aproximada</span><span class="en">Approx. height</span></label>
+          <select id="f-h" name="height">
+            <option value="< 20 m">&lt; 20 m</option>
+            <option value="20–50 m">20–50 m</option>
+            <option value="50–120 m">50–120 m</option>
+            <option value="?" data-en="Not sure">No lo sé</option>
+          </select></div>
+      </div>
+      <div class="field"><label for="f-msg">Briefing</label><textarea id="f-msg" name="msg" data-es="Ubicación, superficie (vidrio, revestimiento, paneles…), plazos." data-en="Location, surface (glass, cladding, panels…), timing." placeholder="Ubicación, superficie (vidrio, revestimiento, paneles…), plazos."></textarea></div>
+      <label class="consent"><input type="checkbox" name="ok" required><span><span class="es">Skypro 360 SL usará tus datos solo para responder a esta solicitud (art. 6.1.b RGPD), sin cederlos a terceros. Puedes ejercer tus derechos en info@skypro360.es.</span><span class="en">Skypro 360 SL will use your data only to answer this request (Art. 6.1.b GDPR) and will not share it with third parties. Exercise your rights at info@skypro360.es.</span></span></label>
+      <div class="form-foot">
+        <button class="btn" type="submit"><span class="es">Enviar solicitud</span><span class="en">Send request</span><span class="arr"></span></button>
+        <span class="mono"><span class="es">Respuesta en 24 h laborables</span><span class="en">Reply within 1 working day</span></span>
+      </div>
+      <div class="form-msg" id="fmsg" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer data-scene="contact">
+  <div class="wrap">
+    <div class="f-top">
+      <div class="f-brand">
+        <img class="mk" src="img/skypro-mark-white-web.png" alt="" width="360" height="427"><img class="wm" src="img/skypro-wordmark-white-web.png" alt="Skypro" width="520" height="88">
+        <p><span class="es">DaaS² — Drone and Data as a Service. Tecnología aeroespacial aplicada al mantenimiento de infraestructuras.</span><span class="en">DaaS² — Drone and Data as a Service. Aerospace technology applied to infrastructure maintenance.</span></p>
+      </div>
+      <div><h4><span class="es">Servicios</span><span class="en">Services</span></h4><ul><li><a href="#modulos">Skywash</a></li><li><a href="#modulos">Skyguard</a></li><li><a href="#modulos">Skysmart</a></li><li><a href="#sectores"><span class="es">Sectores</span><span class="en">Sectors</span></a></li></ul></div>
+      <div><h4><span class="es">Empresa</span><span class="en">Company</span></h4><ul><li><a href="#sistema"><span class="es">Sistema DaaS²</span><span class="en">DaaS² system</span></a></li><li><a href="#ventajas"><span class="es">Por qué Skypro 360</span><span class="en">Why Skypro 360</span></a></li><li><a href="#operaciones"><span class="es">Operaciones</span><span class="en">Operations</span></a></li><li><a href="#mision"><span class="es">Clientes</span><span class="en">Clients</span></a></li></ul></div>
+      <div><h4><span class="es">Contacto</span><span class="en">Contact</span></h4><ul><li><a href="mailto:info@skypro360.es">info@skypro360.es</a></li><li><a href="tel:+34678481501">+34 678 481 501</a></li><li><a href="tel:+34617243643">+34 617 243 643</a></li><li><a href="#contacto">Estepona, Málaga</a></li></ul></div>
+    </div>
+    <div class="f-bot">
+      <span>© 2026 Skypro 360 SL · Estepona · <span class="es">Toda España</span><span class="en">All of Spain</span></span>
+      <span>36.4234°N · 5.1456°W</span>
+      <span>Website by <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Wellyington</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Media"><button class="x" type="button" id="lbx"><span class="es">CERRAR ✕</span><span class="en">CLOSE ✕</span></button><div class="in" id="lbin"></div></div>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
