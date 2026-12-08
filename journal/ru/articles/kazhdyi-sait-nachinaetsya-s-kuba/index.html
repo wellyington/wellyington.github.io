@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17484d">
+<script>
+  /* Set the theme before first paint — no flash. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("journal-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/journal/assets/css/journal.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="describedby" type="text/markdown" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Wellyington — Журнал" href="/journal/ru/feed.xml">
+<link rel="alternate" hreflang="en" href="https://wellyington.github.io/journal/en/articles/every-website-starts-with-a-cube/">
+<link rel="alternate" hreflang="x-default" href="https://wellyington.github.io/journal/en/articles/every-website-starts-with-a-cube/">
+<link rel="alternate" hreflang="es" href="https://wellyington.github.io/journal/es/articles/toda-web-empieza-con-un-cubo/">
+<link rel="alternate" hreflang="pt-BR" href="https://wellyington.github.io/journal/pt/articles/todo-site-comeca-com-um-cubo/">
+<link rel="alternate" hreflang="ru" href="https://wellyington.github.io/journal/ru/articles/kazhdyi-sait-nachinaetsya-s-kuba/">
+<link rel="alternate" hreflang="de" href="https://wellyington.github.io/journal/de/articles/jede-website-beginnt-mit-einem-wuerfel/">
+<script src="/js/consent.js" data-ga="G-4XBY16BPLY" data-bg="rgb(var(--fg))" data-fg="rgb(var(--bg))" defer></script>
+<title>Сатира о Three.js: как простой сайт превращается в космическую миссию · Wellyington</title>
+<meta name="description" content="Взгляд с чёрным юмором на создание 3D-сайтов на Three.js: от первого вращающегося куба до камеры, производительности на телефоне, гигантских glTF и правок кл...">
+<meta name="keywords" content="смешные истории о Three.js для веб-разработчиков, сатира о веб-разработке и правках клиента, стоит ли использовать Three.js для сайта компании, оптимизация производительности Three.js на телефонах, когда не стоит делать 3D на сайте, слишком тяжёлый glTF для сайта, запасной вариант без WebGL для старых телефонов, разрастание задач в проектах веб-дизайна, клиент просит сделать логотип больше, юмор о веб-дизайне">
+<meta name="author" content="Wellyington">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://wellyington.github.io/journal/ru/articles/kazhdyi-sait-nachinaetsya-s-kuba/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wellyington — Журнал">
+<meta property="og:title" content="Сатира о Three.js: как простой сайт превращается в космическую миссию">
+<meta property="og:description" content="Взгляд с чёрным юмором на создание 3D-сайтов на Three.js: от первого вращающегося куба до камеры, производительности на телефоне, гигантских glTF и правок кл...">
+<meta property="og:url" content="https://wellyington.github.io/journal/ru/articles/kazhdyi-sait-nachinaetsya-s-kuba/">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:image" content="https://wellyington.github.io/images/journal/three-js-cube/ru/01-cover.webp">
+<meta property="og:image:alt" content="Иллюстрация: стеклянный куб со светящимся оранжевым ядром внутри двух проволочных кубов, окружённый орбитами, как спутник, под заголовком «Каждый сайт начинается с куба», с телеметрией миссии 9 fps и жёлтым стикером от клиента с просьбой сделать логотип чуть больше.">
+<meta property="article:published_time" content="2026-12-08T14:00:00+01:00">
+<meta property="article:modified_time" content="2026-12-08T14:00:00+01:00">
+<meta property="article:author" content="https://wellyington.github.io/">
+<meta property="article:section" content="Web Cafe">
+<meta property="article:tag" content="смешные истории о Three.js для веб-разработчиков">
+<meta property="article:tag" content="сатира о веб-разработке и правках клиента">
+<meta property="article:tag" content="стоит ли использовать Three.js для сайта компании">
+<meta property="article:tag" content="оптимизация производительности Three.js на телефонах">
+<meta property="article:tag" content="когда не стоит делать 3D на сайте">
+<meta property="article:tag" content="слишком тяжёлый glTF для сайта">
+<meta property="article:tag" content="запасной вариант без WebGL для старых телефонов">
+<meta property="article:tag" content="разрастание задач в проектах веб-дизайна">
+<meta property="article:tag" content="клиент просит сделать логотип больше">
+<meta property="article:tag" content="юмор о веб-дизайне">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Сатира о Three.js: как простой сайт превращается в космическую миссию">
+<meta name="twitter:description" content="Взгляд с чёрным юмором на создание 3D-сайтов на Three.js: от первого вращающегося куба до камеры, производительности на телефоне, гигантских glTF и правок кл...">
+<meta name="twitter:image" content="https://wellyington.github.io/images/journal/three-js-cube/ru/01-cover.webp">
+<meta name="twitter:image:alt" content="Иллюстрация: стеклянный куб со светящимся оранжевым ядром внутри двух проволочных кубов, окружённый орбитами, как спутник, под заголовком «Каждый сайт начинается с куба», с телеметрией миссии 9 fps и жёлтым стикером от клиента с просьбой сделать логотип чуть больше.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://wellyington.github.io/journal/ru/articles/kazhdyi-sait-nachinaetsya-s-kuba/#article",
+      "url": "https://wellyington.github.io/journal/ru/articles/kazhdyi-sait-nachinaetsya-s-kuba/",
+      "mainEntityOfPage": "https://wellyington.github.io/journal/ru/articles/kazhdyi-sait-nachinaetsya-s-kuba/",
+      "headline": "Сатира о Three.js: как простой сайт превращается в космическую миссию",
+      "alternativeHeadline": "каждый сайт начинается с куба",
+      "description": "Взгляд с чёрным юмором на создание 3D-сайтов на Three.js: от первого вращающегося куба до камеры, производительности на телефоне, гигантских glTF и правок кл...",
+      "inLanguage": "ru",
+      "datePublished": "2026-12-08T14:00:00+01:00",
+      "dateModified": "2026-12-08T14:00:00+01:00",
+      "articleSection": "Web Cafe",
+      "keywords": "смешные истории о Three.js для веб-разработчиков, сатира о веб-разработке и правках клиента, стоит ли использовать Three.js для сайта компании, оптимизация производительности Three.js на телефонах, когда не стоит делать 3D на сайте, слишком тяжёлый glTF для сайта, запасной вариант без WebGL для старых телефонов, разрастание задач в проектах веб-дизайна, клиент просит сделать логотип больше, юмор о веб-дизайне",
+      "image": { "@type": "ImageObject", "url": "https://wellyington.github.io/images/journal/three-js-cube/ru/01-cover.webp", "caption": "Иллюстрация: стеклянный куб со светящимся оранжевым ядром внутри двух проволочных кубов, окружённый орбитами, как спутник, под заголовком «Каждый сайт начинается с куба», с телеметрией миссии 9 fps и жёлтым стикером от клиента с просьбой сделать логотип чуть больше." },
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "Three.js", "url": "https://threejs.org/"
+      },
+      "isPartOf": { "@type": "CreativeWorkSeries", "name": "Web Cafe", "url": "https://wellyington.github.io/journal/ru/" },
+      "author": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" },
+      "publisher": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Журнал", "item": "https://wellyington.github.io/journal/ru/" },
+        { "@type": "ListItem", "position": 2, "name": "каждый сайт начинается с куба", "item": "https://wellyington.github.io/journal/ru/articles/kazhdyi-sait-nachinaetsya-s-kuba/" }
+      ]
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body class="layout-article">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <div class="grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="bar" data-header>
+  <a href="/journal/ru/" class="bar-cell bar-brand" aria-label="Wellyington Журнал">
+    <span class="wordmark">Wellyington</span>
+    <span class="wordmark-dot" aria-hidden="true"></span>
+    <span class="bar-kicker">/ журнал</span>
+  </a>
+
+  <div class="bar-cell bar-ticker">
+    <p class="sr-only">Местное время и над чем я сейчас работаю.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" data-marquee><span class="tick tick--home">
+          <span>Estepona</span>
+          <span class="mono" data-clock="Europe/Madrid">--:--:--</span>
+          <span class="dim">CET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>London</span>
+          <span class="mono" data-clock="Europe/London">--:--:--</span>
+          <span class="dim">GMT</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>New York</span>
+          <span class="mono" data-clock="America/New_York">--:--:--</span>
+          <span class="dim">ET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>Dubai</span>
+          <span class="mono" data-clock="Asia/Dubai">--:--:--</span>
+          <span class="dim">GST</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Пишу</span><span>заметки о маленьких запусках</span></span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Слушаю</span><span>Wellyington — студийные черновики</span></span>
+        <span class="tick-sep">/</span></div>
+    </div>
+  </div>
+
+  <nav class="bar-cell lang-switch" aria-label="Язык">
+    <a href="/journal/en/articles/every-website-starts-with-a-cube/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/toda-web-empieza-con-un-cubo/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/todo-site-comeca-com-um-cubo/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/kazhdyi-sait-nachinaetsya-s-kuba/" hreflang="ru" lang="ru" data-set-lang="ru" aria-current="true" title="Русский">RU</a><a href="/journal/de/articles/jede-website-beginnt-mit-einem-wuerfel/" hreflang="de" lang="de" data-set-lang="de" title="Deutsch">DE</a>
+  </nav>
+
+  <button type="button" class="bar-cell theme-toggle" data-theme-toggle aria-pressed="false"
+          aria-label="Включить тёмную тему" data-label-dark="Включить тёмную тему" data-label-light="Включить светлую тему">
+    <span class="roll label"><span class="theme-word" data-light="Светлая" data-dark="Тёмная"></span><span class="theme-word" data-light="Светлая" data-dark="Тёмная" aria-hidden="true"></span></span>
+    <span class="theme-square" aria-hidden="true"><span></span></span>
+  </button><span class="progress" aria-hidden="true"><span data-progress></span></span></header>
+
+<button type="button" class="menu-btn" data-menu-btn aria-label="Открыть меню" data-label-open="Открыть меню" data-label-close="Закрыть меню" aria-expanded="false" aria-controls="menu">
+  <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+</button>
+
+  <div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Навигация" aria-hidden="true" inert data-menu>
+  <div class="menu-grid">
+    <nav aria-label="Навигация">
+      <p class="label">Навигация</p>
+      <ul class="menu-links"><li>
+          <a href="/journal/ru/" class="rollable">
+            <span class="roll"><span>журнал.</span><span aria-hidden="true">журнал.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/archive/" class="rollable">
+            <span class="roll"><span>архив.</span><span aria-hidden="true">архив.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/about/" class="rollable">
+            <span class="roll"><span>обо мне.</span><span aria-hidden="true">обо мне.</span></span>
+          </a>
+        </li><li>
+          <a href="https://wellyington.github.io/ru/" target="_blank" rel="noopener" class="rollable">
+            <span class="roll"><span>основной сайт.</span><span aria-hidden="true">основной сайт.</span></span>
+          </a>
+        </li></ul>
+    </nav>
+
+    <div class="menu-latest">
+      <p class="label">Последние записи</p><ol><li>
+          <a href="/journal/ru/articles/kazhdyi-sait-nachinaetsya-s-kuba/" class="menu-entry">
+            <span class="mono dim">№ 023</span>
+            <span>каждый сайт начинается с куба<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/articles/kak-doma/" class="menu-entry">
+            <span class="mono dim">№ 022</span>
+            <span>как дома<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/articles/mnogo-dikosti/" class="menu-entry">
+            <span class="mono dim">№ 021</span>
+            <span>много дикости<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/articles/priekhat-ne-spesha/" class="menu-entry">
+            <span class="mono dim">№ 020</span>
+            <span>приехать не спеша<span class="dot">.</span></span>
+          </a>
+        </li></ol></div>
+  </div>
+
+  <div class="menu-foot">
+    <nav class="lang-switch lang-switch--menu" aria-label="Язык"><a href="/journal/en/articles/every-website-starts-with-a-cube/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/toda-web-empieza-con-un-cubo/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/todo-site-comeca-com-um-cubo/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/kazhdyi-sait-nachinaetsya-s-kuba/" hreflang="ru" lang="ru" data-set-lang="ru" aria-current="true" title="Русский">RU</a><a href="/journal/de/articles/jede-website-beginnt-mit-einem-wuerfel/" hreflang="de" lang="de" data-set-lang="de" title="Deutsch">DE</a></nav>
+    <a class="label rollable" href="/journal/ru/feed.xml"><span class="roll"><span>RSS-лента →</span><span aria-hidden="true">RSS-лента →</span></span></a>
+  </div>
+</div>
+
+
+  <main id="main" tabindex="-1">
+    <article class="entry">
+
+  <div class="rail entry-bar">
+    <a href="/journal/ru/" class="entry-cell entry-back rollable"><span class="roll"><span>← журнал</span><span aria-hidden="true">← журнал</span></span></a>
+    <span class="entry-cell mono">№ 023</span>
+    <span class="entry-cell label">Web Cafe</span>
+    <time class="entry-cell" datetime="2026-12-08T14:00:00+01:00">8 декабря 2026</time>
+    <span class="entry-cell">12 мин чтения</span>
+  </div>
+
+  <header class="rail entry-head">
+    <h1 class="entry-title">каждый сайт начинается с куба<span class="dot">.</span></h1><p class="entry-lede">Короткая и немного горькая история любого проекта на Three.js: невинный куб, сбежавшая камера, шестнадцать миллисекунд, которые вам осталось жить, модель на 480 МБ и клиент, которому всё нравится и который хотел бы логотип чуть-чуть побольше.</p></header>
+
+  <div class="rail entry-cover">
+    <div class="cover cover--lg"><img src="https://wellyington.github.io/images/journal/three-js-cube/ru/01-cover.webp" alt="Иллюстрация: стеклянный куб со светящимся оранжевым ядром внутри двух проволочных кубов, окружённый орбитами, как спутник, под заголовком «Каждый сайт начинается с куба», с телеметрией миссии 9 fps и жёлтым стикером от клиента с просьбой сделать логотип чуть больше." fetchpriority="high" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 023</span>
+</div>
+<p class="caption label">Статус миссии: один куб, девять кадров в секунду, одна открытая задача.</p></div>
+
+  <div class="rail entry-grid">
+    <aside class="entry-aside" aria-label="на этой странице.">
+      <div class="entry-aside-inner">
+        <nav class="toc" data-toc hidden>
+          <p class="label">на этой странице.</p>
+          <ol data-toc-list></ol>
+        </nav>
+        <div class="share">
+          <p class="label">поделиться.</p>
+          <button type="button" class="share-btn rollable" data-copy-link data-copied="скопировано."><span class="roll"><span>скопировать ссылку</span><span aria-hidden="true">скопировать ссылку</span></span></button>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://x.com/intent/post?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fru%2Farticles%2Fkazhdyi-sait-nachinaetsya-s-kuba%2F&text=%D0%BA%D0%B0%D0%B6%D0%B4%D1%8B%D0%B9+%D1%81%D0%B0%D0%B9%D1%82+%D0%BD%D0%B0%D1%87%D0%B8%D0%BD%D0%B0%D0%B5%D1%82%D1%81%D1%8F+%D1%81+%D0%BA%D1%83%D0%B1%D0%B0"><span class="roll"><span>опубликовать в X</span><span aria-hidden="true">опубликовать в X</span></span></a>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fru%2Farticles%2Fkazhdyi-sait-nachinaetsya-s-kuba%2F"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="prose" data-prose>
+      <p>Любой проект на Three.js начинается в одном и том же настроении, и это настроение человека, который ещё не открывал Three.js.</p>
+
+<p>Есть клиент. Есть ТЗ. ТЗ разумное. Современный сайт, чистый, с одним красивым 3D-элементом на первом экране, может быть, что-то, что слегка двигается при прокрутке. Ничего сумасшедшего. Эти два слова звучали в начале большего числа обречённых проектов, чем любая другая фраза в языке, за возможным исключением «тут работы на один день».</p>
+
+<p>Вы открываете редактор. Ставите библиотеку. Создаёте сцену, камеру, рендерер и свет. Добавляете куб, потому что все добавляют куб, и куб появляется на экране и медленно вращается в темноте, никого не трогая.</p>
+
+<p>Это прекрасный момент. Насладитесь им. Следующий будет не скоро.</p>
+
+<p>Это текст из рубрики Web Cafe, то есть в основном шутки. Но этой осенью я сделал немало 3D в браузере, для челленджа, в котором каждый день проектирую сайт для реального бизнеса, и под каждой шуткой здесь лежит правдивая история. В конце есть серьёзная часть с чек-листом — для тех, кто вот-вот скажет 3D «да» и хотел бы при этом выжить.</p>
+
+<h2 id="куб-невиновен">куб невиновен</h2>
+
+<p>Куб ничего не просит. У него шесть граней, восемь вершин и ни одного мнения. Если бы все сайты были кубами, разработчики были бы спокойными, выспавшимися людьми, а у кофейной индустрии были бы серьёзные проблемы.</p>
+
+<p>Потом кто-то просит тени.</p>
+
+<p>Тени — это честно. У вещей в реальном мире есть тени, а куб без тени выглядит вырезанным из журнала и приклеенным к монитору. Вы добавляете направленный свет, включаете карты теней, говорите кубу отбрасывать, а полу принимать — и обнаруживаете, что у тени рваные края, будто её рисовал нервный ребёнок. Вы узнаёте слова «shadow bias» и «shadow acne», и только одно из них звучит как диагноз, причём не то, которое вы думаете.</p>
+
+<p>Потом кто-то просит отражения.</p>
+
+<p>И вы узнаёте про карты окружения — фотографии целой комнаты, натянутые вокруг сцены, чтобы блестящим вещам было что отражать. Скачиваете несколько. С одной куб выглядит как лобби отеля. С другой — как операционная. Вы выбираете лобби, потому что никто не хочет главную страницу с запахом хлорки.</p>
+
+<p>Потом клиент присылает референс. Это стеклянный куб. Но не слишком прозрачный. Реалистичное преломление, тонкие отражения, немного футуристичный вид, и не мог бы он чуть-чуть светиться изнутри, будто что-то знает?</p>
+
+<p>Вот так в без двадцати три ночи вы читаете про физически корректный рендеринг, коэффициент преломления оконного стекла и какую-то «толщину пропускания», которая звучит как поломка коробки передач. У вашего куба уже больше настроек, чем у вашей машины. У него шероховатость, лак, иридесценция и цвет затухания. И он всё ещё выглядит, если честно, как леденец, который неделю пролежал в кармане.</p>
+
+<p>Но вы продолжаете, потому что уже сказали клиенту, что это возможно, и потому что около трёх становится красиво. В этом и ловушка. Красиво становится всегда прямо перед тем, как всё пойдёт не так.</p>
+
+<p><img src="/images/journal/three-js-cube/ru/02-mission-log.webp" alt="Инфографика: бортовой журнал 3D-главной. День 1 — куб. День 2 — тени. День 4 — отражения. День 6 — стекло, но не слишком. День 9 — камера, которая летает везде, включая место под полом. День 14 — модель клиента на 480 МБ. День 21 — логотип на 10% больше." />
+<em>Бортовой журнал. Каждая запись в своё время была совершенно разумной просьбой.</em></p>
+
+<h2 id="хьюстон-у-нас-камера">хьюстон, у нас камера</h2>
+
+<p>Следующая просьба всегда про камеру. «А можно, чтобы люди могли его облететь?»</p>
+
+<p>Конечно, можно. В Three.js есть готовые элементы управления: тянешь — камера облетает объект, крутишь колесо — приближается, правая кнопка — сдвигается. Вы их включаете, и секунд через пять клиент уже перевернул сцену вверх ногами, пролетел зумом сквозь куб, ушёл под пол и оставил камеру висеть в серой пустоте, куда никогда не попадал свет. Он присылает скриншот пустоты. Говорит, что «немного сломалось».</p>
+
+<p>Ничего не сломалось. Всё работает ровно так, как вы сказали. Это худший вид бага — тот, где компьютер прав.</p>
+
+<p>И вы ставите ограничения. Камера не может уйти под пол. Не может подлететь ближе определённого расстояния или улететь дальше другого. Не может повернуть дальше определённого угла. Вы добавляете затухание, чтобы она скользила, а не дёргалась. Задаёте цель, чтобы она всегда смотрела туда, куда нужно. После дня такой работы у вас есть камера, которая ведёт себя идеально, — пока её никто не трогает.</p>
+
+<p>Когда в 1970 году на «Аполлоне-13» отказал кислородный бак, экипаж сказал по радио: «Хьюстон, у нас была проблема», а мир тихо превратил это в «Хьюстон, у нас проблема» — фразу, которую с тех пор неправильно цитирует каждый разработчик. У астронавтов был повреждённый корабль в трёхстах с лишним тысячах километров от дома. У вас — камера, которую менеджер по маркетингу загнал под пол. Сохраняйте перспективу. Они вернулись домой.</p>
+
+<p>На телефоне у камеры есть ещё один враг — большой палец. Палец, который тянет по 3D-сцене, может означать «поверни машину», а может «я бы хотел листать страницу дальше, пожалуйста», и браузеру приходится угадывать. Угадает неправильно — и посетитель застрянет на первом экране, вечно вращая машину, как призрак в автосалоне. В день 18, на сайте Marbella VIP Ride, я сдался в этой борьбе. <a href="https://wellyington.github.io/journal/ru/articles/priekhat-ne-spesha/">На компьютере Maybach можно тянуть и рассматривать со всех сторон, а на телефоне он просто немного плывёт сам</a>, и палец возвращается к тому, что пальцы делают.</p>
+
+<p>Постепенно вы понимаете, что трудность 3D в вебе не в том, чтобы построить объект. А в том, чтобы убедить посетителя, что на него стоит смотреть, — а потом отпустить его дальше.</p>
+
+<h2 id="жить-осталось-шестнадцать-миллисекунд">жить осталось шестнадцать миллисекунд</h2>
+
+<p>В итоге всё работает. Стекло выглядит как стекло. Камера приручена. У вас на столе, на машине с видеокартой дороже вашей первой машины, всё идёт как по маслу.</p>
+
+<p>А потом вы открываете это на телефоне.</p>
+
+<p>Вот единственное число в этой статье, которое стоит запомнить. Чтобы анимация выглядела плавной, экрану нужна новая картинка примерно шестьдесят раз в секунду. Значит, у браузера есть около 16,7 миллисекунды на каждый кадр: на каждую тень, каждое отражение, каждый блик на стекле, плюс остальная страница, плюс всё, чем там занят чат-виджет. Не успел — анимация дёргается. Сильно не успел — ваш прекрасный куб двигается как слайд-шоу на поминках.</p>
+
+<p>На вашем телефоне среднего класса — поминки. Телефон греется в руке. Батарея тает на глазах. Где-то вдали вентилятор, о котором вы и не подозревали, раскручивается и звучит как маленький самолёт, запрашивающий посадку.</p>
+
+<p>И вы начинаете оптимизировать, а это как диета: каждый эксперт даёт свой список, и все они начинаются со слов «уберите всё, что вы любите». Меньше полигонов. Меньше текстуры. Меньше источников света. Мягче тени или вообще без них. Инстансинг, чтобы тысяча копий одного и того же стоила почти как одна. Меньше вызовов отрисовки. Ниже разрешение на маленьких экранах. Вы целый день сбриваете миллисекунды, как монах бреет голову: бережно, с большим усердием и почти без видимого результата.</p>
+
+<p>Результат — плюс два кадра в секунду. Вы долго на них смотрите. Думаете о других профессиях. Пчеловодство отпадает: пчёлы тоже захотят логотип побольше.</p>
+
+<p><img src="/images/journal/three-js-cube/ru/03-frame-budget.webp" alt="Инфографика: бюджет кадра в 16,7 миллисекунды при 60 кадрах в секунду, поделённый между тенями, преломлением стекла, свечением постобработки, моделью клиента на 480 МБ, чат-виджетом и крошечной полоской для настоящего контента. Не в масштабе. Эмоционально точно." />
+<em>Бюджет кадра. Не в масштабе, зато эмоционально точно.</em></p>
+
+<p>Фокус, как выясняется, не в том, чтобы сделать одну идеальную версию. А в том, чтобы сцена знала, сколько может себе позволить, и молча тратила меньше. В день 18 страница следит за собственной плавностью и, если устройству тяжело, <a href="https://wellyington.github.io/journal/ru/articles/priekhat-ne-spesha/">сначала отказывается от отражения на полу, потом от части резкости — задолго до того, как начнёт дёргаться</a>. В день 15, на сайте DISC.ORDER, <a href="https://wellyington.github.io/journal/ru/articles/poryadok-v-mikse/">3D-диджейская будка на телефоне рисуется в меньшем разрешении и полностью перестаёт рисоваться, когда уходит с экрана</a>, потому что будке, на которую никто не смотрит, незачем играть для пустого зала. В день 14, для Coolclima, <a href="https://wellyington.github.io/journal/ru/articles/proektirovat-vozdukh/">телефоны получают меньше линий и меньше воздушных потоков</a>. Никто ещё не написал жалобу, что у проволочного кондиционера на пару проволочек меньше.</p>
+
+<p>Ничего гламурного здесь нет. Это 3D-версия того, чтобы гасить свет в комнатах, где никого нет. Но в этом разница между сайтом, который впечатляет на ноутбуке, и сайтом, который работает в руках человека, который действительно собирается что-то забронировать.</p>
+
+<h2 id="модель-приезжает-с-курьером">модель приезжает с курьером</h2>
+
+<p>А потом, за три дня до запуска, клиент присылает модель.</p>
+
+<p>«Это наш дизайнер сделал. Можно просто вставить».</p>
+
+<p>Файл весит 480 мегабайт. Вы не знали, что машина может столько весить в компьютере. Открываете в Blender, который грузится ровно столько, чтобы вы успели сварить кофе, выпить его и задуматься о жизни. В модели миллионы полигонов, включая, судя по всему, каждый винтик двигателя. Сорок материалов. Три из них называются «Material.001». Текстуры такого размера, что их можно распечатать и оклеить ими многоэтажку, и ещё останется на лифт.</p>
+
+<p>Вы экспортируете в glTF — формат, который его создатели называют JPEG для 3D, лёгкий и быстро загружаемый в вебе. Загружаете в сцену.</p>
+
+<p>Он вверх ногами.</p>
+
+<p>Вы его поворачиваете. Теперь он правильно стоит — и невидим.</p>
+
+<p>Открываете консоль. Там предупреждение о материале, который браузер не поддерживает, ошибка о текстуре, которую он не может найти, и короткое леденящее сообщение: контекст WebGL потерян. Такое действительно бывает. Браузер посмотрел на вашу сцену, решил, что ему нужно побыть одному, и забрал графику с собой.</p>
+
+<p>Поставить такую модель на сайт — это в основном вычитание. Вы удаляете винтики, которых никто не увидит. Сводите сорок материалов к четырём. Ужимаете текстуры с размера рекламного щита до того, что телефон способен удержать в памяти. Сжимаете геометрию. Если повезёт и хватит терпения, 480 мегабайт превратятся в несколько, и телефон на пляже Коста-дель-Соль скачает их раньше, чем посетителю надоест и он пойдёт купаться.</p>
+
+<p>А пока всё скачивается, вы говорите посетителю, что происходит. В день 18 страница открывается чёрным экраном и одной спокойной строкой: <a href="https://wellyington.github.io/journal/ru/articles/priekhat-ne-spesha/">ваш автомобиль готовят, и счётчик бежит до ста, пока загружается модель</a>. Это веб-версия водителя, который говорит «две минуты, сэр», и она покупает ровно столько же терпения.</p>
+
+<h2 id="финальный-босс--это-png">финальный босс — это png</h2>
+
+<p>Три недели спустя всё готово.</p>
+
+<p>Свет правильный. Стекло преломляет свет как положено. Камера скользит между разделами, будто закончила пансион благородных девиц. Всё плавно на вашем телефоне, на телефоне вашей второй половины и на пятилетнем планшете, который вы взяли у соседа и до сих пор не вернули. Вы отправляете ссылку на превью и откидываетесь на спинку стула.</p>
+
+<p>Через двадцать минут приходит ответ: «Вау!! Это потрясающе!!» По два восклицательных знака. Вы чувствуете редкое тепло. Признание. Искусство. Возможно, будущее.</p>
+
+<p>Потом второе сообщение: «А можно логотип чуть-чуть побольше?»</p>
+
+<p>Логотип — это PNG. Он стоит в левом верхнем углу страницы, в обычном HTML-теге картинки, далеко от сцены. Его не касался ни один шейдер. После ста двадцати часов внутри виртуальной вселенной вас победила плоская картинка с прозрачным фоном.</p>
+
+<p>Вы отвечаете: «Конечно».</p>
+
+<p>Вы отвечаете «конечно», потому что так мы делаем. Потом увеличиваете логотип на десять процентов, клиент говорит, что теперь идеально, и, если честно, стало и правда чуть лучше.</p>
+
+<p><img src="/images/journal/three-js-cube/ru/04-five-stages.webp" alt="Инфографика: пять стадий 3D-проекта. Отрицание: это просто куб. Гнев: почему он вверх ногами? Торг: а если запечь освещение? Депрессия: девять кадров в секунду. Принятие: конечно, сделаю логотип больше." />
+<em>Пять стадий 3D-проекта. Большинство из нас проходит их все до обеда.</em></p>
+
+<h2 id="часть-где-я-его-защищаю">часть, где я его защищаю</h2>
+
+<p>За всеми шутками я очень люблю Three.js и завтра снова взялся бы за него. Скорее всего, и возьмусь.</p>
+
+<p>Это бесплатная JavaScript-библиотека с открытым кодом, которую впервые опубликовал Рикардо Кабельо, больше известный как Mr.doob, в 2010 году. Она работает поверх WebGL — той части браузера, которая умеет говорить с видеокартой, — и превращает то, что было бы страницами низкоуровневого графического кода, во что-то, с чем может работать веб-дизайнер: сцена, камера, немного света, несколько объектов. Результат увидит любой человек с современным браузером. Ничего не нужно устанавливать.</p>
+
+<p>А при разумном использовании она позволяет сайту объяснить то, чего не объяснит фотография.</p>
+
+<p>В день 16, для Leonidas Ritual, бутика бельгийского шоколада в Марбелье, <a href="https://wellyington.github.io/journal/ru/articles/na-ves-vruchnuyu/">одна конфета при прокрутке разбирается слой за слоем, как схема в каталоге часовщика</a>, чтобы вы увидели, что внутри, прежде чем выбрать коробку. В день 14 кондиционеры Coolclima нарисованы тонкими голубыми линиями, а воздух, который они гонят, — потоками света, потому что техническое ремесло заслуживает большего, чем стоковое фото белой коробки на белой стене. В день 13, для Damorph, <a href="https://wellyington.github.io/journal/ru/articles/brend-v-dvizhenii/">красная линейная форма меняет облик, пока вы листаете направления агентства</a>, и идея бренда в движении становится тем, что вы видите, а не читаете. В день 15 первый экран — это клуб: диджей за пультом перед толпой, 124 удара в минуту.</p>
+
+<p>В каждом случае у 3D есть работа. Показать, что внутри, как что-то устроено или каково это место. Это и есть весь тест, и он простой: если убрать 3D, посетитель поймёт меньше? Если нет — вы построили очень дорогую заставку.</p>
+
+<p>Работа в 3D меняет и то, как вы думаете о странице. Вы перестаёте расставлять блоки и начинаете расставлять пространство. Думаете, куда смотрит посетитель, откуда падает свет, что стоит перед чем. Это ближе к сценографии, чем к вёрстке, и именно там почти всё удовольствие — и почти вся опасность.</p>
+
+<h2 id="когда-кубу-лучше-остаться-в-коробке">когда кубу лучше остаться в коробке</h2>
+
+<p>Теперь немодная часть. Большинству сайтов 3D не нужен, а некоторым он вредит.</p>
+
+<p>Из последних восьми сайтов, сделанных для челленджа, в трёх 3D не было вовсе, и никто не пострадал. В день 17, Marcco Imóveis, <a href="https://wellyington.github.io/journal/ru/articles/pravilnyi-adres/">город, который переходит от дня к ночи, — это плоский многослойный рисунок</a>, и он быстро грузится на телефоне в Бразилии. В день 20 <a href="https://wellyington.github.io/journal/ru/articles/kak-doma/">первый экран Marbella Superhost — это фотография одного из их домов с поиском бронирования внизу</a>, потому что за этим гость и пришёл. Никто, кто планирует отпуск, не хочет облетать виллу по орбите. Он хочет знать, свободна ли она в августе.</p>
+
+<p>Три вещи, о которых стоит подумать, прежде чем сказать «да». Первая — скорость. Google измеряет, сколько странице нужно, чтобы показать основной контент, и библиотека почти в семьсот килобайт плюс модель плюс её текстуры легко уводят это время за две с половиной секунды, которые он считает хорошими. Я писал об этом и ещё о девяти способах, которыми сайт тихо теряет клиентов, в статье <a href="https://wellyington.github.io/journal/ru/articles/pochemu-sait-ne-privodit-klientov/">десять причин, почему сайт не приводит клиентов</a>. Вторая — поддержка. 3D-сцена — это ещё одна вещь, которую браузеры, телефоны и библиотеки будут менять у вас под ногами, и ещё одна вещь, за которой кто-то должен следить, — об этом <a href="https://wellyington.github.io/journal/ru/articles/sait-kotoryi-sledit-za-soboi/">сайт, который следит за собой</a>. Третья — все, кто не может это увидеть: старые телефоны, заблокированная графика, люди, которые попросили устройство уменьшить движение. Это тоже ваши посетители, и они заслуживают страницу, которая работает.</p>
+
+<p>Поэтому, прежде чем любой 3D выйдет на моём сайте, он проходит одну и ту же предполётную проверку.</p>
+
+<p><img src="/images/journal/three-js-cube/ru/05-preflight.webp" alt="Инфографика: предполётная проверка 3D-сайта. У 3D есть задача? Есть ли запасной вариант, если устройство не тянет 3D? На телефоне рисуется меньше? Останавливается, когда уходит с экрана? Учитывает уменьшение движения? Модель посадили на диету? Библиотека и шрифты отдаются с вашего сайта? Страница работает без него?" />
+<em>Предполётная проверка. Восемь вопросов, и каждый выучен на собственных ошибках.</em></p>
+
+<p>Есть ли у него задача? Если ответ «выглядит круто», постарайтесь сильнее. Есть ли запасной вариант? В днях 13 и 14, если устройство вообще не может рисовать 3D, <a href="https://wellyington.github.io/journal/ru/articles/proektirovat-vozdukh/">сцена заменяется глубоким градиентом, и страница работает так же</a>. Рисуется ли меньше на телефоне? Перестаёт ли рисоваться, когда никто не смотрит? Учитывает ли уменьшение движения? В день 18 для тех, кто об этом попросил, дорога перестаёт бежать, колёса перестают крутиться, а камера сразу переключается на каждый план. Посадили ли модель на диету? Отдаются ли библиотека и шрифты с вашего собственного сайта, чтобы открытие страницы не сообщало третьей стороне, кто зашёл? И самое важное: если выключить всю сцену, будет ли страница по-прежнему продавать, объяснять и приводить клиентов? Если нет, проблема не в 3D. Проблема в странице, а куб её прятал.</p>
+
+<h2 id="добавлю-ещё-одну-анимацию">добавлю ещё одну анимацию</h2>
+
+<p>Three.js не для слабонервных. Он для тех, кто смотрит на вполне хороший сайт и думает: «а что, если это будет целый мир?» Для тех, кто с удовольствием тащит физику, освещение и арифметику видеокарты в проект, который можно было закончить приличным CSS-переходом, а потом долго жалуется — в статьях вроде этой.</p>
+
+<p>И оно того стоит. Потому что бывает момент, обычно очень поздно, когда свет ложится на стекло как надо, камера встаёт на место, телефон в руке остаётся холодным и всё вращается в браузере так, будто всегда там было. Обычный сайт редко даёт такое чувство. Ближе к ракете, уходящей от башни, веб-дизайн не подбирается.</p>
+
+<p>Потом клиент просит логотип чуть-чуть побольше — и обратно на стартовую площадку.</p>
+
+<p>Кубу всё равно. С кубом всё будет хорошо. Он будет медленно вращаться в темноте ещё долго после того, как ваши выходные официально признают умершими, после того, как эту статью забудут, после того, как клиент снова поменяет логотип. Он не судит. Не торопится. Просто вращается, равнодушно, как планета, как дедлайн.</p>
+
+<p>Я веб-дизайнер из Эстепоны на Коста-дель-Соль и делаю сайты для бизнеса в Испании и других странах — некоторые с кубами, большинство без. Если вы думаете, нужен ли вашему сайту 3D или ему просто нужно быстрее грузиться и понятно говорить, чем вы занимаетесь, напишите мне через <a href="https://wellyington.github.io/ru/">основной сайт</a>. Я честно и понятным языком скажу, какой из двух вариантов ваш. А если хотите посмотреть на кубы в естественной среде обитания, вся серия лежит в <a href="https://wellyington.github.io/journal/ru/archive/">архиве 100 дней</a>.</p>
+
+      <p class="fin" aria-label="Конец записи">конец.</p>
+    </div>
+  </div><div class="rail entry-tags">
+    <span class="label">рубрики</span>
+    <ul class="chips"><li>web cafe</li><li>сатира</li><li>three.js</li><li>3d-сайты</li><li>производительность</li></ul>
+  </div><nav class="rail pager" aria-label="ещё записи."><a class="pager-cell rollable" href="/journal/ru/articles/kak-doma/">
+      <span class="label">← предыдущая</span>
+      <span class="pager-title">как дома<span class="dot">.</span></span>
+    </a><span class="pager-cell pager-cell--next pager-cell--empty"><span class="label">последняя запись.</span></span></nav>
+</article><section class="section section--last" aria-labelledby="more-title">
+  <div class="rail section-head">
+    <span class="label">Читайте дальше</span>
+    <h2 id="more-title" class="h-section">ещё записи.</h2>
+  </div>
+  <div class="rail">
+    <ul class="cards"><li class="card"><a href="/journal/ru/articles/kak-doma/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-20/10-landscape.webp" alt="Обложка кейса Marbella Superhost: Design Challenge Day 20, hosted like home, компьютер с белой виллой над бассейном-инфинити и формой поиска, рядом телефон с синим полноэкранным меню." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 022</span>
+</div>
+<span class="label">100 дней · 07.12.26</span><span class="card-title">как дома<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/ru/articles/mnogo-dikosti/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-19/10-landscape.webp" alt="Обложка кейса сайта Wild Doll Co.: Design Challenge Day 19, компьютер с заголовком A little western. A lot of wild. рядом с фото двух женщин в ковбойских шляпах и свитшотах Wild Doll Co. под вывеской бутика и телефон с полноэкранным меню." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 021</span>
+</div>
+<span class="label">100 дней · 06.12.26</span><span class="card-title">много дикости<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/ru/articles/priekhat-ne-spesha/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-18/10-landscape.webp" alt="Обложка кейса сайта Marbella VIP Ride: Design Challenge Day 18, компьютер с чёрным Mercedes-Maybach с включёнными фарами над золотыми линиями под заголовком Arrive unhurried и телефон с полноэкранным меню." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 020</span>
+</div>
+<span class="label">100 дней · 05.12.26</span><span class="card-title">приехать не спеша<span class="dot">.</span></span></a></li></ul>
+  </div>
+</section>
+  </main>
+
+  <footer class="foot"><div class="foot-banner">
+    <img src="/images/footer-city.webp" alt="" loading="lazy" decoding="async">
+    <p class="label">Независимый дизайн · Пишу открыто</p>
+  </div><nav class="foot-nav" aria-label="Footer"><a href="/journal/ru/" class="rollable"><span class="roll"><span>журнал</span><span aria-hidden="true">журнал</span></span>
+    </a><a href="/journal/ru/archive/" class="rollable"><span class="roll"><span>архив</span><span aria-hidden="true">архив</span></span>
+    </a><a href="/journal/ru/about/" class="rollable"><span class="roll"><span>обо мне</span><span aria-hidden="true">обо мне</span></span>
+    </a><a href="https://wellyington.github.io/ru/" target="_blank" rel="noopener" class="rollable"><span class="roll"><span>основной сайт</span><span aria-hidden="true">основной сайт</span></span>
+    </a></nav>
+
+  <div class="rail rail--light">
+    <div class="foot-cols">
+      <div class="foot-col">
+        <p class="label">в других местах</p>
+        <ul class="foot-social"><li><a href="https://x.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>X</span><span aria-hidden="true">X</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://instagram.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>Instagram</span><span aria-hidden="true">Instagram</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://www.linkedin.com/in/wellyington/" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="/journal/ru/feed.xml" class="rollable"><span class="roll"><span>RSS</span><span aria-hidden="true">RSS</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-col--right">
+        <p class="label">напишите мне</p>
+        <a class="foot-mail" href="mailto:welly.almeida@gmail.com">welly.almeida@gmail.com</a>
+        <p class="foot-small">Я читаю все ответы. Каждый.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="wordmark-xl" aria-hidden="true">Wellyington</p><nav class="foot-legal" aria-label="Правовая информация">
+    <a href="/ru/privacy/">Конфиденциальность</a>
+    <a href="/ru/cookies/">Cookies</a>
+    <a href="/ru/terms/">Правовая информация</a>
+    <a href="#" data-cookie-settings>Настройки cookies</a>
+  </nav>
+
+  <div class="foot-colophon">
+    <span>© 2026 Wellyington</span>
+    <span>Набрано Space Grotesk · Собрано на Jekyll</span>
+    <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
+  </div>
+</footer>
+
+
+  <div class="hover-peek" aria-hidden="true" data-peek><img alt=""></div>
+  <script src="/journal/assets/js/journal.js" defer></script>
+</body>
+</html>

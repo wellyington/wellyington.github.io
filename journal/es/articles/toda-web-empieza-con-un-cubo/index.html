@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17484d">
+<script>
+  /* Set the theme before first paint — no flash. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("journal-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/journal/assets/css/journal.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="describedby" type="text/markdown" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Wellyington — Diario" href="/journal/es/feed.xml">
+<link rel="alternate" hreflang="en" href="https://wellyington.github.io/journal/en/articles/every-website-starts-with-a-cube/">
+<link rel="alternate" hreflang="x-default" href="https://wellyington.github.io/journal/en/articles/every-website-starts-with-a-cube/">
+<link rel="alternate" hreflang="es" href="https://wellyington.github.io/journal/es/articles/toda-web-empieza-con-un-cubo/">
+<link rel="alternate" hreflang="pt-BR" href="https://wellyington.github.io/journal/pt/articles/todo-site-comeca-com-um-cubo/">
+<link rel="alternate" hreflang="ru" href="https://wellyington.github.io/journal/ru/articles/kazhdyi-sait-nachinaetsya-s-kuba/">
+<link rel="alternate" hreflang="de" href="https://wellyington.github.io/journal/de/articles/jede-website-beginnt-mit-einem-wuerfel/">
+<script src="/js/consent.js" data-ga="G-4XBY16BPLY" data-bg="rgb(var(--fg))" data-fg="rgb(var(--bg))" defer></script>
+<title>Sátira sobre Three.js: cómo una web sencilla acaba en misión espacial · Wellyington</title>
+<meta name="description" content="Una mirada con humor negro a construir webs en 3D con Three.js, del primer cubo que gira a la cámara, el rendimiento en el móvil, los glTF gigantes y el feed...">
+<meta name="keywords" content="historias divertidas de Three.js para desarrolladores web, sátira de desarrollo web sobre el feedback del cliente, merece la pena Three.js para la web de un negocio, optimizar el rendimiento de Three.js en móviles, cuándo no usar 3D en una web, archivo glTF demasiado pesado para la web, alternativa a WebGL para móviles antiguos, proyectos de diseño web que no paran de crecer, el cliente quiere el logo más grande, blog de humor sobre diseño web">
+<meta name="author" content="Wellyington">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://wellyington.github.io/journal/es/articles/toda-web-empieza-con-un-cubo/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wellyington — Diario">
+<meta property="og:title" content="Sátira sobre Three.js: cómo una web sencilla acaba en misión espacial">
+<meta property="og:description" content="Una mirada con humor negro a construir webs en 3D con Three.js, del primer cubo que gira a la cámara, el rendimiento en el móvil, los glTF gigantes y el feed...">
+<meta property="og:url" content="https://wellyington.github.io/journal/es/articles/toda-web-empieza-con-un-cubo/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:image" content="https://wellyington.github.io/images/journal/three-js-cube/es/01-cover.webp">
+<meta property="og:image:alt" content="Ilustración: un cubo de cristal con un núcleo naranja brillante dentro de dos cubos de alambre, rodeado de órbitas como un satélite, bajo el titular Toda web empieza con un cubo, con telemetría de misión que marca 9 fps y una nota amarilla del cliente que pide el logo un poco más grande.">
+<meta property="article:published_time" content="2026-12-08T14:00:00+01:00">
+<meta property="article:modified_time" content="2026-12-08T14:00:00+01:00">
+<meta property="article:author" content="https://wellyington.github.io/">
+<meta property="article:section" content="Web Cafe">
+<meta property="article:tag" content="historias divertidas de Three.js para desarrolladores web">
+<meta property="article:tag" content="sátira de desarrollo web sobre el feedback del cliente">
+<meta property="article:tag" content="merece la pena Three.js para la web de un negocio">
+<meta property="article:tag" content="optimizar el rendimiento de Three.js en móviles">
+<meta property="article:tag" content="cuándo no usar 3D en una web">
+<meta property="article:tag" content="archivo glTF demasiado pesado para la web">
+<meta property="article:tag" content="alternativa a WebGL para móviles antiguos">
+<meta property="article:tag" content="proyectos de diseño web que no paran de crecer">
+<meta property="article:tag" content="el cliente quiere el logo más grande">
+<meta property="article:tag" content="blog de humor sobre diseño web">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sátira sobre Three.js: cómo una web sencilla acaba en misión espacial">
+<meta name="twitter:description" content="Una mirada con humor negro a construir webs en 3D con Three.js, del primer cubo que gira a la cámara, el rendimiento en el móvil, los glTF gigantes y el feed...">
+<meta name="twitter:image" content="https://wellyington.github.io/images/journal/three-js-cube/es/01-cover.webp">
+<meta name="twitter:image:alt" content="Ilustración: un cubo de cristal con un núcleo naranja brillante dentro de dos cubos de alambre, rodeado de órbitas como un satélite, bajo el titular Toda web empieza con un cubo, con telemetría de misión que marca 9 fps y una nota amarilla del cliente que pide el logo un poco más grande.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://wellyington.github.io/journal/es/articles/toda-web-empieza-con-un-cubo/#article",
+      "url": "https://wellyington.github.io/journal/es/articles/toda-web-empieza-con-un-cubo/",
+      "mainEntityOfPage": "https://wellyington.github.io/journal/es/articles/toda-web-empieza-con-un-cubo/",
+      "headline": "Sátira sobre Three.js: cómo una web sencilla acaba en misión espacial",
+      "alternativeHeadline": "toda web empieza con un cubo",
+      "description": "Una mirada con humor negro a construir webs en 3D con Three.js, del primer cubo que gira a la cámara, el rendimiento en el móvil, los glTF gigantes y el feed...",
+      "inLanguage": "es",
+      "datePublished": "2026-12-08T14:00:00+01:00",
+      "dateModified": "2026-12-08T14:00:00+01:00",
+      "articleSection": "Web Cafe",
+      "keywords": "historias divertidas de Three.js para desarrolladores web, sátira de desarrollo web sobre el feedback del cliente, merece la pena Three.js para la web de un negocio, optimizar el rendimiento de Three.js en móviles, cuándo no usar 3D en una web, archivo glTF demasiado pesado para la web, alternativa a WebGL para móviles antiguos, proyectos de diseño web que no paran de crecer, el cliente quiere el logo más grande, blog de humor sobre diseño web",
+      "image": { "@type": "ImageObject", "url": "https://wellyington.github.io/images/journal/three-js-cube/es/01-cover.webp", "caption": "Ilustración: un cubo de cristal con un núcleo naranja brillante dentro de dos cubos de alambre, rodeado de órbitas como un satélite, bajo el titular Toda web empieza con un cubo, con telemetría de misión que marca 9 fps y una nota amarilla del cliente que pide el logo un poco más grande." },
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "Three.js", "url": "https://threejs.org/"
+      },
+      "isPartOf": { "@type": "CreativeWorkSeries", "name": "Web Cafe", "url": "https://wellyington.github.io/journal/es/" },
+      "author": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" },
+      "publisher": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Diario", "item": "https://wellyington.github.io/journal/es/" },
+        { "@type": "ListItem", "position": 2, "name": "toda web empieza con un cubo", "item": "https://wellyington.github.io/journal/es/articles/toda-web-empieza-con-un-cubo/" }
+      ]
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body class="layout-article">
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <div class="grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="bar" data-header>
+  <a href="/journal/es/" class="bar-cell bar-brand" aria-label="Wellyington Diario">
+    <span class="wordmark">Wellyington</span>
+    <span class="wordmark-dot" aria-hidden="true"></span>
+    <span class="bar-kicker">/ diario</span>
+  </a>
+
+  <div class="bar-cell bar-ticker">
+    <p class="sr-only">Hora local y en qué estoy trabajando.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" data-marquee><span class="tick tick--home">
+          <span>Estepona</span>
+          <span class="mono" data-clock="Europe/Madrid">--:--:--</span>
+          <span class="dim">CET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>London</span>
+          <span class="mono" data-clock="Europe/London">--:--:--</span>
+          <span class="dim">GMT</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>New York</span>
+          <span class="mono" data-clock="America/New_York">--:--:--</span>
+          <span class="dim">ET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>Dubai</span>
+          <span class="mono" data-clock="Asia/Dubai">--:--:--</span>
+          <span class="dim">GST</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Escribiendo</span><span>notas sobre lanzar en pequeño</span></span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Escuchando</span><span>Wellyington — maquetas de estudio</span></span>
+        <span class="tick-sep">/</span></div>
+    </div>
+  </div>
+
+  <nav class="bar-cell lang-switch" aria-label="Idioma">
+    <a href="/journal/en/articles/every-website-starts-with-a-cube/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/toda-web-empieza-con-un-cubo/" hreflang="es" lang="es" data-set-lang="es" aria-current="true" title="Español">ES</a><a href="/journal/pt/articles/todo-site-comeca-com-um-cubo/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/kazhdyi-sait-nachinaetsya-s-kuba/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/jede-website-beginnt-mit-einem-wuerfel/" hreflang="de" lang="de" data-set-lang="de" title="Deutsch">DE</a>
+  </nav>
+
+  <button type="button" class="bar-cell theme-toggle" data-theme-toggle aria-pressed="false"
+          aria-label="Cambiar a tema oscuro" data-label-dark="Cambiar a tema oscuro" data-label-light="Cambiar a tema claro">
+    <span class="roll label"><span class="theme-word" data-light="Claro" data-dark="Oscuro"></span><span class="theme-word" data-light="Claro" data-dark="Oscuro" aria-hidden="true"></span></span>
+    <span class="theme-square" aria-hidden="true"><span></span></span>
+  </button><span class="progress" aria-hidden="true"><span data-progress></span></span></header>
+
+<button type="button" class="menu-btn" data-menu-btn aria-label="Abrir menú" data-label-open="Abrir menú" data-label-close="Cerrar menú" aria-expanded="false" aria-controls="menu">
+  <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+</button>
+
+  <div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Navegación" aria-hidden="true" inert data-menu>
+  <div class="menu-grid">
+    <nav aria-label="Navegación">
+      <p class="label">Navegación</p>
+      <ul class="menu-links"><li>
+          <a href="/journal/es/" class="rollable">
+            <span class="roll"><span>diario.</span><span aria-hidden="true">diario.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/es/archive/" class="rollable">
+            <span class="roll"><span>archivo.</span><span aria-hidden="true">archivo.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/es/about/" class="rollable">
+            <span class="roll"><span>sobre mí.</span><span aria-hidden="true">sobre mí.</span></span>
+          </a>
+        </li><li>
+          <a href="https://wellyington.github.io/es/" target="_blank" rel="noopener" class="rollable">
+            <span class="roll"><span>web principal.</span><span aria-hidden="true">web principal.</span></span>
+          </a>
+        </li></ul>
+    </nav>
+
+    <div class="menu-latest">
+      <p class="label">Últimas entradas</p><ol><li>
+          <a href="/journal/es/articles/toda-web-empieza-con-un-cubo/" class="menu-entry">
+            <span class="mono dim">N.º 023</span>
+            <span>toda web empieza con un cubo<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/es/articles/como-en-casa/" class="menu-entry">
+            <span class="mono dim">N.º 022</span>
+            <span>como en casa<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/es/articles/mucho-de-salvaje/" class="menu-entry">
+            <span class="mono dim">N.º 021</span>
+            <span>mucho de salvaje<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/es/articles/llegar-sin-prisa/" class="menu-entry">
+            <span class="mono dim">N.º 020</span>
+            <span>llegar sin prisa<span class="dot">.</span></span>
+          </a>
+        </li></ol></div>
+  </div>
+
+  <div class="menu-foot">
+    <nav class="lang-switch lang-switch--menu" aria-label="Idioma"><a href="/journal/en/articles/every-website-starts-with-a-cube/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/toda-web-empieza-con-un-cubo/" hreflang="es" lang="es" data-set-lang="es" aria-current="true" title="Español">ES</a><a href="/journal/pt/articles/todo-site-comeca-com-um-cubo/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/kazhdyi-sait-nachinaetsya-s-kuba/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/jede-website-beginnt-mit-einem-wuerfel/" hreflang="de" lang="de" data-set-lang="de" title="Deutsch">DE</a></nav>
+    <a class="label rollable" href="/journal/es/feed.xml"><span class="roll"><span>Feed RSS →</span><span aria-hidden="true">Feed RSS →</span></span></a>
+  </div>
+</div>
+
+
+  <main id="main" tabindex="-1">
+    <article class="entry">
+
+  <div class="rail entry-bar">
+    <a href="/journal/es/" class="entry-cell entry-back rollable"><span class="roll"><span>← diario</span><span aria-hidden="true">← diario</span></span></a>
+    <span class="entry-cell mono">N.º 023</span>
+    <span class="entry-cell label">Web Cafe</span>
+    <time class="entry-cell" datetime="2026-12-08T14:00:00+01:00">8 de diciembre de 2026</time>
+    <span class="entry-cell">15 min de lectura</span>
+  </div>
+
+  <header class="rail entry-head">
+    <h1 class="entry-title">toda web empieza con un cubo<span class="dot">.</span></h1><p class="entry-lede">Una historia breve y algo amarga de todos los proyectos con Three.js que han existido: el cubo inocente, la cámara que se escapa, los dieciséis milisegundos que te quedan de vida, el modelo de 480 MB y el cliente al que le encanta todo y querría el logo un poco más grande.</p></header>
+
+  <div class="rail entry-cover">
+    <div class="cover cover--lg"><img src="https://wellyington.github.io/images/journal/three-js-cube/es/01-cover.webp" alt="Ilustración: un cubo de cristal con un núcleo naranja brillante dentro de dos cubos de alambre, rodeado de órbitas como un satélite, bajo el titular Toda web empieza con un cubo, con telemetría de misión que marca 9 fps y una nota amarilla del cliente que pide el logo un poco más grande." fetchpriority="high" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>N.º 023</span>
+</div>
+<p class="caption label">Estado de la misión: un cubo, nueve fotogramas por segundo, un ticket abierto.</p></div>
+
+  <div class="rail entry-grid">
+    <aside class="entry-aside" aria-label="en esta página.">
+      <div class="entry-aside-inner">
+        <nav class="toc" data-toc hidden>
+          <p class="label">en esta página.</p>
+          <ol data-toc-list></ol>
+        </nav>
+        <div class="share">
+          <p class="label">compartir.</p>
+          <button type="button" class="share-btn rollable" data-copy-link data-copied="copiado."><span class="roll"><span>copiar enlace</span><span aria-hidden="true">copiar enlace</span></span></button>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://x.com/intent/post?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fes%2Farticles%2Ftoda-web-empieza-con-un-cubo%2F&text=toda+web+empieza+con+un+cubo"><span class="roll"><span>publicar en X</span><span aria-hidden="true">publicar en X</span></span></a>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fes%2Farticles%2Ftoda-web-empieza-con-un-cubo%2F"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="prose" data-prose>
+      <p>Todos los proyectos con Three.js empiezan con el mismo ánimo, y es el ánimo de alguien que todavía no ha abierto Three.js.</p>
+
+<p>Hay un cliente. Hay un encargo. El encargo es razonable. Una web moderna, limpia, con un elemento en 3D precioso en la primera pantalla, quizá algo que se mueva un poco al hacer scroll. Nada loco. Esas dos palabras se han pronunciado al principio de más proyectos condenados que cualquier otra frase del idioma, con la posible excepción de “esto es cosa de un día”.</p>
+
+<p>Abres el editor. Instalas la librería. Creas una escena, una cámara, un renderizador y una luz. Añades un cubo, porque todo el mundo añade un cubo, y el cubo aparece en tu pantalla y gira despacio en la oscuridad, a lo suyo.</p>
+
+<p>Es un momento precioso. Disfrútalo. No vas a tener otro en una temporada.</p>
+
+<p>Esta es una pieza de Web Cafe, lo que quiere decir que casi todo son chistes. Pero este otoño he construido bastante 3D en el navegador, para un reto en el que diseño cada día la web de un negocio real, y debajo de cada chiste de este artículo hay una historia verdadera. Al final hay una parte seria, con una lista, para quien esté a punto de decir que sí al 3D y quiera sobrevivir.</p>
+
+<h2 id="el-cubo-es-inocente">el cubo es inocente</h2>
+
+<p>El cubo no pide nada. Tiene seis caras, ocho esquinas y ninguna opinión. Si todas las webs fueran cubos, los desarrolladores seríamos gente tranquila y descansada, y el sector del café estaría en serios apuros.</p>
+
+<p>Entonces alguien pide sombras.</p>
+
+<p>Las sombras son justas. Las cosas del mundo real tienen sombra, y un cubo sin ella parece recortado de una revista y pegado al monitor. Así que añades una luz direccional, activas los mapas de sombras, le dices al cubo que proyecte y al suelo que reciba, y descubres que tu sombra tiene los bordes dentados, como dibujada por un niño nervioso. Aprendes las palabras “shadow bias” y “shadow acne”, y solo una suena a enfermedad, y no es la que esperas.</p>
+
+<p>Luego alguien pide reflejos.</p>
+
+<p>Así que aprendes qué son los mapas de entorno, fotografías de una habitación entera envueltas alrededor de la escena para que las cosas brillantes tengan algo que reflejar. Descargas unos cuantos. Uno hace que el cubo parezca el vestíbulo de un hotel. Otro, un quirófano. Eliges el vestíbulo, porque nadie quiere una portada que huela a desinfectante.</p>
+
+<p>Después el cliente manda una referencia. Es un cubo de cristal. Pero no demasiado transparente. Refracción realista, reflejos sutiles, un aire algo futurista, y ¿podría brillar un poco por dentro, como si supiera algo?</p>
+
+<p>Y así es como, a las tres menos veinte de la mañana, te encuentras leyendo sobre renderizado basado en la física, el índice de refracción del vidrio de ventana y algo llamado grosor de transmisión, que suena a avería de la caja de cambios. Tu cubo tiene ya más ajustes que tu coche. Tiene rugosidad, barniz, iridiscencia y color de atenuación. Y sigue pareciendo, si eres sincero, un caramelo que ha pasado una semana en un bolsillo.</p>
+
+<p>Pero sigues, porque ya le has dicho al cliente que se puede, y porque hacia las tres empieza a quedar bien. Esa es la trampa. Siempre empieza a quedar bien justo antes de empezar a ir mal.</p>
+
+<p><img src="/images/journal/three-js-cube/es/02-mission-log.webp" alt="Infografía: la bitácora de misión de una portada en 3D. Día 1, un cubo. Día 2, sombras. Día 4, reflejos. Día 6, cristal, pero no tanto. Día 9, una cámara que va a todas partes, incluso debajo del suelo. Día 14, el modelo de 480 MB del cliente. Día 21, el logo, un 10 % más grande." />
+<em>La bitácora de misión. Cada entrada fue, en su momento, una petición perfectamente razonable.</em></p>
+
+<h2 id="houston-tenemos-una-cámara">houston, tenemos una cámara</h2>
+
+<p>La siguiente petición siempre va de la cámara. “¿La gente puede moverse alrededor?”</p>
+
+<p>Claro que sí. Three.js trae unos controles hechos que permiten a cualquiera arrastrar para orbitar un objeto, hacer scroll para acercarse y pulsar el botón derecho para desplazarse. Los activas y, en unos cinco segundos, el cliente ha puesto la escena boca abajo, ha atravesado el cubo con el zoom, se ha metido debajo del suelo y ha dejado la cámara flotando en un vacío gris donde nunca ha entrado la luz. Te manda una captura del vacío. Dice que está “un poco roto”.</p>
+
+<p>No está roto. Hace exactamente lo que le dijiste que hiciera. Es el peor tipo de error, ese en el que el ordenador tiene razón.</p>
+
+<p>Así que pones límites. La cámara no puede bajar del suelo. No puede acercarse más de cierta distancia ni alejarse más de otra. No puede girar más allá de cierto ángulo. Añades amortiguación, para que se deslice en vez de dar tirones. Le pones un objetivo, para que mire siempre lo que tiene que mirar. Después de un día así, tienes una cámara que se porta de maravilla, siempre que nadie la toque.</p>
+
+<p>Cuando falló el tanque de oxígeno del Apolo 13 en 1970, la tripulación dijo por radio “Houston, hemos tenido un problema”, y el mundo lo convirtió sin hacer ruido en “Houston, tenemos un problema”, una frase que desde entonces ha citado mal cada desarrollador. Los astronautas tenían una nave dañada a más de trescientos mil kilómetros de casa. Tú tienes una cámara que un responsable de marketing ha metido en el suelo. Ten perspectiva. Ellos volvieron a casa.</p>
+
+<p>En el móvil, la cámara tiene un enemigo más: el pulgar. Un pulgar que arrastra sobre una escena en 3D puede querer decir “gira el coche” o “quiero seguir bajando por la página, por favor”, y el navegador tiene que adivinarlo. Si adivina mal, el visitante se queda atrapado en tu primera pantalla, girando un coche para siempre, como un fantasma en un concesionario. En el día 18, la web de Marbella VIP Ride, renuncié a esa pelea. <a href="https://wellyington.github.io/journal/es/articles/llegar-sin-prisa/">En el ordenador puedes arrastrar el Maybach para verlo por todos lados; en el móvil se limita a moverse un poco solo</a>, y tu pulgar vuelve a hacer lo que hacen los pulgares.</p>
+
+<p>Poco a poco entiendes que lo difícil del 3D en la web no es construir el objeto. Es convencer al visitante de que tiene que mirarlo, y luego dejarle marchar.</p>
+
+<h2 id="dieciséis-milisegundos-de-vida">dieciséis milisegundos de vida</h2>
+
+<p>Al final, todo funciona. El cristal parece cristal. La cámara está domada. En tu mesa, en un ordenador con una tarjeta gráfica que costó más que tu primer coche, va como la seda.</p>
+
+<p>Entonces lo abres en el móvil.</p>
+
+<p>Este es el único número del artículo que conviene recordar. Para que una animación se vea fluida, la pantalla necesita una imagen nueva unas sesenta veces por segundo. Eso deja al navegador unos 16,7 milisegundos para dibujar cada fotograma: cada sombra, cada reflejo, cada destello en el cristal, más el resto de la página, más lo que esté haciendo el widget del chat. Si no llegas, la animación da saltos. Si no llegas por mucho, tu precioso cubo se mueve como un pase de diapositivas en un funeral.</p>
+
+<p>En tu móvil de gama media, es un funeral. El teléfono se calienta en la mano. La batería baja mientras miras. A lo lejos, un ventilador que no sabías que tenía el teléfono se pone en marcha y suena como una avioneta pidiendo permiso para aterrizar.</p>
+
+<p>Así que empiezas a optimizar, que es como hacer dieta, porque cada experto te da una lista distinta y todas empiezan con “quita todo lo que te gusta”. Menos polígonos. Texturas más pequeñas. Menos luces. Sombras más suaves, o ninguna. Instancias, para que mil copias de lo mismo cuesten casi lo que una. Menos llamadas de dibujo. Menos resolución en pantallas pequeñas. Pasas una tarde entera rascando milisegundos como un monje se afeita la cabeza: con cuidado, con gran devoción y con muy poco que enseñar al final.</p>
+
+<p>El resultado son dos fotogramas por segundo más. Te quedas mirándolos un buen rato. Piensas en otras profesiones. La apicultura queda descartada, porque las abejas también querrían el logo más grande.</p>
+
+<p><img src="/images/journal/three-js-cube/es/03-frame-budget.webp" alt="Infografía: el presupuesto de 16,7 milisegundos por fotograma a 60 fotogramas por segundo, repartido entre sombras, refracción del cristal, brillo de posprocesado, el modelo de 480 MB del cliente, un widget de chat y una tira diminuta para tu contenido de verdad. No está a escala. Emocionalmente exacto." />
+<em>El presupuesto de un fotograma. No está a escala, pero es emocionalmente exacto.</em></p>
+
+<p>El truco, resulta, no es hacer una versión perfecta. Es que la escena sepa cuánto se puede permitir y gaste menos sin decir nada. En el día 18, la página vigila su propia fluidez y, si el dispositivo sufre, <a href="https://wellyington.github.io/journal/es/articles/llegar-sin-prisa/">renuncia primero al reflejo del suelo y luego a un poco de nitidez, mucho antes de dar un tirón</a>. En el día 15, la web de DISC.ORDER, <a href="https://wellyington.github.io/journal/es/articles/orden-en-la-mezcla/">la cabina de DJ en 3D se dibuja con menos resolución en el móvil y deja de dibujarse del todo cuando sale de la pantalla</a>, porque una cabina que nadie mira no necesita seguir pinchando para una sala vacía. En el día 14, para Coolclima, <a href="https://wellyington.github.io/journal/es/articles/disenar-el-aire/">los móviles reciben menos líneas y menos corrientes de aire</a>. Nadie ha escrito nunca para quejarse de que un aire acondicionado de alambre tuviera algún alambre menos.</p>
+
+<p>Nada de esto es glamuroso. Es el equivalente en 3D de apagar la luz de las habitaciones que no usas. Pero es la diferencia entre una web que impresiona en un portátil y una web que funciona en las manos de quien de verdad va a reservar algo.</p>
+
+<h2 id="el-modelo-llega-por-mensajería">el modelo llega por mensajería</h2>
+
+<p>Entonces, tres días antes del lanzamiento, el cliente manda el modelo.</p>
+
+<p>“Lo ha hecho nuestro diseñador. Puedes usarlo tal cual.”</p>
+
+<p>El archivo pesa 480 megas. No sabías que un coche podía pesar tanto en un ordenador. Lo abres en Blender, que tarda lo justo para que te hagas un café, te lo bebas y empieces a reflexionar sobre tu vida. El modelo tiene millones de polígonos, incluidos, por lo que parece, todos los tornillos del motor. Hay cuarenta materiales. Tres se llaman “Material.001”. Las texturas son tan grandes que podrías imprimirlas y empapelar un bloque de pisos, con sobras para el ascensor.</p>
+
+<p>Lo exportas a glTF, el formato que sus creadores llaman el JPEG del 3D, pensado para ser ligero y cargar rápido en la web. Lo cargas en la escena.</p>
+
+<p>Está boca abajo.</p>
+
+<p>Lo giras. Ahora está del derecho, e invisible.</p>
+
+<p>Abres la consola. Hay un aviso sobre un material que el navegador no admite, un error sobre una textura que no encuentra y luego un mensaje breve y escalofriante: se ha perdido el contexto de WebGL. Esto existe de verdad. El navegador, después de ver tu escena, ha decidido que necesita estar solo un tiempo, y se ha llevado los gráficos.</p>
+
+<p>Meter un modelo así en una web es sobre todo restar. Borras los tornillos que nadie va a ver. Juntas cuarenta materiales en cuatro. Encoges las texturas de tamaño valla publicitaria a algo que un móvil pueda guardar en la memoria. Comprimes la geometría. Si tienes suerte y paciencia, los 480 megas se quedan en unos pocos, y un móvil en una playa de la Costa del Sol puede descargarlo antes de que el visitante se aburra y se vaya a nadar.</p>
+
+<p>Y mientras se descarga, le cuentas al visitante qué está pasando. En el día 18, la página se abre con una pantalla negra y una sola línea tranquila, <a href="https://wellyington.github.io/journal/es/articles/llegar-sin-prisa/">preparando tu coche, y un contador que llega a cien mientras carga el modelo</a>. Es la versión web de un chófer que dice “dos minutos, señor”, y compra la misma paciencia.</p>
+
+<h2 id="el-jefe-final-es-un-png">el jefe final es un png</h2>
+
+<p>Tres semanas después, está listo.</p>
+
+<p>La luz es la buena. El cristal dobla la luz como debe. La cámara se desliza entre secciones como si hubiera ido a un colegio suizo. Va fluido en tu móvil, en el de tu pareja y en una tableta de hace cinco años que le pediste prestada a un vecino y todavía no has devuelto. Mandas el enlace de la vista previa y te reclinas.</p>
+
+<p>Veinte minutos después llega la respuesta. “¡¡Guau!! ¡¡Esto está increíble!!” Dos exclamaciones cada vez. Sientes un calor poco habitual. Reconocimiento. Arte. Quizá un futuro.</p>
+
+<p>Luego el segundo mensaje: “¿Podemos poner el logo un poco más grande?”</p>
+
+<p>El logo es un PNG. Está en la esquina superior izquierda de la página, en una etiqueta de imagen normal de HTML, lejísimos de la escena. Ningún shader lo ha tocado jamás. Después de ciento veinte horas dentro de un universo virtual, te ha derrotado una imagen plana con fondo transparente.</p>
+
+<p>Contestas: “Por supuesto”.</p>
+
+<p>Contestas “por supuesto” porque es lo que hacemos. Luego pones el logo un diez por ciento más grande, el cliente dice que ahora está perfecto y, para ser justos con el cliente, queda un poco mejor.</p>
+
+<p><img src="/images/journal/three-js-cube/es/04-five-stages.webp" alt="Infografía: las cinco etapas de un proyecto 3D. Negación: es solo un cubo. Ira: ¿por qué está boca abajo? Negociación: ¿y si horneamos la iluminación? Depresión: nueve fotogramas por segundo. Aceptación: por supuesto, pongo el logo más grande." />
+<em>Las cinco etapas de un proyecto 3D. La mayoría las pasamos todas antes de comer.</em></p>
+
+<h2 id="la-parte-en-la-que-lo-defiendo">la parte en la que lo defiendo</h2>
+
+<p>Detrás de los chistes, Three.js me gusta mucho, y volvería a usarlo mañana. Seguramente lo haga.</p>
+
+<p>Es una librería de JavaScript gratuita y de código abierto que publicó por primera vez Ricardo Cabello, más conocido como Mr.doob, en 2010. Funciona sobre WebGL, la parte del navegador que puede hablar con la tarjeta gráfica, y convierte lo que serían páginas de código gráfico de bajo nivel en algo que un diseñador web puede entender: una escena, una cámara, unas luces, unos objetos. Cualquiera con un navegador moderno puede ver el resultado. Nadie tiene que instalar nada.</p>
+
+<p>Y usado con criterio, permite que una web explique cosas que una foto no puede.</p>
+
+<p>En el día 16, para Leonidas Ritual, una boutique de chocolate belga en Marbella, <a href="https://wellyington.github.io/journal/es/articles/al-peso-a-mano/">un solo bombón se abre capa a capa al hacer scroll, como un despiece en un catálogo de relojero</a>, para que veas qué hay dentro antes de elegir la caja. En el día 14, los aparatos de aire acondicionado de Coolclima se dibujan en finas líneas azules, con el aire que mueven dibujado como corrientes de luz, porque un oficio técnico merece algo mejor que una foto de stock de una caja blanca en una pared blanca. En el día 13, para Damorph, <a href="https://wellyington.github.io/journal/es/articles/una-marca-en-movimiento/">una forma de líneas rojas cambia de figura a medida que recorres las disciplinas de la agencia</a>, así que la idea de una marca en movimiento es algo que ves, no algo que lees. En el día 15, la primera pantalla es un club: un DJ detrás de los platos frente a la gente, a 124 pulsaciones por minuto.</p>
+
+<p>En cada caso, el 3D tiene un trabajo. Enseña qué hay dentro, o cómo funciona algo, o cómo se siente un lugar. Esa es toda la prueba, y es sencilla: si quitaras el 3D, ¿el visitante entendería menos? Si la respuesta es no, has construido un salvapantallas carísimo.</p>
+
+<p>Construir en 3D también cambia cómo piensas una página. Dejas de colocar cajas y empiezas a colocar espacio. Piensas en dónde está la mirada del visitante, de dónde viene la luz, qué está delante de qué. Se parece más a la escenografía que a la maquetación, y ahí está casi toda la diversión, y también casi todo el peligro.</p>
+
+<h2 id="cuándo-el-cubo-debe-quedarse-en-la-caja">cuándo el cubo debe quedarse en la caja</h2>
+
+<p>Ahora la parte que no está de moda. La mayoría de las webs no necesitan 3D, y algunas salen perdiendo con él.</p>
+
+<p>De las últimas ocho webs que he hecho para el reto, tres no tenían nada de 3D, y no les hacía ninguna falta. En el día 17, Marcco Imóveis, <a href="https://wellyington.github.io/journal/es/articles/la-direccion-correcta/">la ciudad que pasa del día a la noche es un dibujo plano por capas</a>, y carga rápido en un móvil en Brasil. En el día 20, <a href="https://wellyington.github.io/journal/es/articles/como-en-casa/">la primera pantalla de Marbella Superhost es una foto de una de sus casas con un buscador de reservas abajo</a>, porque a eso viene un huésped. Nadie que planea unas vacaciones quiere orbitar una villa. Quiere saber si está libre en agosto.</p>
+
+<p>Tres cosas que pensar antes de decir que sí. Primero, la velocidad. Google mide cuánto tarda una página en mostrar su contenido principal, y una librería de casi setecientos kilobytes, más un modelo, más sus texturas, puede llevar eso más allá de los dos segundos y medio que considera buenos. Escribí sobre eso, y sobre otras nueve maneras en que una web pierde clientes sin hacer ruido, en <a href="https://wellyington.github.io/journal/es/articles/por-que-tu-web-no-consigue-clientes/">diez razones por las que tu web no consigue clientes</a>. Segundo, el mantenimiento. Una escena en 3D es una cosa más que navegadores, móviles y librerías van a cambiar bajo tus pies, y una cosa más que alguien tiene que cuidar, de lo que hablé en <a href="https://wellyington.github.io/journal/es/articles/la-web-que-se-cuida-sola/">la web que se cuida sola</a>. Tercero, todos los que no pueden verla: móviles viejos, gráficos bloqueados, gente que ha pedido a su dispositivo que reduzca el movimiento. También son tus visitantes, y merecen una página que funcione.</p>
+
+<p>Así que, antes de que ningún 3D salga en una web mía, pasa la misma revisión previa al vuelo.</p>
+
+<p><img src="/images/journal/three-js-cube/es/05-preflight.webp" alt="Infografía: lista de comprobación previa al vuelo para una web en 3D. ¿El 3D cumple una función? ¿Hay alternativa si el dispositivo no puede dibujar 3D? ¿Dibuja menos en el móvil? ¿Se detiene cuando sale de pantalla? ¿Respeta reducir movimiento? ¿El modelo ha hecho dieta? ¿La librería y las fuentes se sirven desde tu web? ¿La página funciona sin él?" />
+<em>La lista previa al vuelo. Ocho preguntas, y cada una se aprendió a las malas.</em></p>
+
+<p>¿Cumple una función? Si la respuesta es “queda chulo”, esfuérzate más. ¿Hay alternativa? En los días 13 y 14, si un dispositivo no puede dibujar 3D, <a href="https://wellyington.github.io/journal/es/articles/disenar-el-aire/">la escena se sustituye por un degradado profundo y la página funciona igual</a>. ¿Dibuja menos en el móvil? ¿Deja de dibujar cuando nadie la ve? ¿Respeta reducir movimiento? En el día 18, para quien lo ha pedido, la carretera deja de correr, las ruedas dejan de girar y la cámara salta directamente a cada plano. ¿El modelo ha hecho dieta? ¿La librería y las fuentes se sirven desde tu propia web, para que abrir la página no le cuente a un tercero quién la visita? Y la más importante: si apagaras toda la escena, ¿la página seguiría vendiendo, explicando y convirtiendo? Si no, el problema no es el 3D. El problema es la página, y el cubo la estaba tapando.</p>
+
+<h2 id="solo-una-animación-más">solo una animación más</h2>
+
+<p>Three.js no es para pusilánimes. Es para gente que mira una web perfectamente buena y piensa: “¿y si fuera un mundo?”. Es para gente que mete con gusto física, iluminación y aritmética de tarjeta gráfica en un proyecto que se habría resuelto con un buen fundido en CSS, y que luego se queja largo y tendido, en artículos como este.</p>
+
+<p>Y merece la pena. Porque hay un momento, normalmente muy tarde, en que la luz cae justo en el cristal, la cámara se asienta en su sitio, el móvil sigue frío en la mano y todo gira en el navegador como si siempre hubiera estado ahí. Una web normal rara vez te da esa sensación. Es lo más parecido que tiene el diseño web a un cohete que deja atrás la torre.</p>
+
+<p>Luego el cliente pide el logo un poco más grande, y vuelta a la plataforma de lanzamiento.</p>
+
+<p>Al cubo le da igual. El cubo va a estar bien. Seguirá girando despacio en la oscuridad mucho después de que tu fin de semana haya sido declarado legalmente muerto, mucho después de que este artículo se olvide, mucho después de que el cliente cambie el logo otra vez. No juzga. No tiene prisa. Solo gira, indiferente, como el planeta, como la fecha de entrega.</p>
+
+<p>Soy diseñador web en Estepona, en la Costa del Sol, y hago webs para negocios de España y otros países, algunas con cubos, la mayoría sin ellos. Si te preguntas si tu web necesita 3D, o si simplemente necesita cargar más rápido y decir a qué te dedicas, escríbeme desde <a href="https://wellyington.github.io/es/">la web principal</a>. Te diré con sinceridad, en un lenguaje claro, cuál de las dos es. Y si quieres ver los cubos en su hábitat natural, la serie entera está en <a href="https://wellyington.github.io/journal/es/archive/">el archivo de 100 días</a>.</p>
+
+      <p class="fin" aria-label="Fin de la entrada">fin.</p>
+    </div>
+  </div><div class="rail entry-tags">
+    <span class="label">archivado en</span>
+    <ul class="chips"><li>web cafe</li><li>sátira</li><li>three.js</li><li>webs en 3d</li><li>rendimiento web</li></ul>
+  </div><nav class="rail pager" aria-label="más entradas."><a class="pager-cell rollable" href="/journal/es/articles/como-en-casa/">
+      <span class="label">← anterior</span>
+      <span class="pager-title">como en casa<span class="dot">.</span></span>
+    </a><span class="pager-cell pager-cell--next pager-cell--empty"><span class="label">la última entrada.</span></span></nav>
+</article><section class="section section--last" aria-labelledby="more-title">
+  <div class="rail section-head">
+    <span class="label">Sigue leyendo</span>
+    <h2 id="more-title" class="h-section">más entradas.</h2>
+  </div>
+  <div class="rail">
+    <ul class="cards"><li class="card"><a href="/journal/es/articles/como-en-casa/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-20/10-landscape.webp" alt="Portada del caso de Marbella Superhost: Design Challenge Day 20, hosted like home, un ordenador con una villa blanca sobre una piscina infinita y un buscador, junto a un móvil con el menú azul a pantalla completa." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>N.º 022</span>
+</div>
+<span class="label">100 días · 07.12.26</span><span class="card-title">como en casa<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/es/articles/mucho-de-salvaje/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-19/10-landscape.webp" alt="Portada del caso de la web de Wild Doll Co.: Design Challenge Day 19, un ordenador con A little western. A lot of wild. junto a una foto de dos mujeres con sombrero vaquero y sudaderas de Wild Doll Co. bajo el cartel de la boutique, y un móvil con el menú a pantalla completa." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>N.º 021</span>
+</div>
+<span class="label">100 días · 06.12.26</span><span class="card-title">mucho de salvaje<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/es/articles/llegar-sin-prisa/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-18/10-landscape.webp" alt="Portada del caso de la web de Marbella VIP Ride: Design Challenge Day 18, un ordenador con un Mercedes-Maybach negro con los faros encendidos sobre líneas doradas bajo Arrive unhurried, y un móvil con el menú a pantalla completa." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>N.º 020</span>
+</div>
+<span class="label">100 días · 05.12.26</span><span class="card-title">llegar sin prisa<span class="dot">.</span></span></a></li></ul>
+  </div>
+</section>
+  </main>
+
+  <footer class="foot"><div class="foot-banner">
+    <img src="/images/footer-city.webp" alt="" loading="lazy" decoding="async">
+    <p class="label">Independiente por diseño · Escrito en público</p>
+  </div><nav class="foot-nav" aria-label="Footer"><a href="/journal/es/" class="rollable"><span class="roll"><span>diario</span><span aria-hidden="true">diario</span></span>
+    </a><a href="/journal/es/archive/" class="rollable"><span class="roll"><span>archivo</span><span aria-hidden="true">archivo</span></span>
+    </a><a href="/journal/es/about/" class="rollable"><span class="roll"><span>sobre mí</span><span aria-hidden="true">sobre mí</span></span>
+    </a><a href="https://wellyington.github.io/es/" target="_blank" rel="noopener" class="rollable"><span class="roll"><span>web principal</span><span aria-hidden="true">web principal</span></span>
+    </a></nav>
+
+  <div class="rail rail--light">
+    <div class="foot-cols">
+      <div class="foot-col">
+        <p class="label">en otros sitios</p>
+        <ul class="foot-social"><li><a href="https://x.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>X</span><span aria-hidden="true">X</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://instagram.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>Instagram</span><span aria-hidden="true">Instagram</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://www.linkedin.com/in/wellyington/" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="/journal/es/feed.xml" class="rollable"><span class="roll"><span>RSS</span><span aria-hidden="true">RSS</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-col--right">
+        <p class="label">escríbeme</p>
+        <a class="foot-mail" href="mailto:welly.almeida@gmail.com">welly.almeida@gmail.com</a>
+        <p class="foot-small">Leo todas las respuestas. Todas.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="wordmark-xl" aria-hidden="true">Wellyington</p><nav class="foot-legal" aria-label="Legal">
+    <a href="/es/privacidad/">Privacidad</a>
+    <a href="/es/cookies/">Cookies</a>
+    <a href="/es/aviso-legal/">Aviso legal</a>
+    <a href="#" data-cookie-settings>Configurar cookies</a>
+  </nav>
+
+  <div class="foot-colophon">
+    <span>© 2026 Wellyington</span>
+    <span>Compuesto en Space Grotesk · Hecho con Jekyll</span>
+    <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
+  </div>
+</footer>
+
+
+  <div class="hover-peek" aria-hidden="true" data-peek><img alt=""></div>
+  <script src="/journal/assets/js/journal.js" defer></script>
+</body>
+</html>

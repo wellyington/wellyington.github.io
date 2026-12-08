@@ -5,8 +5,163 @@
   <link href="https://wellyington.github.io/journal/en/feed.xml" rel="self"/>
   <link href="https://wellyington.github.io/journal/en/"/>
   <id>https://wellyington.github.io/journal/en/</id>
-  <updated>2026-12-07T13:00:00+01:00</updated>
+  <updated>2026-12-08T14:00:00+01:00</updated>
   <author><name>Wellyington</name></author>
+  <entry>
+    <title>every website starts with a cube</title>
+    <link href="https://wellyington.github.io/journal/en/articles/every-website-starts-with-a-cube/"/>
+    <id>https://wellyington.github.io/journal/en/articles/every-website-starts-with-a-cube/</id>
+    <updated>2026-12-08T14:00:00+01:00</updated><category term="Web Cafe"/>
+    <summary>A short, slightly bitter history of every Three.js project ever made: the innocent cube, the camera that escapes, the sixteen milliseconds you have to live, the 480 MB model, and the client who loves it all and would like the logo a little bigger.</summary>
+    <content type="html">&lt;p&gt;Every Three.js project begins in the same mood, and it is the mood of someone who has not yet opened Three.js.&lt;/p&gt;
+
+&lt;p&gt;There is a client. There is a brief. The brief is reasonable. A modern website, clean, with one beautiful 3D element on the first screen, maybe something that moves a little when you scroll. Nothing crazy. Those two words have been spoken at the start of more doomed projects than any other phrase in the language, with the possible exception of “it should only take a day”.&lt;/p&gt;
+
+&lt;p&gt;You open your editor. You install the library. You make a scene, a camera, a renderer and a light. You add a cube, because everybody adds a cube, and the cube appears on your screen and turns slowly in the dark, minding its own business.&lt;/p&gt;
+
+&lt;p&gt;It is a lovely moment. Enjoy it. You will not have another one for some time.&lt;/p&gt;
+
+&lt;p&gt;This is a Web Cafe piece, which means it is mostly jokes. But I have built a fair amount of 3D in the browser this autumn, for a challenge where I design a website for a real business every day, and every joke below has a true story somewhere underneath it. At the end there is a serious part, with a checklist, for anyone who is about to say yes to 3D and would like to survive it.&lt;/p&gt;
+
+&lt;h2 id=&quot;the-cube-is-innocent&quot;&gt;the cube is innocent&lt;/h2&gt;
+
+&lt;p&gt;The cube asks for nothing. It has six faces, eight corners and no opinions. If websites were all cubes, developers would be a calm and well-rested people, and the coffee industry would be in serious trouble.&lt;/p&gt;
+
+&lt;p&gt;Then somebody asks for shadows.&lt;/p&gt;
+
+&lt;p&gt;Shadows are fair. Things in the real world have shadows, and a cube without one looks like it was cut out of a magazine and glued to your monitor. So you add a directional light, you switch on shadow maps, you tell the cube to cast and the floor to receive, and you discover that your shadow has jagged edges, like it was drawn by a nervous child. You learn the words “shadow bias” and “shadow acne”, and only one of them sounds like a medical condition, and it is not the one you expect.&lt;/p&gt;
+
+&lt;p&gt;Then somebody asks for reflections.&lt;/p&gt;
+
+&lt;p&gt;So you learn about environment maps, which are photographs of an entire room wrapped around your scene so that shiny things have something to be shiny about. You download a few. One makes the cube look like a hotel lobby. One makes it look like an operating theatre. You choose the lobby, because nobody wants a homepage that smells of disinfectant.&lt;/p&gt;
+
+&lt;p&gt;Then the client sends a reference. It is a glass cube. Not too transparent, though. Realistic refraction, subtle reflections, a slightly futuristic feel, and could it glow a bit from the inside, like it knows something?&lt;/p&gt;
+
+&lt;p&gt;And that is how, at twenty to three in the morning, you find yourself reading about physically based rendering, the index of refraction of window glass, and something called transmission thickness, which sounds like a gearbox problem. Your cube now has more settings than the car you drive. It has a roughness, a clearcoat, an iridescence and an attenuation colour. It still looks, if you are being honest, like a boiled sweet that has been in a pocket.&lt;/p&gt;
+
+&lt;p&gt;But you keep going, because you have already told the client it is possible, and because somewhere around three o’clock it starts to look good. That is the trap. It always starts to look good just before it starts to go wrong.&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/images/journal/three-js-cube/en/02-mission-log.webp&quot; alt=&quot;Infographic: the mission log of a 3D homepage. Day 1, a cube. Day 2, shadows. Day 4, reflections. Day 6, glass, but not too glassy. Day 9, a camera that can go anywhere, including under the floor. Day 14, the client&apos;s 480 MB model. Day 21, the logo, ten per cent bigger.&quot; /&gt;
+&lt;em&gt;The mission log. Every entry was a perfectly reasonable request at the time.&lt;/em&gt;&lt;/p&gt;
+
+&lt;h2 id=&quot;houston-we-have-a-camera&quot;&gt;houston, we have a camera&lt;/h2&gt;
+
+&lt;p&gt;The next request is always about the camera. “Can people move around it?”&lt;/p&gt;
+
+&lt;p&gt;Of course they can. Three.js comes with a ready-made set of controls that let anyone drag to orbit an object, scroll to zoom and right-click to pan. You switch them on, and in about five seconds the client has rotated the scene upside down, zoomed through the cube, panned under the floor and left the camera floating in an empty grey void where no light has ever been. They send you a screenshot of the void. It is, they say, “a bit broken”.&lt;/p&gt;
+
+&lt;p&gt;It is not broken. It is doing exactly what you told it to do. That is the worst kind of bug, the one where the computer is right.&lt;/p&gt;
+
+&lt;p&gt;So you add limits. The camera cannot go below the floor. It cannot zoom closer than a certain distance, or further away than another. It cannot spin past a certain angle. You add damping, so it glides instead of jerking. You add a target, so it always looks at the thing it is supposed to look at. After a day of this, you have a camera that behaves perfectly, as long as nobody touches it.&lt;/p&gt;
+
+&lt;p&gt;When Apollo 13’s oxygen tank failed in 1970, the crew radioed “Houston, we’ve had a problem,” and the world quietly turned it into “Houston, we have a problem,” a line that has been misquoted by every developer since. The astronauts had a damaged spacecraft two hundred thousand miles from home. You have a camera that a marketing manager has driven into the floor. Keep perspective. Theirs got home.&lt;/p&gt;
+
+&lt;p&gt;On phones, the camera has an extra enemy: the thumb. A thumb dragging across a 3D scene could mean “turn the car around” or “I would like to scroll down the page now, please”, and the browser has to guess. Guess wrong, and the visitor is trapped on your first screen, spinning a car forever, like a ghost in a showroom. On Day 18, the Marbella VIP Ride site, I gave up on that fight entirely. &lt;a href=&quot;https://wellyington.github.io/journal/en/articles/arrive-unhurried/&quot;&gt;On a computer you can drag the Maybach to look around it; on a phone it just drifts a little on its own&lt;/a&gt;, and your thumb goes back to doing what thumbs do.&lt;/p&gt;
+
+&lt;p&gt;You slowly understand that the hard part of 3D on the web is not building the object. It is convincing the visitor that they are supposed to be looking at it, and then letting them leave.&lt;/p&gt;
+
+&lt;h2 id=&quot;sixteen-milliseconds-to-live&quot;&gt;sixteen milliseconds to live&lt;/h2&gt;
+
+&lt;p&gt;Eventually, it all works. The glass is glassy. The camera is tame. On your desk, on a machine with a graphics card that cost more than your first car, it runs like silk.&lt;/p&gt;
+
+&lt;p&gt;Then you open it on a phone.&lt;/p&gt;
+
+&lt;p&gt;Here is the only number in this article you should remember. For an animation to look smooth, the screen needs a new picture about sixty times a second. That gives the browser roughly 16.7 milliseconds to draw each frame: every shadow, every reflection, every glint on the glass, plus the rest of the page, plus whatever the chat widget is doing. Miss that window and the animation stutters. Miss it badly and your beautiful cube moves like a slideshow at a funeral.&lt;/p&gt;
+
+&lt;p&gt;On your mid-range phone, it is a funeral. The phone gets warm in your hand. The battery drops while you watch. Somewhere in the distance, a fan you did not know the phone had spins up and sounds like a small aircraft asking for permission to land.&lt;/p&gt;
+
+&lt;p&gt;So you start optimising, which is like dieting, in that every expert gives you a different list and all of them start with “remove everything you enjoy”. Fewer polygons. Smaller textures. Fewer lights. Softer shadows, or no shadows. Instancing, so a thousand copies of the same thing cost almost the same as one. Fewer draw calls. Lower resolution on small screens. You spend a whole afternoon shaving off milliseconds the way a monk shaves his head: carefully, with great devotion, and with very little to show for it at the end.&lt;/p&gt;
+
+&lt;p&gt;The result is two extra frames per second. You stare at them for a long time. You think about other careers. Beekeeping is out, because the bees would also want the logo bigger.&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/images/journal/three-js-cube/en/03-frame-budget.webp&quot; alt=&quot;Infographic: the 16.7 millisecond frame budget at 60 frames per second, split between shadows, glass refraction, post-processing glow, the client&apos;s 480 MB model, a chat widget, and a tiny sliver left for your actual content. Not to scale. Emotionally accurate.&quot; /&gt;
+&lt;em&gt;The frame budget. Not to scale, but emotionally accurate.&lt;/em&gt;&lt;/p&gt;
+
+&lt;p&gt;The trick, it turns out, is not to make one perfect version. It is to make the scene know how much it can afford, and quietly spend less. On Day 18 the page watches its own frame rate, and if the device is struggling, &lt;a href=&quot;https://wellyington.github.io/journal/en/articles/arrive-unhurried/&quot;&gt;it gives up the reflection on the floor first, then a little sharpness, long before it would ever stutter&lt;/a&gt;. On Day 15, the DISC.ORDER site, &lt;a href=&quot;https://wellyington.github.io/journal/en/articles/order-in-the-mix/&quot;&gt;the 3D DJ booth is drawn at a lower resolution on phones and stops drawing completely when it scrolls out of view&lt;/a&gt;, because a booth nobody is looking at does not need to keep playing to an empty room. On Day 14, for Coolclima, &lt;a href=&quot;https://wellyington.github.io/journal/en/articles/designing-the-air/&quot;&gt;phones get fewer lines and fewer streams of air&lt;/a&gt;. Nobody has ever written to complain that a wireframe air-conditioning unit had slightly fewer wires.&lt;/p&gt;
+
+&lt;p&gt;None of this is glamorous. It is the 3D equivalent of turning off the lights in rooms you are not using. But it is the difference between a site that impresses on a laptop and a site that works in the hands of the person who is actually going to book something.&lt;/p&gt;
+
+&lt;h2 id=&quot;the-model-arrives-by-courier&quot;&gt;the model arrives by courier&lt;/h2&gt;
+
+&lt;p&gt;Then, three days before launch, the client sends the model.&lt;/p&gt;
+
+&lt;p&gt;“Our designer made this. You can just use it.”&lt;/p&gt;
+
+&lt;p&gt;The file is 480 megabytes. You did not know a car could weigh that much on a computer. You open it in Blender, which takes long enough for you to make a coffee, drink it and start to reflect on your life. The model has millions of polygons, including, as far as you can tell, every individual screw in the engine. There are forty materials. Three of them are called “Material.001”. The textures are so large you could print them and use them to wallpaper a block of flats, with enough left over for the lift.&lt;/p&gt;
+
+&lt;p&gt;You export it to glTF, the format its makers like to call the JPEG of 3D, which is meant to be lean and quick to load on the web. You load it into your scene.&lt;/p&gt;
+
+&lt;p&gt;It is upside down.&lt;/p&gt;
+
+&lt;p&gt;You rotate it. Now it is the right way up, and invisible.&lt;/p&gt;
+
+&lt;p&gt;You open the console. There is a warning about a material the browser does not support, an error about a texture it cannot find, and then a short, chilling message saying that the WebGL context has been lost. This is a real thing that can happen. The browser, having looked at your scene, has decided it needs some time alone, and has taken the graphics with it.&lt;/p&gt;
+
+&lt;p&gt;Getting a model like that onto a website is mostly subtraction. You delete the screws nobody will see. You merge forty materials into four. You shrink textures from billboard size to something a phone can hold in its memory. You compress the geometry. If you are lucky and patient, the 480 megabytes become a few, and a phone on a beach on the Costa del Sol can download it before the visitor gets bored and goes swimming.&lt;/p&gt;
+
+&lt;p&gt;And while it downloads, you tell the visitor what is happening. On Day 18, the page opens on a black screen with one quiet line, &lt;a href=&quot;https://wellyington.github.io/journal/en/articles/arrive-unhurried/&quot;&gt;preparing your car, and a counter that runs to a hundred while the model loads&lt;/a&gt;. It is the web version of a chauffeur saying “two minutes, sir”, and it buys the same patience.&lt;/p&gt;
+
+&lt;h2 id=&quot;the-final-boss-is-a-png&quot;&gt;the final boss is a png&lt;/h2&gt;
+
+&lt;p&gt;Three weeks later, it is ready.&lt;/p&gt;
+
+&lt;p&gt;The lighting is right. The glass bends the light the way glass should. The camera glides between sections like it went to finishing school. It runs smoothly on your phone, your partner’s phone, and a five-year-old tablet you borrowed from a neighbour and have not given back. You send the preview link and sit back.&lt;/p&gt;
+
+&lt;p&gt;Twenty minutes later, the reply arrives. “Wow!! This looks amazing!!” Two exclamation marks each time. You feel a rare warmth. Recognition. Art. Perhaps a future.&lt;/p&gt;
+
+&lt;p&gt;Then the second message: “Can we make the logo slightly bigger?”&lt;/p&gt;
+
+&lt;p&gt;The logo is a PNG. It sits in the top left corner of the page, in a normal HTML image tag, nowhere near the scene. It has not been touched by a single shader. After a hundred and twenty hours inside a virtual universe, you have been defeated by a flat picture with a transparent background.&lt;/p&gt;
+
+&lt;p&gt;You reply, “Absolutely.”&lt;/p&gt;
+
+&lt;p&gt;You reply “absolutely” because that is what we do. Then you make the logo ten per cent bigger, and the client says it is perfect, and to be fair to the client, it does look slightly better.&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/images/journal/three-js-cube/en/04-five-stages.webp&quot; alt=&quot;Infographic: the five stages of a 3D project. Denial: it&apos;s just a cube. Anger: why is it upside down? Bargaining: what if we bake the lighting? Depression: nine frames per second. Acceptance: absolutely, I&apos;ll make the logo bigger.&quot; /&gt;
+&lt;em&gt;The five stages of a 3D project. Most of us go through all of them before lunch.&lt;/em&gt;&lt;/p&gt;
+
+&lt;h2 id=&quot;the-part-where-i-defend-it&quot;&gt;the part where I defend it&lt;/h2&gt;
+
+&lt;p&gt;Behind the jokes, I like Three.js a great deal, and I would build with it again tomorrow. Probably will.&lt;/p&gt;
+
+&lt;p&gt;It is a free, open-source JavaScript library, first published by Ricardo Cabello, better known as Mr.doob, in 2010. It sits on top of WebGL, the part of the browser that can talk to the graphics card, and turns what would be pages of low-level graphics code into something a web designer can reason about: a scene, a camera, some lights, some objects. Anyone with a modern browser can see the result. Nobody has to install anything.&lt;/p&gt;
+
+&lt;p&gt;And used with some judgement, it lets a website explain things that a photo cannot.&lt;/p&gt;
+
+&lt;p&gt;On Day 16, for Leonidas Ritual, a Belgian chocolate boutique in Marbella, &lt;a href=&quot;https://wellyington.github.io/journal/en/articles/by-weight-by-hand/&quot;&gt;a single praline comes apart layer by layer as you scroll, like an exploded diagram in a watchmaker’s catalogue&lt;/a&gt;, so you can see what is inside before you choose a box. On Day 14, Coolclima’s air-conditioning units are drawn as fine blue wireframes, with the air they move drawn as streams of light, because a technical trade deserves better than a stock photo of a white box on a white wall. On Day 13, for Damorph, &lt;a href=&quot;https://wellyington.github.io/journal/en/articles/a-brand-that-keeps-moving/&quot;&gt;a red line form changes shape as you scroll through the agency’s disciplines&lt;/a&gt;, so the idea of a brand that keeps moving is something you watch rather than read. On Day 15, the first screen is a club, a DJ behind the decks in front of a crowd, at 124 beats per minute.&lt;/p&gt;
+
+&lt;p&gt;In each case, the 3D has a job. It shows what is inside, or how something works, or what a place feels like. That is the whole test, and it is a simple one: if you removed the 3D, would the visitor understand less? If the answer is no, you have built a very expensive screensaver.&lt;/p&gt;
+
+&lt;p&gt;Building in 3D also changes how you think about a page. You stop arranging boxes and start arranging space. You think about where the visitor’s eye is, where the light comes from, what is in front of what. It is closer to set design than to layout, and that is where most of the fun is, and also most of the danger.&lt;/p&gt;
+
+&lt;h2 id=&quot;when-the-cube-should-stay-in-the-box&quot;&gt;when the cube should stay in the box&lt;/h2&gt;
+
+&lt;p&gt;Here is the unfashionable part. Most websites do not need 3D, and some are worse for it.&lt;/p&gt;
+
+&lt;p&gt;Of the last eight sites I built for the challenge, three had no 3D at all, and they were none the worse for it. On Day 17, Marcco Imóveis, &lt;a href=&quot;https://wellyington.github.io/journal/en/articles/the-right-address/&quot;&gt;the city that turns from day to night is a flat, layered drawing&lt;/a&gt;, and it loads quickly on a phone in Brazil. On Day 20, &lt;a href=&quot;https://wellyington.github.io/journal/en/articles/hosted-like-home/&quot;&gt;Marbella Superhost’s first screen is a photograph of one of their homes with a booking search across the bottom&lt;/a&gt;, because that is what a guest came for. Nobody planning a holiday wants to orbit a villa. They want to know if it is free in August.&lt;/p&gt;
+
+&lt;p&gt;Three things to think about before you say yes. First, speed. Google measures how long a page takes to show its main content, and a library of nearly seven hundred kilobytes, plus a model, plus its textures, can push that past the two and a half seconds it considers good. I wrote about that, and nine other ways a website quietly loses clients, in &lt;a href=&quot;https://wellyington.github.io/journal/en/articles/why-your-website-isnt-bringing-clients/&quot;&gt;ten reasons your website isn’t bringing in clients&lt;/a&gt;. Second, upkeep. A 3D scene is one more thing that browsers, phones and libraries will change underneath you, and one more thing someone has to look after, which I wrote about in &lt;a href=&quot;https://wellyington.github.io/journal/en/articles/the-website-that-looks-after-itself/&quot;&gt;the website that looks after itself&lt;/a&gt;. Third, everyone who cannot see it: old phones, blocked graphics, people who have asked their device to reduce motion. They are your visitors too, and they deserve a page that works.&lt;/p&gt;
+
+&lt;p&gt;So before any 3D goes live on a site of mine, it gets the same pre-flight check.&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/images/journal/three-js-cube/en/05-preflight.webp&quot; alt=&quot;Infographic: a pre-flight checklist for a 3D website. Does the 3D do a job? Is there a fallback if the device cannot draw 3D? Does it draw less on phones? Does it stop when it scrolls out of view? Does it respect reduce motion? Has the model been put on a diet? Are the library and fonts served from your own site? Does the page still work without it?&quot; /&gt;
+&lt;em&gt;The pre-flight checklist. Eight questions, and every one has been learned the hard way.&lt;/em&gt;&lt;/p&gt;
+
+&lt;p&gt;Does it do a job? If the answer is “it looks cool”, try harder. Is there a fallback? On Days 13 and 14, if a device cannot draw 3D at all, &lt;a href=&quot;https://wellyington.github.io/journal/en/articles/designing-the-air/&quot;&gt;the scene is replaced by a deep gradient and the page works just the same&lt;/a&gt;. Does it draw less on phones? Does it stop drawing when nobody can see it? Does it respect reduce motion? On Day 18, for anyone who has asked, the road stops streaming, the wheels stop turning and the camera cuts straight to each shot. Has the model been on a diet? Are the library and the fonts served from your own site, so that opening the page does not tell a third party who is visiting? And finally, the most important one: if you switched the whole scene off, would the page still sell, explain and convert? If not, the problem is not the 3D. The problem is the page, and the cube was hiding it.&lt;/p&gt;
+
+&lt;h2 id=&quot;ill-just-add-one-more-animation&quot;&gt;I’ll just add one more animation&lt;/h2&gt;
+
+&lt;p&gt;Three.js is not for the faint-hearted. It is for people who look at a perfectly good website and think, “but what if it were a world?” It is for people who will happily bring physics, lighting and graphics-card arithmetic into a project that could have been finished with a decent CSS fade, and then complain about it at length, in articles like this one.&lt;/p&gt;
+
+&lt;p&gt;And it is worth it. Because there is a moment, usually very late, when the light falls on the glass just right, the camera eases into place, the phone stays cool in your hand and the whole thing turns in the browser like it was always meant to be there. A normal website rarely gives you that feeling. It is the closest web design comes to a rocket clearing the tower.&lt;/p&gt;
+
+&lt;p&gt;Then the client asks for a slightly bigger logo, and it is back to the launch pad.&lt;/p&gt;
+
+&lt;p&gt;The cube does not mind. The cube will be fine. It will still be turning slowly in the dark long after your weekend has been declared legally dead, long after this article has been forgotten, long after the client has changed the logo again. It does not judge. It does not hurry. It just rotates, indifferent, like the planet, like the deadline.&lt;/p&gt;
+
+&lt;p&gt;I am a web designer in Estepona, on the Costa del Sol, and I build websites for businesses in Spain and beyond, some of them with cubes, most of them without. If you are wondering whether your site needs 3D, or whether it simply needs to load faster and say what you do, write to me from &lt;a href=&quot;https://wellyington.github.io/&quot;&gt;the main site&lt;/a&gt;. I will tell you honestly, in plain language, which one it is. And if you would like to see the cubes in their natural habitat, the whole run is in the &lt;a href=&quot;https://wellyington.github.io/journal/en/archive/&quot;&gt;100 Days archive&lt;/a&gt;.&lt;/p&gt;
+</content>
+  </entry>
   <entry>
     <title>hosted like home</title>
     <link href="https://wellyington.github.io/journal/en/articles/hosted-like-home/"/>
@@ -2949,121 +3104,6 @@
 &lt;p&gt;For a slow decision it helps to do the opposite. Say who the client will deal with, and show them. Write the process down in a few steps. Show a small amount of work at a size where it can be looked at properly. Give one direct way to reach a person. Let the design be calm enough that the visitor reads instead of scrolls.&lt;/p&gt;
 
 &lt;p&gt;I am a web designer in Estepona, on the Costa del Sol, and I build websites like this one for businesses across Spain. If that sounds like your business, write to me from &lt;a href=&quot;https://wellyington.github.io/&quot;&gt;the main site&lt;/a&gt;. Tell me what you do and where, and I will reply in plain language. The concept is &lt;a href=&quot;https://wellyington.github.io/challenge/day4/&quot;&gt;here&lt;/a&gt;, and Nina Estate’s own site is &lt;a href=&quot;https://ninaestate.com/&quot;&gt;here&lt;/a&gt;, so you can compare the two. Four down, ninety-six to go.&lt;/p&gt;
-</content>
-  </entry>
-  <entry>
-    <title>a seat at the long table</title>
-    <link href="https://wellyington.github.io/journal/en/articles/a-seat-at-the-long-table/"/>
-    <id>https://wellyington.github.io/journal/en/articles/a-seat-at-the-long-table/</id>
-    <updated>2026-11-19T22:30:00+01:00</updated><category term="100 Days"/>
-    <summary>Day three of a hundred: a homepage concept for Los Arcos, a family bar and restaurant in Estepona, with the menu, the week, a booking request, and a light for lunch and one for late.</summary>
-    <content type="html">&lt;p&gt;On 19 November I posted the third note of this run: a hundred days, a hundred businesses, a hundred websites, each one open to anyone. The first day was a family builder in the Marina Alta who needed a clear first page, something he could look at before a contract. &lt;a href=&quot;https://wellyington.github.io/journal/en/articles/built-before-the-yes/&quot;&gt;That page is here.&lt;/a&gt; The second was a theatre in Málaga that already had a full season and needed an order a person could use. &lt;a href=&quot;https://wellyington.github.io/journal/en/articles/room-for-a-whole-season/&quot;&gt;That one is here.&lt;/a&gt; Today the walk is shorter.&lt;/p&gt;
-
-&lt;p&gt;Los Arcos is a bar and restaurant on Calle Benavista, by exit 1057, in Estepona. I work from Estepona, so this is the first business in the run in my own town. That changes very little about the work and quite a lot about the care. People here will open the page and know whether it sounds like the place. You can open the concept here: &lt;a href=&quot;https://wellyington.github.io/challenge/day3/&quot;&gt;Los Arcos, day three&lt;/a&gt;.&lt;/p&gt;
-
-&lt;p&gt;Nobody at Los Arcos asked me for it. It is not a commission and it is not their official site. Their name, their dishes and their week are on the page. The concept is mine, and for now it lives on my own address, the honest place for work nobody has adopted yet. I have not been told that anyone there has looked.&lt;/p&gt;
-
-&lt;h2 id=&quot;a-place-with-more-than-one-reason-to-come&quot;&gt;a place with more than one reason to come&lt;/h2&gt;
-
-&lt;p&gt;The builder had one job to explain, and the theatre had a season. A family bar and restaurant has something less tidy. People come for different reasons, at different hours, often in the same group.&lt;/p&gt;
-
-&lt;p&gt;Someone wants a Sunday roast. Someone else wants the match on a big screen. A couple wants a cocktail and the band. A parent wants to sit down for an hour while the children run somewhere safe. On a weekday morning, someone just wants coffee and pancakes before work. Los Arcos does all of that under one roof: an open kitchen, the Sunday Carvery, a morning café, live sport, live music, play areas, takeaway.&lt;/p&gt;
-
-&lt;p&gt;A homepage that lists all of it at the same volume says nothing. One that picks a single reason leaves out half the people who already go. So the job was an order. First, what kind of place this is. Then what you can eat. Then what is on this week. Then when the doors are open, why it works for families, and how to get a table. Everything a regular already knows, in the order a newcomer needs it.&lt;/p&gt;
-
-&lt;h2 id=&quot;good-food-brings-people-together&quot;&gt;good food brings people together&lt;/h2&gt;
-
-&lt;p&gt;The opening keeps their own line, because it is a good one: good food brings people together. It sits in a tall, narrow serif, with the second half in italic and in the house red. Above it is the logo, the arches with the little figures playing. Below, one paragraph: a family-style bar and restaurant, homemade food from an open kitchen, a traditional Sunday Carvery, fresh cocktails, a live band to sing along with, and plenty of room for the kids to play.&lt;/p&gt;
-
-&lt;p&gt;Then two buttons, book a table or see what’s on. Below them, three facts you might otherwise have to ask for: the Sunday Carvery at €15.95, the morning café from 8am Monday to Saturday, and the bar and restaurant from Wednesday to Sunday. A red band runs across the foot of the screen with the reasons people come, one after another: live music, fresh cocktails, play areas, takeaway, and the line about good food.&lt;/p&gt;
-
-&lt;p&gt;On the right, a large photograph of a platter: carved chicken, ribs, sausages, onion rings, a pot of beans, a dish of sauce. I wanted the first screen to look like a table, not a brochure.&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;/images/journal/100-days-day-3/01-split.webp&quot; alt=&quot;The Los Arcos opening split diagonally between a cream light theme and a charcoal dark theme, with the logo, the line Good food brings people together, and a platter of grilled meats.&quot; /&gt;
-&lt;em&gt;The first screen, cut in two. The same opening by day and after dark.&lt;/em&gt;&lt;/p&gt;
-
-&lt;h2 id=&quot;two-lights-one-restaurant&quot;&gt;two lights, one restaurant&lt;/h2&gt;
-
-&lt;p&gt;That diagonal cut is the point of the concept. The page comes in two themes, and the same restaurant has to feel right in both.&lt;/p&gt;
-
-&lt;p&gt;The light one is warm cream, close to a tablecloth, with the brand red for anything you can press and for the italic words. It reads easily at noon on a terrace with the sun on the screen. The dark one is charcoal, almost black, with the same red. It is easier at ten at night, when someone is checking whether the kitchen is still open or sending the page to a friend from the sofa.&lt;/p&gt;
-
-&lt;p&gt;If your phone is already set to dark, the page opens dark. If it is set to light, it opens light. A small button in the navigation switches it, and the page remembers your choice next time. The cards, the photographs and the red stay the same. Only the room around them changes.&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;/images/journal/100-days-day-3/02-light.webp&quot; alt=&quot;The What&apos;s on grid in the light theme: the Sunday Carvery on a red card, the new morning café at half price, the Kids&apos; Christmas Party on a black card, and a phone showing the family area.&quot; /&gt;
-&lt;em&gt;The light theme: warm cream, brand red, and the week in a grid.&lt;/em&gt;&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;/images/journal/100-days-day-3/03-dark.webp&quot; alt=&quot;The same What&apos;s on grid in the dark theme, charcoal with red, beside a phone in dark mode.&quot; /&gt;
-&lt;em&gt;The dark theme. It follows the device until you choose, and the toggle remembers.&lt;/em&gt;&lt;/p&gt;
-
-&lt;h2 id=&quot;from-the-open-kitchen&quot;&gt;from the open kitchen&lt;/h2&gt;
-
-&lt;p&gt;A restaurant page is opened to see the food, so the food comes second, straight after the welcome. The heading says it plainly: from the open kitchen. One line underneath says the favourites are traditional, homemade and freshly prepared where you can see them.&lt;/p&gt;
-
-&lt;p&gt;Then a short list of six dishes, numbered like a menu card: T-Bone Steak, Butterfly Chicken Breast, Salmon Steak with Chilli Roast Potatoes, Chilli Con Carne, Sausage and Mash, Chocolate Fudge Cake. Each carries a small label: grill, fish, house, classic, dessert. Pick one and its photograph comes up beside the list. The T-Bone arrives on a wooden board with a round of herb butter melting on top.&lt;/p&gt;
-
-&lt;p&gt;Under the list, one sentence names the rest of the menu so nobody thinks those six are all there is: legendary ribs, beer-battered cod, sirloin, burgers, pizza, crisp and Caesar salads, a children’s menu, a specials board in the bar and food to take away. I have not eaten my way through it, so I will not describe the taste. The page describes the dishes as Los Arcos does, and puts the pictures where a hungry person will look.&lt;/p&gt;
-
-&lt;h2 id=&quot;whats-on-and-when-to-find-us&quot;&gt;what’s on, and when to find us&lt;/h2&gt;
-
-&lt;p&gt;Next comes the week, because a bar like this lives by it. The heading is What’s on, and the grid is honest about booking: recommended for some things, essential for others.&lt;/p&gt;
-
-&lt;p&gt;The Sunday Carvery gets the red card: every Sunday, €15.95, a traditional Sunday lunch carved for the table. Beside it, the new morning café, half price on the café menu until Sunday 22 November for the launch, Monday to Saturday from 8am to 2pm and Sunday from 8am to noon. The Kids’ Christmas Party, Saturday 19 December from 2 to 5pm, has Santa’s grotto, entertainment and a buffet from 3 to 4pm, at €15 a child, booking essential. Christmas Day is four courses at €60, one long table, booking required. Then the screens, for the match with friends, family or colleagues and free WiFi at the tables. Then the bar, with a live band, fresh cocktails, and a note that weddings, birthdays and reunions are welcome.&lt;/p&gt;
-
-&lt;p&gt;Every card ends in one action: book Sunday, book places, reserve Christmas, plan a celebration. Nobody has to work out what to do next.&lt;/p&gt;
-
-&lt;p&gt;The hours follow, under When to find us. Three tabs, because Los Arcos keeps three kinds of hours: restaurant, bar and café. Choose one and the large line on the left tells you what matters right now, in Estepona time: open, or opens at 14:00, later today. On the right is the full week, with today marked in red. The restaurant is closed on Monday and Tuesday, open from 14:00 to 21:00 Wednesday to Friday, from 12:00 to 21:00 on Saturday and from 12:00 to 20:00 on Sunday. The small green dot in the navigation does the same job at a glance. It says café open when the café is open.&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;/images/journal/100-days-day-3/04-kitchen-hours.webp&quot; alt=&quot;The open kitchen section in the light theme with a T-Bone steak and six numbered dishes, above the opening hours in the dark theme with tabs for restaurant, bar and café.&quot; /&gt;
-&lt;em&gt;Pick a dish to see it. Pick restaurant, bar or café to see when it is open today.&lt;/em&gt;&lt;/p&gt;
-
-&lt;h2 id=&quot;room-to-play-time-to-relax&quot;&gt;room to play, time to relax&lt;/h2&gt;
-
-&lt;p&gt;There is a section for families, because that is a large part of why people choose Los Arcos over the place next door. Room to play. Time to relax. Large play areas with equipment keep the children busy while the grown-ups settle in. Six short points sit in two columns: play areas, children’s menu, free WiFi, takeaway, daily specials, private events. Two photographs carry the rest, the climbing frame with its green slides and a row of cocktails, one bright blue. It is the same afternoon seen by two generations.&lt;/p&gt;
-
-&lt;p&gt;Under that, one sentence from a guest, Paula Parker: what a great place for families, or even just to sit and chill. I kept it to one quote, set large, with no stars and no counter. One real sentence does more than a carousel.&lt;/p&gt;
-
-&lt;h2 id=&quot;save-us-a-seat&quot;&gt;save us a seat&lt;/h2&gt;
-
-&lt;p&gt;The booking section is called Save us a seat. On the left are the three ways to reach the restaurant, each one tappable: the phone, +34 618 254 622, the email, info@losarcosestepona.com, and the address, exit 1057, Calle Benavista. A short line says what anyone who runs a restaurant would tell you: for today, it is quickest to call.&lt;/p&gt;
-
-&lt;p&gt;On the right is the request form. First the occasion, as five buttons: lunch or dinner, Sunday Carvery, Christmas Day, Kids’ party, celebration. Then the date, a time that is only offered once a date is chosen, and the number of guests. Then name, phone, email and anything the kitchen should know. Press the button and your email app opens with the request already written, ready to send.&lt;/p&gt;
-
-&lt;p&gt;The concept does not pretend to be a booking system. There is no account, and the form says plainly that the booking is confirmed once the restaurant replies. On this coast, a table is still often agreed by phone or by a reply from the owner, and a page that promised more than that would be lying.&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;/images/journal/100-days-day-3/05-booking.webp&quot; alt=&quot;The booking section in the dark theme with phone, email and address on the left and the request form on the right, beside the same section on a phone in the light theme.&quot; /&gt;
-&lt;em&gt;Choose the occasion, the date, the time and the guests. The request opens in your email, ready to send.&lt;/em&gt;&lt;/p&gt;
-
-&lt;h2 id=&quot;the-same-evening-on-a-phone&quot;&gt;the same evening on a phone&lt;/h2&gt;
-
-&lt;p&gt;Most people will meet this page on a phone. Someone parked outside wants to know whether the kitchen is open. A group chat is deciding where to watch the match. A parent is booking the children’s Christmas party in the five minutes between two other things.&lt;/p&gt;
-
-&lt;p&gt;On a phone everything stacks in the same order. The heading, the line, the photograph, and the dish name on a small label over the picture. The book button stays in the top bar, next to the theme toggle, where a thumb can reach it from anywhere on the page.&lt;/p&gt;
-
-&lt;p&gt;The menu opens over the whole screen. Seven links, numbered like the dishes: home, about, our menu, facilities, live sports, events, contact. At the bottom are the two things a person in a hurry wants, a book a table button and the phone number. It works the same in both lights.&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;/images/journal/100-days-day-3/06-mobile.webp&quot; alt=&quot;Two phones showing the open kitchen section with the T-Bone steak, one in the light theme and one in the dark theme.&quot; /&gt;
-&lt;em&gt;The open kitchen on a phone, in both themes.&lt;/em&gt;&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;/images/journal/100-days-day-3/07-menu.webp&quot; alt=&quot;Three phones: the homepage with the menu closed, the full-screen menu open in the light theme, and the same menu in the dark theme with a book a table button and the phone number.&quot; /&gt;
-&lt;em&gt;The full-screen menu: seven numbered links, a booking button and the phone, light or dark.&lt;/em&gt;&lt;/p&gt;
-
-&lt;h2 id=&quot;an-offer-not-a-takeover&quot;&gt;an offer, not a takeover&lt;/h2&gt;
-
-&lt;p&gt;Los Arcos did not hire me. This is not their website, and nothing here means they have approved it. They already have a site, a phone that rings, regulars, and a Sunday that fills up. The dishes, the prices, the dates and the guest’s words on the page are theirs, not mine. What I added is an order, two lights, and a booking request that tells the truth about how a table gets confirmed.&lt;/p&gt;
-
-&lt;p&gt;I have no figures for covers or takings, and I will not invent any. If someone at Los Arcos opens the concept and wants nothing from me, that is a complete ending. If they want it, the rest is practical: their own photographs, their own words where mine are standing in, the hours kept up to date, the form sent to whoever answers bookings, and a domain in their name.&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;/images/journal/100-days-day-3/08-toggle.webp&quot; alt=&quot;A Los Arcos section split between the light and the dark theme, with the play area, fresh cocktails, and a guest&apos;s quote set large.&quot; /&gt;
-&lt;em&gt;It follows your system setting, or you choose. One tap, and the choice is remembered.&lt;/em&gt;&lt;/p&gt;
-
-&lt;h2 id=&quot;if-your-place-has-many-doors&quot;&gt;if your place has many doors&lt;/h2&gt;
-
-&lt;p&gt;You may not run a restaurant. A lot of businesses on this coast look more like Los Arcos than like a one-line company. A gym with a café. A beach club with a shop. A school with summer camps. People come in through different doors, at different hours, for different reasons, and the website usually tries to hold every door open at once.&lt;/p&gt;
-
-&lt;p&gt;What helps is an order, not more blocks. Say what the place is in one line. Show the thing people actually come for. Put the week where it can be read and the hours where they answer “now”. Make the way in, a phone, a form, a table, honest about what happens next. Then let the page follow the light the person is in.&lt;/p&gt;
-
-&lt;p&gt;I am a web designer in Estepona, on the Costa del Sol, and I build websites like this one for businesses across Spain. If that sounds like your business, write to me from &lt;a href=&quot;https://wellyington.github.io/&quot;&gt;the main site&lt;/a&gt;. Tell me what you do and where, and I will answer in plain language. The short public version of today is the note: day three of a hundred, a homepage for a family restaurant in my own town, light or dark, the guest choosing. &lt;a href=&quot;https://x.com/wellyington/status/2123056661220733019&quot;&gt;The note is here.&lt;/a&gt; Tomorrow is another business, and another finished page.&lt;/p&gt;
 </content>
   </entry>
 </feed>

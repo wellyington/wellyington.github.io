@@ -5,8 +5,163 @@
   <link href="https://wellyington.github.io/journal/pt/feed.xml" rel="self"/>
   <link href="https://wellyington.github.io/journal/pt/"/>
   <id>https://wellyington.github.io/journal/pt/</id>
-  <updated>2026-12-07T13:00:00+01:00</updated>
+  <updated>2026-12-08T14:00:00+01:00</updated>
   <author><name>Wellyington</name></author>
+  <entry>
+    <title>todo site começa com um cubo</title>
+    <link href="https://wellyington.github.io/journal/pt/articles/todo-site-comeca-com-um-cubo/"/>
+    <id>https://wellyington.github.io/journal/pt/articles/todo-site-comeca-com-um-cubo/</id>
+    <updated>2026-12-08T14:00:00+01:00</updated><category term="Web Cafe"/>
+    <summary>Uma história curta e meio amarga de todo projeto com Three.js que já existiu: o cubo inocente, a câmera que foge, os dezesseis milissegundos que você tem de vida, o modelo de 480 MB e o cliente que ama tudo e queria o logo um pouquinho maior.</summary>
+    <content type="html">&lt;p&gt;Todo projeto com Three.js começa no mesmo clima, e é o clima de alguém que ainda não abriu o Three.js.&lt;/p&gt;
+
+&lt;p&gt;Tem um cliente. Tem um briefing. O briefing é razoável. Um site moderno, limpo, com um elemento em 3D bonito na primeira tela, talvez alguma coisa que se mexa um pouco quando você rola. Nada de mais. Essas três palavras já foram ditas no começo de mais projetos condenados do que qualquer outra frase da língua, com a possível exceção de “isso é coisa de um dia”.&lt;/p&gt;
+
+&lt;p&gt;Você abre o editor. Instala a biblioteca. Cria uma cena, uma câmera, um renderizador e uma luz. Coloca um cubo, porque todo mundo coloca um cubo, e o cubo aparece na sua tela e gira devagar no escuro, cuidando da própria vida.&lt;/p&gt;
+
+&lt;p&gt;É um momento lindo. Aproveite. Você não vai ter outro tão cedo.&lt;/p&gt;
+
+&lt;p&gt;Este é um texto do Web Cafe, o que quer dizer que é quase tudo piada. Mas neste outono eu construí bastante 3D no navegador, para um desafio em que faço todo dia o site de uma empresa real, e embaixo de cada piada deste artigo tem uma história verdadeira. No fim tem uma parte séria, com um checklist, para quem está prestes a dizer sim ao 3D e gostaria de sobreviver.&lt;/p&gt;
+
+&lt;h2 id=&quot;o-cubo-é-inocente&quot;&gt;o cubo é inocente&lt;/h2&gt;
+
+&lt;p&gt;O cubo não pede nada. Tem seis faces, oito vértices e nenhuma opinião. Se todo site fosse um cubo, desenvolvedores seriam pessoas calmas e descansadas, e a indústria do café estaria em sérios apuros.&lt;/p&gt;
+
+&lt;p&gt;Aí alguém pede sombras.&lt;/p&gt;
+
+&lt;p&gt;Sombra é justo. As coisas do mundo real têm sombra, e um cubo sem sombra parece recortado de revista e colado no monitor. Então você coloca uma luz direcional, liga os mapas de sombra, manda o cubo projetar e o chão receber, e descobre que a sua sombra tem a borda serrilhada, como se tivesse sido desenhada por uma criança nervosa. Você aprende as expressões “shadow bias” e “shadow acne”, e só uma soa como problema de pele, e não é a que você imagina.&lt;/p&gt;
+
+&lt;p&gt;Depois alguém pede reflexos.&lt;/p&gt;
+
+&lt;p&gt;Então você aprende o que são mapas de ambiente, fotos de um cômodo inteiro enroladas em volta da cena para as coisas brilhantes terem o que refletir. Você baixa alguns. Um deixa o cubo com cara de saguão de hotel. Outro, de centro cirúrgico. Você escolhe o saguão, porque ninguém quer uma página inicial com cheiro de desinfetante.&lt;/p&gt;
+
+&lt;p&gt;Aí o cliente manda uma referência. É um cubo de vidro. Mas não transparente demais. Refração realista, reflexos sutis, um ar meio futurista, e será que ele podia brilhar um pouco por dentro, como se soubesse de alguma coisa?&lt;/p&gt;
+
+&lt;p&gt;E é assim que, às vinte para as três da manhã, você se pega lendo sobre renderização baseada em física, o índice de refração do vidro de janela e uma coisa chamada espessura de transmissão, que parece defeito de câmbio. O seu cubo já tem mais ajustes que o seu carro. Tem rugosidade, verniz, iridescência e cor de atenuação. E continua parecendo, se você for sincero, uma bala que passou uma semana no bolso.&lt;/p&gt;
+
+&lt;p&gt;Mas você continua, porque já disse ao cliente que dá, e porque lá pelas três começa a ficar bom. Essa é a armadilha. Sempre começa a ficar bom logo antes de começar a dar errado.&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/images/journal/three-js-cube/pt/02-mission-log.webp&quot; alt=&quot;Infográfico: o diário de missão de uma página inicial em 3D. Dia 1, um cubo. Dia 2, sombras. Dia 4, reflexos. Dia 6, vidro, mas nem tanto. Dia 9, uma câmera que vai a qualquer lugar, inclusive para baixo do chão. Dia 14, o modelo de 480 MB do cliente. Dia 21, o logo, 10% maior.&quot; /&gt;
+&lt;em&gt;O diário de missão. Cada entrada foi, na hora, um pedido perfeitamente razoável.&lt;/em&gt;&lt;/p&gt;
+
+&lt;h2 id=&quot;houston-temos-uma-câmera&quot;&gt;houston, temos uma câmera&lt;/h2&gt;
+
+&lt;p&gt;O pedido seguinte é sempre sobre a câmera. “Dá para as pessoas andarem em volta?”&lt;/p&gt;
+
+&lt;p&gt;Claro que dá. O Three.js vem com controles prontos que deixam qualquer um arrastar para orbitar um objeto, rolar para aproximar e clicar com o botão direito para deslocar. Você liga, e em uns cinco segundos o cliente virou a cena de cabeça para baixo, atravessou o cubo no zoom, entrou embaixo do chão e deixou a câmera flutuando num vazio cinza onde a luz nunca esteve. Ele manda um print do vazio. Diz que está “meio quebrado”.&lt;/p&gt;
+
+&lt;p&gt;Não está quebrado. Está fazendo exatamente o que você mandou. É o pior tipo de bug, aquele em que o computador tem razão.&lt;/p&gt;
+
+&lt;p&gt;Então você coloca limites. A câmera não pode descer abaixo do chão. Não pode chegar mais perto que certa distância, nem ir mais longe que outra. Não pode girar além de certo ângulo. Você coloca amortecimento, para ela deslizar em vez de dar tranco. Dá um alvo, para ela olhar sempre para o que deve. Depois de um dia nisso, você tem uma câmera que se comporta perfeitamente, desde que ninguém encoste nela.&lt;/p&gt;
+
+&lt;p&gt;Quando o tanque de oxigênio da Apollo 13 falhou em 1970, a tripulação disse pelo rádio “Houston, tivemos um problema”, e o mundo transformou isso, sem alarde, em “Houston, temos um problema”, frase que desde então todo desenvolvedor cita errado. Os astronautas tinham uma nave avariada a mais de trezentos mil quilômetros de casa. Você tem uma câmera que um gerente de marketing enfiou no chão. Tenha perspectiva. Eles voltaram para casa.&lt;/p&gt;
+
+&lt;p&gt;No celular, a câmera tem mais um inimigo: o polegar. Um polegar arrastando sobre uma cena em 3D pode querer dizer “gira o carro” ou “eu queria continuar descendo a página, por favor”, e o navegador precisa adivinhar. Se adivinhar errado, o visitante fica preso na sua primeira tela, girando um carro para sempre, como um fantasma numa concessionária. No dia 18, o site da Marbella VIP Ride, eu desisti dessa briga. &lt;a href=&quot;https://wellyington.github.io/journal/pt/articles/chegar-sem-pressa/&quot;&gt;No computador você arrasta o Maybach para vê-lo por todos os lados; no celular ele só se mexe um pouco sozinho&lt;/a&gt;, e o seu polegar volta a fazer o que polegares fazem.&lt;/p&gt;
+
+&lt;p&gt;Aos poucos você entende que a parte difícil do 3D na web não é construir o objeto. É convencer o visitante de que ele deve olhar para ele, e depois deixar ele ir embora.&lt;/p&gt;
+
+&lt;h2 id=&quot;dezesseis-milissegundos-de-vida&quot;&gt;dezesseis milissegundos de vida&lt;/h2&gt;
+
+&lt;p&gt;No fim, tudo funciona. O vidro parece vidro. A câmera está domada. Na sua mesa, num computador com uma placa de vídeo que custou mais que o seu primeiro carro, roda que é uma seda.&lt;/p&gt;
+
+&lt;p&gt;Aí você abre no celular.&lt;/p&gt;
+
+&lt;p&gt;Este é o único número deste artigo que vale guardar. Para uma animação parecer fluida, a tela precisa de uma imagem nova umas sessenta vezes por segundo. Isso dá ao navegador uns 16,7 milissegundos para desenhar cada quadro: cada sombra, cada reflexo, cada brilho no vidro, mais o resto da página, mais o que o widget de chat estiver fazendo. Se não der tempo, a animação engasga. Se faltar muito, o seu lindo cubo se move como uma apresentação de slides num velório.&lt;/p&gt;
+
+&lt;p&gt;No seu celular intermediário, é um velório. O aparelho esquenta na mão. A bateria cai enquanto você olha. Ao longe, uma ventoinha que você nem sabia que o celular tinha começa a girar e soa como um teco-teco pedindo autorização para pousar.&lt;/p&gt;
+
+&lt;p&gt;Então você começa a otimizar, o que é como fazer dieta, porque cada especialista dá uma lista diferente e todas começam com “corte tudo de que você gosta”. Menos polígonos. Texturas menores. Menos luzes. Sombras mais suaves, ou nenhuma. Instâncias, para mil cópias da mesma coisa custarem quase o mesmo que uma. Menos chamadas de desenho. Menos resolução em telas pequenas. Você passa uma tarde inteira raspando milissegundos como um monge raspa a cabeça: com cuidado, com grande devoção e com muito pouco para mostrar no fim.&lt;/p&gt;
+
+&lt;p&gt;O resultado são dois quadros por segundo a mais. Você fica olhando para eles um bom tempo. Pensa em outras profissões. Apicultura está fora, porque as abelhas também iam querer o logo maior.&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/images/journal/three-js-cube/pt/03-frame-budget.webp&quot; alt=&quot;Infográfico: o orçamento de 16,7 milissegundos por quadro a 60 quadros por segundo, dividido entre sombras, refração do vidro, brilho de pós-processamento, o modelo de 480 MB do cliente, um widget de chat e uma fatia minúscula para o seu conteúdo de verdade. Fora de escala. Emocionalmente preciso.&quot; /&gt;
+&lt;em&gt;O orçamento de um quadro. Fora de escala, mas emocionalmente preciso.&lt;/em&gt;&lt;/p&gt;
+
+&lt;p&gt;O truque, no fim, não é fazer uma versão perfeita. É a cena saber quanto pode gastar e gastar menos sem avisar. No dia 18, a página vigia a própria fluidez e, se o aparelho está sofrendo, &lt;a href=&quot;https://wellyington.github.io/journal/pt/articles/chegar-sem-pressa/&quot;&gt;abre mão primeiro do reflexo no chão e depois de um pouco de nitidez, muito antes de engasgar&lt;/a&gt;. No dia 15, o site do DISC.ORDER, &lt;a href=&quot;https://wellyington.github.io/journal/pt/articles/ordem-na-mixagem/&quot;&gt;a cabine de DJ em 3D é desenhada com menos resolução no celular e para de ser desenhada quando sai da tela&lt;/a&gt;, porque uma cabine que ninguém está olhando não precisa continuar tocando para uma pista vazia. No dia 14, para a Coolclima, &lt;a href=&quot;https://wellyington.github.io/journal/pt/articles/projetar-o-ar/&quot;&gt;os celulares recebem menos linhas e menos correntes de ar&lt;/a&gt;. Ninguém nunca escreveu reclamando que um ar-condicionado de arame tinha um arame a menos.&lt;/p&gt;
+
+&lt;p&gt;Nada disso tem glamour. É o equivalente em 3D de apagar a luz dos cômodos que você não está usando. Mas é a diferença entre um site que impressiona num notebook e um site que funciona na mão de quem vai mesmo reservar alguma coisa.&lt;/p&gt;
+
+&lt;h2 id=&quot;o-modelo-chega-por-motoboy&quot;&gt;o modelo chega por motoboy&lt;/h2&gt;
+
+&lt;p&gt;Aí, três dias antes do lançamento, o cliente manda o modelo.&lt;/p&gt;
+
+&lt;p&gt;“Foi o nosso designer que fez. Pode usar direto.”&lt;/p&gt;
+
+&lt;p&gt;O arquivo tem 480 megas. Você não sabia que um carro podia pesar tanto num computador. Abre no Blender, que demora o suficiente para você passar um café, tomar e começar a refletir sobre a vida. O modelo tem milhões de polígonos, incluindo, ao que parece, cada parafuso do motor. São quarenta materiais. Três se chamam “Material.001”. As texturas são tão grandes que daria para imprimir e forrar um prédio inteiro, sobrando para o elevador.&lt;/p&gt;
+
+&lt;p&gt;Você exporta para glTF, o formato que os criadores chamam de JPEG do 3D, feito para ser leve e carregar rápido na web. Carrega na cena.&lt;/p&gt;
+
+&lt;p&gt;Está de cabeça para baixo.&lt;/p&gt;
+
+&lt;p&gt;Você gira. Agora está do lado certo, e invisível.&lt;/p&gt;
+
+&lt;p&gt;Você abre o console. Tem um aviso sobre um material que o navegador não suporta, um erro sobre uma textura que ele não encontra e depois uma mensagem curta e arrepiante: o contexto WebGL foi perdido. Isso existe de verdade. O navegador, depois de ver a sua cena, decidiu que precisa de um tempo sozinho, e levou os gráficos junto.&lt;/p&gt;
+
+&lt;p&gt;Colocar um modelo desses num site é, basicamente, subtrair. Você apaga os parafusos que ninguém vai ver. Junta quarenta materiais em quatro. Reduz as texturas de tamanho outdoor para algo que um celular consiga guardar na memória. Comprime a geometria. Com sorte e paciência, os 480 megas viram poucos, e um celular numa praia da Costa del Sol baixa tudo antes de o visitante se entediar e ir nadar.&lt;/p&gt;
+
+&lt;p&gt;E enquanto baixa, você conta ao visitante o que está acontecendo. No dia 18, a página abre numa tela preta com uma única linha tranquila, &lt;a href=&quot;https://wellyington.github.io/journal/pt/articles/chegar-sem-pressa/&quot;&gt;preparando o seu carro, e um contador que vai até cem enquanto o modelo carrega&lt;/a&gt;. É a versão web de um motorista dizendo “dois minutinhos, senhor”, e compra a mesma paciência.&lt;/p&gt;
+
+&lt;h2 id=&quot;o-chefão-final-é-um-png&quot;&gt;o chefão final é um png&lt;/h2&gt;
+
+&lt;p&gt;Três semanas depois, está pronto.&lt;/p&gt;
+
+&lt;p&gt;A luz está certa. O vidro dobra a luz como vidro deve. A câmera desliza entre as seções como se tivesse feito curso de etiqueta. Roda liso no seu celular, no de quem divide a casa com você e num tablet de cinco anos atrás que você pegou emprestado do vizinho e ainda não devolveu. Você manda o link da prévia e se recosta.&lt;/p&gt;
+
+&lt;p&gt;Vinte minutos depois chega a resposta. “Uau!! Ficou incrível!!” Duas exclamações cada vez. Você sente um calor raro. Reconhecimento. Arte. Talvez um futuro.&lt;/p&gt;
+
+&lt;p&gt;Aí vem a segunda mensagem: “Dá para deixar o logo um pouquinho maior?”&lt;/p&gt;
+
+&lt;p&gt;O logo é um PNG. Fica no canto superior esquerdo da página, numa tag de imagem comum do HTML, bem longe da cena. Nenhum shader jamais encostou nele. Depois de cento e vinte horas dentro de um universo virtual, você foi derrotado por uma imagem chapada com fundo transparente.&lt;/p&gt;
+
+&lt;p&gt;Você responde: “Claro”.&lt;/p&gt;
+
+&lt;p&gt;Você responde “claro” porque é isso que a gente faz. Depois aumenta o logo em dez por cento, o cliente diz que agora ficou perfeito e, para ser justo com o cliente, ficou um pouco melhor mesmo.&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/images/journal/three-js-cube/pt/04-five-stages.webp&quot; alt=&quot;Infográfico: os cinco estágios de um projeto 3D. Negação: é só um cubo. Raiva: por que está de cabeça para baixo? Barganha: e se a gente fizer bake da iluminação? Depressão: nove quadros por segundo. Aceitação: claro, vou aumentar o logo.&quot; /&gt;
+&lt;em&gt;Os cinco estágios de um projeto 3D. A maioria de nós passa por todos antes do almoço.&lt;/em&gt;&lt;/p&gt;
+
+&lt;h2 id=&quot;a-parte-em-que-eu-defendo&quot;&gt;a parte em que eu defendo&lt;/h2&gt;
+
+&lt;p&gt;Por trás das piadas, eu gosto muito do Three.js, e usaria de novo amanhã. Provavelmente vou usar.&lt;/p&gt;
+
+&lt;p&gt;É uma biblioteca JavaScript gratuita e de código aberto, publicada pela primeira vez por Ricardo Cabello, mais conhecido como Mr.doob, em 2010. Ela roda sobre o WebGL, a parte do navegador que conversa com a placa de vídeo, e transforma o que seriam páginas de código gráfico de baixo nível em algo que um web designer consegue entender: uma cena, uma câmera, algumas luzes, alguns objetos. Qualquer pessoa com um navegador moderno vê o resultado. Ninguém precisa instalar nada.&lt;/p&gt;
+
+&lt;p&gt;E, usado com critério, deixa um site explicar coisas que uma foto não explica.&lt;/p&gt;
+
+&lt;p&gt;No dia 16, para a Leonidas Ritual, uma boutique de chocolate belga em Marbella, &lt;a href=&quot;https://wellyington.github.io/journal/pt/articles/a-peso-a-mao/&quot;&gt;um único bombom se desmonta camada por camada enquanto você rola, como um desenho explodido de catálogo de relojoeiro&lt;/a&gt;, para você ver o que tem dentro antes de escolher a caixa. No dia 14, os aparelhos de ar-condicionado da Coolclima são desenhados em linhas azuis finas, com o ar que eles movem desenhado como correntes de luz, porque um ofício técnico merece mais que uma foto de banco de imagens de uma caixa branca numa parede branca. No dia 13, para a Damorph, &lt;a href=&quot;https://wellyington.github.io/journal/pt/articles/uma-marca-em-movimento/&quot;&gt;uma forma de linhas vermelhas muda de figura enquanto você percorre as disciplinas da agência&lt;/a&gt;, então a ideia de uma marca em movimento é algo que você vê, não que você lê. No dia 15, a primeira tela é uma balada: um DJ atrás das pickups na frente da pista, a 124 batidas por minuto.&lt;/p&gt;
+
+&lt;p&gt;Em cada caso, o 3D tem um trabalho. Mostra o que tem dentro, ou como algo funciona, ou como é estar num lugar. Esse é o teste inteiro, e é simples: se você tirasse o 3D, o visitante entenderia menos? Se a resposta for não, você construiu um protetor de tela caríssimo.&lt;/p&gt;
+
+&lt;p&gt;Construir em 3D também muda o jeito de pensar uma página. Você para de arrumar caixas e começa a arrumar espaço. Pensa em onde está o olhar do visitante, de onde vem a luz, o que está na frente do quê. É mais cenografia do que diagramação, e é ali que está quase toda a graça, e também quase todo o perigo.&lt;/p&gt;
+
+&lt;h2 id=&quot;quando-o-cubo-deve-ficar-na-caixa&quot;&gt;quando o cubo deve ficar na caixa&lt;/h2&gt;
+
+&lt;p&gt;Agora a parte que não está na moda. A maioria dos sites não precisa de 3D, e alguns ficam piores com ele.&lt;/p&gt;
+
+&lt;p&gt;Dos últimos oito sites que fiz para o desafio, três não tinham 3D nenhum, e não fez falta. No dia 17, a Marcco Imóveis, &lt;a href=&quot;https://wellyington.github.io/journal/pt/articles/o-endereco-certo/&quot;&gt;a cidade que passa do dia para a noite é um desenho plano em camadas&lt;/a&gt;, e carrega rápido num celular no Paraná. No dia 20, &lt;a href=&quot;https://wellyington.github.io/journal/pt/articles/como-em-casa/&quot;&gt;a primeira tela da Marbella Superhost é uma foto de uma das casas com uma busca de reservas embaixo&lt;/a&gt;, porque é para isso que o hóspede veio. Ninguém planejando férias quer orbitar uma villa. Quer saber se ela está livre em agosto.&lt;/p&gt;
+
+&lt;p&gt;Três coisas para pensar antes de dizer sim. Primeiro, velocidade. O Google mede quanto tempo uma página leva para mostrar o conteúdo principal, e uma biblioteca de quase setecentos kilobytes, mais um modelo, mais as texturas, pode empurrar isso para além dos dois segundos e meio que ele considera bons. Escrevi sobre isso, e sobre outras nove formas de um site perder clientes em silêncio, em &lt;a href=&quot;https://wellyington.github.io/journal/pt/articles/por-que-seu-site-nao-traz-clientes/&quot;&gt;dez motivos pelos quais o seu site não traz clientes&lt;/a&gt;. Segundo, manutenção. Uma cena em 3D é mais uma coisa que navegadores, celulares e bibliotecas vão mudar debaixo dos seus pés, e mais uma coisa de que alguém precisa cuidar, assunto de &lt;a href=&quot;https://wellyington.github.io/journal/pt/articles/o-site-que-cuida-de-si-mesmo/&quot;&gt;o site que cuida de si mesmo&lt;/a&gt;. Terceiro, todo mundo que não consegue ver: celulares velhos, gráficos bloqueados, pessoas que pediram ao aparelho para reduzir o movimento. Também são seus visitantes, e merecem uma página que funcione.&lt;/p&gt;
+
+&lt;p&gt;Então, antes de qualquer 3D ir ao ar num site meu, ele passa pelo mesmo checklist pré-voo.&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/images/journal/three-js-cube/pt/05-preflight.webp&quot; alt=&quot;Infográfico: checklist pré-voo para um site em 3D. O 3D tem uma função? Existe alternativa se o aparelho não desenhar 3D? Desenha menos no celular? Para quando sai da tela? Respeita reduzir movimento? O modelo fez dieta? A biblioteca e as fontes saem do seu próprio site? A página funciona sem ele?&quot; /&gt;
+&lt;em&gt;O checklist pré-voo. Oito perguntas, e cada uma foi aprendida do jeito difícil.&lt;/em&gt;&lt;/p&gt;
+
+&lt;p&gt;Tem uma função? Se a resposta for “fica legal”, esforce-se mais. Existe alternativa? Nos dias 13 e 14, se um aparelho não consegue desenhar 3D, &lt;a href=&quot;https://wellyington.github.io/journal/pt/articles/projetar-o-ar/&quot;&gt;a cena é trocada por um degradê profundo e a página funciona do mesmo jeito&lt;/a&gt;. Desenha menos no celular? Para de desenhar quando ninguém está vendo? Respeita reduzir movimento? No dia 18, para quem pediu, a estrada para de correr, as rodas param de girar e a câmera corta direto para cada plano. O modelo fez dieta? A biblioteca e as fontes saem do seu próprio site, para abrir a página não contar a um terceiro quem está visitando? E a mais importante: se você desligasse a cena inteira, a página ainda venderia, explicaria e converteria? Se não, o problema não é o 3D. O problema é a página, e o cubo estava escondendo isso.&lt;/p&gt;
+
+&lt;h2 id=&quot;só-mais-uma-animação&quot;&gt;só mais uma animação&lt;/h2&gt;
+
+&lt;p&gt;Three.js não é para os fracos. É para quem olha um site perfeitamente bom e pensa: “e se fosse um mundo?”. É para quem coloca de bom grado física, iluminação e aritmética de placa de vídeo num projeto que se resolveria com um bom fade em CSS, e depois reclama longamente, em artigos como este.&lt;/p&gt;
+
+&lt;p&gt;E vale a pena. Porque existe um momento, geralmente bem tarde, em que a luz bate no vidro do jeito certo, a câmera se acomoda no lugar, o celular continua frio na mão e tudo gira no navegador como se sempre tivesse estado ali. Um site comum raramente dá essa sensação. É o mais perto que o web design chega de um foguete deixando a torre para trás.&lt;/p&gt;
+
+&lt;p&gt;Aí o cliente pede o logo um pouquinho maior, e é de volta para a plataforma de lançamento.&lt;/p&gt;
+
+&lt;p&gt;O cubo não liga. O cubo vai ficar bem. Vai continuar girando devagar no escuro muito depois de o seu fim de semana ser declarado legalmente morto, muito depois de este artigo ser esquecido, muito depois de o cliente trocar o logo de novo. Ele não julga. Não tem pressa. Só gira, indiferente, como o planeta, como o prazo.&lt;/p&gt;
+
+&lt;p&gt;Sou web designer em Estepona, na Costa del Sol, e faço sites para negócios na Espanha e em outros países, alguns com cubos, a maioria sem. Se você está se perguntando se o seu site precisa de 3D, ou se só precisa carregar mais rápido e dizer o que você faz, escreva-me pelo &lt;a href=&quot;https://wellyington.github.io/pt/&quot;&gt;site principal&lt;/a&gt;. Eu digo com sinceridade, em linguagem clara, qual dos dois é. E se quiser ver os cubos no habitat natural, a série inteira está no &lt;a href=&quot;https://wellyington.github.io/journal/pt/archive/&quot;&gt;arquivo dos 100 dias&lt;/a&gt;.&lt;/p&gt;
+</content>
+  </entry>
   <entry>
     <title>como em casa</title>
     <link href="https://wellyington.github.io/journal/pt/articles/como-em-casa/"/>
@@ -2949,121 +3104,6 @@
 &lt;p&gt;Para uma decisão lenta, ajuda fazer o contrário. Diga com quem o cliente vai tratar, e mostre. Escreva o processo em poucos passos. Mostre pouco trabalho, num tamanho em que dê para olhar direito. Dê um jeito direto de chegar a uma pessoa. E deixe o design calmo o bastante para que quem visita leia em vez de passar reto.&lt;/p&gt;
 
 &lt;p&gt;Sou web designer em Estepona, na Costa del Sol, e faço sites como este para negócios de toda a Espanha. Se isso parece com o seu negócio, escreva para mim pelo &lt;a href=&quot;https://wellyington.github.io/pt/&quot;&gt;site principal&lt;/a&gt;. Diga o que você faz e onde, e eu respondo em linguagem comum. O conceito está &lt;a href=&quot;https://wellyington.github.io/challenge/day4/&quot;&gt;aqui&lt;/a&gt;, e o site da Nina Estate está &lt;a href=&quot;https://ninaestate.com/&quot;&gt;aqui&lt;/a&gt;, se você quiser comparar os dois. Quatro feitos, faltam noventa e seis.&lt;/p&gt;
-</content>
-  </entry>
-  <entry>
-    <title>um lugar na mesa comprida</title>
-    <link href="https://wellyington.github.io/journal/pt/articles/um-lugar-na-mesa-comprida/"/>
-    <id>https://wellyington.github.io/journal/pt/articles/um-lugar-na-mesa-comprida/</id>
-    <updated>2026-11-19T22:30:00+01:00</updated><category term="100 dias"/>
-    <summary>Dia três de cem: um conceito de página inicial para o Los Arcos, um bar e restaurante familiar em Estepona, com o cardápio, a semana, um pedido de reserva e uma luz para o almoço e outra para a noite.</summary>
-    <content type="html">&lt;p&gt;No dia 19 de novembro publiquei a terceira nota desta série: cem dias, cem negócios, cem sites, cada um aberto para quem quiser ver. O primeiro dia foi uma construtora familiar da Marina Alta que precisava de uma primeira página clara, alguma coisa para olhar antes de um contrato. &lt;a href=&quot;https://wellyington.github.io/journal/pt/articles/o-site-antes-do-sim/&quot;&gt;Essa página está aqui.&lt;/a&gt; O segundo, um teatro em Málaga que já tinha uma temporada cheia e precisava de uma ordem que uma pessoa conseguisse usar. &lt;a href=&quot;https://wellyington.github.io/journal/pt/articles/espaco-para-a-temporada-inteira/&quot;&gt;Esse está aqui.&lt;/a&gt; Hoje a caminhada é mais curta.&lt;/p&gt;
-
-&lt;p&gt;O Los Arcos é um bar e restaurante na Calle Benavista, perto da saída 1057, em Estepona. Eu trabalho em Estepona, então este é o primeiro negócio da série na minha própria cidade. Isso muda muito pouco o trabalho e bastante o cuidado. Aqui as pessoas vão abrir a página e saber na hora se ela soa como o lugar. O conceito abre aqui: &lt;a href=&quot;https://wellyington.github.io/challenge/day3/&quot;&gt;Los Arcos, dia três&lt;/a&gt;.&lt;/p&gt;
-
-&lt;p&gt;Ninguém no Los Arcos me pediu isso. Não é uma encomenda e não é o site oficial deles. Na página estão o nome, os pratos e a semana deles. O conceito é meu, e por enquanto mora no meu próprio endereço, que é o lugar honesto para um trabalho que ninguém adotou ainda. Ninguém me disse que alguém de lá já viu.&lt;/p&gt;
-
-&lt;h2 id=&quot;um-lugar-com-mais-de-um-motivo-para-ir&quot;&gt;um lugar com mais de um motivo para ir&lt;/h2&gt;
-
-&lt;p&gt;A construtora tinha um único trabalho para explicar, e o teatro tinha uma temporada. Um bar e restaurante familiar tem algo menos arrumado. As pessoas vêm por motivos diferentes, em horários diferentes, muitas vezes no mesmo grupo.&lt;/p&gt;
-
-&lt;p&gt;Alguém quer o assado de domingo. Outra pessoa quer ver o jogo numa tela grande. Um casal quer um coquetel e a banda. Um pai quer sentar por uma hora enquanto as crianças correm num lugar seguro. Numa manhã de semana, alguém só quer café e panquecas antes do trabalho. O Los Arcos faz tudo isso debaixo do mesmo teto: cozinha aberta, o Sunday Carvery, café da manhã, esporte ao vivo, música ao vivo, áreas de brincar e comida para viagem.&lt;/p&gt;
-
-&lt;p&gt;Uma página inicial que fala de tudo no mesmo volume não diz nada. Uma que escolhe um único motivo deixa de fora metade das pessoas que já frequentam. Então o trabalho era uma ordem. Primeiro, que tipo de lugar é. Depois, o que se come. Em seguida, o que tem nesta semana. Depois, quando está aberto, por que funciona para famílias e como conseguir uma mesa. Tudo o que um cliente fiel já sabe, na ordem em que alguém que chega pela primeira vez precisa.&lt;/p&gt;
-
-&lt;h2 id=&quot;comida-boa-junta-as-pessoas&quot;&gt;comida boa junta as pessoas&lt;/h2&gt;
-
-&lt;p&gt;A abertura mantém a frase da casa, porque é boa: good food brings people together, comida boa junta as pessoas. Ela aparece numa serifa alta e estreita, com a segunda metade em itálico e no vermelho da casa. Em cima fica o logotipo, os arcos com as figurinhas brincando. Embaixo, um único parágrafo: um bar e restaurante de estilo familiar, comida caseira de uma cozinha aberta, um Sunday Carvery tradicional, coquetéis feitos na hora, uma banda ao vivo para cantar junto e muito espaço para as crianças brincarem.&lt;/p&gt;
-
-&lt;p&gt;Depois, dois botões: reservar uma mesa ou ver a programação. Abaixo deles, três informações que de outro jeito você teria que perguntar: o Sunday Carvery a € 15,95, o café da manhã a partir das 8h de segunda a sábado, e o bar e restaurante de quarta a domingo. Uma faixa vermelha atravessa o pé da tela com os motivos que levam as pessoas até lá, um depois do outro: música ao vivo, coquetéis, áreas de brincar, comida para viagem e a frase sobre comida boa.&lt;/p&gt;
-
-&lt;p&gt;À direita, uma foto grande de uma travessa: frango fatiado, costela, linguiças, anéis de cebola, um pote de feijão, um potinho de molho. Eu queria que a primeira tela parecesse uma mesa, não um folheto.&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;/images/journal/100-days-day-3/01-split.webp&quot; alt=&quot;A abertura do Los Arcos dividida na diagonal entre um tema claro creme e um tema escuro carvão, com o logotipo, a frase Good food brings people together e uma travessa de carnes grelhadas.&quot; /&gt;
-&lt;em&gt;A primeira tela, cortada em duas. A mesma abertura de dia e de noite.&lt;/em&gt;&lt;/p&gt;
-
-&lt;h2 id=&quot;duas-luzes-um-restaurante&quot;&gt;duas luzes, um restaurante&lt;/h2&gt;
-
-&lt;p&gt;Esse corte na diagonal é o centro do conceito. A página tem dois temas, e o mesmo restaurante precisa parecer certo nos dois.&lt;/p&gt;
-
-&lt;p&gt;O claro é creme quente, parecido com uma toalha de mesa, com o vermelho da marca para tudo o que dá para tocar e para as palavras em itálico. Ele se lê fácil ao meio-dia num terraço, com sol na tela. O escuro é carvão, quase preto, com o mesmo vermelho. Fica mais confortável às dez da noite, quando alguém confere se a cozinha ainda está aberta ou manda a página para um amigo do sofá.&lt;/p&gt;
-
-&lt;p&gt;Se o seu celular já está no modo escuro, a página abre escura. Se está no claro, abre clara. Um botãozinho na navegação troca o tema, e a página lembra da sua escolha na próxima visita. Os cartões, as fotos e o vermelho não mudam. Só muda a sala em volta.&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;/images/journal/100-days-day-3/02-light.webp&quot; alt=&quot;A grade de What&apos;s on no tema claro: o Sunday Carvery num cartão vermelho, o novo café da manhã pela metade do preço, a festa de Natal das crianças num cartão preto e um celular com a área para famílias.&quot; /&gt;
-&lt;em&gt;O tema claro: creme quente, vermelho da marca e a semana numa grade.&lt;/em&gt;&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;/images/journal/100-days-day-3/03-dark.webp&quot; alt=&quot;A mesma grade de What&apos;s on no tema escuro, carvão com vermelho, ao lado de um celular no modo escuro.&quot; /&gt;
-&lt;em&gt;O tema escuro. Ele segue o aparelho até você escolher, e o botão lembra da escolha.&lt;/em&gt;&lt;/p&gt;
-
-&lt;h2 id=&quot;direto-da-cozinha-aberta&quot;&gt;direto da cozinha aberta&lt;/h2&gt;
-
-&lt;p&gt;Um site de restaurante é aberto para ver a comida, então a comida vem em segundo lugar, logo depois das boas-vindas. O título diz isso sem rodeio: from the open kitchen, direto da cozinha aberta. Uma linha embaixo explica que são pratos tradicionais, caseiros e preparados na hora, onde dá para ver.&lt;/p&gt;
-
-&lt;p&gt;Depois, uma lista curta de seis pratos, numerados como num cardápio: T-Bone Steak, peito de frango aberto, salmão com batatas assadas com pimenta, chili com carne, linguiça com purê e bolo de chocolate. Cada um tem uma etiqueta pequena: grelha, peixe, da casa, clássico, sobremesa. Você escolhe um e a foto aparece ao lado da lista. O T-Bone chega numa tábua de madeira, com uma rodela de manteiga de ervas derretendo por cima.&lt;/p&gt;
-
-&lt;p&gt;Embaixo da lista, uma frase cita o resto do cardápio, para ninguém achar que esses seis são tudo: as costelas lendárias, o bacalhau empanado na cerveja, o contrafilé, hambúrgueres, pizza, saladas da casa e Caesar, um cardápio infantil, um quadro de sugestões no bar e comida para viagem. Eu não comi o cardápio inteiro, então não vou descrever sabores. A página descreve os pratos do jeito que o Los Arcos descreve, e coloca as fotos onde uma pessoa com fome vai olhar.&lt;/p&gt;
-
-&lt;h2 id=&quot;a-programação-e-quando-nos-encontrar&quot;&gt;a programação, e quando nos encontrar&lt;/h2&gt;
-
-&lt;p&gt;Depois vem a semana, porque um bar assim vive dela. O título é What’s on, a programação, e a grade é sincera sobre reservas: recomendadas para algumas coisas, indispensáveis para outras.&lt;/p&gt;
-
-&lt;p&gt;O Sunday Carvery fica com o cartão vermelho: todo domingo, € 15,95, um almoço de domingo tradicional, fatiado para a mesa. Ao lado, o novo café da manhã, com metade do preço no cardápio do café até domingo, 22 de novembro, por causa da inauguração, de segunda a sábado das 8h às 14h e aos domingos das 8h ao meio-dia. A festa de Natal das crianças, no sábado, 19 de dezembro, das 14h às 17h, tem a gruta do Papai Noel, recreação e um bufê das 15h às 16h, a € 15 por criança, com reserva indispensável. O dia de Natal tem quatro pratos por € 60, uma mesa comprida, com reserva obrigatória. Depois, as telas, para ver o jogo com amigos, família ou colegas, e wi-fi grátis nas mesas. Depois, o bar, com banda ao vivo, coquetéis feitos na hora e um aviso de que casamentos, aniversários e reencontros são bem-vindos.&lt;/p&gt;
-
-&lt;p&gt;Cada cartão termina numa única ação: reservar o domingo, reservar vagas, reservar o Natal, planejar uma comemoração. Ninguém precisa adivinhar o que fazer em seguida.&lt;/p&gt;
-
-&lt;p&gt;O horário vem logo depois, sob When to find us, quando nos encontrar. Três abas, porque o Los Arcos tem três horários: restaurante, bar e café. Você escolhe uma e a linha grande à esquerda diz o que importa agora, no horário de Estepona: aberto, ou abre às 14:00, mais tarde hoje. À direita fica a semana inteira, com o dia de hoje marcado em vermelho. O restaurante fecha segunda e terça, abre das 14:00 às 21:00 de quarta a sexta, das 12:00 às 21:00 no sábado e das 12:00 às 20:00 no domingo. O pontinho verde na navegação faz o mesmo num relance: diz café aberto quando o café está aberto.&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;/images/journal/100-days-day-3/04-kitchen-hours.webp&quot; alt=&quot;A seção da cozinha aberta no tema claro, com um T-Bone e seis pratos numerados, acima do horário no tema escuro com abas para restaurante, bar e café.&quot; /&gt;
-&lt;em&gt;Escolha um prato para ver. Escolha restaurante, bar ou café para saber se abre hoje.&lt;/em&gt;&lt;/p&gt;
-
-&lt;h2 id=&quot;espaço-para-brincar-tempo-para-relaxar&quot;&gt;espaço para brincar, tempo para relaxar&lt;/h2&gt;
-
-&lt;p&gt;Tem uma seção para famílias, porque esse é um bom pedaço do motivo pelo qual as pessoas escolhem o Los Arcos e não o lugar ao lado. Room to play. Time to relax. Espaço para brincar, tempo para relaxar. Áreas de brincar grandes, com brinquedos, mantêm as crianças ocupadas enquanto os adultos se acomodam. Seis pontos curtos em duas colunas: áreas de brincar, cardápio infantil, wi-fi grátis, comida para viagem, sugestões do dia e eventos privados. Duas fotos contam o resto: o parquinho com seus escorregadores verdes e uma fileira de coquetéis, um deles azul forte. É a mesma tarde vista por duas gerações.&lt;/p&gt;
-
-&lt;p&gt;Embaixo, uma frase de uma cliente, Paula Parker: que lugar ótimo para famílias, ou até só para sentar e relaxar. Deixei uma única citação, grande, sem estrelas e sem contador. Uma frase de verdade faz mais do que um carrossel.&lt;/p&gt;
-
-&lt;h2 id=&quot;guarde-um-lugar-para-nós&quot;&gt;guarde um lugar para nós&lt;/h2&gt;
-
-&lt;p&gt;A seção de reservas se chama Save us a seat, guarde um lugar para nós. À esquerda, os três jeitos de falar com o restaurante, todos tocáveis: o telefone, +34 618 254 622; o e-mail, info@losarcosestepona.com; e o endereço, saída 1057, Calle Benavista. Uma linha curta diz o que qualquer pessoa que tem restaurante diria: para hoje, o mais rápido é ligar.&lt;/p&gt;
-
-&lt;p&gt;À direita, o formulário de pedido. Primeiro a ocasião, em cinco botões: almoço ou jantar, Sunday Carvery, dia de Natal, festa infantil, comemoração. Depois a data, um horário que só aparece quando já existe uma data, e o número de pessoas. Depois nome, telefone, e-mail e qualquer coisa que a cozinha precise saber. Você toca no botão e o seu aplicativo de e-mail abre com o pedido já escrito, pronto para enviar.&lt;/p&gt;
-
-&lt;p&gt;O conceito não finge ser um sistema de reservas. Não tem conta para criar, e o formulário diz com todas as letras que a reserva está confirmada quando o restaurante responde. Nesta costa, uma mesa ainda é combinada muitas vezes por telefone ou por uma resposta do dono, e uma página que prometesse mais do que isso estaria mentindo.&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;/images/journal/100-days-day-3/05-booking.webp&quot; alt=&quot;A seção de reservas no tema escuro, com telefone, e-mail e endereço à esquerda e o formulário à direita, ao lado da mesma seção num celular no tema claro.&quot; /&gt;
-&lt;em&gt;Escolha a ocasião, a data, o horário e o número de pessoas. O pedido abre no seu e-mail, pronto para enviar.&lt;/em&gt;&lt;/p&gt;
-
-&lt;h2 id=&quot;a-mesma-noite-no-celular&quot;&gt;a mesma noite no celular&lt;/h2&gt;
-
-&lt;p&gt;A maioria das pessoas vai conhecer esta página pelo celular. Alguém estacionado na porta quer saber se a cozinha está aberta. Um grupo de WhatsApp está decidindo onde assistir ao jogo. Uma mãe reserva a festa de Natal das crianças nos cinco minutos que tem entre duas outras coisas.&lt;/p&gt;
-
-&lt;p&gt;No celular tudo se empilha na mesma ordem. O título, a frase, a foto, e o nome do prato numa etiqueta pequena sobre a imagem. O botão de reservar fica na barra de cima, ao lado da troca de tema, onde o polegar alcança de qualquer ponto da página.&lt;/p&gt;
-
-&lt;p&gt;O menu abre em tela cheia. Sete links, numerados como os pratos: início, sobre, cardápio, estrutura, esporte ao vivo, eventos, contato. Embaixo, as duas coisas que alguém com pressa quer: um botão de reservar mesa e o número de telefone. Funciona igual nas duas luzes.&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;/images/journal/100-days-day-3/06-mobile.webp&quot; alt=&quot;Dois celulares com a seção da cozinha aberta e o T-Bone, um no tema claro e outro no escuro.&quot; /&gt;
-&lt;em&gt;A cozinha aberta no celular, nos dois temas.&lt;/em&gt;&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;/images/journal/100-days-day-3/07-menu.webp&quot; alt=&quot;Três celulares: a página inicial com o menu fechado, o menu em tela cheia no tema claro e o mesmo menu no escuro, com um botão de reservar mesa e o telefone.&quot; /&gt;
-&lt;em&gt;O menu em tela cheia: sete links numerados, um botão de reserva e o telefone, claro ou escuro.&lt;/em&gt;&lt;/p&gt;
-
-&lt;h2 id=&quot;uma-proposta-não-uma-tomada-de-controle&quot;&gt;uma proposta, não uma tomada de controle&lt;/h2&gt;
-
-&lt;p&gt;O Los Arcos não me contratou. Este não é o site deles, e nada aqui quer dizer que eles aprovaram. Eles já têm um site, um telefone que toca, clientes fiéis e um domingo que lota. Os pratos, os preços, as datas e as palavras da cliente são deles, não meus. O que eu acrescentei foi uma ordem, duas luzes e um pedido de reserva que diz a verdade sobre como uma mesa é confirmada.&lt;/p&gt;
-
-&lt;p&gt;Não tenho números de couverts nem de faturamento, e não vou inventar nenhum. Se alguém do Los Arcos abrir o conceito e não quiser nada de mim, esse é um final completo. Se quiserem, o resto é prático: as fotos deles, as palavras deles onde hoje estão as minhas, o horário sempre atualizado, o formulário enviado para quem cuida das reservas e um domínio no nome deles.&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;/images/journal/100-days-day-3/08-toggle.webp&quot; alt=&quot;Uma seção do Los Arcos dividida entre o tema claro e o escuro, com a área de brincar, coquetéis e a citação de uma cliente em letras grandes.&quot; /&gt;
-&lt;em&gt;Segue a configuração do seu sistema, ou você escolhe. Um toque, e a escolha fica guardada.&lt;/em&gt;&lt;/p&gt;
-
-&lt;h2 id=&quot;se-o-seu-negócio-tem-muitas-portas&quot;&gt;se o seu negócio tem muitas portas&lt;/h2&gt;
-
-&lt;p&gt;Pode ser que você não tenha um restaurante. Muitos negócios desta costa se parecem mais com o Los Arcos do que com uma empresa de uma frase só. Uma academia com café. Um beach club com loja. Uma escola com colônia de férias. As pessoas entram por portas diferentes, em horários diferentes, por motivos diferentes, e o site normalmente tenta manter todas as portas abertas ao mesmo tempo.&lt;/p&gt;
-
-&lt;p&gt;O que ajuda é uma ordem, não mais blocos. Diga o que o lugar é numa linha. Mostre aquilo que faz as pessoas virem de verdade. Coloque a semana onde dá para ler e o horário onde ele responde “agora?”. Faça com que o jeito de entrar, um telefone, um formulário, uma mesa, seja honesto sobre o que acontece depois. E deixe a página seguir a luz em que a pessoa está.&lt;/p&gt;
-
-&lt;p&gt;Sou web designer em Estepona, na Costa del Sol, e faço sites como este para negócios de toda a Espanha. Se isso parece com o seu negócio, escreva para mim pelo &lt;a href=&quot;https://wellyington.github.io/pt/&quot;&gt;site principal&lt;/a&gt;. Diga o que você faz e onde, e eu respondo em linguagem comum. A versão curta de hoje é a nota: dia três de cem, uma página inicial para um restaurante familiar na minha própria cidade, claro ou escuro, quem visita é que escolhe. &lt;a href=&quot;https://x.com/wellyington/status/2123056661220733019&quot;&gt;A nota está aqui.&lt;/a&gt; Amanhã é outro negócio, e outra página pronta.&lt;/p&gt;
 </content>
   </entry>
 </feed>
