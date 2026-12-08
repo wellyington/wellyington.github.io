@@ -66,8 +66,8 @@ h3{font-size:clamp(20px,1.6vw,26px);font-weight:300;letter-spacing:-.02em}
 .paper .btn::before{background:var(--n6)}
 
 /* ---------- 3D stage + sky ---------- */
-#skybg{position:fixed;inset:0;z-index:-2;background:linear-gradient(180deg,var(--sky-top) 0%,var(--n9) 78%)}
-#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:block;pointer-events:none}
+#skybg{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-2;background:linear-gradient(180deg,var(--sky-top) 0%,var(--n9) 78%)}
+#sky{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-1;display:block;pointer-events:none}
 .grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
 /* ---------- loader ---------- */
@@ -422,7 +422,10 @@ body.cur-link .cur i{transform:scale(1.9)}
 @media (hover:hover) and (pointer:fine){body.has-cur,body.has-cur a,body.has-cur button,body.has-cur label{cursor:none}}
 
 
-@media (min-width:1025px){footer{background:rgba(1,31,55,.3);border-top-color:rgba(169,214,229,.22)}}
+footer{background:rgba(1,31,55,.3);border-top-color:rgba(169,214,229,.22)}
+.f-bot .g{white-space:nowrap}
+.f-bot>span{white-space:nowrap}
+.f-bot .fb1{white-space:normal}
 /* ---------- responsive ---------- */
 @media (max-width:1180px){
   .nav ul{display:none}
@@ -511,9 +514,10 @@ body.cur-link .cur i{transform:scale(1.9)}
   .f-top{grid-template-columns:1fr 1fr;gap:34px 20px;padding-bottom:40px}
   .f-top>.f-brand,.f-top>div:last-child{grid-column:1/-1}
   footer ul a{font-size:14px}
-  .f-bot{display:grid;grid-template-columns:1fr auto;gap:12px 16px;padding-top:22px;font-size:10px;letter-spacing:.12em;line-height:1.6}
-  .f-bot>span:first-child{grid-column:1/-1}
-  .f-bot>span:last-child{text-align:right}
+  .f-bot{display:flex;flex-direction:column;gap:8px;padding-top:22px;font-size:10px;letter-spacing:.12em;line-height:1.6}
+  .f-bot .fb1 .g{display:block}
+  .f-bot .fb1 .sep{display:none}
+  .f-bot .fb1{display:flex;flex-direction:column;gap:8px}
   .sysline{flex-direction:column;gap:10px}
   .mod h3{font-size:42px}
 }
@@ -932,7 +936,7 @@ body.cur-link .cur i{transform:scale(1.9)}
       <div><h4><span class="es">Contacto</span><span class="en">Contact</span></h4><ul><li><a href="mailto:info@skypro360.es">info@skypro360.es</a></li><li><a href="tel:+34678481501">+34 678 481 501</a></li><li><a href="tel:+34617243643">+34 617 243 643</a></li><li><a href="#contacto">Estepona, Málaga</a></li></ul></div>
     </div>
     <div class="f-bot">
-      <span>© 2026 Skypro 360 SL · Estepona · <span class="es">Toda España</span><span class="en">All of Spain</span></span>
+      <span class="fb1"><span class="g">© 2026 Skypro 360 SL</span><span class="sep"> · </span><span class="g">Estepona · <span class="es">Toda España</span><span class="en">All of Spain</span></span></span>
       <span>36.4234°N · 5.1456°W</span>
       <span>Website by <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Wellyington</a></span>
     </div>
