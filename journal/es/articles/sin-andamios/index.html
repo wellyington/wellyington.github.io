@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17484d">
+<script>
+  /* Set the theme before first paint — no flash. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("journal-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/journal/assets/css/journal.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="describedby" type="text/markdown" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Wellyington — Diario" href="/journal/es/feed.xml">
+<link rel="alternate" hreflang="en" href="https://wellyington.github.io/journal/en/articles/no-scaffolding/">
+<link rel="alternate" hreflang="x-default" href="https://wellyington.github.io/journal/en/articles/no-scaffolding/">
+<link rel="alternate" hreflang="es" href="https://wellyington.github.io/journal/es/articles/sin-andamios/">
+<link rel="alternate" hreflang="pt-BR" href="https://wellyington.github.io/journal/pt/articles/sem-andaimes/">
+<link rel="alternate" hreflang="ru" href="https://wellyington.github.io/journal/ru/articles/bez-lesov/">
+<link rel="alternate" hreflang="de" href="https://wellyington.github.io/journal/de/articles/ohne-geruest/">
+<script src="/js/consent.js" data-ga="G-4XBY16BPLY" data-bg="rgb(var(--fg))" data-fg="rgb(var(--bg))" defer></script>
+<title>Diseño web para limpieza de fachadas con dron: Skypro 360, Estepona · Wellyington</title>
+<meta name="description" content="Una web de una sola página para Skypro 360, limpieza de fachadas con dron desde Estepona: un dron en 3D guiado por el scroll que sube, limpia, escanea y rode...">
+<meta name="keywords" content="diseño web para limpieza de fachadas con dron, web para empresa de limpieza en altura, web en 3D guiada por el scroll con Three.js, limpieza de cristales con dron sin andamios en España, web de servicios industriales con animación 3D, web B2B para administradores de fincas y facility managers, web de empresa de drones autorizada por AESA, formulario de solicitud para un servicio con dron, diseñador web en la Costa del Sol, reto 100 días 100 webs">
+<meta name="author" content="Wellyington">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://wellyington.github.io/journal/es/articles/sin-andamios/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wellyington — Diario">
+<meta property="og:title" content="Diseño web para limpieza de fachadas con dron: Skypro 360, Estepona">
+<meta property="og:description" content="Una web de una sola página para Skypro 360, limpieza de fachadas con dron desde Estepona: un dron en 3D guiado por el scroll que sube, limpia, escanea y rode...">
+<meta property="og:url" content="https://wellyington.github.io/journal/es/articles/sin-andamios/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:image" content="https://wellyington.github.io/images/journal/100-days-day-21/10-landscape.webp">
+<meta property="og:image:alt" content="Portada del caso de Skypro 360: Design Challenge Day 21, Drone and Data as a Service, un ordenador con una escena 3D azul marino de un dron junto a una torre de cristal bajo el titular High-rise cleaning, no scaffolding, junto a un móvil con el menú a pantalla completa.">
+<meta property="article:published_time" content="2026-12-10T13:00:00+01:00">
+<meta property="article:modified_time" content="2026-12-10T13:00:00+01:00">
+<meta property="article:author" content="https://wellyington.github.io/">
+<meta property="article:section" content="100 días">
+<meta property="article:tag" content="diseño web para limpieza de fachadas con dron">
+<meta property="article:tag" content="web para empresa de limpieza en altura">
+<meta property="article:tag" content="web en 3D guiada por el scroll con Three.js">
+<meta property="article:tag" content="limpieza de cristales con dron sin andamios en España">
+<meta property="article:tag" content="web de servicios industriales con animación 3D">
+<meta property="article:tag" content="web B2B para administradores de fincas y facility managers">
+<meta property="article:tag" content="web de empresa de drones autorizada por AESA">
+<meta property="article:tag" content="formulario de solicitud para un servicio con dron">
+<meta property="article:tag" content="diseñador web en la Costa del Sol">
+<meta property="article:tag" content="reto 100 días 100 webs">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Diseño web para limpieza de fachadas con dron: Skypro 360, Estepona">
+<meta name="twitter:description" content="Una web de una sola página para Skypro 360, limpieza de fachadas con dron desde Estepona: un dron en 3D guiado por el scroll que sube, limpia, escanea y rode...">
+<meta name="twitter:image" content="https://wellyington.github.io/images/journal/100-days-day-21/10-landscape.webp">
+<meta name="twitter:image:alt" content="Portada del caso de Skypro 360: Design Challenge Day 21, Drone and Data as a Service, un ordenador con una escena 3D azul marino de un dron junto a una torre de cristal bajo el titular High-rise cleaning, no scaffolding, junto a un móvil con el menú a pantalla completa.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://wellyington.github.io/journal/es/articles/sin-andamios/#article",
+      "url": "https://wellyington.github.io/journal/es/articles/sin-andamios/",
+      "mainEntityOfPage": "https://wellyington.github.io/journal/es/articles/sin-andamios/",
+      "headline": "Diseño web para limpieza de fachadas con dron: Skypro 360, Estepona",
+      "alternativeHeadline": "sin andamios",
+      "description": "Una web de una sola página para Skypro 360, limpieza de fachadas con dron desde Estepona: un dron en 3D guiado por el scroll que sube, limpia, escanea y rode...",
+      "inLanguage": "es",
+      "datePublished": "2026-12-10T13:00:00+01:00",
+      "dateModified": "2026-12-10T13:00:00+01:00",
+      "articleSection": "100 días",
+      "keywords": "diseño web para limpieza de fachadas con dron, web para empresa de limpieza en altura, web en 3D guiada por el scroll con Three.js, limpieza de cristales con dron sin andamios en España, web de servicios industriales con animación 3D, web B2B para administradores de fincas y facility managers, web de empresa de drones autorizada por AESA, formulario de solicitud para un servicio con dron, diseñador web en la Costa del Sol, reto 100 días 100 webs",
+      "image": { "@type": "ImageObject", "url": "https://wellyington.github.io/images/journal/100-days-day-21/10-landscape.webp", "caption": "Portada del caso de Skypro 360: Design Challenge Day 21, Drone and Data as a Service, un ordenador con una escena 3D azul marino de un dron junto a una torre de cristal bajo el titular High-rise cleaning, no scaffolding, junto a un móvil con el menú a pantalla completa." },
+      "about": {
+        "@type": "Organization",
+        "name": "Skypro 360", "url": "https://skypro360.es/"
+      },
+      "isPartOf": { "@type": "CreativeWorkSeries", "name": "100 días", "url": "https://wellyington.github.io/journal/es/" },
+      "author": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" },
+      "publisher": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Diario", "item": "https://wellyington.github.io/journal/es/" },
+        { "@type": "ListItem", "position": 2, "name": "sin andamios", "item": "https://wellyington.github.io/journal/es/articles/sin-andamios/" }
+      ]
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body class="layout-article">
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <div class="grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="bar" data-header>
+  <a href="/journal/es/" class="bar-cell bar-brand" aria-label="Wellyington Diario">
+    <span class="wordmark">Wellyington</span>
+    <span class="wordmark-dot" aria-hidden="true"></span>
+    <span class="bar-kicker">/ diario</span>
+  </a>
+
+  <div class="bar-cell bar-ticker">
+    <p class="sr-only">Hora local y en qué estoy trabajando.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" data-marquee><span class="tick tick--home">
+          <span>Estepona</span>
+          <span class="mono" data-clock="Europe/Madrid">--:--:--</span>
+          <span class="dim">CET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>London</span>
+          <span class="mono" data-clock="Europe/London">--:--:--</span>
+          <span class="dim">GMT</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>New York</span>
+          <span class="mono" data-clock="America/New_York">--:--:--</span>
+          <span class="dim">ET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>Dubai</span>
+          <span class="mono" data-clock="Asia/Dubai">--:--:--</span>
+          <span class="dim">GST</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Escribiendo</span><span>notas sobre lanzar en pequeño</span></span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Escuchando</span><span>Wellyington — maquetas de estudio</span></span>
+        <span class="tick-sep">/</span></div>
+    </div>
+  </div>
+
+  <nav class="bar-cell lang-switch" aria-label="Idioma">
+    <a href="/journal/en/articles/no-scaffolding/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/sin-andamios/" hreflang="es" lang="es" data-set-lang="es" aria-current="true" title="Español">ES</a><a href="/journal/pt/articles/sem-andaimes/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/bez-lesov/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/ohne-geruest/" hreflang="de" lang="de" data-set-lang="de" title="Deutsch">DE</a>
+  </nav>
+
+  <button type="button" class="bar-cell theme-toggle" data-theme-toggle aria-pressed="false"
+          aria-label="Cambiar a tema oscuro" data-label-dark="Cambiar a tema oscuro" data-label-light="Cambiar a tema claro">
+    <span class="roll label"><span class="theme-word" data-light="Claro" data-dark="Oscuro"></span><span class="theme-word" data-light="Claro" data-dark="Oscuro" aria-hidden="true"></span></span>
+    <span class="theme-square" aria-hidden="true"><span></span></span>
+  </button><span class="progress" aria-hidden="true"><span data-progress></span></span></header>
+
+<button type="button" class="menu-btn" data-menu-btn aria-label="Abrir menú" data-label-open="Abrir menú" data-label-close="Cerrar menú" aria-expanded="false" aria-controls="menu">
+  <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+</button>
+
+  <div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Navegación" aria-hidden="true" inert data-menu>
+  <div class="menu-grid">
+    <nav aria-label="Navegación">
+      <p class="label">Navegación</p>
+      <ul class="menu-links"><li>
+          <a href="/journal/es/" class="rollable">
+            <span class="roll"><span>diario.</span><span aria-hidden="true">diario.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/es/archive/" class="rollable">
+            <span class="roll"><span>archivo.</span><span aria-hidden="true">archivo.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/es/about/" class="rollable">
+            <span class="roll"><span>sobre mí.</span><span aria-hidden="true">sobre mí.</span></span>
+          </a>
+        </li><li>
+          <a href="https://wellyington.github.io/es/" target="_blank" rel="noopener" class="rollable">
+            <span class="roll"><span>web principal.</span><span aria-hidden="true">web principal.</span></span>
+          </a>
+        </li></ul>
+    </nav>
+
+    <div class="menu-latest">
+      <p class="label">Últimas entradas</p><ol><li>
+          <a href="/journal/es/articles/sin-andamios/" class="menu-entry">
+            <span class="mono dim">N.º 024</span>
+            <span>sin andamios<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/es/articles/toda-web-empieza-con-un-cubo/" class="menu-entry">
+            <span class="mono dim">N.º 023</span>
+            <span>toda web empieza con un cubo<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/es/articles/como-en-casa/" class="menu-entry">
+            <span class="mono dim">N.º 022</span>
+            <span>como en casa<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/es/articles/mucho-de-salvaje/" class="menu-entry">
+            <span class="mono dim">N.º 021</span>
+            <span>mucho de salvaje<span class="dot">.</span></span>
+          </a>
+        </li></ol></div>
+  </div>
+
+  <div class="menu-foot">
+    <nav class="lang-switch lang-switch--menu" aria-label="Idioma"><a href="/journal/en/articles/no-scaffolding/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/sin-andamios/" hreflang="es" lang="es" data-set-lang="es" aria-current="true" title="Español">ES</a><a href="/journal/pt/articles/sem-andaimes/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/bez-lesov/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/ohne-geruest/" hreflang="de" lang="de" data-set-lang="de" title="Deutsch">DE</a></nav>
+    <a class="label rollable" href="/journal/es/feed.xml"><span class="roll"><span>Feed RSS →</span><span aria-hidden="true">Feed RSS →</span></span></a>
+  </div>
+</div>
+
+
+  <main id="main" tabindex="-1">
+    <article class="entry">
+
+  <div class="rail entry-bar">
+    <a href="/journal/es/" class="entry-cell entry-back rollable"><span class="roll"><span>← diario</span><span aria-hidden="true">← diario</span></span></a>
+    <span class="entry-cell mono">N.º 024</span>
+    <span class="entry-cell label">100 días</span>
+    <time class="entry-cell" datetime="2026-12-10T13:00:00+01:00">10 de diciembre de 2026</time>
+    <span class="entry-cell">15 min de lectura</span>
+  </div>
+
+  <header class="rail entry-head">
+    <h1 class="entry-title">sin andamios<span class="dot">.</span></h1><p class="entry-lede">Día veintiuno de cien: una web para Skypro 360, una empresa de Estepona que limpia edificios altos con drones, donde un dron en 3D despega mientras carga la página, sube y lava una torre de cristal al hacer scroll, la escanea, la rodea y aterriza junto a la solicitud de misión.</p></header>
+
+  <div class="rail entry-cover">
+    <div class="cover cover--lg"><img src="https://wellyington.github.io/images/journal/100-days-day-21/10-landscape.webp" alt="Portada del caso de Skypro 360: Design Challenge Day 21, Drone and Data as a Service, un ordenador con una escena 3D azul marino de un dron junto a una torre de cristal bajo el titular High-rise cleaning, no scaffolding, junto a un móvil con el menú a pantalla completa." fetchpriority="high" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>N.º 024</span>
+</div>
+<p class="caption label">Día veintiuno. Una web para Skypro 360.</p></div>
+
+  <div class="rail entry-grid">
+    <aside class="entry-aside" aria-label="en esta página.">
+      <div class="entry-aside-inner">
+        <nav class="toc" data-toc hidden>
+          <p class="label">en esta página.</p>
+          <ol data-toc-list></ol>
+        </nav>
+        <div class="share">
+          <p class="label">compartir.</p>
+          <button type="button" class="share-btn rollable" data-copy-link data-copied="copiado."><span class="roll"><span>copiar enlace</span><span aria-hidden="true">copiar enlace</span></span></button>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://x.com/intent/post?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fes%2Farticles%2Fsin-andamios%2F&text=sin+andamios"><span class="roll"><span>publicar en X</span><span aria-hidden="true">publicar en X</span></span></a>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fes%2Farticles%2Fsin-andamios%2F"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="prose" data-prose>
+      <p>El 10 de diciembre publiqué la vigesimoprimera nota de esta serie, el reto que planteó Ramiah Trask: cien días, cien negocios, cien webs. El día uno fue un constructor familiar de la Marina Alta. <a href="https://wellyington.github.io/journal/es/articles/la-web-antes-del-si/">Esa página está aquí.</a> El día dos, un teatro de Málaga. <a href="https://wellyington.github.io/journal/es/articles/sitio-para-toda-la-temporada/">Esa está aquí.</a> El día tres, un restaurante familiar de Estepona. <a href="https://wellyington.github.io/journal/es/articles/un-sitio-en-la-mesa-larga/">Esa está aquí.</a> El día cuatro, una consultora inmobiliaria privada de Málaga. <a href="https://wellyington.github.io/journal/es/articles/criterio-antes-que-volumen/">Esa está aquí.</a> El día cinco, un restaurante de menús degustación en Motril. <a href="https://wellyington.github.io/journal/es/articles/tan-cuidada-como-la-cocina/">Esa está aquí.</a> El día seis, un asador de pollos de Estepona. <a href="https://wellyington.github.io/journal/es/articles/del-mostrador-a-la-comanda/">Esa está aquí.</a> El día siete, un hotel familiar en Kavos, Corfú. <a href="https://wellyington.github.io/journal/es/articles/la-misma-piscina-de-noche/">Esa está aquí.</a> El día ocho, tres casas en el centro histórico de Málaga. <a href="https://wellyington.github.io/journal/es/articles/tres-casas-una-sola-puerta/">Esa está aquí.</a> El día nueve, una agencia de modelos de Marbella y Londres. <a href="https://wellyington.github.io/journal/es/articles/que-hablen-las-fotografias/">Esa está aquí.</a> El día diez, un estudio de Pilates de Marbella. <a href="https://wellyington.github.io/journal/es/articles/calidad-antes-que-modas/">Esa está aquí.</a> El día once, una asistente virtual de Leeds. <a href="https://wellyington.github.io/journal/es/articles/cada-cosa-en-su-sitio/">Esa está aquí.</a> El día doce, un beach club de Estepona. <a href="https://wellyington.github.io/journal/es/articles/un-dia-entero-junto-al-mar/">Esa está aquí.</a> El día trece, una agencia creativa de Riad y Fujairah. <a href="https://wellyington.github.io/journal/es/articles/una-marca-en-movimiento/">Esa está aquí.</a> El día catorce, un instalador de aire acondicionado de Estepona. <a href="https://wellyington.github.io/journal/es/articles/disenar-el-aire/">Esa está aquí.</a> El día quince, un DJ de Málaga. <a href="https://wellyington.github.io/journal/es/articles/orden-en-la-mezcla/">Esa está aquí.</a> El día dieciséis, una boutique de chocolate belga en Marbella. <a href="https://wellyington.github.io/journal/es/articles/al-peso-a-mano/">Esa está aquí.</a> El día diecisiete, una inmobiliaria de São José dos Pinhais, en Brasil. <a href="https://wellyington.github.io/journal/es/articles/la-direccion-correcta/">Esa está aquí.</a> El día dieciocho, un servicio de chófer privado en Marbella. <a href="https://wellyington.github.io/journal/es/articles/llegar-sin-prisa/">Esa está aquí.</a> El día diecinueve, una pequeña tienda de ropa vaquera por encargo. <a href="https://wellyington.github.io/journal/es/articles/mucho-de-salvaje/">Esa está aquí.</a> El día veinte, un equipo de anfitriones que cuida nueve casas vacacionales entre Marbella y Estepona. <a href="https://wellyington.github.io/journal/es/articles/como-en-casa/">Esa está aquí.</a></p>
+
+<p>El negocio de hoy limpia edificios, que suena corriente hasta que ves cómo. Skypro 360 es una empresa con base aquí, en Estepona, que lava fachadas, cristales y estructuras altas con drones. Un dron sube por el edificio, alimentado con agua caliente por una manguera desde el suelo, y hace el trabajo que antes necesitaba andamios, plataformas o a alguien colgado de una cuerda a treinta pisos de la acera. Después de limpiar, el mismo sistema puede aplicar un tratamiento de protección, y cada trabajo termina con un informe digital. Trabajan en toda España, hasta 120 metros. Su web actual está en <a href="https://skypro360.es/">skypro360.es</a>.</p>
+
+<p>La web está aquí: <a href="https://wellyington.github.io/challenge/day21/">Skypro 360, día veintiuno</a>.</p>
+
+<h2 id="una-foto-fija-no-iba-a-bastar">una foto fija no iba a bastar</h2>
+
+<p>Hace dos días publiqué una broma larga y algo amarga sobre Three.js, titulada <a href="https://wellyington.github.io/journal/es/articles/toda-web-empieza-con-un-cubo/">toda web empieza con un cubo</a>. Su conclusión seria era que el 3D en una web solo debe estar si tiene un trabajo, si al quitarlo el visitante entendería menos.</p>
+
+<p>Este es el caso en el que tiene trabajo. La mayoría de la gente nunca ha visto a un dron limpiar un edificio. Ha visto andamios, ha visto a un operario con arnés colgado de una cuerda, y si le dices que un dron puede hacer lo mismo, se imagina un juguete con una pistola de agua. Una foto de un dron junto a una ventana no lo arregla. Lo arregla ver al aparato subir por una torre, lavar una franja de cristal de sucia a limpia y volver a bajar.</p>
+
+<p>Así que toda la página gira en torno a una escena en 3D, un anochecer azul marino con una torre de cristal a la derecha y un dron delante, y la escena te sigue mientras haces scroll. Cada sección de la página es una fase de un trabajo. Para todo lo demás, el encargo del cliente fue claro: moderna, de alto nivel, impecable de usar, ni una esquina redondeada, su propio logotipo, sus propios colores y sus propias fotos y vídeos.</p>
+
+<p><img src="/images/journal/100-days-day-21/01-cover.webp" alt="Design Challenge Day 21: High-rise cleaning. No scaffolding. Un ordenador con la portada 3D oscura y el dron junto a la torre, y un móvil con la misma portada y el botón de solicitar misión." />
+<em>Día veintiuno: una empresa que limpia edificios altos sin que nadie cuelgue de ellos.</em></p>
+
+<h2 id="comprobación-previa-al-vuelo">comprobación previa al vuelo</h2>
+
+<p>La página no aparece sin más. Pasa una comprobación previa al vuelo. Una pantalla oscura con un contador de 000 a 100 por cien y una línea de estado que recorre los sistemas que revisaría un piloto antes de despegar: SYS · INIT, GPS · 12 SAT, IMU · CAL, AESA · OK, READY. AESA es la Agencia Estatal de Seguridad Aérea, el organismo que autoriza a los drones a volar en ciudad, y la empresa tiene esa autorización para entornos urbanos.</p>
+
+<p>Detrás del contador, la página hace lo que de verdad hacen las pantallas de carga. Espera a las fuentes y a que termine de cargar, para que nada aparezca a medio montar. Nunca espera más de tres segundos, para que nadie con una conexión lenta se quede en la pista.</p>
+
+<p>Cuando termina la comprobación, la pantalla se despeja y el dron sube hasta la portada, con los rotores acelerando y las luces encendiéndose, y se queda flotando suavemente junto a la torre. El titular está a la izquierda: limpieza en altura, sin andamios. Debajo, una frase con los tres datos que le importan a un administrador de fincas: drones de limpieza técnica para fachadas, cristales y estructuras de hasta 120 metros, sin personal en altura, hasta diez veces más rápido y con la mitad de agua. Dos botones, solicitar misión y ver operaciones reales. Y abajo, cinco datos en fila: la base en Estepona, cobertura en toda España, hasta 300 bares de presión, hasta 120 metros de alcance y autorización de AESA para entornos urbanos.</p>
+
+<p>En el borde izquierdo de la pantalla hay una escala de altitud fina, de 0 a 120 metros, con una marca que se mueve cuando el dron sube. Al hacer scroll, indica la altura del dron, y el color del cielo detrás de la torre cambia con ella.</p>
+
+<h2 id="sistema-servicios-operaciones-sectores-contacto">sistema, servicios, operaciones, sectores, contacto</h2>
+
+<p>En el ordenador, la cabecera lleva el logotipo, cinco secciones, un selector entre español e inglés y un botón de solicitar misión. Se esconde al bajar y vuelve al subir, y una línea fina indica por dónde vas en la página.</p>
+
+<p>La web se abre en español, porque es una empresa española que trabaja en España. Si tu navegador está en otro idioma, se abre en inglés, y si cambias de idioma, lo recuerda para la próxima vez.</p>
+
+<p>En el móvil, un botón de menú abre un cajón azul marino a pantalla completa con cinco enlaces numerados, el selector de idioma y, al pie, el teléfono y el correo.</p>
+
+<p><img src="/images/journal/100-days-day-21/02-menu.webp" alt="El menú abierto en un móvil: System, Services, Operations, Sectors y Contact, numerados del 01 al 05, en un cajón azul marino a pantalla completa, con el selector ES y EN, el teléfono y el correo al pie." />
+<em>Cinco secciones, dos idiomas y un teléfono que se puede pulsar.</em></p>
+
+<h2 id="no-somos-una-empresa-de-limpieza">no somos una empresa de limpieza</h2>
+
+<p>La primera sección tras la portada es una declaración, y es del propio cliente: no somos una empresa de limpieza, somos tecnología aeroespacial aplicada a la gestión, el mantenimiento y la protección de infraestructuras. Las palabras se iluminan una a una al hacer scroll, así que se lee al ritmo con que se diría. Debajo: un único proveedor para todo el ciclo, desde la operación en fachada hasta la documentación digital de cada intervención, y cinco disciplinas en fila: ingeniería, pilotaje, química, IA y normativa.</p>
+
+<p>Mientras tanto, el dron ha subido más, junto a la torre, y espera allí mientras lees.</p>
+
+<p><img src="/images/journal/100-days-day-21/03-system.webp" alt="La sección del sistema: We are not a cleaning company. We are aerospace technology applied to the management, maintenance and protection of infrastructure. El dron flota a la izquierda de la torre, junto a las cinco disciplinas." />
+<em>La frase de la propia empresa, leída palabra a palabra.</em></p>
+
+<h2 id="el-mantenimiento-vertical-recalculado">el mantenimiento vertical, recalculado</h2>
+
+<p>Luego, las cifras. La actividad del edificio continúa durante toda la operación, dice la página: sin cortes, sin evacuaciones, sin estructuras en la acera. Cuatro cifras cuentan desde cero al entrar en pantalla. Cero riesgos laborales en altura, porque ningún operario se expone en puntos elevados. Diez veces más rápido que con andamios o plataformas elevadoras. Un cincuenta por ciento menos de agua, porque el agua es osmotizada y se proyecta a presión controlada. Y 120 metros, la altura máxima de operación certificada.</p>
+
+<p>Aquí el dron empieza a trabajar. Se acerca al cristal y suelta una fina pulverización de agua hacia los paneles.</p>
+
+<p><img src="/images/journal/100-days-day-21/04-performance.webp" alt="La sección de rendimiento en un móvil y dos vistas de escritorio: Vertical maintenance, recalculated. El dron pulveriza agua sobre la torre de cristal y cuatro cifras marcan 0, 10, 50 % y 120 metros." />
+<em>Cero, diez, cincuenta y ciento veinte. Las cifras son de la empresa.</em></p>
+
+<h2 id="tres-capacidades-un-solo-proveedor">tres capacidades, un solo proveedor</h2>
+
+<p>La sección de servicios es el corazón de la escena. Se queda en pantalla mientras haces scroll por ella, y el dron hace cada servicio por turnos, con el texto de al lado cambiando de uno a otro.</p>
+
+<p>Skywash es la limpieza técnica en altura: un dron de alta presión con agua caliente y osmotizada para un acabado sin marcas, química cien por cien biodegradable y protocolos propios para cada tipo de superficie. Hasta 300 bares, hasta 120 metros, y sustituye a los andamios, los descuelgues verticales y las plataformas elevadoras. Al recorrerla, el dron va subiendo por la torre, y detrás de él una franja de paneles pasa de un gris apagado a un azul limpio.</p>
+
+<p>Skyguard es la protección superficial. Después de la limpieza, el mismo sistema aéreo aplica un tratamiento protector, para que el acabado dure más y el siguiente mantenimiento sea más ligero. La pulverización se vuelve más clara y más abierta, y la franja limpia toma un tono más luminoso a medida que se aplica el tratamiento.</p>
+
+<p>Skysmart son los datos. Inspección visual asistida por IA y un informe digital por cada intervención, con datos que el propietario puede usar para planificar el mantenimiento del edificio. Aquí el dron deja de pulverizar y una línea de escaneo barre el cristal que tiene delante, con pequeños marcos que señalan los paneles que está mirando.</p>
+
+<p>Un indicador en una esquina lo sigue todo como la pantalla de una cabina: el modo, Skywash, Skyguard o Skysmart, la altitud del dron y el porcentaje de fachada limpia hasta el momento. Tres pestañas arriba te llevan directamente a cualquiera de los tres servicios.</p>
+
+<p><img src="/images/journal/100-days-day-21/05-services.webp" alt="La sección de servicios: Skywash y Skyguard en escritorio, con el dron pulverizando una franja de la torre, y Skysmart en un móvil, con el dron escaneando el cristal." />
+<em>Tres servicios, y el dron hace cada uno mientras lees sobre él.</em></p>
+
+<p>Un detalle que me gusta más de lo que debería: la manguera. Una línea fina va desde el dron hasta el suelo, y sigue conectada vuele donde vuele. Así funciona el sistema real. El agua llega desde tierra, así que no hay depósito que cargar ni límite de tiempo para pulverizar, y la web lo explica en la sección de imágenes reales. Habría sido más fácil quitar la manguera. Pero la manguera responde a la primera pregunta que hace todo el mundo: de dónde sale el agua.</p>
+
+<h2 id="ocho-verificaciones">ocho verificaciones</h2>
+
+<p>La siguiente sección cambia la luz. Se vuelve pálida, casi blanca, como una lista impresa, y está escrita para la persona que tiene que firmar el trabajo: por qué Skypro 360, ocho verificaciones que cualquier administrador de fincas, facility manager o propietario debería exigir antes de autorizar un trabajo en altura.</p>
+
+<p>Cada verificación tiene un número, un título, una línea corta y una casilla marcada. Autorización de AESA para entornos urbanos. Una patente de utilidad registrada, es decir, la tecnología es suya y está protegida. Cero riesgos laborales en altura. Hasta diez veces más rápido. La mitad de agua. Sin interrupciones en el inmueble. Un equipo multidisciplinar de ingeniería, pilotaje, química, IA y normativa. Y cumplimiento total de la normativa española y europea vigente, con certificaciones, seguros y protocolos al día. Abajo, una línea con voz de cabina: verificación completada, ocho de ocho, estado del sistema: listo para misión.</p>
+
+<p><img src="/images/journal/100-days-day-21/06-why.webp" alt="La sección por qué Skypro 360 sobre fondo pálido, en un móvil y un escritorio: ocho verificaciones numeradas con casillas marcadas, desde la autorización de AESA hasta el cumplimiento normativo, y debajo el formulario oscuro de solicitud de misión." />
+<em>Ocho verificaciones, escritas para quien tiene que firmar el trabajo.</em></p>
+
+<h2 id="no-son-renders-son-operaciones-reales">no son renders, son operaciones reales</h2>
+
+<p>Todo lo anterior es una escena en 3D, y un visitante sensato podría preguntarse si algo de eso es real. Así que la siguiente sección lo responde sin rodeos: no son renders, son operaciones reales.</p>
+
+<p>Muestra grabaciones de trabajos de la propia empresa en fachadas acristaladas de gran altura. Dos vídeos y una fotografía, cada uno con una pequeña etiqueta de grabación en la esquina. El primero es un trabajo de Skywash en una fachada acristalada, con el dron diminuto frente a una gran pared de cristal. El segundo es un primer plano del chorro a 300 bares, y el pie explica la manguera: agua caliente y osmotizada, proyectada desde el dron y alimentada desde tierra, sin depósitos en el aire ni límite de agua. El tercero muestra la base de una torre con el equipo en el suelo.</p>
+
+<p>Los vídeos solo se reproducen mientras están en pantalla, para no gastar datos ni batería cuando nadie mira. Pulsa cualquier pieza para abrirla a pantalla completa, y pulsa Escape o fuera de ella para cerrarla. En el móvil, las tres piezas se convierten en un carrusel que se desliza, con un pequeño contador que dice en cuál estás.</p>
+
+<p><img src="/images/journal/100-days-day-21/07-operations.webp" alt="La sección de operaciones en un móvil y un escritorio: Not renders. Real operations. Tres piezas de grabaciones de drones limpiando torres acristaladas, y el móvil las muestra como un carrusel deslizable." />
+<em>Las grabaciones de la propia empresa, después de todo el 3D, para que nadie tenga que creérselo sin más.</em></p>
+
+<h2 id="una-vuelta-completa-cuatro-sectores">una vuelta completa, cuatro sectores</h2>
+
+<p>De vuelta en la oscuridad, el dron hace lo que promete su nombre. La sección se llama una vuelta completa, cuatro sectores, y al hacer scroll la cámara rodea el dron entero mientras un contador grande en la esquina sube de 000 a 360 grados.</p>
+
+<p>Los cuatro sectores están separados por un cuarto de vuelta. A 0 grados, edificios: fachadas, cristales, revestimientos, cubiertas y terrazas. A 90, infraestructuras: puentes, viaductos, torres de comunicación y estructuras industriales altas. A 180, energías renovables: paneles solares y aerogeneradores. A 270, embarcaciones: cascos, superestructuras y cubiertas. Cada uno se ilumina en la lista cuando la órbita llega a él.</p>
+
+<p><img src="/images/journal/100-days-day-21/08-sectors.webp" alt="La sección de sectores en un móvil y dos vistas de escritorio: One full orbit. Four sectors. El dron visto desde distintos ángulos mientras el contador de órbita marca 180 y 265 grados, junto a la lista de edificios, infraestructuras, renovables y embarcaciones." />
+<em>Noventa grados por sector, y el contador lleva la cuenta.</em></p>
+
+<h2 id="del-briefing-al-informe">del briefing al informe</h2>
+
+<p>Después, el protocolo de misión, otra vez sobre fondo pálido. Operan en toda España peninsular e islas desde su base en Estepona, y así es una misión de principio a fin, contada como una cuenta atrás. T menos 3, briefing: nos cuentas el inmueble, la superficie y la altura, y respondemos con una primera valoración. T menos 2, plan de vuelo: visita técnica, protocolo según la superficie y gestión de autorizaciones. T menos 0, operación: limpieza y protección en altura sin detener la actividad del edificio. T más 1, informe: documentación digital de la intervención con Skysmart, lista para tu archivo.</p>
+
+<p>Bajo la cuenta atrás, los clientes en órbita, los que ya vuelan con ellos: Clece, ISS y el Ayuntamiento de Estepona, cada uno con su propio logotipo junto al de Skypro.</p>
+
+<h2 id="iniciar-misión">iniciar misión</h2>
+
+<p>La última sección es la solicitud, y mantiene el lenguaje de cabina hasta el final. ¿Qué necesita tu fachada? Cuéntanos el inmueble y te respondemos con una valoración, sin compromiso. A la izquierda, el correo, dos teléfonos y la base en Estepona. A la derecha, un formulario titulado solicitud de misión, con su propio número de referencia, SKY- seguido de cuatro cifras.</p>
+
+<p>Eliges los servicios que necesitas, Skywash, Skyguard o Skysmart, o cualquier combinación. Luego tu nombre, tu empresa o comunidad, correo y teléfono. Después el tipo de inmueble, con los mismos cuatro sectores de antes, y la altura aproximada: menos de 20 metros, de 20 a 50, de 50 a 120, o no lo sé. Esa última opción importa más de lo que parece. Mucha gente que administra un edificio no tiene ni idea de cuánto mide, y no debería tener que adivinarlo para enviar una solicitud. Un campo para el briefing, una línea corta de privacidad y enviar solicitud, que abre un correo a la empresa con el número de referencia en el asunto y todas las respuestas ya escritas. Bajo el botón: respuesta en 24 horas laborables.</p>
+
+<p>Al llegar a esta parte de la página, el dron baja de la torre y aterriza en una plataforma cuadrada en el suelo, junto al formulario. Sus luces se encienden sobre la plataforma cuando toca tierra.</p>
+
+<p><img src="/images/journal/100-days-day-21/09-process.webp" alt="La sección de proceso en un móvil y un escritorio: From briefing to report, una cuenta atrás de cuatro pasos del briefing al informe, los clientes en órbita con los logotipos de Clece, ISS y el Ayuntamiento de Estepona, y debajo el dron aterrizado en su plataforma junto al pie de página." />
+<em>Del briefing al informe, y el dron de vuelta en tierra.</em></p>
+
+<h2 id="los-detalles">los detalles</h2>
+
+<p>La paleta sale de los colores del propio cliente: azules marinos profundos para el cielo nocturno y las secciones oscuras, una gama de azules del océano al cielo, y un azul pálido, casi blanco, para la lista de verificaciones y el protocolo. Como pedía el encargo, no hay esquinas redondeadas en ningún sitio. Botones, campos, tarjetas y el menú son cuadrados, lo que encaja con una empresa que vende precisión.</p>
+
+<p>Las etiquetas pequeñas van en una fuente monoespaciada, la que se usa en los paneles de instrumentos, y la altitud, el indicador y el contador de órbita se rellenan siempre a tres cifras, como una pantalla de verdad. Los titulares suben a su sitio palabra a palabra, y en el ordenador el scroll está ligeramente suavizado, para que el dron pase de una escena a otra sin saltos.</p>
+
+<p>Los móviles reciben una versión más ligera de la escena. Menos gotas de agua, menos resolución para el 3D y la capa en 3D fijada a la altura de la pantalla, para que no se estire ni deje un hueco cuando la barra de direcciones aparece y desaparece al hacer scroll. Eso último costó más trabajo que el dron. Para quien ha pedido a su dispositivo que reduzca el movimiento, no hay secuencia de carga, el dron no se balancea, la pulverización es mucho más suave y los vídeos no se reproducen solos.</p>
+
+<h2 id="qué-es-la-web-y-qué-viene-después">qué es la web, y qué viene después</h2>
+
+<p>Los datos de la página son de Skypro 360: los servicios y sus nombres, las presiones, alturas y porcentajes, las ocho verificaciones, los sectores, el protocolo, los clientes, las grabaciones, el logotipo, los colores y los datos de contacto.</p>
+
+<p>Lo nuevo es la manera de contarlo: una escena continua en la que el dron hace, sección a sección, lo que describe el texto, y una página que se lee como un vuelo del despegue al aterrizaje.</p>
+
+<p>No tengo cifras de consultas ni de trabajos, y no voy a inventarlas. Para terminar la web, los siguientes pasos serían: una página para cada servicio y cada sector, para que quien busque limpieza de placas solares o de un casco con dron encuentre la suya; casos reales con fotos de antes y después, el edificio, la altura y el tiempo que llevó; las autorizaciones, la patente y los seguros mostrados como documentos y no solo como afirmaciones; y revisar cada cifra con la empresa antes de publicarla.</p>
+
+<h2 id="veintiuna-hechas">veintiuna hechas</h2>
+
+<p>Una web en 3D guiada por el scroll es mucho trabajo, y la mayoría de los negocios no la necesitan. La prueba es sencilla. Si lo que vendes es difícil de imaginar, y verlo en marcha haría que alguien confiara más en ti, el movimiento merece el esfuerzo. Si no, usa una buena foto y una página rápida.</p>
+
+<p>Lo que vende Skypro es difícil de imaginar, así que la página lo enseña. El dron despega, sube, limpia, protege, escanea, rodea y aterriza, y cuando llegas al formulario has visto un trabajo entero.</p>
+
+<p>Soy diseñador web en Estepona, en la Costa del Sol, y diseño y construyo webs para negocios de España y otros países. Si esto se parece a tu negocio, escríbeme desde <a href="https://wellyington.github.io/es/">la web principal</a>. Cuéntame a qué te dedicas y dónde, y te contestaré en un lenguaje claro. La web está <a href="https://wellyington.github.io/challenge/day21/">aquí</a>, y la web actual de Skypro 360 <a href="https://skypro360.es/">aquí</a>. Veintiuna hechas, quedan setenta y nueve.</p>
+
+      <p class="fin" aria-label="Fin de la entrada">fin.</p>
+    </div>
+  </div><div class="rail entry-tags">
+    <span class="label">archivado en</span>
+    <ul class="chips"><li>100 días</li><li>caso real</li><li>drones</li><li>limpieza de fachadas</li><li>three.js</li></ul>
+  </div><nav class="rail pager" aria-label="más entradas."><a class="pager-cell rollable" href="/journal/es/articles/toda-web-empieza-con-un-cubo/">
+      <span class="label">← anterior</span>
+      <span class="pager-title">toda web empieza con un cubo<span class="dot">.</span></span>
+    </a><span class="pager-cell pager-cell--next pager-cell--empty"><span class="label">la última entrada.</span></span></nav>
+</article><section class="section section--last" aria-labelledby="more-title">
+  <div class="rail section-head">
+    <span class="label">Sigue leyendo</span>
+    <h2 id="more-title" class="h-section">más entradas.</h2>
+  </div>
+  <div class="rail">
+    <ul class="cards"><li class="card"><a href="/journal/es/articles/como-en-casa/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-20/10-landscape.webp" alt="Portada del caso de Marbella Superhost: Design Challenge Day 20, hosted like home, un ordenador con una villa blanca sobre una piscina infinita y un buscador, junto a un móvil con el menú azul a pantalla completa." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>N.º 022</span>
+</div>
+<span class="label">100 días · 07.12.26</span><span class="card-title">como en casa<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/es/articles/mucho-de-salvaje/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-19/10-landscape.webp" alt="Portada del caso de la web de Wild Doll Co.: Design Challenge Day 19, un ordenador con A little western. A lot of wild. junto a una foto de dos mujeres con sombrero vaquero y sudaderas de Wild Doll Co. bajo el cartel de la boutique, y un móvil con el menú a pantalla completa." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>N.º 021</span>
+</div>
+<span class="label">100 días · 06.12.26</span><span class="card-title">mucho de salvaje<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/es/articles/llegar-sin-prisa/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-18/10-landscape.webp" alt="Portada del caso de la web de Marbella VIP Ride: Design Challenge Day 18, un ordenador con un Mercedes-Maybach negro con los faros encendidos sobre líneas doradas bajo Arrive unhurried, y un móvil con el menú a pantalla completa." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>N.º 020</span>
+</div>
+<span class="label">100 días · 05.12.26</span><span class="card-title">llegar sin prisa<span class="dot">.</span></span></a></li></ul>
+  </div>
+</section>
+  </main>
+
+  <footer class="foot"><div class="foot-banner">
+    <img src="/images/footer-city.webp" alt="" loading="lazy" decoding="async">
+    <p class="label">Independiente por diseño · Escrito en público</p>
+  </div><nav class="foot-nav" aria-label="Footer"><a href="/journal/es/" class="rollable"><span class="roll"><span>diario</span><span aria-hidden="true">diario</span></span>
+    </a><a href="/journal/es/archive/" class="rollable"><span class="roll"><span>archivo</span><span aria-hidden="true">archivo</span></span>
+    </a><a href="/journal/es/about/" class="rollable"><span class="roll"><span>sobre mí</span><span aria-hidden="true">sobre mí</span></span>
+    </a><a href="https://wellyington.github.io/es/" target="_blank" rel="noopener" class="rollable"><span class="roll"><span>web principal</span><span aria-hidden="true">web principal</span></span>
+    </a></nav>
+
+  <div class="rail rail--light">
+    <div class="foot-cols">
+      <div class="foot-col">
+        <p class="label">en otros sitios</p>
+        <ul class="foot-social"><li><a href="https://x.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>X</span><span aria-hidden="true">X</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://instagram.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>Instagram</span><span aria-hidden="true">Instagram</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://www.linkedin.com/in/wellyington/" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="/journal/es/feed.xml" class="rollable"><span class="roll"><span>RSS</span><span aria-hidden="true">RSS</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-col--right">
+        <p class="label">escríbeme</p>
+        <a class="foot-mail" href="mailto:welly.almeida@gmail.com">welly.almeida@gmail.com</a>
+        <p class="foot-small">Leo todas las respuestas. Todas.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="wordmark-xl" aria-hidden="true">Wellyington</p><nav class="foot-legal" aria-label="Legal">
+    <a href="/es/privacidad/">Privacidad</a>
+    <a href="/es/cookies/">Cookies</a>
+    <a href="/es/aviso-legal/">Aviso legal</a>
+    <a href="#" data-cookie-settings>Configurar cookies</a>
+  </nav>
+
+  <div class="foot-colophon">
+    <span>© 2026 Wellyington</span>
+    <span>Compuesto en Space Grotesk · Hecho con Jekyll</span>
+    <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
+  </div>
+</footer>
+
+
+  <div class="hover-peek" aria-hidden="true" data-peek><img alt=""></div>
+  <script src="/journal/assets/js/journal.js" defer></script>
+</body>
+</html>

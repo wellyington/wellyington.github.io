@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17484d">
+<script>
+  /* Set the theme before first paint — no flash. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("journal-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/journal/assets/css/journal.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="describedby" type="text/markdown" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Wellyington — Журнал" href="/journal/ru/feed.xml">
+<link rel="alternate" hreflang="en" href="https://wellyington.github.io/journal/en/articles/no-scaffolding/">
+<link rel="alternate" hreflang="x-default" href="https://wellyington.github.io/journal/en/articles/no-scaffolding/">
+<link rel="alternate" hreflang="es" href="https://wellyington.github.io/journal/es/articles/sin-andamios/">
+<link rel="alternate" hreflang="pt-BR" href="https://wellyington.github.io/journal/pt/articles/sem-andaimes/">
+<link rel="alternate" hreflang="ru" href="https://wellyington.github.io/journal/ru/articles/bez-lesov/">
+<link rel="alternate" hreflang="de" href="https://wellyington.github.io/journal/de/articles/ohne-geruest/">
+<script src="/js/consent.js" data-ga="G-4XBY16BPLY" data-bg="rgb(var(--fg))" data-fg="rgb(var(--bg))" defer></script>
+<title>Сайт для мойки фасадов дронами: Skypro 360, Эстепона · Wellyington</title>
+<meta name="description" content="Одностраничный сайт для Skypro 360 — мойка фасадов дронами из Эстепоны: 3D-дрон, управляемый прокруткой, поднимается, моет, сканирует и облетает стеклянную б...">
+<meta name="keywords" content="сайт для компании по мойке фасадов дронами, сайт для компании высотного клининга, 3D-сайт с управлением прокруткой на Three.js, мойка окон дроном без строительных лесов в Испании, сайт промышленных услуг с 3D-анимацией, B2B-сайт для управляющих недвижимостью, сайт компании с разрешением AESA на полёты дронов, форма заявки для услуги с дроном, веб-дизайнер на Коста-дель-Соль, челлендж 100 дней 100 сайтов">
+<meta name="author" content="Wellyington">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://wellyington.github.io/journal/ru/articles/bez-lesov/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wellyington — Журнал">
+<meta property="og:title" content="Сайт для мойки фасадов дронами: Skypro 360, Эстепона">
+<meta property="og:description" content="Одностраничный сайт для Skypro 360 — мойка фасадов дронами из Эстепоны: 3D-дрон, управляемый прокруткой, поднимается, моет, сканирует и облетает стеклянную б...">
+<meta property="og:url" content="https://wellyington.github.io/journal/ru/articles/bez-lesov/">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:image" content="https://wellyington.github.io/images/journal/100-days-day-21/10-landscape.webp">
+<meta property="og:image:alt" content="Обложка кейса Skypro 360: Design Challenge Day 21, Drone and Data as a Service, компьютер с тёмно-синей 3D-сценой, где дрон висит рядом со стеклянной башней под заголовком High-rise cleaning, no scaffolding, рядом телефон с полноэкранным меню.">
+<meta property="article:published_time" content="2026-12-10T13:00:00+01:00">
+<meta property="article:modified_time" content="2026-12-10T13:00:00+01:00">
+<meta property="article:author" content="https://wellyington.github.io/">
+<meta property="article:section" content="100 дней">
+<meta property="article:tag" content="сайт для компании по мойке фасадов дронами">
+<meta property="article:tag" content="сайт для компании высотного клининга">
+<meta property="article:tag" content="3D-сайт с управлением прокруткой на Three.js">
+<meta property="article:tag" content="мойка окон дроном без строительных лесов в Испании">
+<meta property="article:tag" content="сайт промышленных услуг с 3D-анимацией">
+<meta property="article:tag" content="B2B-сайт для управляющих недвижимостью">
+<meta property="article:tag" content="сайт компании с разрешением AESA на полёты дронов">
+<meta property="article:tag" content="форма заявки для услуги с дроном">
+<meta property="article:tag" content="веб-дизайнер на Коста-дель-Соль">
+<meta property="article:tag" content="челлендж 100 дней 100 сайтов">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Сайт для мойки фасадов дронами: Skypro 360, Эстепона">
+<meta name="twitter:description" content="Одностраничный сайт для Skypro 360 — мойка фасадов дронами из Эстепоны: 3D-дрон, управляемый прокруткой, поднимается, моет, сканирует и облетает стеклянную б...">
+<meta name="twitter:image" content="https://wellyington.github.io/images/journal/100-days-day-21/10-landscape.webp">
+<meta name="twitter:image:alt" content="Обложка кейса Skypro 360: Design Challenge Day 21, Drone and Data as a Service, компьютер с тёмно-синей 3D-сценой, где дрон висит рядом со стеклянной башней под заголовком High-rise cleaning, no scaffolding, рядом телефон с полноэкранным меню.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://wellyington.github.io/journal/ru/articles/bez-lesov/#article",
+      "url": "https://wellyington.github.io/journal/ru/articles/bez-lesov/",
+      "mainEntityOfPage": "https://wellyington.github.io/journal/ru/articles/bez-lesov/",
+      "headline": "Сайт для мойки фасадов дронами: Skypro 360, Эстепона",
+      "alternativeHeadline": "без лесов",
+      "description": "Одностраничный сайт для Skypro 360 — мойка фасадов дронами из Эстепоны: 3D-дрон, управляемый прокруткой, поднимается, моет, сканирует и облетает стеклянную б...",
+      "inLanguage": "ru",
+      "datePublished": "2026-12-10T13:00:00+01:00",
+      "dateModified": "2026-12-10T13:00:00+01:00",
+      "articleSection": "100 дней",
+      "keywords": "сайт для компании по мойке фасадов дронами, сайт для компании высотного клининга, 3D-сайт с управлением прокруткой на Three.js, мойка окон дроном без строительных лесов в Испании, сайт промышленных услуг с 3D-анимацией, B2B-сайт для управляющих недвижимостью, сайт компании с разрешением AESA на полёты дронов, форма заявки для услуги с дроном, веб-дизайнер на Коста-дель-Соль, челлендж 100 дней 100 сайтов",
+      "image": { "@type": "ImageObject", "url": "https://wellyington.github.io/images/journal/100-days-day-21/10-landscape.webp", "caption": "Обложка кейса Skypro 360: Design Challenge Day 21, Drone and Data as a Service, компьютер с тёмно-синей 3D-сценой, где дрон висит рядом со стеклянной башней под заголовком High-rise cleaning, no scaffolding, рядом телефон с полноэкранным меню." },
+      "about": {
+        "@type": "Organization",
+        "name": "Skypro 360", "url": "https://skypro360.es/"
+      },
+      "isPartOf": { "@type": "CreativeWorkSeries", "name": "100 дней", "url": "https://wellyington.github.io/journal/ru/" },
+      "author": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" },
+      "publisher": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Журнал", "item": "https://wellyington.github.io/journal/ru/" },
+        { "@type": "ListItem", "position": 2, "name": "без лесов", "item": "https://wellyington.github.io/journal/ru/articles/bez-lesov/" }
+      ]
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body class="layout-article">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <div class="grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="bar" data-header>
+  <a href="/journal/ru/" class="bar-cell bar-brand" aria-label="Wellyington Журнал">
+    <span class="wordmark">Wellyington</span>
+    <span class="wordmark-dot" aria-hidden="true"></span>
+    <span class="bar-kicker">/ журнал</span>
+  </a>
+
+  <div class="bar-cell bar-ticker">
+    <p class="sr-only">Местное время и над чем я сейчас работаю.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" data-marquee><span class="tick tick--home">
+          <span>Estepona</span>
+          <span class="mono" data-clock="Europe/Madrid">--:--:--</span>
+          <span class="dim">CET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>London</span>
+          <span class="mono" data-clock="Europe/London">--:--:--</span>
+          <span class="dim">GMT</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>New York</span>
+          <span class="mono" data-clock="America/New_York">--:--:--</span>
+          <span class="dim">ET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>Dubai</span>
+          <span class="mono" data-clock="Asia/Dubai">--:--:--</span>
+          <span class="dim">GST</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Пишу</span><span>заметки о маленьких запусках</span></span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Слушаю</span><span>Wellyington — студийные черновики</span></span>
+        <span class="tick-sep">/</span></div>
+    </div>
+  </div>
+
+  <nav class="bar-cell lang-switch" aria-label="Язык">
+    <a href="/journal/en/articles/no-scaffolding/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/sin-andamios/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/sem-andaimes/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/bez-lesov/" hreflang="ru" lang="ru" data-set-lang="ru" aria-current="true" title="Русский">RU</a><a href="/journal/de/articles/ohne-geruest/" hreflang="de" lang="de" data-set-lang="de" title="Deutsch">DE</a>
+  </nav>
+
+  <button type="button" class="bar-cell theme-toggle" data-theme-toggle aria-pressed="false"
+          aria-label="Включить тёмную тему" data-label-dark="Включить тёмную тему" data-label-light="Включить светлую тему">
+    <span class="roll label"><span class="theme-word" data-light="Светлая" data-dark="Тёмная"></span><span class="theme-word" data-light="Светлая" data-dark="Тёмная" aria-hidden="true"></span></span>
+    <span class="theme-square" aria-hidden="true"><span></span></span>
+  </button><span class="progress" aria-hidden="true"><span data-progress></span></span></header>
+
+<button type="button" class="menu-btn" data-menu-btn aria-label="Открыть меню" data-label-open="Открыть меню" data-label-close="Закрыть меню" aria-expanded="false" aria-controls="menu">
+  <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+</button>
+
+  <div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Навигация" aria-hidden="true" inert data-menu>
+  <div class="menu-grid">
+    <nav aria-label="Навигация">
+      <p class="label">Навигация</p>
+      <ul class="menu-links"><li>
+          <a href="/journal/ru/" class="rollable">
+            <span class="roll"><span>журнал.</span><span aria-hidden="true">журнал.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/archive/" class="rollable">
+            <span class="roll"><span>архив.</span><span aria-hidden="true">архив.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/about/" class="rollable">
+            <span class="roll"><span>обо мне.</span><span aria-hidden="true">обо мне.</span></span>
+          </a>
+        </li><li>
+          <a href="https://wellyington.github.io/ru/" target="_blank" rel="noopener" class="rollable">
+            <span class="roll"><span>основной сайт.</span><span aria-hidden="true">основной сайт.</span></span>
+          </a>
+        </li></ul>
+    </nav>
+
+    <div class="menu-latest">
+      <p class="label">Последние записи</p><ol><li>
+          <a href="/journal/ru/articles/bez-lesov/" class="menu-entry">
+            <span class="mono dim">№ 024</span>
+            <span>без лесов<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/articles/kazhdyi-sait-nachinaetsya-s-kuba/" class="menu-entry">
+            <span class="mono dim">№ 023</span>
+            <span>каждый сайт начинается с куба<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/articles/kak-doma/" class="menu-entry">
+            <span class="mono dim">№ 022</span>
+            <span>как дома<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/articles/mnogo-dikosti/" class="menu-entry">
+            <span class="mono dim">№ 021</span>
+            <span>много дикости<span class="dot">.</span></span>
+          </a>
+        </li></ol></div>
+  </div>
+
+  <div class="menu-foot">
+    <nav class="lang-switch lang-switch--menu" aria-label="Язык"><a href="/journal/en/articles/no-scaffolding/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/sin-andamios/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/sem-andaimes/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/bez-lesov/" hreflang="ru" lang="ru" data-set-lang="ru" aria-current="true" title="Русский">RU</a><a href="/journal/de/articles/ohne-geruest/" hreflang="de" lang="de" data-set-lang="de" title="Deutsch">DE</a></nav>
+    <a class="label rollable" href="/journal/ru/feed.xml"><span class="roll"><span>RSS-лента →</span><span aria-hidden="true">RSS-лента →</span></span></a>
+  </div>
+</div>
+
+
+  <main id="main" tabindex="-1">
+    <article class="entry">
+
+  <div class="rail entry-bar">
+    <a href="/journal/ru/" class="entry-cell entry-back rollable"><span class="roll"><span>← журнал</span><span aria-hidden="true">← журнал</span></span></a>
+    <span class="entry-cell mono">№ 024</span>
+    <span class="entry-cell label">100 дней</span>
+    <time class="entry-cell" datetime="2026-12-10T13:00:00+01:00">10 декабря 2026</time>
+    <span class="entry-cell">12 мин чтения</span>
+  </div>
+
+  <header class="rail entry-head">
+    <h1 class="entry-title">без лесов<span class="dot">.</span></h1><p class="entry-lede">День двадцать первый из ста: сайт для Skypro 360, компании из Эстепоны, которая моет высотные здания дронами. 3D-дрон взлетает, пока грузится страница, при прокрутке поднимается и моет стеклянную башню, сканирует её, облетает по кругу и садится рядом с формой заявки.</p></header>
+
+  <div class="rail entry-cover">
+    <div class="cover cover--lg"><img src="https://wellyington.github.io/images/journal/100-days-day-21/10-landscape.webp" alt="Обложка кейса Skypro 360: Design Challenge Day 21, Drone and Data as a Service, компьютер с тёмно-синей 3D-сценой, где дрон висит рядом со стеклянной башней под заголовком High-rise cleaning, no scaffolding, рядом телефон с полноэкранным меню." fetchpriority="high" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 024</span>
+</div>
+<p class="caption label">День двадцать первый. Сайт для Skypro 360.</p></div>
+
+  <div class="rail entry-grid">
+    <aside class="entry-aside" aria-label="на этой странице.">
+      <div class="entry-aside-inner">
+        <nav class="toc" data-toc hidden>
+          <p class="label">на этой странице.</p>
+          <ol data-toc-list></ol>
+        </nav>
+        <div class="share">
+          <p class="label">поделиться.</p>
+          <button type="button" class="share-btn rollable" data-copy-link data-copied="скопировано."><span class="roll"><span>скопировать ссылку</span><span aria-hidden="true">скопировать ссылку</span></span></button>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://x.com/intent/post?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fru%2Farticles%2Fbez-lesov%2F&text=%D0%B1%D0%B5%D0%B7+%D0%BB%D0%B5%D1%81%D0%BE%D0%B2"><span class="roll"><span>опубликовать в X</span><span aria-hidden="true">опубликовать в X</span></span></a>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fru%2Farticles%2Fbez-lesov%2F"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="prose" data-prose>
+      <p>10 декабря я опубликовал двадцать первую заметку этой серии — челленджа, который придумал Рамайя Траск: сто дней, сто бизнесов, сто сайтов. День первый — семейная строительная компания с Марина-Альты. <a href="https://wellyington.github.io/journal/ru/articles/sait-do-slova-da/">Эта страница здесь.</a> День второй — театр в Малаге. <a href="https://wellyington.github.io/journal/ru/articles/mesto-dlya-tselogo-sezona/">Она здесь.</a> День третий — семейный ресторан в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/mesto-za-dlinnym-stolom/">Она здесь.</a> День четвёртый — частная консалтинговая компания по недвижимости в Малаге. <a href="https://wellyington.github.io/journal/ru/articles/suzhdenie-vazhnee-obema/">Она здесь.</a> День пятый — ресторан дегустационных меню в Мотриле. <a href="https://wellyington.github.io/journal/ru/articles/tak-zhe-tshchatelno-kak-na-kukhne/">Она здесь.</a> День шестой — заведение с курицей-гриль в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/ot-prilavka-do-cheka/">Она здесь.</a> День седьмой — семейный отель в Кавосе на Корфу. <a href="https://wellyington.github.io/journal/ru/articles/tot-zhe-bassein-nochyu/">Она здесь.</a> День восьмой — три дома в историческом центре Малаги. <a href="https://wellyington.github.io/journal/ru/articles/tri-doma-odna-dver/">Она здесь.</a> День девятый — модельное агентство из Марбельи и Лондона. <a href="https://wellyington.github.io/journal/ru/articles/pust-govoryat-fotografii/">Она здесь.</a> День десятый — студия пилатеса в Марбелье. <a href="https://wellyington.github.io/journal/ru/articles/kachestvo-vazhnee-mody/">Она здесь.</a> День одиннадцатый — виртуальный ассистент из Лидса. <a href="https://wellyington.github.io/journal/ru/articles/vsyo-na-svoikh-mestakh/">Она здесь.</a> День двенадцатый — бич-клуб в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/tselyi-den-u-morya/">Она здесь.</a> День тринадцатый — креативное агентство из Эр-Рияда и Фуджейры. <a href="https://wellyington.github.io/journal/ru/articles/brend-v-dvizhenii/">Она здесь.</a> День четырнадцатый — установщик кондиционеров в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/proektirovat-vozdukh/">Она здесь.</a> День пятнадцатый — диджей из Малаги. <a href="https://wellyington.github.io/journal/ru/articles/poryadok-v-mikse/">Она здесь.</a> День шестнадцатый — бутик бельгийского шоколада в Марбелье. <a href="https://wellyington.github.io/journal/ru/articles/na-ves-vruchnuyu/">Она здесь.</a> День семнадцатый — агентство недвижимости из Сан-Жозе-дус-Пиньяйса в Бразилии. <a href="https://wellyington.github.io/journal/ru/articles/pravilnyi-adres/">Она здесь.</a> День восемнадцатый — служба личного водителя в Марбелье. <a href="https://wellyington.github.io/journal/ru/articles/priekhat-ne-spesha/">Она здесь.</a> День девятнадцатый — маленький магазин одежды в стиле вестерн на заказ. <a href="https://wellyington.github.io/journal/ru/articles/mnogo-dikosti/">Она здесь.</a> День двадцатый — команда хозяев, которая присматривает за девятью домами для отпуска между Марбельей и Эстепоной. <a href="https://wellyington.github.io/journal/ru/articles/kak-doma/">Она здесь.</a></p>
+
+<p>Сегодняшний бизнес моет здания, и это звучит обыденно, пока не увидишь, как именно. Skypro 360 — компания, базирующаяся здесь, в Эстепоне, которая моет фасады, остекление и высокие конструкции с помощью дронов. Дрон поднимается вдоль здания, горячая вода подаётся к нему по шлангу с земли, и он делает работу, для которой раньше нужны были леса, люльки или человек на верёвке в тридцати этажах над тротуаром. После мойки та же система может нанести защитное покрытие, а каждая работа заканчивается цифровым отчётом. Они работают по всей Испании, на высоте до 120 метров. Нынешний сайт — <a href="https://skypro360.es/">skypro360.es</a>.</p>
+
+<p>Сайт здесь: <a href="https://wellyington.github.io/challenge/day21/">Skypro 360, день двадцать первый</a>.</p>
+
+<h2 id="статичной-фотографии-тут-было-мало">статичной фотографии тут было мало</h2>
+
+<p>Два дня назад я опубликовал длинную и немного горькую шутку о Three.js под названием <a href="https://wellyington.github.io/journal/ru/articles/kazhdyi-sait-nachinaetsya-s-kuba/">каждый сайт начинается с куба</a>. Её серьёзный вывод был в том, что 3D на сайте имеет право быть только тогда, когда у него есть работа — когда без него посетитель понял бы меньше.</p>
+
+<p>Здесь у него работа есть. Большинство людей никогда не видели, как дрон моет здание. Они видели леса, видели промышленного альпиниста на верёвке, и если сказать им, что дрон может то же самое, они представят игрушку с водяным пистолетом. Фотография дрона у окна этого не исправит. Исправит только одно: увидеть, как аппарат поднимается по башне, отмывает полосу стекла от грязной до чистой и спускается обратно.</p>
+
+<p>Поэтому вся страница построена вокруг одной 3D-сцены — тёмно-синий вечер, стеклянная башня справа и дрон перед ней, — и сцена следует за вами при прокрутке. Каждый раздел страницы — это этап работы. Во всём остальном задача от клиента была ясной: современно, высокий уровень, безупречно в использовании, ни одного скруглённого угла, их собственный логотип, их цвета, их фотографии и видео.</p>
+
+<p><img src="/images/journal/100-days-day-21/01-cover.webp" alt="Design Challenge Day 21: High-rise cleaning. No scaffolding. Компьютер с тёмным 3D-экраном и дроном у башни и телефон с тем же первым экраном и кнопкой заявки на миссию." />
+<em>День двадцать первый: компания, которая моет высотки так, чтобы никто на них не висел.</em></p>
+
+<h2 id="предполётная-проверка">предполётная проверка</h2>
+
+<p>Страница не появляется просто так. Она проходит предполётную проверку. Тёмный экран со счётчиком от 000 до 100 процентов и строкой статуса, которая перебирает системы, которые пилот проверил бы перед взлётом: SYS · INIT, GPS · 12 SAT, IMU · CAL, AESA · OK, READY. AESA — испанское агентство авиационной безопасности, которое разрешает дронам летать в городах, и у компании есть такое разрешение для городской среды.</p>
+
+<p>За счётчиком страница делает то, ради чего вообще существуют экраны загрузки. Она ждёт шрифты и окончания загрузки, чтобы ничего не появилось наполовину собранным. Дольше трёх секунд она не ждёт, чтобы никто с медленным интернетом не застрял на взлётной полосе.</p>
+
+<p>Когда проверка закончена, экран очищается, и дрон поднимается на первый экран: роторы раскручиваются, огни загораются, и он мягко зависает рядом с башней. Заголовок слева: высотная мойка, без лесов. Под ним одна фраза с тремя фактами, которые важны управляющему зданием: дроны для технической мойки фасадов, остекления и конструкций высотой до 120 метров, никто не работает на высоте, до десяти раз быстрее и вдвое меньше воды. Две кнопки: «заявка на миссию» и «реальные операции». А внизу пять фактов в ряд: база в Эстепоне, работа по всей Испании, давление до 300 бар, высота до 120 метров и разрешение AESA для городской среды.</p>
+
+<p>По левому краю экрана идёт тонкая шкала высоты от 0 до 120 метров с отметкой, которая движется, когда дрон поднимается. При прокрутке она показывает высоту дрона, и цвет неба за башней меняется вместе с ней.</p>
+
+<h2 id="система-услуги-операции-сектора-контакты">система, услуги, операции, сектора, контакты</h2>
+
+<p>На компьютере в шапке логотип, пять разделов, переключатель между испанским и английским и кнопка «заявка на миссию». Шапка прячется, когда вы листаете вниз, и возвращается, когда листаете вверх, а тонкая линия показывает, где вы на странице.</p>
+
+<p>Сайт открывается на испанском, потому что это испанская компания, работающая в Испании. Если браузер настроен на другой язык, сайт открывается на английском, а если вы переключите язык, он запомнит выбор до следующего раза.</p>
+
+<p>На телефоне кнопка меню открывает тёмно-синюю полноэкранную панель с пятью пронумерованными ссылками, переключателем языка, а внизу — телефоном и почтой.</p>
+
+<p><img src="/images/journal/100-days-day-21/02-menu.webp" alt="Меню, открытое на телефоне: System, Services, Operations, Sectors и Contact с номерами от 01 до 05 на тёмно-синей полноэкранной панели, внизу переключатель ES и EN, телефон и почта." />
+<em>Пять разделов, два языка и номер телефона, на который можно нажать.</em></p>
+
+<h2 id="мы-не-клининговая-компания">мы не клининговая компания</h2>
+
+<p>Первый раздел после первого экрана — это заявление, и оно принадлежит самому клиенту: мы не клининговая компания, мы аэрокосмические технологии, применённые к управлению, обслуживанию и защите инфраструктуры. Слова загораются по одному по мере прокрутки, так что вы читаете фразу в том темпе, в каком её стоило бы произнести. Под ней: один подрядчик на весь цикл, от работы на фасаде до цифровой записи каждого вмешательства, и пять дисциплин в ряд: инженерия, пилотирование, химия, ИИ и соответствие нормам.</p>
+
+<p>Тем временем дрон поднялся выше, рядом с башней, и ждёт там, пока вы читаете.</p>
+
+<p><img src="/images/journal/100-days-day-21/03-system.webp" alt="Раздел «Система»: We are not a cleaning company. We are aerospace technology applied to the management, maintenance and protection of infrastructure. Дрон висит слева от башни рядом с пятью дисциплинами." />
+<em>Фраза самой компании, прочитанная слово за словом.</em></p>
+
+<h2 id="вертикальное-обслуживание-пересчитанное">вертикальное обслуживание, пересчитанное</h2>
+
+<p>Потом цифры. Здание продолжает работать всё время операции, говорит страница: без отключений, без эвакуаций, без конструкций на тротуаре. Четыре числа отсчитываются от нуля, когда появляются на экране. Ноль рисков работы на высоте, потому что ни один оператор не находится на высоте. В десять раз быстрее, чем с лесами или подъёмными платформами. На пятьдесят процентов меньше воды, потому что вода проходит осмос и подаётся под контролируемым давлением. И 120 метров — максимальная высота сертифицированной работы.</p>
+
+<p>Здесь дрон начинает работать. Он подлетает к стеклу и пускает на панели тонкую водяную струю.</p>
+
+<p><img src="/images/journal/100-days-day-21/04-performance.webp" alt="Раздел «Производительность» на телефоне и в двух видах на компьютере: Vertical maintenance, recalculated. Дрон распыляет воду на стеклянную башню, а четыре числа показывают 0, 10, 50% и 120 метров." />
+<em>Ноль, десять, пятьдесят и сто двадцать. Цифры — компании.</em></p>
+
+<h2 id="три-возможности-один-подрядчик">три возможности, один подрядчик</h2>
+
+<p>Раздел услуг — сердце сцены. Он остаётся на экране, пока вы его пролистываете, а дрон по очереди выполняет каждую услугу, и текст рядом меняется от одной к другой.</p>
+
+<p>Skywash — техническая высотная мойка: дрон высокого давления с горячей водой после осмоса для финиша без разводов, стопроцентно биоразлагаемая химия и собственные протоколы для каждого типа поверхности. До 300 бар, до 120 метров, и он заменяет леса, промышленных альпинистов и подъёмные платформы. Пока вы листаете, дрон поднимается по башне, и полоса стеклянных панелей за ним из тусклой серой становится чистой голубой.</p>
+
+<p>Skyguard — защита поверхности. После мойки та же воздушная система наносит защитное покрытие, чтобы результат держался дольше, а следующее обслуживание было легче. Струя становится светлее и шире, а чистая полоса приобретает более светлый оттенок по мере нанесения покрытия.</p>
+
+<p>Skysmart — это данные. Визуальный осмотр с помощью ИИ и цифровой отчёт по каждому вмешательству, с данными, по которым владелец может планировать обслуживание здания. Здесь дрон перестаёт распылять, и по стеклу перед ним проходит линия сканирования, а маленькие рамки отмечают панели, на которые он смотрит.</p>
+
+<p>Индикатор в углу следит за всем, как дисплей в кабине: режим — Skywash, Skyguard или Skysmart, — высота дрона и процент уже вымытого фасада. Три вкладки наверху переносят сразу к любой из трёх услуг.</p>
+
+<p><img src="/images/journal/100-days-day-21/05-services.webp" alt="Раздел услуг: Skywash и Skyguard на компьютере, где дрон распыляет воду на полосу башни, и Skysmart на телефоне, где дрон сканирует стекло." />
+<em>Три услуги, и дрон выполняет каждую, пока вы о ней читаете.</em></p>
+
+<p>Деталь, которая нравится мне больше, чем следовало бы: шланг. Тонкая линия тянется от дрона до самой земли и остаётся подключённой, куда бы он ни летел. Так устроена и настоящая система. Вода подаётся с земли, поэтому не нужно везти бак и нет ограничения по времени распыления, и сайт объясняет это в разделе с реальными съёмками. Проще было бы шланг убрать. Но шланг отвечает на первый вопрос, который задают все: откуда берётся вода.</p>
+
+<h2 id="восемь-проверок">восемь проверок</h2>
+
+<p>Следующий раздел меняет свет. Он становится бледным, почти белым, как распечатанный чек-лист, и написан для человека, который должен подписать работу: почему Skypro 360, восемь проверок, которых любой управляющий недвижимостью, facility-менеджер или владелец должен потребовать, прежде чем согласовать работы на высоте.</p>
+
+<p>У каждой проверки номер, заголовок, короткая строка и отмеченный флажок. Разрешение AESA для городской среды. Зарегистрированный патент на полезную модель — то есть технология их собственная и защищённая. Ноль рисков работы на высоте. До десяти раз быстрее. Вдвое меньше воды. Без перерывов в работе здания. Междисциплинарная команда: инженерия, профессиональное пилотирование, химия, ИИ и нормативка. И полное соответствие действующему испанскому и европейскому регулированию, с актуальными сертификатами, страховками и протоколами. Внизу строка голосом кабины: проверка завершена, восемь из восьми, статус системы: готов к миссии.</p>
+
+<p><img src="/images/journal/100-days-day-21/06-why.webp" alt="Раздел «Почему Skypro 360» на светлом фоне, на телефоне и на компьютере: восемь пронумерованных проверок с отмеченными флажками, от разрешения AESA до полного соответствия нормам, а ниже тёмная форма заявки на миссию." />
+<em>Восемь проверок, написанных для того, кто подписывает работу.</em></p>
+
+<h2 id="не-рендеры-а-реальные-операции">не рендеры, а реальные операции</h2>
+
+<p>Всё, что было до этого, — 3D-сцена, и здравомыслящий посетитель может задуматься, есть ли в ней хоть что-то настоящее. Поэтому следующий раздел отвечает прямо: не рендеры, а реальные операции.</p>
+
+<p>Он показывает съёмки собственных работ компании на высотных стеклянных фасадах. Два видео и фотография, у каждого в углу маленькая метка записи. Первое — работа Skywash на стеклянном фасаде, дрон крошечный на фоне высокой стены из стекла. Второе — крупный план струи на 300 бар, и подпись объясняет шланг: горячая вода после осмоса распыляется с дрона и подаётся с земли, так что в воздухе нет бака и нет ограничения по воде. Третье — основание башни и бригада на земле.</p>
+
+<p>Видео проигрываются только тогда, когда они на экране, чтобы не тратить трафик и батарею, когда никто не смотрит. Нажмите на любой фрагмент, чтобы открыть его на весь экран, а Escape или нажатие рядом его закроют. На телефоне три фрагмента превращаются в карусель, которую можно листать, с маленьким счётчиком, показывающим, где вы сейчас.</p>
+
+<p><img src="/images/journal/100-days-day-21/07-operations.webp" alt="Раздел операций на телефоне и на компьютере: Not renders. Real operations. Три фрагмента съёмок дронов, моющих стеклянные башни, на телефоне — в виде карусели." />
+<em>Собственные съёмки компании — после всего 3D, чтобы никому не пришлось верить на слово.</em></p>
+
+<h2 id="полный-оборот-четыре-сектора">полный оборот, четыре сектора</h2>
+
+<p>Снова в темноте дрон делает то, что обещает его название. Раздел называется «полный оборот, четыре сектора», и при прокрутке камера облетает дрон по кругу, а крупный счётчик в углу растёт от 000 до 360 градусов.</p>
+
+<p>Четыре сектора разнесены на четверть оборота. На 0 градусах — здания: фасады, остекление, облицовка, кровли и террасы. На 90 — инфраструктура: мосты, виадуки, телекоммуникационные вышки и высокие промышленные конструкции. На 180 — возобновляемая энергетика: солнечные панели и ветряки. На 270 — суда: корпуса, надстройки и палубы. Каждый подсвечивается в списке, когда оборот до него доходит.</p>
+
+<p><img src="/images/journal/100-days-day-21/08-sectors.webp" alt="Раздел секторов на телефоне и в двух видах на компьютере: One full orbit. Four sectors. Дрон с разных ракурсов, счётчик оборота показывает 180 и 265 градусов, рядом список: здания, инфраструктура, возобновляемая энергетика и суда." />
+<em>Девяносто градусов на сектор, и счётчик ведёт счёт.</em></p>
+
+<h2 id="от-брифинга-до-отчёта">от брифинга до отчёта</h2>
+
+<p>Затем протокол миссии, снова на светлом фоне. Компания работает по всей материковой Испании и на островах со своей базы в Эстепоне, и вот как выглядит миссия от начала до конца — в виде обратного отсчёта. T минус 3, брифинг: вы рассказываете об объекте, поверхности и высоте, мы отвечаем первой оценкой. T минус 2, план полёта: выезд на объект, протокол под конкретную поверхность и оформление разрешений. T минус 0, операция: мойка и защита на высоте без остановки работы здания. T плюс 1, отчёт: цифровая запись вмешательства через Skysmart, готовая для вашего архива.</p>
+
+<p>Под отсчётом — клиенты на орбите, те, кто уже летает с ними: Clece, ISS и мэрия Эстепоны, у каждого свой логотип рядом с логотипом Skypro.</p>
+
+<h2 id="начать-миссию">начать миссию</h2>
+
+<p>Последний раздел — заявка, и язык кабины сохраняется до конца. Что нужно вашему фасаду? Расскажите об объекте, и мы ответим оценкой, без обязательств. Слева почта, два телефона и база в Эстепоне. Справа форма под названием «заявка на миссию» с собственным номером: SKY- и четыре цифры.</p>
+
+<p>Вы выбираете нужные услуги — Skywash, Skyguard или Skysmart, в любом сочетании. Потом имя, компания или здание, почта и телефон. Потом тип объекта — те же четыре сектора, что выше, — и примерную высоту: меньше 20 метров, от 20 до 50, от 50 до 120 или «не знаю». Последний вариант важнее, чем кажется. Многие, кто управляет зданием, понятия не имеют, какой оно высоты, и им не нужно гадать, чтобы отправить заявку. Поле для брифинга, короткая строка о конфиденциальности и кнопка «отправить заявку», которая открывает письмо компании с номером заявки в теме и всеми ответами в тексте. Под кнопкой: ответ в течение одного рабочего дня.</p>
+
+<p>Когда вы доходите до этой части страницы, дрон спускается с башни и садится на квадратную площадку на земле рядом с формой. Когда он касается площадки, на ней загораются огни.</p>
+
+<p><img src="/images/journal/100-days-day-21/09-process.webp" alt="Раздел процесса на телефоне и на компьютере: From briefing to report, обратный отсчёт из четырёх шагов от брифинга до отчёта, клиенты на орбите с логотипами Clece, ISS и мэрии Эстепоны, а ниже дрон на своей площадке рядом с подвалом сайта." />
+<em>От брифинга до отчёта — и дрон снова на земле.</em></p>
+
+<h2 id="детали">детали</h2>
+
+<p>Палитра взята из собственных цветов клиента: глубокие тёмно-синие для ночного неба и тёмных разделов, гамма синих от океанского до небесного и бледный, почти белый голубой для чек-листа и протокола. Как и требовала задача, скруглённых углов нет нигде. Кнопки, поля, карточки и меню — прямоугольные, и это подходит компании, которая продаёт точность.</p>
+
+<p>Мелкие подписи набраны моноширинным шрифтом, как на приборных панелях, а высота, индикатор и счётчик оборота всегда показываются тремя цифрами, как на настоящем дисплее. Заголовки поднимаются на место слово за словом, а на компьютере прокрутка слегка сглажена, чтобы дрон переходил от сцены к сцене без рывков.</p>
+
+<p>Телефоны получают облегчённую версию сцены. Меньше капель воды, ниже разрешение 3D, и 3D-слой закреплён по высоте экрана, чтобы он не растягивался и не оставлял щель, когда адресная строка появляется и исчезает при прокрутке. Последнее потребовало больше работы, чем сам дрон. Для тех, кто попросил устройство уменьшить движение, нет экрана загрузки, дрон не покачивается, струя гораздо слабее, а видео не запускаются сами.</p>
+
+<h2 id="что-это-за-сайт-и-что-дальше">что это за сайт и что дальше</h2>
+
+<p>Факты на странице принадлежат Skypro 360: услуги и их названия, давление, высоты и проценты, восемь проверок, сектора, протокол, клиенты, съёмки, логотип, цвета и контакты.</p>
+
+<p>Новое — то, как это рассказано: одна непрерывная сцена, в которой дрон раздел за разделом делает то, что описывает текст, и страница, которая читается как полёт от взлёта до посадки.</p>
+
+<p>У меня нет цифр по заявкам или работам, и я не буду их придумывать. Чтобы довести сайт до конца, дальше нужны такие шаги: страница для каждой услуги и каждого сектора, чтобы тот, кто ищет мойку солнечных панелей или корпуса судна дроном, нашёл нужную; кейсы с фотографиями до и после, зданием, высотой и сроками; разрешения, патент и страховка в виде документов, а не только утверждений; и проверка каждой цифры с компанией перед публикацией.</p>
+
+<h2 id="двадцать-один-готов">двадцать один готов</h2>
+
+<p>3D-сайт с управлением прокруткой — это много работы, и большинству компаний он не нужен. Тест простой. Если то, что вы продаёте, трудно представить, а увидев это в действии, человек станет больше вам доверять, — движение стоит усилий. Если нет — хорошая фотография и быстрая страница.</p>
+
+<p>То, что продаёт Skypro, трудно представить, поэтому страница это показывает. Дрон взлетает, поднимается, моет, защищает, сканирует, облетает и садится, и к тому моменту, когда вы доходите до формы, вы уже видели работу целиком.</p>
+
+<p>Я веб-дизайнер из Эстепоны на Коста-дель-Соль, проектирую и делаю сайты для бизнеса в Испании и других странах. Если это похоже на ваш бизнес, напишите мне через <a href="https://wellyington.github.io/ru/">основной сайт</a>. Расскажите, чем вы занимаетесь и где, и я отвечу понятным языком. Сайт <a href="https://wellyington.github.io/challenge/day21/">здесь</a>, а нынешний сайт Skypro 360 — <a href="https://skypro360.es/">здесь</a>. Двадцать один готов, осталось семьдесят девять.</p>
+
+      <p class="fin" aria-label="Конец записи">конец.</p>
+    </div>
+  </div><div class="rail entry-tags">
+    <span class="label">рубрики</span>
+    <ul class="chips"><li>100 дней</li><li>кейс</li><li>дроны</li><li>мойка фасадов</li><li>three.js</li></ul>
+  </div><nav class="rail pager" aria-label="ещё записи."><a class="pager-cell rollable" href="/journal/ru/articles/kazhdyi-sait-nachinaetsya-s-kuba/">
+      <span class="label">← предыдущая</span>
+      <span class="pager-title">каждый сайт начинается с куба<span class="dot">.</span></span>
+    </a><span class="pager-cell pager-cell--next pager-cell--empty"><span class="label">последняя запись.</span></span></nav>
+</article><section class="section section--last" aria-labelledby="more-title">
+  <div class="rail section-head">
+    <span class="label">Читайте дальше</span>
+    <h2 id="more-title" class="h-section">ещё записи.</h2>
+  </div>
+  <div class="rail">
+    <ul class="cards"><li class="card"><a href="/journal/ru/articles/kak-doma/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-20/10-landscape.webp" alt="Обложка кейса Marbella Superhost: Design Challenge Day 20, hosted like home, компьютер с белой виллой над бассейном-инфинити и формой поиска, рядом телефон с синим полноэкранным меню." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 022</span>
+</div>
+<span class="label">100 дней · 07.12.26</span><span class="card-title">как дома<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/ru/articles/mnogo-dikosti/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-19/10-landscape.webp" alt="Обложка кейса сайта Wild Doll Co.: Design Challenge Day 19, компьютер с заголовком A little western. A lot of wild. рядом с фото двух женщин в ковбойских шляпах и свитшотах Wild Doll Co. под вывеской бутика и телефон с полноэкранным меню." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 021</span>
+</div>
+<span class="label">100 дней · 06.12.26</span><span class="card-title">много дикости<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/ru/articles/priekhat-ne-spesha/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-18/10-landscape.webp" alt="Обложка кейса сайта Marbella VIP Ride: Design Challenge Day 18, компьютер с чёрным Mercedes-Maybach с включёнными фарами над золотыми линиями под заголовком Arrive unhurried и телефон с полноэкранным меню." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 020</span>
+</div>
+<span class="label">100 дней · 05.12.26</span><span class="card-title">приехать не спеша<span class="dot">.</span></span></a></li></ul>
+  </div>
+</section>
+  </main>
+
+  <footer class="foot"><div class="foot-banner">
+    <img src="/images/footer-city.webp" alt="" loading="lazy" decoding="async">
+    <p class="label">Независимый дизайн · Пишу открыто</p>
+  </div><nav class="foot-nav" aria-label="Footer"><a href="/journal/ru/" class="rollable"><span class="roll"><span>журнал</span><span aria-hidden="true">журнал</span></span>
+    </a><a href="/journal/ru/archive/" class="rollable"><span class="roll"><span>архив</span><span aria-hidden="true">архив</span></span>
+    </a><a href="/journal/ru/about/" class="rollable"><span class="roll"><span>обо мне</span><span aria-hidden="true">обо мне</span></span>
+    </a><a href="https://wellyington.github.io/ru/" target="_blank" rel="noopener" class="rollable"><span class="roll"><span>основной сайт</span><span aria-hidden="true">основной сайт</span></span>
+    </a></nav>
+
+  <div class="rail rail--light">
+    <div class="foot-cols">
+      <div class="foot-col">
+        <p class="label">в других местах</p>
+        <ul class="foot-social"><li><a href="https://x.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>X</span><span aria-hidden="true">X</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://instagram.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>Instagram</span><span aria-hidden="true">Instagram</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://www.linkedin.com/in/wellyington/" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="/journal/ru/feed.xml" class="rollable"><span class="roll"><span>RSS</span><span aria-hidden="true">RSS</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-col--right">
+        <p class="label">напишите мне</p>
+        <a class="foot-mail" href="mailto:welly.almeida@gmail.com">welly.almeida@gmail.com</a>
+        <p class="foot-small">Я читаю все ответы. Каждый.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="wordmark-xl" aria-hidden="true">Wellyington</p><nav class="foot-legal" aria-label="Правовая информация">
+    <a href="/ru/privacy/">Конфиденциальность</a>
+    <a href="/ru/cookies/">Cookies</a>
+    <a href="/ru/terms/">Правовая информация</a>
+    <a href="#" data-cookie-settings>Настройки cookies</a>
+  </nav>
+
+  <div class="foot-colophon">
+    <span>© 2026 Wellyington</span>
+    <span>Набрано Space Grotesk · Собрано на Jekyll</span>
+    <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
+  </div>
+</footer>
+
+
+  <div class="hover-peek" aria-hidden="true" data-peek><img alt=""></div>
+  <script src="/journal/assets/js/journal.js" defer></script>
+</body>
+</html>
