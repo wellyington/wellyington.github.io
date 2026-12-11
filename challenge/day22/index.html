@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SureTech — Bespoke Solar Energy Systems, Fuengirola</title>
+<meta name="claude:search" content="Website concept for SureTech, a solar panel installer in Fuengirola on the Costa del Sol. Visitors drag a real-time sun across a 3D villa rooftop array, explode a solar module layer by layer, watch energy flow between panels, battery, home and EV, and estimate a system size. Deep navy, cerulean and amber palette with sharp-cornered editorial layout.">
+<meta name="description" content="SureTech designs, supplies and installs bespoke solar energy systems, battery storage and EV charging for homes, villas, developments and businesses across the Costa del Sol.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, precise, premium engineering — a private-client energy consultancy, not a discount installer.
+   IDEA: an architect's sun study — the page behaves like a solar path diagram for one Fuengirola rooftop.
+   PICTURE: a live 3D villa model whose array follows the real sun over Fuengirola; then an exploded module; then an energy-flow diorama.
+   COLOUR and TYPE: client palette — deep #023047 dominant, sky #8ecae6 / cerulean #219ebc support, amber #ffb703 + orange #fb8500 as light. Archivo across its width axis.
+   LAYOUT: full-bleed bands, hairline rules, square edges everywhere, 1240px content, sticky scroll chapters for the 3D. */
+:root{--sky:#8ecae6;--cer:#219ebc;--deep:#023047;--deep2:#01223a;--amber:#ffb703;--orange:#fb8500;--paper:#f5f8fa;--ink:#0a2233;--mute:#4f6676;--line:rgba(2,48,71,.14);--lineD:rgba(142,202,230,.18);--max:1240px}
+*{box-sizing:border-box;min-width:0;border-radius:0!important}
+html{scroll-padding-top:76px}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 Archivo,system-ui,sans-serif;font-variation-settings:"wdth" 100;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:500;font-variation-settings:"wdth" 112;letter-spacing:-.022em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,2.9vw,40px);line-height:1.1}h3{font-size:18px;letter-spacing:-.01em;line-height:1.2}
+p{margin:0}a{color:inherit}img{display:block;max-width:100%}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 max(5vw,20px)}
+.kick{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--cer);font-weight:600;margin-bottom:22px}.kick::before{content:"";width:28px;height:1px;background:currentColor}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:46px;padding:0 22px;font:600 14.5px Archivo,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer}
+.btn svg{width:16px;height:16px}
+.btn.pri{background:var(--amber);color:var(--deep)}
+.btn.gho{border-color:currentColor;background:transparent}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+/* motion */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}.w>span{display:inline-block;transform:translateY(108%);transition:transform 1.1s cubic-bezier(.2,.7,.1,1);transition-delay:calc(var(--i,0)*45ms)}
+.in .w>span,.w.in>span{transform:none}
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1s cubic-bezier(.2,.7,.1,1),transform 1.1s cubic-bezier(.2,.7,.1,1);transition-delay:calc(var(--d,0)*90ms)}
+.rv.in{opacity:1;transform:none}
+.rvi{clip-path:inset(0 0 100% 0);transition:clip-path 1.3s cubic-bezier(.77,0,.18,1);transition-delay:calc(var(--d,0)*110ms)}
+.rvi img{transform:scale(1.18);transition:transform 1.8s cubic-bezier(.2,.7,.1,1)!important;transition-delay:calc(var(--d,0)*110ms)!important}
+.rvi.in{clip-path:inset(0 0 0 0)}.rvi.in img{transform:scale(1)}
+.ln{transform:scaleX(0);transform-origin:left;transition:transform 1.4s cubic-bezier(.77,0,.18,1)}.ln.in{transform:none}
+.hero .copy h1 .w>span{transition-duration:1.25s}
+html:not(.ready) .hero .lead,html:not(.ready) .hero .ctas,html:not(.ready) .console{opacity:0;transform:translateY(20px)}
+.hero .lead,.hero .ctas,.console{transition:opacity 1s .55s,transform 1.1s .55s cubic-bezier(.2,.7,.1,1)}.hero .ctas{transition-delay:.7s}.console{transition-delay:.85s}
+@media (prefers-reduced-motion:reduce){.w>span,.rv,.rvi,.rvi img,.ln{transform:none!important;opacity:1!important;clip-path:none!important}
+*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script>
+/* ---------- i18n core: English source text → Spanish ---------- */
+window.ES={
+"Ready":"Listo","Reading the sun over Fuengirola":"Leyendo el sol sobre Fuengirola","Placing the array":"Colocando los paneles","Building the coastline":"Dibujando la costa",
+"Services":"Servicios","Technology":"Tecnología","Systems":"Sistemas","Projects":"Proyectos","Estimate":"Calcular","Contact":"Contacto","Book a site survey":"Solicitar visita técnica","Menu":"Menú",
+"What we do":"Qué hacemos","Inside a module":"Dentro de un módulo","Store & charge":"Almacenar y cargar","Our work":"Nuestro trabajo","Size your roof":"Dimensione su tejado","Site survey":"Visita técnica",
+"Fuengirola, Costa del Sol":"Fuengirola, Costa del Sol","Open menu":"Abrir menú","Close menu":"Cerrar menú","SureTech home":"Inicio de SureTech",
+"Bespoke solar energy systems — designed, supplied and installed for homes, villas, developments and businesses across the Costa del Sol.":"Sistemas de energía solar a medida — diseñados, suministrados e instalados para viviendas, villas, promociones y empresas en toda la Costa del Sol.",
+"Estimate your system":"Calcule su sistema","Explore the technology":"Descubra la tecnología",
+"Sun path · Fuengirola":"Recorrido solar · Fuengirola","Selected day":"Día elegido","21 Jun / 21 Dec":"21 jun / 21 dic","Sunrise":"Amanecer","Sunset":"Atardecer",
+"Drag the sun ·":"Arrastre el sol ·","Today":"Hoy","21 June":"21 junio","21 Dec":"21 dic","Sun altitude":"Altura solar","Azimuth":"Azimut","10 kWp array now":"Instalación 10 kWp ahora","Today, clear sky":"Hoy, cielo despejado",
+"From a single family home to a luxury villa, a residential development or a large commercial project, SureTech engineers each installation around the building, the way you use energy and what you want to achieve. High-performance components from leading European manufacturers, installed by a local team that stays with you afterwards.":"Desde una vivienda unifamiliar hasta una villa de lujo, una promoción residencial o un gran proyecto comercial, SureTech diseña cada instalación en función del edificio, de cómo usa la energía y de lo que quiere conseguir. Componentes de alto rendimiento de fabricantes europeos líderes, instalados por un equipo local que sigue a su lado después.",
+"kWh / kWp":"kWh / kWp","Typical annual output of a well-oriented array in Málaga province.":"Producción anual típica de una instalación bien orientada en la provincia de Málaga.",
+"N":"N","Fuengirola's latitude — a high, generous sun arc through all four seasons.":"La latitud de Fuengirola: un arco solar alto y generoso en las cuatro estaciones.",
+"winter → summer":"invierno → verano","Daily yield on long June days runs well above the shortest days of December — good design balances both.":"La producción en los largos días de junio supera con creces a la de los días cortos de diciembre; un buen diseño equilibra ambos.",
+"Yield figure based on PVGIS (European Commission JRC) data for Málaga; real output depends on orientation, tilt and shading.":"Dato de producción basado en PVGIS (Centro Común de Investigación de la Comisión Europea) para Málaga; la producción real depende de la orientación, la inclinación y las sombras.",
+"Every service is delivered in-house or with hand-picked partners, so one team is accountable for the whole system.":"Todos los servicios se prestan con equipo propio o con colaboradores seleccionados, para que un solo equipo responda de todo el sistema.",
+"System design & engineering":"Diseño e ingeniería del sistema","Tailored to your property, energy needs and project requirements, with modelled output before anything is installed.":"A medida de su propiedad, sus necesidades energéticas y los requisitos del proyecto, con la producción simulada antes de instalar nada.",
+"Supply & installation":"Suministro e instalación","High-performance solar panels, inverters and mounting systems from leading European manufacturers.":"Paneles solares, inversores y estructuras de alto rendimiento de fabricantes europeos líderes.",
+"Battery storage solutions":"Almacenamiento con baterías","Store excess energy for the evening and increase your energy independence.":"Guarde la energía sobrante para la noche y aumente su independencia energética.",
+"EV charging integration":"Integración de carga de vehículos eléctricos","Combine your solar system with electric vehicle charging points that run on your own sunshine.":"Combine su instalación solar con puntos de recarga para vehículos eléctricos que funcionan con su propio sol.",
+"Monitoring & energy management":"Monitorización y gestión energética","Track performance and optimise efficiency with smart monitoring systems.":"Controle el rendimiento y optimice la eficiencia con sistemas de monitorización inteligentes.",
+"Maintenance & support":"Mantenimiento y soporte","Keep your system at peak performance with professional, ongoing care.":"Mantenga su sistema al máximo rendimiento con un cuidado profesional y continuo.",
+"Aluminium frame":"Marco de aluminio","Anodised, corner-keyed frame for rigidity and fixing — specified for salt-air coastal sites.":"Marco anodizado con esquinas reforzadas para dar rigidez y fijación, especificado para ambientes costeros salinos.",
+"Tempered glass":"Vidrio templado","3.2 mm low-iron glass with anti-reflective coating lets more light through and shrugs off hail.":"Vidrio extraclaro de 3,2 mm con capa antirreflejo: deja pasar más luz y resiste el granizo.",
+"Encapsulant (front)":"Encapsulante (frontal)","A clear polymer layer that bonds glass to cells and seals out moisture.":"Una capa de polímero transparente que une el vidrio a las células y las protege de la humedad.",
+"Monocrystalline cells":"Células monocristalinas","High-efficiency half-cut cells: if one string is shaded, the other half keeps producing.":"Células de media celda de alta eficiencia: si una mitad recibe sombra, la otra sigue produciendo.",
+"Encapsulant (rear)":"Encapsulante (trasero)","A second protective layer cushioning the cells from behind.":"Una segunda capa protectora que amortigua las células por detrás.",
+"Backsheet":"Lámina posterior","A durable, weather-resistant rear layer that insulates and protects the module.":"Una capa trasera duradera y resistente a la intemperie que aísla y protege el módulo.",
+"Junction box":"Caja de conexiones","Bypass diodes and output cables connecting the module safely into your system.":"Diodos de bypass y cables de salida que conectan el módulo de forma segura a su sistema.",
+"Scroll to separate":"Desplácese para separar","The complete system":"El sistema completo",
+"Panels, inverter, battery storage and EV charging, designed as one system and managed by smart monitoring. Switch the time of day to see where every kilowatt goes.":"Paneles, inversor, baterías y carga de vehículos eléctricos, diseñados como un único sistema y gestionados con monitorización inteligente. Cambie la hora del día para ver adónde va cada kilovatio.",
+"Midday":"Mediodía","Evening":"Tarde","Night":"Noche","power flow":"flujo de energía","Solar":"Solar","Home":"Vivienda","Battery":"Batería","EV":"Vehículo","Grid export":"Excedente a red","Grid import":"Consumo de red","Grid":"Red",
+"Panels cover the house, charge the battery and the car; the small surplus is exported.":"Los paneles abastecen la casa y cargan la batería y el coche; el pequeño excedente se vierte a la red.",
+"Stored midday energy now powers dinner, lights and AC — no grid import.":"La energía guardada al mediodía alimenta ahora la cena, las luces y el aire acondicionado, sin consumir de la red.",
+"Battery covers the base load; the car tops up overnight on an off-peak tariff.":"La batería cubre el consumo base; el coche se recarga de noche con tarifa valle.",
+"Illustrative values for a 10 kWp home system.":"Valores orientativos para una vivienda con 10 kWp.",
+"Battery storage":"Baterías","Store midday surplus and use it after sunset, raising self-consumption and energy independence.":"Guarde el excedente del mediodía y úselo al anochecer, aumentando el autoconsumo y la independencia energética.",
+"Charge your car from your own roof, with charging points that prioritise solar surplus.":"Cargue su coche desde su propio tejado, con puntos de recarga que priorizan el excedente solar.",
+"Track performance from your phone and optimise efficiency with smart monitoring systems.":"Siga el rendimiento desde el móvil y optimice la eficiencia con sistemas de monitorización inteligentes.",
+"Work":"Proyectos","Salt air, strong sun and wind off the Strait: mounting, cabling and components are specified for the conditions on site.":"Salitre, sol intenso y el viento del Estrecho: estructuras, cableado y componentes se especifican según las condiciones de cada lugar.",
+"SureTech installation":"Instalación SureTech","Seafront rooftop array":"Instalación en cubierta frente al mar",
+"A flat-roof system on ballasted frames — no roof penetrations — split into fields to work around plant and access, with the Rock of Gibraltar on the horizon.":"Un sistema en cubierta plana sobre estructuras lastradas, sin perforar la cubierta, dividido en campos para respetar equipos y accesos, con el Peñón de Gibraltar en el horizonte.",
+"Roof":"Cubierta","Flat, waterproofed":"Plana, impermeabilizada","Mounting":"Estructura","Ballasted frames":"Estructuras lastradas","Setting":"Ubicación","Beachfront, Costa del Sol":"Primera línea, Costa del Sol","Scope":"Alcance","Design to commissioning":"Del diseño a la puesta en marcha",
+"All-black modules for discreet roofs":"Módulos full black para tejados discretos","Pitched-roof installation":"Instalación en tejado inclinado","High-efficiency arrays in full sun":"Paneles de alta eficiencia a pleno sol","Commercial flat-roof systems":"Sistemas en cubiertas comerciales",
+"How it works":"Cómo trabajamos","Start":"Inicio","Consultation & survey":"Consulta y visita técnica","We visit the property, study the roof, shading and consumption, and listen to your goals.":"Visitamos la propiedad, estudiamos el tejado, las sombras y el consumo, y escuchamos sus objetivos.",
+"Design":"Diseño","Engineering":"Ingeniería","A system designed around your property, energy needs and budget, with clear projected output.":"Un sistema diseñado según su propiedad, sus necesidades y su presupuesto, con una previsión de producción clara.",
+"Install":"Instalación","Panels, inverters and mounting from leading European manufacturers, fitted by our own team.":"Paneles, inversores y estructuras de fabricantes europeos líderes, montados por nuestro propio equipo.",
+"For life":"Para siempre","Monitoring & care":"Monitorización y cuidado","Performance tracking and professional maintenance keep the system at peak output.":"El seguimiento del rendimiento y el mantenimiento profesional mantienen el sistema a pleno rendimiento.",
+"Solar estimator":"Calculadora solar","Average monthly electricity bill":"Factura eléctrica media mensual","Your price per kWh":"Su precio por kWh","Find it on your bill; €0.15–0.25 is common.":"Lo encontrará en su factura; lo habitual es 0,15–0,25 €.",
+"When do you use most energy?":"¿Cuándo consume más energía?","Evenings":"Por la noche","Mixed":"Repartido","Daytime":"De día","Pools, AC and home offices shift use into daylight hours.":"Piscinas, aire acondicionado y teletrabajo desplazan el consumo a las horas de sol.",
+"No battery":"Sin batería","With battery":"Con batería","Usable roof area":"Superficie útil de tejado","Recommended system":"Sistema recomendado","Panels":"Paneles","Output / year":"Producción / año","Savings / year":"Ahorro / año","CO₂ avoided":"CO₂ evitado",
+"Solar generation":"Producción solar","Your consumption":"Su consumo",
+"Indicative only. Assumes ~1,650 kWh per kWp per year (PVGIS, Málaga), 450 W modules at about 2.4 m² each including spacing, €0.05/kWh for exported surplus and 0.12 kg CO₂ per grid kWh. A site survey confirms the real design.":"Solo orientativo. Supone ~1.650 kWh por kWp al año (PVGIS, Málaga), módulos de 450 W que ocupan unos 2,4 m² cada uno con separación, 0,05 €/kWh por el excedente vertido y 0,12 kg de CO₂ por kWh de red. La visita técnica confirma el diseño real.",
+"Get my tailored proposal":"Quiero mi propuesta a medida","Why SureTech":"Por qué SureTech",
+"Lower energy costs, higher efficiency, a smaller carbon footprint and greater control over your energy — delivered by a team based right here on the coast.":"Menos gasto energético, más eficiencia, una huella de carbono menor y más control sobre su energía, de la mano de un equipo con base aquí mismo, en la costa.",
+"Leading technology":"Tecnología líder","We work with Europe's most trusted solar manufacturers for proven quality and performance.":"Trabajamos con los fabricantes solares más fiables de Europa, con calidad y rendimiento probados.",
+"Technical expertise":"Experiencia técnica","Our team understands the requirements of each project, from single homes to large developments.":"Nuestro equipo entiende los requisitos de cada proyecto, desde una vivienda hasta una gran promoción.",
+"Tailored solutions":"Soluciones a medida","Every system is designed around your property, your goals and your budget.":"Cada sistema se diseña según su propiedad, sus objetivos y su presupuesto.",
+"Local support":"Servicio local","Based on the Costa del Sol, with a responsive, hands-on approach long after installation.":"Con base en la Costa del Sol y un trato cercano y resolutivo mucho después de la instalación.",
+"Let's power your next project":"Demos energía a su próximo proyecto",
+"Planning a home, villa, development or commercial project? Share a few details and we'll come back with the next steps for a site survey.":"¿Planea una vivienda, una villa, una promoción o un proyecto comercial? Cuéntenos algunos detalles y le indicaremos los siguientes pasos para una visita técnica.",
+"Based in":"Sede","Fuengirola, Málaga":"Fuengirola, Málaga","Serving":"Ámbito","Homes and businesses across the Costa del Sol":"Viviendas y empresas en toda la Costa del Sol","SureTech on Facebook":"SureTech en Facebook",
+"Name":"Nombre","Please add your name.":"Indique su nombre.","Email":"Correo electrónico","Please add a valid email.":"Indique un correo válido.","Phone":"Teléfono","Property":"Propiedad","Villa":"Villa","Residential development":"Promoción residencial","Commercial building":"Edificio comercial","Other":"Otro",
+"Location":"Ubicación","Project details":"Detalles del proyecto","Prepare my enquiry":"Preparar mi consulta","Your enquiry is ready":"Su consulta está lista",
+"Copy it and send it to us as a message on Facebook — we'll pick it up from there.":"Cópiela y envíenosla como mensaje en Facebook; nosotros nos encargamos del resto.",
+"Copy enquiry":"Copiar consulta","Copied":"Copiado","Select and copy the text above":"Seleccione y copie el texto de arriba","Open Facebook":"Abrir Facebook",
+"Renewable energy for a brighter tomorrow. Bespoke solar energy systems from Fuengirola.":"Energía renovable para un mañana más brillante. Sistemas de energía solar a medida desde Fuengirola.",
+"System design":"Diseño del sistema","EV charging":"Carga de vehículos eléctricos","Explore":"Explorar","Estimator":"Calculadora","Follow":"Síganos","SureTech. All rights reserved.":"SureTech. Todos los derechos reservados.","Website by Wellyington":"Web por Wellyington",
+"3D scene of a hillside villa above the Fuengirola coast, lit by the real position of the sun":"Escena 3D de una villa en la ladera sobre la costa de Fuengirola, iluminada por la posición real del sol",
+"Sun path diagram for Fuengirola":"Diagrama del recorrido solar en Fuengirola","Play a full day":"Reproducir un día completo","Pause":"Pausa","Day of year":"Día del año","Time of day in Fuengirola":"Hora del día en Fuengirola",
+"3D exploded view of a solar module, separating layer by layer as you scroll":"Vista 3D en despiece de un módulo solar, que se separa capa a capa al desplazarse",
+"3D diorama of a home solar system showing energy flowing between panels, battery, house, EV charger and grid":"Maqueta 3D de una instalación solar doméstica que muestra la energía entre paneles, batería, vivienda, cargador y red",
+"Time of day":"Hora del día","Rooftop solar array on ballast mounts overlooking the beach, with the Rock of Gibraltar on the horizon":"Instalación solar en cubierta sobre estructuras lastradas frente a la playa, con el Peñón de Gibraltar en el horizonte",
+"Project and product photographs":"Fotografías de proyectos y productos","Previous photo":"Foto anterior","Next photo":"Foto siguiente","e.g. Mijas Costa, Benalmádena, Marbella":"p. ej. Mijas Costa, Benalmádena, Marbella",
+"Solar enquiry — SureTech":"Consulta solar — SureTech","Estimator result":"Resultado de la calculadora","panels":"paneles","W":"O","E":"E","S":"S"
+};
+window.ESH={
+"Sunlight, <em>engineered</em> for your property.":"Luz solar, <em>diseñada</em> para su propiedad.",
+"The Costa del Sol gives every roof an extraordinary resource. We design the system that captures it — precisely, for your property.":"La Costa del Sol regala a cada tejado un recurso extraordinario. Diseñamos el sistema que lo aprovecha, con precisión, para su propiedad.",
+"One partner, from first sketch<br>to decades of output.":"Un solo socio, del primer boceto<br>a décadas de producción.",
+"Seven layers, built to work for decades.":"Siete capas, hechas para trabajar durante décadas.",
+"Generate, store, drive. Around the clock.":"Generar, almacenar, conducir. A todas horas.",
+"Installed on the coast,<br>built for the coast.":"Instalado en la costa,<br>pensado para la costa.",
+"A clear path from enquiry to energy.":"Un camino claro de la consulta a la energía.",
+"What could your roof produce?":"¿Cuánto podría producir su tejado?",
+"Specified like an engineer. Looked after like a neighbour.":"Especificado como un ingeniero. Cuidado como un vecino.",
+"Tell us about your property.":"Háblenos de su propiedad."
+};
+(function(){let l='en';try{l=localStorage.getItem('st-lang')||''}catch(e){}
+ if(!l){const h=location.hash.slice(1);l=h==='es'||h==='en'?h:((navigator.language||'').toLowerCase().startsWith('es')?'es':'en')}
+ window.LANG=l;document.documentElement.lang=l;})();
+window.T=s=>(window.LANG==='es'&&window.ES[s])||s;
+window.LOC=()=>window.LANG==='es'?'es-ES':'en-GB';
+window.NUM=(x,d=0)=>Number(x).toLocaleString(window.LOC(),{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:'always'});
+</script>
+</head>
+<body>
+
+<!-- ============ LOADER ============ -->
+<style>
+.ld{position:fixed;inset:0;z-index:200;background:var(--deep2);color:#fff;display:grid;place-items:center;transition:clip-path 1.1s cubic-bezier(.77,0,.18,1);clip-path:inset(0 0 0 0)}
+.ld.out{clip-path:inset(0 0 100% 0)}
+.ld .c{width:min(320px,72vw);text-align:center}
+.ld img{width:96px;height:auto;margin:0 auto 34px;opacity:0;transform:translateY(10px);animation:ldIn .9s .1s cubic-bezier(.2,.7,.1,1) forwards}
+@keyframes ldIn{to{opacity:1;transform:none}}
+.ld .bar{height:1px;background:rgba(255,255,255,.14);position:relative;overflow:hidden}
+.ld .bar i{position:absolute;inset:0;background:var(--amber);transform-origin:left;transform:scaleX(var(--p,0))}
+.ld .row{display:flex;justify-content:space-between;margin-top:14px;font-size:12.5px;color:rgba(255,255,255,.55);font-variant-numeric:tabular-nums}
+.ld .row b{color:#fff;font-weight:500}
+html.lock,html.lock body{overflow:hidden}
+</style>
+<div class="ld" id="ld" aria-hidden="true"><div class="c"><img src="assets/logo-stacked-dark.webp" alt="" width="380" height="305"><div class="bar"><i id="ldBar"></i></div><div class="row"><span id="ldMsg"></span><b id="ldPct">0%</b></div></div></div>
+<script>
+{document.documentElement.classList.add('lock');
+ const bar=document.getElementById('ldBar'),pct=document.getElementById('ldPct'),msg=document.getElementById('ldMsg');let p=0,target=.82,done=false;
+ const msgs=['Reading the sun over Fuengirola','Placing the array','Building the coastline'];
+ const tick=()=>{p+=(target-p)*(done?.25:.035);bar.style.setProperty('--p',p);pct.textContent=Math.round(p*100)+'%';msg.textContent=T(done?'Ready':msgs[Math.min(2,Math.floor(p*3.6))]);
+  if(done&&p>.995){pct.textContent='100%';const ld=document.getElementById('ld');ld.classList.add('out');document.documentElement.classList.remove('lock');document.documentElement.classList.add('ready');setTimeout(()=>ld.remove(),1200);return}requestAnimationFrame(tick)};
+ requestAnimationFrame(tick);
+ window.__ldDone=()=>{if(done)return;done=true;target=1};
+ addEventListener('st-ready',()=>setTimeout(window.__ldDone,250));
+ setTimeout(()=>window.__ldDone(),9000);}
+</script>
+
+<!-- ============ NAV ============ -->
+<style>
+.prog{position:fixed;left:0;top:0;height:2px;width:100%;background:var(--amber);transform-origin:left;transform:scaleX(var(--sp,0));z-index:60;pointer-events:none}
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .45s,box-shadow .45s,transform .55s cubic-bezier(.2,.7,.1,1)}
+.nav.hide{transform:translateY(-100%)}
+.nav .in{display:flex;align-items:center;gap:28px;height:76px;max-width:1440px;margin:0 auto;padding:0 max(3vw,20px)}
+.nav .logo{display:block;height:44px;flex:none;position:relative;z-index:2}.nav .logo img{height:100%;width:auto}
+.nav .logo .l{display:none}
+.nav ul.dl{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul.dl a{display:block;text-decoration:none;color:rgba(255,255,255,.86);font-size:14px;font-weight:500;padding:8px 12px;position:relative}
+.nav ul.dl a::after{content:"";position:absolute;left:12px;right:12px;bottom:2px;height:1px;background:var(--amber);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.7,.1,1)}
+.nav ul.dl a:hover::after,.nav ul.dl a[aria-current=true]::after{transform:scaleX(1)}
+.nav ul.dl a[aria-current=true]{color:#fff}
+.nav .btn{min-height:42px;padding:0 18px;font-size:14px}
+.nav.solid{background:rgba(245,248,250,.92);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 1px 0 var(--line)}
+.nav.solid ul.dl a{color:var(--mute)}.nav.solid ul.dl a[aria-current=true]{color:var(--ink)}
+.nav.solid .logo .d{display:none}.nav.solid .logo .l{display:block}
+.burger{display:none;margin-left:auto;width:40px;height:40px;padding:0 10px;border:0;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);color:#fff;cursor:pointer;flex-direction:column;align-items:flex-end;justify-content:center;gap:5px;-webkit-tap-highlight-color:transparent;position:relative;z-index:2}
+.burger span{display:block;width:20px;height:2px;background:currentColor;transition:transform .45s cubic-bezier(.6,0,.2,1),width .45s,background .3s}
+.burger span:nth-child(2){width:12px;background:var(--amber)}
+.burger:focus:not(:focus-visible){outline:none}.burger:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.nav.solid .burger{background:var(--deep)}
+/* mobile menu */
+.mm{position:fixed;inset:0;z-index:1;background:var(--deep2);color:#fff;display:flex;flex-direction:column;padding:96px max(6vw,22px) 28px;clip-path:inset(0 0 100% 0);transition:clip-path .75s cubic-bezier(.77,0,.18,1);visibility:hidden}
+.mm::before{content:"";position:absolute;right:-30vw;top:-20vw;width:80vw;height:80vw;background:radial-gradient(circle,rgba(255,183,3,.22),rgba(251,133,0,.05) 45%,transparent 68%);pointer-events:none}
+.mm .k{font-size:12px;color:var(--sky);margin-bottom:14px}
+.mm ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--lineD)}
+.mm li{border-bottom:1px solid var(--lineD);overflow:hidden}
+.mm li a{display:flex;justify-content:space-between;align-items:center;padding:15px 0;text-decoration:none;color:#fff;font-size:clamp(24px,7vw,32px);font-variation-settings:"wdth" 108;letter-spacing:-.02em;transform:translateY(110%);transition:transform .7s cubic-bezier(.2,.7,.1,1)}
+.mm li a small{font-size:12px;color:rgba(255,255,255,.45);font-variation-settings:"wdth" 100;letter-spacing:0}
+.mm li a[aria-current=true]{color:var(--amber)}
+.mm .ft{margin-top:auto;display:grid;gap:16px;opacity:0;transform:translateY(16px);transition:opacity .6s .45s,transform .6s .45s}
+.mm .ft .btn{justify-content:center}
+.mm .ft p{margin:0;font-size:13px;color:rgba(255,255,255,.6);display:flex;justify-content:space-between;gap:10px}
+.mm .ft a.fb{color:var(--amber);text-decoration:none}
+@media(max-width:960px){.nav ul.dl,.nav .in>.btn{display:none}.burger{display:flex}.nav .in{height:64px}.nav .logo{height:38px}
+ .nav.open{background:transparent;box-shadow:none;backdrop-filter:none;transform:none}.nav.open .logo .d{display:block}.nav.open .logo .l{display:none}
+ .nav.open .mm{clip-path:inset(0 0 0 0);visibility:visible}
+ .nav.open .mm li a{transform:none;transition-delay:calc(.18s + var(--i)*.05s)}
+ .nav.open .mm .ft{opacity:1;transform:none}
+ .nav.open .burger{background:var(--amber);color:var(--deep)}.nav.open .burger span{width:20px;background:var(--deep)}
+ .nav.open .burger span:first-child{transform:translateY(3.5px) rotate(45deg)}.nav.open .burger span:nth-child(2){transform:translateY(-3.5px) rotate(-45deg)}}
+@media(min-width:961px){.mm{display:none}}
+.lang{display:flex;align-items:center;border:1px solid rgba(255,255,255,.35);height:32px;flex:none}
+.lang button{background:none;border:0;color:rgba(255,255,255,.6);font:600 12px Archivo,sans-serif;letter-spacing:.02em;height:100%;padding:0 9px;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:var(--deep)}
+.nav.solid .in>.lang{border-color:var(--line)}.nav.solid .in>.lang button{color:var(--mute)}.nav.solid .in>.lang button[aria-pressed=true]{background:var(--deep);color:#fff}
+.mm .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.mm .top .k{margin:0}
+@media(max-width:960px){.nav .in>.lang{display:none}}
+</style>
+<div class="prog" id="prog"></div>
+<nav class="nav" id="nav">
+ <div class="in">
+  <a class="logo" href="#top" aria-label="SureTech home"><img class="d" src="assets/logo-horizontal-dark.webp" alt="SureTech" width="380" height="137"><img class="l" src="assets/logo-horizontal.webp" alt="SureTech" width="380" height="137"></a>
+  <ul class="dl" id="menu">
+   <li><a href="#services">Services</a></li><li><a href="#module">Technology</a></li><li><a href="#system">Systems</a></li><li><a href="#projects">Projects</a></li><li><a href="#estimate">Estimate</a></li><li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="lang" role="group" aria-label="Language / Idioma"><button type="button" data-l="en" lang="en">EN</button><button type="button" data-l="es" lang="es">ES</button></div>
+  <a class="btn pri" href="#contact">Book a site survey</a>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mm"><span></span><span></span></button>
+  <div class="mm" id="mm">
+   <div class="top"><div class="k">Menu</div><div class="lang" role="group" aria-label="Language / Idioma"><button type="button" data-l="en" lang="en">EN</button><button type="button" data-l="es" lang="es">ES</button></div></div>
+   <ul>
+    <li><a href="#services" style="--i:0">Services<small>What we do</small></a></li>
+    <li><a href="#module" style="--i:1">Technology<small>Inside a module</small></a></li>
+    <li><a href="#system" style="--i:2">Systems<small>Store &amp; charge</small></a></li>
+    <li><a href="#projects" style="--i:3">Projects<small>Our work</small></a></li>
+    <li><a href="#estimate" style="--i:4">Estimate<small>Size your roof</small></a></li>
+    <li><a href="#contact" style="--i:5">Contact<small>Site survey</small></a></li>
+   </ul>
+   <div class="ft"><a class="btn pri" href="#contact">Book a site survey</a><p><span>Fuengirola, Costa del Sol</span><a class="fb" href="https://www.facebook.com/profile.php?id=61596557227634" target="_blank" rel="noopener">Facebook</a></p></div>
+  </div>
+ </div>
+</nav>
+
+<!-- ============ HERO: live sun study ============ -->
+<style>
+.hero{position:relative;height:100svh;min-height:680px;background:var(--deep);color:#fff;overflow:hidden}
+.hero .g3{position:absolute;inset:0}.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(1,34,58,.78) 0%,rgba(1,34,58,.45) 38%,rgba(1,34,58,0) 64%),linear-gradient(0deg,#01223a 0,rgba(1,34,58,.92) 90px,rgba(1,34,58,.6) 180px,rgba(1,34,58,.25) 270px,rgba(1,34,58,0) 360px);pointer-events:none}
+.hero .copy{position:absolute;left:0;right:0;top:96px;bottom:130px;display:flex;align-items:center;pointer-events:none}
+.hero .copy .wrap{width:100%;max-width:1440px;padding:0 max(5vw,20px)}
+.hero .copy>div>*{pointer-events:auto}
+.hero .tag{font-size:13.5px;color:var(--sky);margin-bottom:16px;display:flex;gap:10px;align-items:center}
+.hero .tag i{width:8px;height:8px;background:var(--amber);box-shadow:0 0 0 4px rgba(255,183,3,.25);animation:pulse 2.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(255,183,3,0)}}
+.hero h1{font-size:clamp(34px,min(4.4vw,7.4vh),64px);font-weight:500;font-variation-settings:"wdth" 106;max-width:12ch;line-height:1.02}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero .lead{max-width:430px;margin:20px 0 28px;font-size:16.5px;color:rgba(255,255,255,.86)}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero .ctas .gho{color:#fff}
+
+.spd{position:absolute;right:max(3vw,20px);top:96px;margin:0;width:206px;padding:14px;background:rgba(1,26,45,.5);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.14)}
+.spd svg{width:100%;height:auto;display:block;overflow:visible}.spd svg text{fill:rgba(255,255,255,.65);font:600 10px Archivo,sans-serif}
+.spd figcaption{margin-top:12px;font-size:12.5px;color:rgba(255,255,255,.7);display:grid;gap:2px}.spd figcaption b{color:#fff;font-weight:600;font-size:13.5px}
+.spd .lg{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:11.5px}.spd .lg i{width:14px;height:2px;background:var(--amber)}.spd .lg i.d{background:none;border-top:2px dashed var(--sky);margin-left:8px}
+@media(max-width:1100px),(max-height:700px){.spd{display:none}}
+/* sun console */
+.console{position:absolute;left:0;right:0;bottom:0;border-top:1px solid rgba(255,255,255,.08);background:rgba(1,34,58,.55);backdrop-filter:blur(14px)}
+.console .in{max-width:1440px;margin:0 auto;padding:14px max(5vw,20px) 16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:26px;align-items:center}
+.console .play{width:48px;height:48px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center}
+.console .play svg{width:16px;height:16px}
+.track{position:relative}
+.track .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:13px;color:rgba(255,255,255,.62);margin-bottom:8px;flex-wrap:wrap}
+.track .row b{color:#fff;font-weight:600;font-size:15px}
+.days{display:flex;gap:0;border:1px solid rgba(255,255,255,.22)}
+.days button{background:none;border:0;color:rgba(255,255,255,.7);font:500 13px Archivo,sans-serif;padding:6px 12px;cursor:pointer;min-height:32px}
+.days button[aria-pressed=true]{background:#fff;color:var(--deep)}
+input[type=range].sun{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer;margin:0}
+input[type=range].sun::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--deep) 0%,var(--orange) var(--sr,25%),var(--amber) calc(var(--sr,25%) + 6%),var(--sky) 50%,var(--amber) calc(var(--ss,75%) - 6%),var(--orange) var(--ss,75%),var(--deep) 100%)}
+input[type=range].sun::-moz-range-track{height:2px;background:linear-gradient(90deg,var(--deep) 0%,var(--orange) var(--sr,25%),var(--sky) 50%,var(--orange) var(--ss,75%),var(--deep) 100%)}
+input[type=range].sun::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-10px;background:var(--amber);border:3px solid var(--deep);box-shadow:0 0 0 1px var(--amber),0 0 24px rgba(255,183,3,.8)}
+input[type=range].sun::-moz-range-thumb{width:18px;height:18px;background:var(--amber);border:3px solid var(--deep);box-shadow:0 0 0 1px var(--amber),0 0 24px rgba(255,183,3,.8)}
+.read{display:grid;grid-template-columns:repeat(4,auto);gap:0 26px}
+.read div{font-size:12.5px;color:rgba(255,255,255,.6);white-space:nowrap}
+.read b{display:block;color:#fff;font-weight:500;font-size:19px;font-variation-settings:"wdth" 100;letter-spacing:-.01em;line-height:1.15;font-variant-numeric:tabular-nums}
+.read .kw b{color:var(--amber)}
+@media(max-width:1100px){.read{grid-template-columns:repeat(2,auto);gap:6px 22px}}
+@media(max-width:760px){
+ .hero{min-height:620px}
+ .hero .veil{background:linear-gradient(0deg,#01223a 0,#01223a var(--cb,190px),rgba(1,34,58,.97) calc(var(--cb,190px) + 70px),rgba(1,34,58,.9) calc(var(--cb,190px) + 150px),rgba(1,34,58,.74) calc(var(--cb,190px) + 230px),rgba(1,34,58,.5) calc(var(--cb,190px) + 310px),rgba(1,34,58,.26) calc(var(--cb,190px) + 390px),rgba(1,34,58,.08) calc(var(--cb,190px) + 460px),rgba(1,34,58,0) calc(var(--cb,190px) + 520px))}
+ .console{background:#01223a;backdrop-filter:none;border-top:0}
+ .hero .copy{top:auto;bottom:var(--cb,190px);display:block;padding-bottom:18px}
+ .hero .tag{font-size:12px;margin-bottom:10px}
+ .hero h1{font-size:clamp(28px,8vw,34px)}
+ .hero .lead{font-size:14.5px;margin:10px 0 16px;line-height:1.5}
+ .hero .ctas{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hero .ctas .btn{justify-content:center;text-align:center;min-height:46px;padding:6px 10px;font-size:13.5px;font-variation-settings:"wdth" 92;line-height:1.2;white-space:normal}.hero .ctas .btn svg{display:none}
+ .console .in{grid-template-columns:auto minmax(0,1fr);gap:10px 14px;padding:12px 16px 14px}
+ .console .play{width:42px;height:42px}
+ .track .row{font-size:12px;margin-bottom:4px}.track .row b{font-size:13.5px}.days button{font-size:12px;padding:4px 9px;min-height:30px}
+ .read{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 8px}
+ .read b{font-size:15px}.read div{font-size:10.5px;white-space:normal;line-height:1.3}}
+@media(max-width:400px){.hero .ctas{grid-template-columns:1fr}}
+@media(max-width:960px){.nav .in{height:64px}.nav .logo{height:38px}.nav.open ul{top:64px}}
+</style>
+<header class="hero" id="top">
+ <div class="g3"><canvas id="heroGL" aria-label="3D scene of a hillside villa above the Fuengirola coast, lit by the real position of the sun"></canvas>
+ <div class="veil"></div></div>
+ <div class="copy"><div class="wrap">
+  <h1>Sunlight, <em>engineered</em> for your property.</h1>
+  <p class="lead">Bespoke solar energy systems — designed, supplied and installed for homes, villas, developments and businesses across the Costa del Sol.</p>
+  <div class="ctas">
+   <a class="btn pri" href="#estimate">Estimate your system <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
+   <a class="btn gho" href="#module">Explore the technology</a>
+  </div>
+ </div></div>
+ <figure class="spd" aria-label="Sun path diagram for Fuengirola"><svg id="spd" data-dyn viewBox="-4 -4 208 208"></svg><figcaption><b>Sun path · Fuengirola</b><span id="spdTxt" data-dyn></span><span class="lg"><i></i>Selected day <i class="d"></i>21 Jun / 21 Dec</span></figcaption></figure>
+ <div class="console">
+  <div class="in">
+   <button class="play" id="play" aria-label="Play a full day"><svg viewBox="0 0 16 16" fill="currentColor" id="playIco"><path d="M3 1.5v13L14 8z"/></svg></button>
+   <div class="track">
+    <div class="row"><span>Drag the sun · <b id="tTime">12:00</b> <span id="tDate"></span></span>
+     <div class="days" role="group" aria-label="Day of year"><button data-d="today" aria-pressed="true">Today</button><button data-d="jun">21 June</button><button data-d="dec">21 Dec</button></div></div>
+    <input class="sun" id="tSlider" type="range" min="0" max="1439" value="720" aria-label="Time of day in Fuengirola">
+   </div>
+   <div class="read" data-dyn-b>
+    <div>Sun altitude<b id="rAlt">—</b></div>
+    <div>Azimuth<b id="rAz">—</b></div>
+    <div class="kw">10 kWp array now<b id="rKw">—</b></div>
+    <div>Today, clear sky<b id="rDay">—</b></div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<!-- ============ INTRO ============ -->
+<style>
+.intro{background:#fff;padding:clamp(72px,10vw,140px) 0}
+.intro .g{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(40px,7vw,110px);align-items:end}
+.intro h2{font-size:clamp(23px,2.4vw,32px);line-height:1.2}
+.intro p{color:var(--mute);font-size:16.5px;max-width:52ch}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(56px,7vw,96px);border-top:1px solid var(--line)}
+.facts div{padding:28px 28px 0 0;border-right:1px solid var(--line);padding-left:0}
+.facts div+div{padding-left:28px}.facts div:last-child{border-right:0}
+.facts b{display:block;font-size:clamp(34px,3.4vw,48px);font-weight:400;font-variation-settings:"wdth" 90;letter-spacing:-.03em;line-height:1;color:var(--deep)}
+.facts b small{display:block;font-size:15px;letter-spacing:0;margin-top:10px;color:var(--cer);font-weight:500;font-variation-settings:"wdth" 100}
+.facts span{display:block;margin-top:12px;color:var(--mute);font-size:15px;max-width:30ch}
+.src{font-size:13px;color:var(--mute);margin-top:22px}
+@media(max-width:820px){.intro .g{grid-template-columns:1fr}.facts{grid-template-columns:1fr}.facts div,.facts div+div{padding:24px 0;border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+<section class="intro">
+ <div class="wrap">
+  <div class="g">
+   <h2>The Costa del Sol gives every roof an extraordinary resource. We design the system that captures it — precisely, for your property.</h2>
+   <p>From a single family home to a luxury villa, a residential development or a large commercial project, SureTech engineers each installation around the building, the way you use energy and what you want to achieve. High-performance components from leading European manufacturers, installed by a local team that stays with you afterwards.</p>
+  </div>
+  <div class="facts">
+   <div><b>~1,650<small>kWh / kWp</small></b><span>Typical annual output of a well-oriented array in Málaga province.</span></div>
+   <div><b>36.5°<small>N</small></b><span>Fuengirola's latitude — a high, generous sun arc through all four seasons.</span></div>
+   <div><b>3×<small>winter → summer</small></b><span>Daily yield on long June days runs well above the shortest days of December — good design balances both.</span></div>
+  </div>
+  <p class="src">Yield figure based on PVGIS (European Commission JRC) data for Málaga; real output depends on orientation, tilt and shading.</p>
+ </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<style>
+.svc{background:var(--paper);padding:clamp(72px,9vw,130px) 0}
+.svc .head{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap;margin-bottom:56px}
+.svc .head p{max-width:42ch;color:var(--mute)}
+.grid6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.card{position:relative;padding:36px 32px 40px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff;overflow:hidden;transition:background .4s,color .4s}
+.card svg{width:38px;height:38px;stroke:var(--cer);fill:none;stroke-width:1.4;margin-bottom:28px;transition:stroke .4s}
+.card h3{margin-bottom:12px}
+.card p{color:var(--mute);font-size:15px;transition:color .4s}
+.card::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--amber);transition:width .5s}
+.card:hover{background:var(--deep);color:#fff}.card:hover p{color:rgba(255,255,255,.75)}.card:hover svg{stroke:var(--amber)}.card:hover::after{width:100%}
+@media(max-width:900px){.grid6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid6{grid-template-columns:1fr}.card{padding:28px 24px}.card svg{margin-bottom:24px}}
+</style>
+<section class="svc" id="services">
+ <div class="wrap">
+  <div class="head"><div><div class="kick">What we do</div><h2>One partner, from first sketch<br>to decades of output.</h2></div>
+   <p>Every service is delivered in-house or with hand-picked partners, so one team is accountable for the whole system.</p></div>
+  <div class="grid6" id="svcGrid"></div>
+ </div>
+</section>
+
+<!-- ============ MODULE ANATOMY (sticky 3D) ============ -->
+<style>
+.mod{position:relative;height:420vh;background:var(--deep);color:#fff}
+.mod .stick{position:sticky;top:0;height:100svh;overflow:hidden}
+.mod canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mod .side{position:absolute;top:0;bottom:0;left:0;width:min(440px,42vw);display:flex;flex-direction:column;justify-content:center;padding:96px 0 40px max(5vw,20px);pointer-events:none;background:linear-gradient(90deg,rgba(2,48,71,.92) 40%,rgba(2,48,71,0))}
+.mod .side>*{pointer-events:auto}
+.mod .kick{color:var(--sky)}
+.mod h2{font-size:clamp(24px,2.5vw,34px);margin-bottom:24px}
+.layers{list-style:none;margin:0;padding:0;border-top:1px solid var(--lineD)}
+.layers li{border-bottom:1px solid var(--lineD);padding:12px 0;cursor:pointer;transition:color .3s}
+.layers li .t{display:flex;justify-content:space-between;gap:16px;font-size:15px;color:rgba(255,255,255,.55);font-weight:500}
+.layers li .t span:last-child{font-size:13px;font-weight:400}
+.layers li p{max-height:0;overflow:hidden;font-size:14.5px;color:rgba(255,255,255,.75);transition:max-height .45s,margin .45s}
+.layers li.on .t{color:#fff}.layers li.on .t span:first-child{color:var(--amber)}
+.layers li.on p{max-height:96px;margin-top:8px}
+.mod .prog{position:absolute;right:max(3vw,20px);bottom:32px;font-size:13px;color:rgba(255,255,255,.6);display:flex;align-items:center;gap:14px}
+.mod .prog i{display:block;width:120px;height:1px;background:rgba(255,255,255,.2);position:relative}
+.mod .prog i::after{content:"";position:absolute;left:0;top:-1px;height:3px;width:var(--p,0%);background:var(--amber)}
+@media(max-width:820px){.mod{height:380vh}.mod canvas{top:64px;height:calc(62% - 64px)}.mod .side{width:auto;right:0;top:auto;padding:20px 20px 24px;justify-content:flex-end;background:var(--deep)}.mod .side .kick{margin-bottom:10px}.mod h2{font-size:22px;margin-bottom:12px}.layers li p{font-size:14px}.layers li.on p{max-height:120px}.layers li{padding:9px 0}.layers li:not(.on){display:none}.layers{border-top:0}.mod .prog{display:none}}
+</style>
+<section class="mod" id="module">
+ <div class="stick">
+  <canvas id="modGL" aria-label="3D exploded view of a solar module, separating layer by layer as you scroll"></canvas>
+  <div class="side">
+   <div class="kick">Inside a module</div>
+   <h2>Seven layers, built to work for decades.</h2>
+   <ul class="layers" id="layerList"></ul>
+  </div>
+  <div class="prog"><span>Scroll to separate</span><i id="modBar"></i></div>
+ </div>
+</section>
+
+<!-- ============ SYSTEM FLOW (3D diorama) ============ -->
+<style>
+.sys{background:#fff;padding:clamp(72px,9vw,130px) 0 0}
+.sys .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:40px}
+.sys .head p{color:var(--mute);max-width:46ch}
+.stage{position:relative;height:min(74vh,720px);min-height:460px;background:linear-gradient(180deg,#eaf5fa,#d9edf6);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stage .cv{position:absolute;inset:0}.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.modes{position:absolute;left:max(5vw,20px);top:24px;display:flex;border:1px solid var(--deep);background:#fff}
+.modes button{border:0;background:none;padding:0 18px;min-height:44px;font:600 14px Archivo,sans-serif;color:var(--deep);cursor:pointer}
+.modes button[aria-pressed=true]{background:var(--deep);color:#fff}
+.meter{position:absolute;right:max(5vw,20px);top:24px;width:280px;background:rgba(255,255,255,.92);border:1px solid var(--line);padding:18px 20px}
+.meter h3{font-size:15px;margin-bottom:12px}
+.meter .r{display:grid;grid-template-columns:86px minmax(0,1fr) 54px;gap:10px;align-items:center;font-size:13.5px;margin:7px 0}
+.meter .r i{display:block;height:6px;background:#e3edf2;position:relative}
+.meter .r i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w,0%);background:var(--c,var(--cer));transition:width .8s}
+.meter .r b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.meter small{display:block;margin-top:12px;color:var(--mute);font-size:12.5px;line-height:1.45}
+.legend{position:absolute;left:max(5vw,20px);bottom:20px;display:flex;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--ink)}
+.legend span{display:flex;align-items:center;gap:8px}.legend i{width:14px;height:3px;display:block}
+.sysfeat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-left:1px solid var(--line)}
+.sysfeat div{padding:32px 28px 44px;border-right:1px solid var(--line)}
+.sysfeat h3{margin-bottom:10px}.sysfeat p{color:var(--mute);font-size:15.5px}
+@media(max-width:820px){.sys .head{grid-template-columns:1fr}.meter{position:static;width:auto;margin:0 20px;transform:translateY(-1px)}.stage{height:auto;min-height:0}.stage .cv{position:relative;height:420px}.modes{top:16px;left:16px}.modes button{padding:0 12px}.legend{position:static;padding:14px 20px 18px}.sysfeat{grid-template-columns:1fr}.sysfeat div{border-bottom:1px solid var(--line)}}
+</style>
+<section class="sys" id="system">
+ <div class="wrap head">
+  <div><div class="kick">The complete system</div><h2>Generate, store, drive. Around the clock.</h2></div>
+  <p>Panels, inverter, battery storage and EV charging, designed as one system and managed by smart monitoring. Switch the time of day to see where every kilowatt goes.</p>
+ </div>
+ <div class="stage">
+  <div class="cv"><canvas id="sysGL" aria-label="3D diorama of a home solar system showing energy flowing between panels, battery, house, EV charger and grid"></canvas>
+   <div class="modes" role="group" aria-label="Time of day"><button data-m="0" aria-pressed="true">Midday</button><button data-m="1" aria-pressed="false">Evening</button><button data-m="2" aria-pressed="false">Night</button></div></div>
+  <div class="meter" id="meter" data-dyn></div>
+  <div class="legend"><span><i style="background:var(--amber)"></i>Solar</span><span><i style="background:var(--cer)"></i>Battery</span><span><i style="background:#8a96a3"></i>Grid</span></div>
+ </div>
+ <div class="wrap" style="padding:0"><div class="sysfeat">
+  <div><h3>Battery storage</h3><p>Store midday surplus and use it after sunset, raising self-consumption and energy independence.</p></div>
+  <div><h3>EV charging integration</h3><p>Charge your car from your own roof, with charging points that prioritise solar surplus.</p></div>
+  <div><h3>Monitoring &amp; energy management</h3><p>Track performance from your phone and optimise efficiency with smart monitoring systems.</p></div>
+ </div></div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<style>
+.proj{background:var(--deep);color:#fff;padding:clamp(72px,9vw,130px) 0}
+.proj .kick{color:var(--sky)}
+.proj .head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:48px}
+.proj .head p{max-width:40ch;color:rgba(255,255,255,.72)}
+.feat{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);border:1px solid var(--lineD)}
+.feat figure{margin:0;position:relative;overflow:hidden;aspect-ratio:16/9}
+.feat figure img{width:100%;height:100%;object-fit:cover}
+.feat .txt{padding:clamp(26px,3vw,44px);display:flex;flex-direction:column;justify-content:space-between;gap:30px;border-left:1px solid var(--lineD)}
+.feat .txt span{font-size:13px;color:var(--amber);font-weight:600}
+.feat h3{font-size:clamp(21px,2vw,26px);margin:10px 0 14px;font-variation-settings:"wdth" 110}
+.feat p{color:rgba(255,255,255,.75);font-size:15.5px}
+.spec{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--lineD)}
+.spec div{padding:14px 0;font-size:13px;color:rgba(255,255,255,.6);border-bottom:1px solid var(--lineD)}
+.spec b{display:block;color:#fff;font-weight:500;font-size:16px}
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:16px;padding-bottom:6px;scrollbar-width:thin;scrollbar-color:var(--cer) transparent}
+.gal figure{flex:0 0 clamp(260px,30vw,400px);margin:0;scroll-snap-align:start;position:relative;aspect-ratio:4/5;overflow:hidden;background:linear-gradient(160deg,var(--cer),var(--deep2))}
+.gal figure img{width:100%;height:100%;object-fit:cover}
+.gal figure.off img{display:none}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:60px 20px 18px;background:linear-gradient(0deg,rgba(1,26,45,.9),rgba(1,26,45,0));font-size:15px;font-weight:500}
+.gal figcaption small{display:block;font-size:12px;color:rgba(255,255,255,.6);font-weight:400;margin-top:4px}
+.galnav{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
+.galnav button{width:48px;height:48px;border:1px solid var(--lineD);background:none;color:#fff;cursor:pointer}
+@media(max-width:860px){.feat{grid-template-columns:1fr}.feat .txt{border-left:0;border-top:1px solid var(--lineD)}}
+</style>
+<section class="proj" id="projects">
+ <div class="wrap">
+  <div class="head"><div><div class="kick">Work</div><h2>Installed on the coast,<br>built for the coast.</h2></div>
+   <p>Salt air, strong sun and wind off the Strait: mounting, cabling and components are specified for the conditions on site.</p></div>
+  <div class="feat">
+   <figure><img src="assets/install-coast.jpg" alt="Rooftop solar array on ballast mounts overlooking the beach, with the Rock of Gibraltar on the horizon" loading="lazy" width="1600" height="900"></figure>
+   <div class="txt">
+    <div><span>SureTech installation</span><h3>Seafront rooftop array</h3>
+     <p>A flat-roof system on ballasted frames — no roof penetrations — split into fields to work around plant and access, with the Rock of Gibraltar on the horizon.</p></div>
+    <div class="spec"><div>Roof<b>Flat, waterproofed</b></div><div>Mounting<b>Ballasted frames</b></div><div>Setting<b>Beachfront, Costa del Sol</b></div><div>Scope<b>Design to commissioning</b></div></div>
+   </div>
+  </div>
+  <div class="gal" id="gal" tabindex="0" aria-label="Project and product photographs"></div>
+  <div class="galnav"><button id="gPrev" aria-label="Previous photo">←</button><button id="gNext" aria-label="Next photo">→</button></div>
+ </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<style>
+.proc{background:#fff;padding:clamp(72px,9vw,130px) 0}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:56px;position:relative}
+.steps i.sl{position:absolute;left:0;right:0;top:11px;height:1px;background:var(--line)}
+.steps div{position:relative;padding:44px 28px 0 0}
+.steps div::before{content:"";position:absolute;top:4px;left:0;width:15px;height:15px;background:#fff;border:1px solid var(--deep);transition:background .3s}
+.steps div:hover::before{background:var(--amber);border-color:var(--amber)}
+.steps h3{margin-bottom:10px}.steps p{color:var(--mute);font-size:15.5px}
+.steps small{display:block;color:var(--cer);font-weight:600;font-size:13px;margin-bottom:8px}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr;gap:20px 0}.steps i.sl{display:none}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="proc">
+ <div class="wrap">
+  <div class="kick">How it works</div><h2>A clear path from enquiry to energy.</h2>
+  <div class="steps"><i class="sl ln" aria-hidden="true"></i>
+   <div><small>Start</small><h3>Consultation &amp; survey</h3><p>We visit the property, study the roof, shading and consumption, and listen to your goals.</p></div>
+   <div><small>Design</small><h3>Engineering</h3><p>A system designed around your property, energy needs and budget, with clear projected output.</p></div>
+   <div><small>Install</small><h3>Supply &amp; installation</h3><p>Panels, inverters and mounting from leading European manufacturers, fitted by our own team.</p></div>
+   <div><small>For life</small><h3>Monitoring &amp; care</h3><p>Performance tracking and professional maintenance keep the system at peak output.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ ESTIMATOR ============ -->
+<style>
+.est{background:var(--paper);padding:clamp(72px,9vw,130px) 0;border-top:1px solid var(--line)}
+.est .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:0;margin-top:48px;border:1px solid var(--line);background:#fff}
+.est form{padding:clamp(24px,3vw,40px);border-right:1px solid var(--line);display:grid;gap:26px;align-content:start}
+.f label,.f .lb{display:flex;justify-content:space-between;gap:12px;font-size:14px;font-weight:600;margin-bottom:10px}
+.f label output,.f .lb output{font-weight:500;color:var(--cer);font-variant-numeric:tabular-nums}
+.f input[type=range]{width:100%;accent-color:var(--deep);height:28px;margin:0}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--deep)}
+.seg button{border:0;border-right:1px solid var(--deep);background:#fff;min-height:44px;font:500 14px Archivo,sans-serif;color:var(--deep);cursor:pointer;padding:6px}
+.seg button:last-child{border-right:0}.seg button[aria-pressed=true]{background:var(--deep);color:#fff}
+.seg.two{grid-template-columns:1fr 1fr}
+.f .hint{font-size:13px;color:var(--mute);margin-top:6px}
+.res{padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:26px}
+.big{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.big b{font-size:clamp(52px,5.4vw,76px);font-weight:400;font-variation-settings:"wdth" 85;letter-spacing:-.04em;line-height:.9;color:var(--deep);font-variant-numeric:tabular-nums}
+.big span{font-size:20px;color:var(--cer);font-weight:500}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kpis div{padding:16px 12px 16px 0;font-size:12.5px;color:var(--mute)}
+.kpis div:nth-child(even){padding-left:16px;border-left:1px solid var(--line)}.kpis div:nth-child(n+3){border-top:1px solid var(--line)}
+.kpis b{display:block;font-size:20px;color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chart{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:150px;position:relative}
+.chart .m{display:flex;flex-direction:column;justify-content:flex-end;height:100%;position:relative}
+.chart .m i{display:block;background:linear-gradient(180deg,var(--amber),var(--orange));transition:height .6s}
+.chart .m u{position:absolute;left:-3px;right:-3px;border-top:2px solid var(--deep);transition:bottom .6s}
+.chart .m span{font-size:11px;color:var(--mute);text-align:center;margin-top:6px;height:14px}
+.ck{display:flex;gap:18px;font-size:13px;color:var(--mute)}.ck span{display:flex;gap:8px;align-items:center}.ck i{width:14px;height:8px;background:var(--orange)}.ck u{width:14px;border-top:2px solid var(--deep)}
+.res .note{font-size:13px;color:var(--mute)}
+.res .btn{align-self:flex-start}
+@media(max-width:900px){.est .g{grid-template-columns:1fr}.est form{border-right:0;border-bottom:1px solid var(--line)}}
+@media(max-width:560px){.chart .m span{font-size:9.5px}.kpis b{font-size:20px}}
+</style>
+<section class="est" id="estimate">
+ <div class="wrap">
+  <div class="kick">Solar estimator</div>
+  <h2>What could your roof produce?</h2>
+  <div class="g">
+   <form id="estF" onsubmit="return false">
+    <div class="f"><label for="eBill">Average monthly electricity bill <output id="oBill">€180</output></label><input id="eBill" type="range" min="40" max="1500" step="10" value="180"></div>
+    <div class="f"><label for="ePrice">Your price per kWh <output id="oPrice">€0.20</output></label><input id="ePrice" type="range" min="0.10" max="0.35" step="0.01" value="0.20"><div class="hint">Find it on your bill; €0.15–0.25 is common.</div></div>
+    <div class="f"><div class="lb">When do you use most energy?</div><div class="seg" id="eUse"><button type="button" data-v="0.32" aria-pressed="false">Evenings</button><button type="button" data-v="0.45" aria-pressed="true">Mixed</button><button type="button" data-v="0.6">Daytime</button></div><div class="hint">Pools, AC and home offices shift use into daylight hours.</div></div>
+    <div class="f"><div class="lb">Battery storage</div><div class="seg two" id="eBat"><button type="button" data-v="0" aria-pressed="false">No battery</button><button type="button" data-v="1" aria-pressed="true">With battery</button></div></div>
+    <div class="f"><label for="eRoof">Usable roof area <output id="oRoof">60 m²</output></label><input id="eRoof" type="range" min="10" max="400" step="5" value="60"></div>
+   </form>
+   <div class="res" aria-live="polite">
+    <div><div style="font-size:14px;color:var(--mute);margin-bottom:6px">Recommended system</div><div class="big"><b id="rSize">0.0</b><span>kWp</span></div></div>
+    <div class="kpis">
+     <div>Panels<b id="rPanels">—</b></div><div>Output / year<b id="rGen">—</b></div><div>Savings / year<b id="rSave">—</b></div><div>CO₂ avoided<b id="rCo2">—</b></div>
+    </div>
+    <div><div class="chart" id="chart" data-dyn></div>
+     <div class="ck" style="margin-top:12px"><span><i></i>Solar generation</span><span><u></u>Your consumption</span></div></div>
+    <p class="note" id="rNote"></p>
+    <p class="note">Indicative only. Assumes ~1,650 kWh per kWp per year (PVGIS, Málaga), 450 W modules at about 2.4 m² each including spacing, €0.05/kWh for exported surplus and 0.12 kg CO₂ per grid kWh. A site survey confirms the real design.</p>
+    <a class="btn pri" href="#contact" id="toContact">Get my tailored proposal <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ WHY ============ -->
+<style>
+.why{background:#fff;padding:clamp(72px,9vw,130px) 0}
+.why .g{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,6vw,100px)}
+.why .lst{border-top:1px solid var(--line)}
+.why .it{display:grid;grid-template-columns:30px minmax(0,1fr);gap:18px;padding:24px 0;border-bottom:1px solid var(--line)}
+.why .it svg{width:24px;height:24px;stroke:var(--orange);fill:none;stroke-width:1.6;margin-top:2px}
+.why .it p{color:var(--mute);font-size:15.5px;margin-top:6px}
+.why .sticky{position:sticky;top:110px;align-self:start}
+.why .sticky p{color:var(--mute);margin-top:22px;max-width:40ch}
+@media(max-width:860px){.why .g{grid-template-columns:1fr}.why .sticky{position:static}}
+</style>
+<section class="why">
+ <div class="wrap g">
+  <div class="sticky"><div class="kick">Why SureTech</div><h2>Specified like an engineer. Looked after like a neighbour.</h2>
+   <p>Lower energy costs, higher efficiency, a smaller carbon footprint and greater control over your energy — delivered by a team based right here on the coast.</p></div>
+  <div class="lst" id="whyList"></div>
+ </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<style>
+.ct{background:var(--deep);color:#fff;padding:clamp(72px,9vw,130px) 0;position:relative;overflow:hidden}
+.ct::before{content:"";position:absolute;right:-12vw;top:-18vw;width:46vw;height:46vw;background:radial-gradient(circle,rgba(255,183,3,.35),rgba(251,133,0,.08) 45%,transparent 68%);pointer-events:none}
+.ct .g{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,6vw,100px);position:relative}
+.ct .kick{color:var(--sky)}
+.ct .info p{color:rgba(255,255,255,.75);margin:22px 0 36px;max-width:40ch}
+.ct dl{margin:0;border-top:1px solid var(--lineD)}
+.ct dl div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--lineD)}
+.ct dt{color:rgba(255,255,255,.55);font-size:14px}.ct dd{margin:0}
+.ct dd a{color:var(--amber);text-decoration:none;border-bottom:1px solid rgba(255,183,3,.4)}
+.cf{display:grid;grid-template-columns:1fr 1fr;gap:18px 18px;background:rgba(255,255,255,.04);border:1px solid var(--lineD);padding:clamp(22px,3vw,40px)}
+.cf .full{grid-column:1/-1}
+.cf label{display:block;font-size:13.5px;color:rgba(255,255,255,.7);margin-bottom:8px}
+.cf input,.cf select,.cf textarea{width:100%;font:400 16px Archivo,sans-serif;color:#fff;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.35);padding:10px 0;min-height:44px;transition:border-color .3s}
+.cf select option{color:var(--ink)}
+.cf textarea{resize:vertical;min-height:96px}
+.cf input:focus,.cf select:focus,.cf textarea:focus{outline:0;border-bottom-color:var(--amber)}
+.cf .err{color:#ffcf6b;font-size:13px;margin-top:6px;display:none}.cf .bad .err{display:block}.cf .bad input{border-bottom-color:#ffcf6b}
+.cf>.btn{justify-self:center}
+.done{display:none;grid-column:1/-1;border:1px solid var(--amber);padding:22px}
+.done h3{color:var(--amber);margin-bottom:8px}.done p{color:rgba(255,255,255,.8);font-size:15px}
+.done pre{white-space:pre-wrap;font:13.5px/1.5 Archivo,sans-serif;color:#fff;background:rgba(0,0,0,.2);padding:14px;margin:14px 0}
+.done .row{display:flex;gap:10px;flex-wrap:wrap}.done .gho{color:#fff}
+@media(max-width:860px){.ct .g{grid-template-columns:1fr}.cf{grid-template-columns:1fr}}
+</style>
+<section class="ct" id="contact">
+ <div class="wrap g">
+  <div class="info"><div class="kick">Let's power your next project</div><h2>Tell us about your property.</h2>
+   <p>Planning a home, villa, development or commercial project? Share a few details and we'll come back with the next steps for a site survey.</p>
+   <dl>
+    <div><dt>Based in</dt><dd>Fuengirola, Málaga</dd></div>
+    <div><dt>Serving</dt><dd>Homes and businesses across the Costa del Sol</dd></div>
+    <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/profile.php?id=61596557227634" target="_blank" rel="noopener">SureTech on Facebook</a></dd></div>
+   </dl>
+  </div>
+  <form class="cf" id="cf" novalidate>
+   <div><label for="cName">Name</label><input id="cName" autocomplete="name" required><div class="err">Please add your name.</div></div>
+   <div><label for="cMail">Email</label><input id="cMail" type="email" autocomplete="email" required><div class="err">Please add a valid email.</div></div>
+   <div><label for="cTel">Phone</label><input id="cTel" type="tel" autocomplete="tel"></div>
+   <div><label for="cType">Property</label><select id="cType"><option>Home</option><option>Villa</option><option>Residential development</option><option>Commercial building</option><option>Other</option></select></div>
+   <div class="full"><label for="cLoc">Location</label><input id="cLoc" placeholder="e.g. Mijas Costa, Benalmádena, Marbella"></div>
+   <div class="full"><label for="cMsg">Project details</label><textarea id="cMsg"></textarea></div>
+   <button class="btn pri full" type="submit">Prepare my enquiry <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 8h13M9 3l5 5-5 5"/></svg></button>
+   <div class="done" id="done"><h3>Your enquiry is ready</h3><p>Copy it and send it to us as a message on Facebook — we'll pick it up from there.</p><pre id="sum" data-dyn></pre>
+    <div class="row"><button type="button" class="btn pri" id="copy">Copy enquiry</button><a class="btn gho" href="https://www.facebook.com/profile.php?id=61596557227634" target="_blank" rel="noopener">Open Facebook</a></div></div>
+  </form>
+ </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<style>
+.ft{background:var(--deep2);color:rgba(255,255,255,.7);padding:64px 0 28px;font-size:14.5px}
+.ft .g{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:40px;padding-bottom:48px;border-bottom:1px solid var(--lineD)}
+.ft img{width:150px;height:auto;margin:0 auto}
+.ft .g>div:first-child{text-align:center;display:flex;flex-direction:column;align-items:center}.ft .g>div:first-child p{margin-left:auto!important;margin-right:auto!important}
+.ft h4{color:#fff;font-size:14px;font-weight:600;margin:0 0 14px}
+.ft ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ft a{text-decoration:none}.ft a:hover{color:var(--amber)}
+.ft .bot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:24px;font-size:13px}
+@media(max-width:860px){.ft .g{grid-template-columns:1fr 1fr}.ft .g>div:first-child{grid-column:1/-1}}
+</style>
+<footer class="ft">
+ <div class="wrap">
+  <div class="g">
+   <div><img src="assets/logo-stacked-dark.webp" alt="SureTech — Bespoke Solar Energy Systems" width="380" height="305" loading="lazy"><p style="margin-top:18px;max-width:32ch">Renewable energy for a brighter tomorrow. Bespoke solar energy systems from Fuengirola.</p></div>
+   <div><h4>Services</h4><ul><li><a href="#services">System design</a></li><li><a href="#services">Supply &amp; installation</a></li><li><a href="#system">Battery storage</a></li><li><a href="#system">EV charging</a></li></ul></div>
+   <div><h4>Explore</h4><ul><li><a href="#module">Technology</a></li><li><a href="#projects">Projects</a></li><li><a href="#estimate">Estimator</a></li><li><a href="#contact">Contact</a></li></ul></div>
+   <div><h4>Follow</h4><ul><li><a href="https://www.facebook.com/profile.php?id=61596557227634" target="_blank" rel="noopener">Facebook</a></li><li>Fuengirola, Málaga</li></ul></div>
+  </div>
+  <div class="bot"><span>© <span id="yr">2026</span> SureTech. All rights reserved.</span><span><a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a></span></div>
+ </div>
+</footer>
+
+<!-- ============ CONTENT + UI SCRIPT ============ -->
+<script>
+{
+const $=s=>document.querySelector(s);
+/* nav, menu, scroll progress, scrollspy */
+const nav=$('#nav'),burger=$('#burger'),prog=$('#prog');let lastY=0;
+const onS=()=>{const y=scrollY;if(!nav.classList.contains('open')){nav.classList.toggle('solid',y>innerHeight*.75);nav.classList.toggle('hide',y>innerHeight&&y>lastY+2);if(y<lastY-2||y<innerHeight)nav.classList.remove('hide')}lastY=y;
+ prog.style.setProperty('--sp',(y/Math.max(1,document.documentElement.scrollHeight-innerHeight)).toFixed(4))};
+addEventListener('scroll',onS,{passive:true});onS();
+const setMenu=o=>{nav.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',T(o?'Close menu':'Open menu'));document.documentElement.classList.toggle('lock',o);window.__lenis&&(o?__lenis.stop():__lenis.start());if(!o)onS()};
+burger.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open'))setMenu(false)});
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');const t=id.length>1&&document.querySelector(id);if(!t&&id!=='#top')return;e.preventDefault();const wasOpen=nav.classList.contains('open');setMenu(false);
+ const go=()=>{const el=id==='#top'?0:t;if(window.__lenis)__lenis.scrollTo(el,{offset:id==='#top'?0:-64,duration:1.5});else(el===0?scrollTo({top:0,behavior:'smooth'}):t.scrollIntoView({behavior:'smooth'}))};wasOpen?setTimeout(go,350):go()}));
+const links=[...document.querySelectorAll('.nav a[href^="#"]:not(.logo):not(.btn)')];
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id='#'+e.target.id;links.forEach(l=>l.setAttribute('aria-current',l.getAttribute('href')===id))}}),{rootMargin:'-45% 0px -50% 0px'});
+['services','module','system','projects','estimate','contact'].forEach(id=>{const el=document.getElementById(id);el&&spy.observe(el)});
+$('#yr').textContent=new Date().getFullYear();
+
+/* services */
+const I={
+ design:'<path d="M4 38h36M8 38V14l14-8 14 8v24"/><path d="M14 22h16M14 28h16M22 14v24"/>',
+ install:'<path d="M5 30l9-18h26l-9 18z"/><path d="M14 12l-4 18M23 12l-4 18M32 12l-4 18M7.5 21h28.5"/><path d="M18 30v8M28 30v8M12 38h22"/>',
+ battery:'<rect x="11" y="8" width="22" height="32"/><path d="M18 4h8v4"/><path d="M24 15l-6 10h8l-6 10"/>',
+ ev:'<path d="M6 30l4-11h20l4 11v7H6z"/><circle cx="13" cy="37" r="3"/><circle cx="27" cy="37" r="3"/><path d="M34 24h4v-8l3-3M38 16v-4"/>',
+ mon:'<rect x="4" y="7" width="36" height="24"/><path d="M15 38h14M22 31v7"/><path d="M9 24l7-7 5 5 9-10 5 4"/>',
+ care:'<path d="M28 6a9 9 0 0 0-8 13L6 33l5 5 14-14a9 9 0 0 0 13-8l-6 2-4-4 2-6z"/>'
+};
+const svc=[['design','System design & engineering','Tailored to your property, energy needs and project requirements, with modelled output before anything is installed.'],
+['install','Supply & installation','High-performance solar panels, inverters and mounting systems from leading European manufacturers.'],
+['battery','Battery storage solutions','Store excess energy for the evening and increase your energy independence.'],
+['ev','EV charging integration','Combine your solar system with electric vehicle charging points that run on your own sunshine.'],
+['mon','Monitoring & energy management','Track performance and optimise efficiency with smart monitoring systems.'],
+['care','Maintenance & support','Keep your system at peak performance with professional, ongoing care.']];
+$('#svcGrid').innerHTML=svc.map(([k,t,d])=>`<article class="card"><svg viewBox="0 0 44 44">${I[k]}</svg><h3>${t.replace('&','&amp;')}</h3><p>${d}</p></article>`).join('');
+
+/* why */
+const why=[['Leading technology','We work with Europe\'s most trusted solar manufacturers for proven quality and performance.'],
+['Technical expertise','Our team understands the requirements of each project, from single homes to large developments.'],
+['Tailored solutions','Every system is designed around your property, your goals and your budget.'],
+['Local support','Based on the Costa del Sol, with a responsive, hands-on approach long after installation.']];
+$('#whyList').innerHTML=why.map(([t,d])=>`<div class="it"><svg viewBox="0 0 24 24"><path d="M3 12.5l6 6L21 6"/></svg><div><h3>${t}</h3><p>${d}</p></div></div>`).join('');
+
+/* gallery (Unsplash, hotlinked) */
+const gal=[['installers','Supply & installation'],['modules','All-black modules for discreet roofs'],['fitting','Pitched-roof installation'],['sky','High-efficiency arrays in full sun'],['ev','EV charging integration'],['commercial','Commercial flat-roof systems']];
+const G=$('#gal');
+G.innerHTML=gal.map(([f,t])=>`<figure><img src="assets/gallery/${f}.jpg" alt="${t}" loading="lazy" width="1000" height="1250"><figcaption>${t.replace('&','&amp;')}</figcaption></figure>`).join('');
+const step=d=>{const f=G.querySelector('figure');G.scrollBy({left:d*(f.offsetWidth+16),behavior:'smooth'})};
+$('#gPrev').onclick=()=>step(-1);$('#gNext').onclick=()=>step(1);
+G.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+
+/* estimator */
+const MON=[609,603,716,732,807,805,837,823,743,672,577,566],MS=MON.reduce((a,b)=>a+b),YIELD=1650,PW=.45,AREA=2.4;
+const MLx={en:['J','F','M','A','M','J','J','A','S','O','N','D'],es:['E','F','M','A','M','J','J','A','S','O','N','D']};
+const st={use:.45,bat:1};
+const seg=(id,k)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));st[k]=+b.dataset.v;calc()});
+seg('#eUse','use');seg('#eBat','bat');
+const fmt=(n,d=0)=>NUM(n,d);
+const chart=$('#chart');chart.innerHTML=MLx.en.map(m=>`<div class="m"><i></i><u></u><span>${m}</span></div>`).join('');
+function calc(){
+ const bill=+$('#eBill').value,price=+$('#ePrice').value,roof=+$('#eRoof').value;
+ const eu=v=>LANG==='es'?v+' €':'€'+v;$('#oBill').textContent=eu(fmt(bill));$('#oPrice').textContent=eu(NUM(price,2));chart.querySelectorAll('.m span').forEach((e,i)=>e.textContent=MLx[LANG][i]);$('#oRoof').textContent=roof+' m²';
+ const use=bill*12/price; // kWh/yr
+ let target=use*(st.bat?0.95:0.75)/YIELD;
+ const maxRoof=Math.floor(roof/AREA)*PW;
+ let panels=Math.max(2,Math.ceil(target/PW));let capped=false;
+ if(panels*PW>maxRoof){panels=Math.max(2,Math.floor(roof/AREA));capped=true}
+ const kwp=panels*PW,gen=kwp*YIELD;
+ const selfFrac=Math.min(.92,st.use+(st.bat?.3:0));
+ const selfUsed=Math.min(gen*selfFrac,use),exp=Math.max(0,gen-selfUsed);
+ const save=selfUsed*price+exp*.05;
+ $('#rSize').textContent=NUM(kwp,1);$('#rPanels').textContent=panels;
+ $('#rGen').textContent=fmt(gen)+' kWh';$('#rSave').textContent=eu(fmt(Math.round(save/10)*10));$('#rCo2').textContent=fmt(gen*.12/1000,1)+' t';
+ const mGen=MON.map(v=>gen*v/MS),mUse=use/12,top=Math.max(...mGen,mUse)*1.08;
+ chart.querySelectorAll('.m').forEach((m,i)=>{m.querySelector('i').style.height=(mGen[i]/top*100*.88)+'%';m.querySelector('u').style.bottom=`calc(20px + ${(mUse/top*.88)*(chart.clientHeight-20)}px)`});
+ $('#rNote').textContent=LANG==='es'?(capped?`Limitado por el espacio: unos ${fmt(roof)} m² admiten ${panels} paneles. Con más superficie podríamos cubrir más de sus ${fmt(use)} kWh anuales.`
+  :`Dimensionado para cubrir aproximadamente el ${st.bat?'95':'75'} % de sus ${fmt(use)} kWh anuales estimados, ocupando unos ${fmt(panels*AREA)} m² de tejado.`)
+  :(capped?`Limited by roof space: about ${fmt(roof)} m² fits ${panels} panels. More area would let us cover more of your ${fmt(use)} kWh a year.`
+  :`Sized to cover roughly ${st.bat?'95':'75'}% of your estimated ${fmt(use)} kWh a year, using about ${fmt(panels*AREA)} m² of roof.`);
+ window.__est={kwp,panels,gen};
+}
+['#eBill','#ePrice','#eRoof'].forEach(s=>$(s).addEventListener('input',calc));
+addEventListener('resize',calc);addEventListener('langchange',calc);calc();
+
+/* contact */
+const cf=$('#cf');
+cf.addEventListener('submit',e=>{e.preventDefault();
+ const n=$('#cName'),m=$('#cMail');let ok=true;
+ [[n,n.value.trim().length>1],[m,/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m.value.trim())]].forEach(([el,v])=>{el.parentNode.classList.toggle('bad',!v);if(!v)ok=false});
+ if(!ok){cf.querySelector('.bad input').focus();return}
+ const est=window.__est;
+ const txt=`${T('Solar enquiry — SureTech')}\n${T('Name')}: ${n.value.trim()}\n${T('Email')}: ${m.value.trim()}\n${T('Phone')}: ${$('#cTel').value.trim()||'—'}\n${T('Property')}: ${$('#cType').value}\n${T('Location')}: ${$('#cLoc').value.trim()||'—'}\n${T('Estimator result')}: ${NUM(est.kwp,1)} kWp, ${est.panels} ${T('panels')}\n\n${$('#cMsg').value.trim()}`;
+ $('#sum').textContent=txt;$('#done').style.display='block';$('#done').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#sum').textContent);$('#copy').textContent=T('Copied')}catch(_){$('#copy').textContent=T('Select and copy the text above')}});
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+const RMq=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* smooth scroll */
+if(!RMq&&window.Lenis){const l=new Lenis({duration:1.15,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t)),smoothWheel:true,touchMultiplier:1.4});window.__lenis=l;
+ const raf=t=>{l.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf);
+ let auto=false;
+ const sync=()=>(auto||document.documentElement.classList.contains('lock'))?l.stop():l.start();sync();
+ /* middle-button autoscroll: hand scrolling back to the browser until the next click or key */
+ addEventListener('mousedown',e=>{if(e.button===1){auto=true;sync()}else if(auto){auto=false;l.resize();sync()}},true);
+ addEventListener('keydown',()=>{if(auto){auto=false;sync()}},true);
+
+ new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['class']});}
+/* split headings into words */
+function split(el){let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const parts=c.textContent.split(/(\s+)/);const f=document.createDocumentFragment();parts.forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(' '));return}const w=document.createElement('span');w.className='w';const inner=document.createElement('span');inner.textContent=t;inner.style.setProperty('--i',i++);w.appendChild(inner);f.appendChild(w)});c.replaceWith(f)}else if(c.nodeType===1&&c.tagName!=='BR')walk(c)})};walk(el)}
+window.__split=split;document.querySelectorAll('h1,h2').forEach(h=>{h.__orig=h.innerHTML.trim();split(h)});
+/* reveal groups */
+const mark=(sel,cls='rv')=>document.querySelectorAll(sel).forEach(el=>{el.classList.add(cls);const sib=[...el.parentNode.children].filter(x=>x.matches(sel));el.style.setProperty('--d',sib.indexOf(el))});
+['.kick','.intro p','.facts>div','.src','.svc .head p','.card','.sys .head p','.sysfeat>div','.proj .head p','.feat .txt','.steps>div','.est .g','.why .sticky p','.why .it','.ct .info p','.ct dl','.cf','.ft .g>div'].forEach(q=>mark(q));
+mark('.feat figure','rvi');mark('.gal figure','rvi');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
+document.querySelectorAll('.rv,.rvi,.ln,h2').forEach(el=>io.observe(el));
+/* hero headline waits for the loader */
+const h1=document.querySelector('.hero h1');const goHero=()=>h1.classList.add('in');
+if(document.documentElement.classList.contains('ready'))goHero();else new MutationObserver((m,o)=>{if(document.documentElement.classList.contains('ready')){setTimeout(goHero,250);o.disconnect()}}).observe(document.documentElement,{attributes:true});
+/* count-up figures */
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const node=e.target.firstChild,txt=node.textContent,m=txt.match(/[\d.,]+/);if(!m)return;
+ const tgt=parseFloat(m[0].replace(/,/g,'')),dec=(m[0].split('.')[1]||'').length,t0=performance.now(),D=1600;
+ const step=t=>{const k=Math.min(1,(t-t0)/D),v=tgt*(1-Math.pow(1-k,4));node.textContent=txt.replace(m[0],v.toLocaleString('en-GB',{minimumFractionDigits:dec,maximumFractionDigits:dec}));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});
+if(!RMq)document.querySelectorAll('.facts b').forEach(b=>cio.observe(b));
+/* gentle parallax on the featured project photo */
+const fi=document.querySelector('.feat figure img');
+if(fi&&!RMq)addEventListener('scroll',()=>{const r=fi.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const k=(r.top+r.height/2-innerHeight/2)/innerHeight;fi.style.objectPosition=`50% ${50+k*18}%`},{passive:true});
+}
+</script>
+
+<script>
+{
+const SKIP='[data-dyn],script,style,h1,h2,.read b,#tTime,#tDate,#rSize,#rPanels,#rGen,#rSave,#rCo2,#rNote,#oBill,#oPrice,#oRoof,#ld,#copy,.lang';
+const ATTRS=['placeholder','aria-label','alt'];
+const META={en:{t:document.title,d:document.querySelector('meta[name=description]').content},es:{t:'SureTech — Sistemas de energía solar a medida, Fuengirola',d:'SureTech diseña, suministra e instala sistemas de energía solar a medida, baterías y carga de vehículos eléctricos para viviendas, villas, promociones y empresas en toda la Costa del Sol.'}};
+function tr(en){const k=en.trim();if(!k)return en;const v=LANG==='es'?ES[k]:null;return v?en.replace(k,v):en}
+function apply(){
+ const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;return(!p||p.closest(SKIP)||p.matches('.facts b'))?2:1}});let n;
+ while(n=w.nextNode()){if(n.__en===undefined){if(!n.textContent.trim())continue;n.__en=n.textContent}n.textContent=tr(n.__en)}
+ document.querySelectorAll(ATTRS.map(a=>'['+a+']').join(',')).forEach(e=>{if(e.closest('.lang'))return;e.__ena=e.__ena||{};ATTRS.forEach(a=>{if(!e.hasAttribute(a))return;if(e.__ena[a]===undefined)e.__ena[a]=e.getAttribute(a);e.setAttribute(a,tr(e.__ena[a]))})});
+ document.querySelectorAll('h1,h2').forEach(h=>{if(!h.__orig)return;const was=h.classList.contains('in');h.innerHTML=LANG==='es'&&ESH[h.__orig]?ESH[h.__orig]:h.__orig;window.__split&&__split(h);if(was)requestAnimationFrame(()=>h.classList.add('in'))});
+ const c=document.getElementById('copy');if(c)c.textContent=T('Copy enquiry');
+ document.title=META[LANG].t;document.querySelector('meta[name=description]').content=META[LANG].d;document.documentElement.lang=LANG;
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LANG));
+}
+window.setLang=l=>{if(l===LANG)return;window.LANG=l;try{localStorage.setItem('st-lang',l)}catch(e){}apply();dispatchEvent(new Event('langchange'))};
+document.addEventListener('click',e=>{const b=e.target.closest('.lang button');if(b)setLang(b.dataset.l)});
+const boot=()=>{if(LANG==='es'){apply();dispatchEvent(new Event('langchange'))}else document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LANG))};
+document.readyState==='loading'?document.addEventListener('DOMContentLoaded',boot):boot();
+}
+</script>
+
+<!-- ============ THREE.JS ============ -->
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DPR=Math.min(devicePixelRatio||1,1.75);
+const C={sky:0x8ecae6,cer:0x219ebc,deep:0x023047,amber:0xffb703,orange:0xfb8500};
+const $=s=>document.querySelector(s);
+
+/* ---- shared: visibility-gated renderers ---- */
+function makeRenderer(canvas){
+ const r=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
+ r.setPixelRatio(DPR);r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;
+ return r;
+}
+function sizer(r,cam,el,ortho){
+ const fit=()=>{const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;r.setSize(w,h,false);
+  if(ortho){const a=w/h,s=ortho*(a<1.25?1.7:1);cam.left=-s*a;cam.right=s*a;cam.top=s;cam.bottom=-s}else cam.aspect=w/h;cam.updateProjectionMatrix()};
+ new ResizeObserver(fit).observe(el);fit();return fit;
+}
+function watch(el,cb){const io=new IntersectionObserver(([e])=>cb(e.isIntersecting),{rootMargin:'120px'});io.observe(el)}
+
+/* ---- shared: solar cell texture ---- */
+function cellTexture(cols=6,rows=10,sz=1024){
+ const c=document.createElement('canvas');c.width=sz*cols/rows*1.0;c.height=sz;const g=c.getContext('2d');
+ const W=c.width,H=c.height;g.fillStyle='#7d8b98';g.fillRect(0,0,W,H);
+ const gap=W*.012,cw=(W-gap*(cols+1))/cols,ch=(H-gap*(rows+1)-H*.012)/rows;
+ for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){
+  const x=gap+i*(cw+gap),y=gap+j*(ch+gap)+(j>=rows/2?H*.012:0);
+  const gr=g.createLinearGradient(x,y,x+cw,y+ch);gr.addColorStop(0,'#0f2d4f');gr.addColorStop(.5,'#123a66');gr.addColorStop(1,'#0b2442');
+  g.fillStyle=gr;g.fillRect(x,y,cw,ch);
+  g.strokeStyle='rgba(150,175,200,.28)';g.lineWidth=Math.max(1,W*.0018);
+  for(let k=1;k<=9;k++){const yy=y+ch*k/10;g.beginPath();g.moveTo(x,yy);g.lineTo(x+cw,yy);g.stroke()}
+  g.strokeStyle='rgba(200,212,224,.6)';g.lineWidth=Math.max(1.5,W*.004);
+  for(let k=1;k<=4;k++){const xx=x+cw*k/5;g.beginPath();g.moveTo(xx,y);g.lineTo(xx,y+ch);g.stroke()}
+ }
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;
+}
+const CELLS=cellTexture();
+
+function glowTexture(inner='rgba(255,236,180,1)',outer='rgba(255,183,3,0)'){
+ const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');
+ const r=g.createRadialGradient(128,128,0,128,128,128);r.addColorStop(0,inner);r.addColorStop(.18,'rgba(255,214,120,.85)');r.addColorStop(.45,'rgba(255,183,3,.25)');r.addColorStop(1,outer);
+ g.fillStyle=r;g.fillRect(0,0,256,256);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;
+}
+
+/* ---- solar geometry (NOAA-style approximation) ---- */
+const LAT=36.54,LON=-4.62,R=Math.PI/180;
+function sunPos(date){
+ const d=date.getTime()/864e5+2440587.5-2451545;
+ const g=(357.529+.98560028*d)*R,q=280.459+.98564736*d;
+ const L=(q+1.915*Math.sin(g)+.02*Math.sin(2*g))*R,e=(23.439-3.6e-7*d)*R;
+ const ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L)),dec=Math.asin(Math.sin(e)*Math.sin(L));
+ const gmst=((18.697374558+24.06570982441908*d)%24)*15;
+ const ha=((gmst+LON)*R-ra),lat=LAT*R;
+ const alt=Math.asin(Math.sin(lat)*Math.sin(dec)+Math.cos(lat)*Math.cos(dec)*Math.cos(ha));
+ let az=Math.atan2(-Math.sin(ha),Math.tan(dec)*Math.cos(lat)-Math.sin(lat)*Math.cos(ha));
+ return {alt,az:(az+2*Math.PI)%(2*Math.PI)};
+}
+function arrayKW(alt,az,kwp=10,tilt=30*R,aspect=Math.PI){
+ if(alt<=0)return 0;
+ const z=Math.PI/2-alt,am=1/(Math.cos(z)+.50572*Math.pow(96.07995-z/R,-1.6364));
+ const dni=1353*Math.pow(.7,Math.pow(am,.678));
+ const cosI=Math.cos(z)*Math.cos(tilt)+Math.sin(z)*Math.sin(tilt)*Math.cos(az-aspect);
+ const poa=Math.max(0,dni*cosI)+.1*dni*Math.sin(alt)*(1+Math.cos(tilt))/2;
+ return kwp*poa/1000*.86;
+}
+function madridOffsetMin(date){
+ const p=new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Madrid',hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(date).reduce((o,x)=>(o[x.type]=x.value,o),{});
+ return (Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute)-Math.floor(date.getTime()/6e4)*6e4)/6e4;
+}
+function madridToday(){const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}).format(new Date()).split('-');return [+p[0],+p[1]-1,+p[2]]}
+function madridNowMin(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date()).split(':');return +p[0]*60+ +p[1]}
+function dateAt(ymd,min){const base=new Date(Date.UTC(ymd[0],ymd[1],ymd[2],12));const off=madridOffsetMin(base);return new Date(Date.UTC(ymd[0],ymd[1],ymd[2],0,min)-off*6e4)}
+
+/* ================= HERO: hillside villa above the Fuengirola coast ================= */
+(function hero(){
+ const canvas=$('#heroGL'),host=canvas.parentNode,heroEl=$('#top');
+ const r=makeRenderer(canvas);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+ const scene=new THREE.Scene();
+ const cam=new THREE.PerspectiveCamera(50,1,3,6000);
+ sizer(r,cam,host);
+ const pm=new THREE.PMREMGenerator(r);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.5;
+ scene.fog=new THREE.Fog(0x8ecae6,350,3200);
+ const SS=THREE.MathUtils.smoothstep;
+ const rnd=(a,b)=>a+Math.random()*(b-a);
+
+ /* ---------- sky (true sun direction, infinitely far) ---------- */
+ const skyU={uSun:{value:new THREE.Vector3(0,1,0)},uDay:{value:1},uDusk:{value:0}};
+ scene.add(new THREE.Mesh(new THREE.SphereGeometry(5000,48,24),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:skyU,
+  vertexShader:`varying vec3 vP;void main(){vP=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`varying vec3 vP;uniform vec3 uSun;uniform float uDay,uDusk;
+  void main(){float h=clamp(vP.y,-.2,1.);vec3 S=normalize(uSun);
+   vec3 dayZ=vec3(.13,.55,.74),dayH=vec3(.62,.83,.93),nZ=vec3(.004,.04,.09),nH=vec3(.02,.12,.2),dusk=vec3(.98,.45,.05);
+   vec3 c=mix(mix(nH,dayH,uDay),mix(nZ,dayZ,uDay),pow(max(h,0.),.5));
+   float s=max(dot(normalize(vP),S),0.);
+   float band=exp(-max(h,0.)*6.)*uDusk;
+   c=mix(c,dusk,band*(.25+.75*pow(s,2.)));
+   c+=vec3(1.,.85,.55)*pow(s,6.)*.18*(uDay+uDusk);
+   float disc=smoothstep(.99955,.99975,s);
+   c=mix(c,vec3(1.,.97,.86)+vec3(.2,.05,0.)*uDusk,disc*step(-.02,S.y));
+   gl_FragColor=vec4(c,1.);}`})));
+ const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTexture(),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,fog:false}));glow.scale.set(900,900,1);scene.add(glow);
+ // stars
+ const sp=[];for(let i=0;i<900;i++){const u=Math.random()*Math.PI*2,v=Math.random()*.95+.04;const rr=Math.sqrt(1-v*v);sp.push(Math.cos(u)*rr*4600,v*4600,Math.sin(u)*rr*4600)}
+ const stars=new THREE.Points(new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute(sp,3)),new THREE.PointsMaterial({color:0xffffff,size:2.2,sizeAttenuation:false,transparent:true,opacity:0,fog:false,depthWrite:false}));scene.add(stars);
+ // clouds
+ const cc=document.createElement('canvas');cc.width=512;cc.height=192;{const g=cc.getContext('2d');for(let i=0;i<70;i++){const x=rnd(70,440),y=rnd(80,140)-Math.max(0,60-Math.abs(x-256)/3)*.6,rr=rnd(14,40);const gr=g.createRadialGradient(x,y,0,x,y,rr);gr.addColorStop(0,'rgba(255,255,255,.5)');gr.addColorStop(.6,'rgba(255,255,255,.18)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,512,192)}}
+ const cloudTex=new THREE.CanvasTexture(cc);cloudTex.colorSpace=THREE.SRGBColorSpace;
+ const clouds=[...Array(7)].map((_,i)=>{const m=new THREE.Sprite(new THREE.SpriteMaterial({map:cloudTex,transparent:true,depthWrite:false,fog:false,opacity:.8}));const s=rnd(420,760);m.scale.set(s,s*.375,1);m.position.set(rnd(1200,3200),rnd(200,420),rnd(-900,2200));scene.add(m);return m});
+
+ /* ---------- sea with sun glitter ---------- */
+ const seaU={uT:{value:0},uSun:skyU.uSun,uDay:skyU.uDay,uDusk:skyU.uDusk,uFog:{value:new THREE.Color()}};
+ const sea=new THREE.Mesh(new THREE.PlaneGeometry(12000,12000),new THREE.ShaderMaterial({uniforms:seaU,
+  vertexShader:`varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
+  fragmentShader:`varying vec3 vW;uniform float uT,uDay,uDusk;uniform vec3 uSun,uFog;
+  float n(vec2 p){return sin(p.x)*sin(p.y);}
+  void main(){vec2 p=vW.xz*.05;float w=n(p+uT*.5)*.5+n(p*2.7-uT*.35)*.25+n(p*6.3+uT*.8)*.12+n(p*13.1-uT)*.06;
+   vec3 N=normalize(vec3(w*.16,1.,w*.12));vec3 V=normalize(cameraPosition-vW);vec3 Rf=reflect(-V,N);
+   vec3 S=normalize(uSun);float s=max(dot(Rf,S),0.);float fres=pow(1.-max(V.y,0.),4.);
+   vec3 deep=mix(vec3(.004,.03,.06),vec3(.0,.17,.27),uDay),sh=mix(vec3(.02,.09,.16),vec3(.36,.66,.8),uDay);
+   vec3 c=mix(deep,sh,fres*.9);
+   vec3 gl=mix(vec3(1.,.5,.1),vec3(1.,.95,.8),uDay);
+   c+=gl*(pow(s,300.)*6.+pow(s,40.)*.5)*step(-.01,S.y)*(uDay*.8+uDusk+.1);
+   float d=length(vW.xz-cameraPosition.xz);c=mix(c,uFog,smoothstep(600.,4200.,d));
+   gl_FragColor=vec4(c,1.);}`}));
+ sea.rotation.x=-Math.PI/2;sea.position.y=0;scene.add(sea);
+
+ /* ---------- hillside terrain (slopes south to the coast) ---------- */
+ const G=22;
+ const PX0=-2,PZ0=2,PW=20,PD=27; // villa plot
+ function natural(x,z){return 22-.165*z+3.5*Math.sin(x*.018+1)*Math.cos(z*.013)+1.7*Math.sin(x*.047+z*.031)+.6*Math.sin(x*.21)*Math.sin(z*.17)}
+ function plotDist(x,z){return Math.hypot(Math.max(0,Math.abs(x-PX0)-PW),Math.max(0,Math.abs(z-PZ0)-PD))}
+ function H(x,z){const k=SS(plotDist(x,z),0,16);return THREE.MathUtils.lerp(G-.6,natural(x,z),k)}
+ const tg=new THREE.PlaneGeometry(1400,1000,220,160);tg.rotateX(-Math.PI/2);tg.translate(0,0,-180);
+ const tp=tg.attributes.position,tc=[];const cA=new THREE.Color(),cB=new THREE.Color();
+ for(let i=0;i<tp.count;i++){const x=tp.getX(i),z=tp.getZ(i);const h=H(x,z);tp.setY(i,h);
+  const pd=plotDist(x,z);const nz=.5+.25*Math.sin(x*.021+z*.013)+.25*Math.sin(x*.007-z*.019+2);
+  if(pd<.5)cA.set(0x7f9a55).lerp(cB.set(0x6b8a48),nz);
+  else if(h<1.8)cA.set(0xe4d3a6);
+  else if(h<3.2)cA.set(0xcdbf8f).lerp(cB.set(0xa6a473),SS(h,1.8,3.2));
+  else cA.set(0xa9a472).lerp(cB.set(0x667a45),nz*.85).lerp(cB.set(0x8c8760),SS(h,40,90)*.4);
+  tc.push(cA.r,cA.g,cA.b)}
+ tg.setAttribute('color',new THREE.Float32BufferAttribute(tc,3));tg.computeVertexNormals();
+ const terrain=new THREE.Mesh(tg,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1}));scene.add(terrain);
+
+ /* ---------- facade texture (windows lit at night) ---------- */
+ function facade(seed=1){const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.fillStyle='#f1ede4';g.fillRect(0,0,128,128);
+  const e=document.createElement('canvas');e.width=e.height=128;const ge=e.getContext('2d');ge.fillStyle='#000';ge.fillRect(0,0,128,128);
+  for(let y=0;y<6;y++)for(let x=0;x<5;x++){const px=8+x*24,py=8+y*20;g.fillStyle='#3b4a55';g.fillRect(px,py,14,11);if(Math.random()<.55){ge.fillStyle=Math.random()<.5?'#ffd08a':'#ffe7b8';ge.fillRect(px,py,14,11)}}
+  const t=new THREE.CanvasTexture(c),te=new THREE.CanvasTexture(e);t.colorSpace=te.colorSpace=THREE.SRGBColorSpace;return [t,te]}
+ const [fT,fE]=facade();
+ const townMat=new THREE.MeshStandardMaterial({map:fT,emissiveMap:fE,emissive:0xffffff,emissiveIntensity:0,roughness:.9});
+ const ubox=new THREE.BoxGeometry(1,1,1);
+ // coastal town (Fuengirola's seafront blocks)
+ const town=[];for(let t=0;t<3000&&town.length<300;t++){const x=rnd(-1100,1100),z=rnd(100,170);const h=natural(x,z);if(h<1.2||h>6)continue;if(Math.abs(x-PX0)<120&&Math.random()<.6)continue;town.push([x,z,h])}
+ const townM=new THREE.InstancedMesh(ubox,townMat,town.length);const dm=new THREE.Object3D();
+ town.forEach(([x,z,h],i)=>{const near=SS(h,12,1.5);const hh=rnd(6,12)+near*rnd(4,26);dm.position.set(x,h+hh/2-1,z);dm.scale.set(rnd(9,20),hh,rnd(8,15));dm.rotation.y=rnd(-.08,.08);dm.updateMatrix();townM.setMatrixAt(i,dm.matrix);townM.setColorAt(i,cA.setHSL(.1,rnd(.05,.25),rnd(.82,.95)))});
+ townM.receiveShadow=true;scene.add(townM);
+ // neighbouring hillside villas
+ const villaMat=new THREE.MeshStandardMaterial({color:0xf2eee6,emissiveMap:fE,emissive:0xffffff,emissiveIntensity:0,roughness:.85});
+ const nv=[];for(let t=0;t<2000&&nv.length<70;t++){const x=rnd(-420,420),z=rnd(-260,70);if(plotDist(x,z)<34)continue;if(Math.hypot(x-PX0+31,z-PZ0+41)<50||Math.hypot(x-PX0+65,z-PZ0+86)<60)continue;const h=natural(x,z);if(h<6)continue;nv.push([x,z,h])}
+ const nvM=new THREE.InstancedMesh(ubox,villaMat,nv.length*2);
+ const roofPanels=new THREE.InstancedMesh(new THREE.BoxGeometry(1,.1,1),new THREE.MeshStandardMaterial({color:0x1b2f4a,roughness:.35,metalness:.3}),nv.length);
+ nv.forEach(([x,z,h],i)=>{const w=rnd(9,16),d=rnd(7,11),ry=rnd(-.25,.25);dm.rotation.set(0,ry,0);
+  dm.position.set(x,h+1.6,z);dm.scale.set(w,4.4,d);dm.updateMatrix();nvM.setMatrixAt(i*2,dm.matrix);
+  dm.position.set(x-w*.15,h+5.2,z-d*.1);dm.scale.set(w*.6,3,d*.7);dm.updateMatrix();nvM.setMatrixAt(i*2+1,dm.matrix);
+  if(Math.random()<.45){dm.position.set(x-w*.15,h+6.8,z-d*.1);dm.scale.set(w*.45,1,d*.45);}else dm.scale.set(0,0,0);dm.updateMatrix();roofPanels.setMatrixAt(i,dm.matrix)});
+ nvM.castShadow=nvM.receiveShadow=true;scene.add(nvM,roofPanels);
+ // umbrella pines & cypresses
+ const pines=[];for(let t=0;t<4000&&pines.length<340;t++){const x=rnd(-520,520),z=rnd(-420,125);const pd=plotDist(x,z);if(pd<6)continue;if(Math.hypot(x-PX0+31,z-PZ0+41)<45||Math.hypot(x-PX0+65,z-PZ0+86)<45)continue;const h=natural(x,z);if(h<2.6)continue;if(nv.some(v=>Math.abs(v[0]-x)<10&&Math.abs(v[1]-z)<9))continue;pines.push([x,z,H(x,z)])}
+ const trunkM=new THREE.MeshStandardMaterial({color:0x6b5a48,roughness:1});
+ const canM=new THREE.MeshStandardMaterial({color:0x3f5a32,roughness:1,flatShading:true});
+ const ptr=new THREE.InstancedMesh(new THREE.CylinderGeometry(.22,.35,1,6),trunkM,pines.length);
+ const pcan=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,1),canM,pines.length);
+ pines.forEach(([x,z,h],i)=>{const th=rnd(4,8),cr=rnd(2.6,4.4);dm.rotation.set(0,0,0);dm.position.set(x,h+th/2,z);dm.scale.set(1,th,1);dm.updateMatrix();ptr.setMatrixAt(i,dm.matrix);
+  dm.position.set(x,h+th+cr*.25,z);dm.scale.set(cr,cr*.42,cr*rnd(.8,1));dm.rotation.y=rnd(0,3);dm.updateMatrix();pcan.setMatrixAt(i,dm.matrix);pcan.setColorAt(i,cA.setHSL(rnd(.22,.3),rnd(.25,.4),rnd(.22,.32)))});
+ ptr.castShadow=pcan.castShadow=true;pcan.receiveShadow=true;scene.add(ptr,pcan);
+
+ /* ---------- the villa ---------- */
+ const V=new THREE.Group();V.position.set(PX0,G,PZ0);V.rotation.y=-Math.PI/2;scene.add(V);
+ const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.85},o));
+ const white=M(0xf4f1ea),stone=M(0xe5ddcf,{roughness:.95}),deck=M(0xa77c58,{roughness:.8}),dark=M(0x2a2f33,{roughness:.6});
+ const alu=M(0xb8c0c7,{metalness:.8,roughness:.35}),concrete=M(0xbfbcb5,{roughness:1});
+ const glass=new THREE.MeshPhysicalMaterial({color:0x6f93a8,roughness:.03,metalness:.2,transparent:true,opacity:.5,envMapIntensity:1.3,clearcoat:1});
+ const interior=M(0x30353a,{emissive:0xffc77a,emissiveIntensity:0});
+ const water=new THREE.MeshPhysicalMaterial({color:0x2bb0cf,roughness:.04,metalness:0,clearcoat:1,emissive:0x1fb4e0,emissiveIntensity:0,envMapIntensity:1.2});
+ const B=(w,h,d,m,x,y,z,cast=true)=>{const o=new THREE.Mesh(ubox,m);o.scale.set(w,h,d);o.position.set(x,y+h/2,z);o.castShadow=cast;o.receiveShadow=true;V.add(o);return o};
+ // plot paving, lawn and boundary
+ B(46,.9,34,stone,0,-.88,0,false);
+ B(20,.9,8,M(0x86a35a,{roughness:1}),-11,-.84,12.5,false);
+ [[-23,0,.5,34],[23,0,.5,34],[0,-17,46,.5]].forEach(([x,z,w,d])=>B(w,1.4,d,white,x,0,z));
+ // ground floor (A) + upper floor (B) + east annex (C)
+ B(18,3.6,10,white,0,0,-3);
+ B(12.5,3.4,9,white,-2.5,3.6,-3.8);
+ B(14.2,.35,11.2,white,-2.5,7.02,-3.6);           // upper roof slab with overhang
+ B(19,.32,11,white,0,3.62,-2.6);                 // first-floor slab / terrace floor
+ B(7,3.2,8,white,13.5,0,-4);                    // annex/garage
+ B(7.6,.3,8.6,white,13.5,3.22,-4);
+ // glazing with mullions + lit interiors
+ const glaze=(w,h,x,y,z,step=2.2)=>{B(w,h,.06,interior,x,y,z-.35,false);B(w,h,.04,glass,x,y,z,false);for(let k=-w/2;k<=w/2+.01;k+=w/Math.round(w/step))B(.08,h,.1,alu,x+k,y,z+.02,false);B(w,.1,.12,alu,x,y+h-.1,z+.02,false)};
+ glaze(16,3,0,.25,2.05);glaze(10.5,2.8,-2.5,3.95,.72);glaze(4.6,2.6,13.5,0,.02,2.3);
+ // side window strips
+ B(.06,1.2,6,glass,-9.04,1.4,-3,false);B(.06,1.1,5,glass,-8.79,5,-3.8,false);
+ // glass balustrade on first-floor terrace
+ B(19,1.05,.04,new THREE.MeshPhysicalMaterial({color:0xcfe9f2,transparent:true,opacity:.28,roughness:.05}),0,3.92,2.85,false);
+ B(19,.06,.08,alu,0,4.95,2.85,false);
+ // pergola on the terrace
+ for(let k=0;k<12;k++)B(.12,.18,4.4,M(0x8d6b4e),4.2+k*.42,3.92+2.6,0.6,true);
+ [[4.2,-1.4],[8.9,-1.4],[4.2,2.6],[8.9,2.6]].forEach(([x,z])=>B(.16,2.6,.16,M(0x8d6b4e),x,3.92,z));
+ // pool deck, pool, coping, loungers, parasol
+ // deck built around the pool (no overlapping surfaces)
+ B(8.2,.18,9,deck,-6.9,.04,7);B(4.2,.18,9,deck,12.9,.04,7);B(13.6,.18,3.5,deck,4,.04,4.25);B(13.6,.18,.7,deck,4,.04,11.15);
+ B(13,.06,4.4,water,4,.08,8.4,false);
+ B(13.6,.3,.3,stone,4,0,6.05);B(13.6,.3,.3,stone,4,0,10.75);B(.3,.3,4.7,stone,-2.65,0,8.4);B(.3,.3,4.7,stone,10.65,0,8.4);
+ for(let k=0;k<3;k++){B(.75,.32,2,white,-6+k*1.3,.23,8.6);B(.75,.45,.6,white,-6+k*1.3,.41,7.8)}
+ B(.06,2.4,.06,alu,-4.7,.18,10.6);const umb=new THREE.Mesh(new THREE.ConeGeometry(1.7,.6,4),M(0xf3ede1));umb.position.set(-4.7,2.75,10.6);umb.rotation.y=Math.PI/4;umb.castShadow=true;V.add(umb);
+ // outdoor kitchen / bench by the annex
+ B(4,.9,.8,stone,13.5,0,3.2);
+ // driveway & car on the north side
+ B(8,.06,16,M(0x8f8b84),13.5,.03,-16,false);
+ const car=new THREE.Group();car.position.set(13.5,0,-11.2);V.add(car);
+ {const b=new THREE.Mesh(ubox,M(0x219ebc,{roughness:.25,metalness:.55}));b.scale.set(1.9,.7,4.4);b.position.y=.65;b.castShadow=true;car.add(b);
+  const c=new THREE.Mesh(ubox,M(0x0d2a3f,{roughness:.08,metalness:.4}));c.scale.set(1.7,.6,2.3);c.position.set(0,1.28,.2);c.castShadow=true;car.add(c);
+  [[-.95,1.4],[.95,1.4],[-.95,-1.4],[.95,-1.4]].forEach(([x,z])=>{const w=new THREE.Mesh(new THREE.CylinderGeometry(.36,.36,.24,16),dark);w.rotation.z=Math.PI/2;w.position.set(x,.36,z);car.add(w)})}
+ B(.35,1.2,.25,white,16.6,0,-7.6);B(.22,.3,.04,M(0x111,{emissive:0x219ebc,emissiveIntensity:.8}),16.6,.8,-7.47,false); // wallbox
+ // planting: cypresses, olive trees, palms, hedges
+ const cyp=M(0x2f4a2c,{flatShading:true}),olive=M(0x7d8a5f,{flatShading:true}),bark=M(0x6d5b49);
+ [[21,-14],[21,-9],[21,-4],[21,1],[21,6]].forEach(([x,z])=>{const c=new THREE.Mesh(new THREE.ConeGeometry(.75,6.5,7),cyp);c.position.set(x,3.3,z);c.castShadow=true;V.add(c)});
+ [[-17,9],[-10,14],[19,10]].forEach(([x,z])=>{B(.3,1.6,.3,bark,x,0,z);for(let k=0;k<5;k++){const b=new THREE.Mesh(new THREE.IcosahedronGeometry(1,0),olive);b.scale.set(rnd(1.1,1.7),rnd(.8,1.1),rnd(1.1,1.7));b.position.set(x+rnd(-1,1),2.3+rnd(-.3,.6),z+rnd(-1,1));b.castShadow=true;V.add(b)}});
+ const frondM=new THREE.MeshStandardMaterial({color:0x3e7048,roughness:.9,side:THREE.DoubleSide,flatShading:true});
+ const frondG=new THREE.PlaneGeometry(.9,4.2,1,6);{const p=frondG.attributes.position;for(let i=0;i<p.count;i++){const y=p.getY(i)+2.1;p.setZ(i,-.09*y*y);p.setX(i,p.getX(i)*(1-y/5))}frondG.translate(0,2.1,0);frondG.computeVertexNormals()}
+ [[-6,14,9.5,.06],[16,13.5,11,-.08],[19,4,8,.1]].forEach(([x,z,h,lean])=>{const pg=new THREE.Group();pg.position.set(x,0,z);V.add(pg);
+  const tr=new THREE.Mesh(new THREE.CylinderGeometry(.18,.3,h,8),M(0x8f7d66));tr.position.y=h/2;tr.rotation.z=lean;tr.castShadow=true;pg.add(tr);
+  const top=new THREE.Vector3(-Math.sin(lean)*h/2*2,h,0);
+  for(let k=0;k<14;k++){const f=new THREE.Mesh(frondG,frondM);f.position.copy(top);f.rotation.set(0,k/14*Math.PI*2+rnd(0,.3),0);f.rotateX(-Math.PI/2+rnd(.15,.75));f.castShadow=true;pg.add(f)}});
+ B(.9,1,18,M(0x4f6e3a,{flatShading:true}),-22,0,6);B(.9,1,18,M(0x4f6e3a,{flatShading:true}),22,0,6);
+
+ /* ---------- rooftop arrays: low-tilt ballasted rows, like a real Costa del Sol flat roof ---------- */
+ const TILT=12*R;
+ const pGeo=new THREE.BoxGeometry(2.28,.035,1.13);
+ const faceMat=new THREE.MeshPhysicalMaterial({map:CELLS,color:0x8ea4cc,roughness:.35,metalness:.05,clearcoat:.5,clearcoatRoughness:.1,envMapIntensity:.3,emissive:0xffb703,emissiveIntensity:0});
+ const pMats=[alu,alu,faceMat,M(0xdfe3e6),alu,alu];
+ const arrays=[];
+ function arrayOn(cx,cy,cz,rows,cols,rowGap=2.95){const list=[];for(let rI=0;rI<rows;rI++)for(let c=0;c<cols;c++)list.push([cx+(rI-(rows-1)/2)*rowGap,cy,cz+(c-(cols-1)/2)*1.16]);return list}
+ const slots=[...arrayOn(-2.5,7.35,-3.6,4,8),...arrayOn(13.5,3.5,-4,2,6,3.1)];
+ const panelsIM=new THREE.InstancedMesh(pGeo,pMats,slots.length);
+ const ballast=new THREE.InstancedMesh(ubox,concrete,slots.length*2),rail=new THREE.InstancedMesh(ubox,alu,slots.length*2);
+ slots.forEach(([x,y,z],i)=>{dm.rotation.set(0,0,-TILT);dm.scale.set(1,1,1);dm.position.set(x,y+.42,z);dm.updateMatrix();panelsIM.setMatrixAt(i,dm.matrix);
+  dm.rotation.set(0,0,0);dm.scale.set(.38,.22,1.05);dm.position.set(x+.95,y+.11,z);dm.updateMatrix();ballast.setMatrixAt(i*2,dm.matrix);
+  dm.position.set(x-.95,y+.11,z);dm.updateMatrix();ballast.setMatrixAt(i*2+1,dm.matrix);
+  dm.scale.set(.05,.26,.05);dm.position.set(x+.9,y+.3,z-.5);dm.updateMatrix();rail.setMatrixAt(i*2,dm.matrix);
+  dm.scale.set(.05,.72,.05);dm.position.set(x-.9,y+.3,z-.5);dm.updateMatrix();rail.setMatrixAt(i*2+1,dm.matrix)});
+ panelsIM.castShadow=panelsIM.receiveShadow=true;ballast.castShadow=true;
+ V.add(panelsIM,ballast,rail);
+ B(.7,.9,.35,M(0xffffff,{roughness:.4}),4.2,7.35,-8.6);   // rooftop inverter
+ B(5.5,.12,.25,alu,1.2,7.35,-8.5,false);                   // cable tray
+
+ /* ---------- night lights ---------- */
+ const poolL=new THREE.PointLight(0x5fd3ff,0,18,1.6);poolL.position.set(4,.6,8.4);V.add(poolL);
+ const terL=new THREE.PointLight(0xffc27a,0,22,1.6);terL.position.set(0,3,4.5);V.add(terL);
+ const lampMat=M(0xffffff,{emissive:0xffd49a,emissiveIntensity:0});
+ [[-20,9],[-20,-4],[20,1],[20,-12],[-6,12.5],[14,12.5]].forEach(([x,z])=>{B(.1,1,.1,dark,x,0,z);B(.24,.2,.24,lampMat,x,1,z,false)});
+
+ /* ---------- lights ---------- */
+ const sunL=new THREE.DirectionalLight(0xfff2d6,3);sunL.castShadow=true;sunL.shadow.mapSize.set(2048,2048);
+ Object.assign(sunL.shadow.camera,{left:-34,right:34,top:34,bottom:-34,near:1,far:260});sunL.shadow.bias=-.0006;sunL.shadow.normalBias=.08;
+ scene.add(sunL,sunL.target);sunL.target.position.set(PX0,G,PZ0);
+ const hemi=new THREE.HemisphereLight(0xcfe8f5,0x6a6450,.7);scene.add(hemi);
+
+ /* ---------- sun-path diagram (2D, beside the scene) ---------- */
+ const spd=$('#spd');
+ const P=(alt,az,Rr=88)=>{const rr=(90-alt/R)/90*Rr;return [100+rr*Math.sin(az),100-rr*Math.cos(az)]};
+ function pathFor(ymdX){let d='';for(let m=0;m<1440;m+=8){const p=sunPos(dateAt(ymdX,m));if(p.alt>0){const [x,y]=P(p.alt,p.az);d+=(d?'L':'M')+x.toFixed(1)+','+y.toFixed(1)}}return d}
+ function drawSPD(){const y=ymd[0];
+  spd.innerHTML=`<circle cx="100" cy="100" r="88" fill="none" stroke="rgba(255,255,255,.28)"/><circle cx="100" cy="100" r="58.7" fill="none" stroke="rgba(255,255,255,.12)"/><circle cx="100" cy="100" r="29.3" fill="none" stroke="rgba(255,255,255,.12)"/>
+   <path d="M100 12V188M12 100H188" stroke="rgba(255,255,255,.12)"/>
+   <path d="${pathFor([y,5,21])}" fill="none" stroke="rgba(142,202,230,.55)" stroke-dasharray="3 3"/><path d="${pathFor([y,11,21])}" fill="none" stroke="rgba(142,202,230,.55)" stroke-dasharray="3 3"/>
+   <path d="${pathFor(ymd)}" fill="none" stroke="#ffb703" stroke-width="2"/>
+   <g transform="translate(100 100)"><rect x="-8" y="-6" width="16" height="12" fill="#fff"/><rect x="-6" y="-1" width="12" height="5" fill="#219ebc"/></g>
+   <text x="100" y="8" text-anchor="middle">N</text><text x="196" y="104" text-anchor="end">E</text><text x="100" y="199" text-anchor="middle">S</text><text x="4" y="104">${T('W')}</text>
+   <circle id="spdSun" r="6" fill="#ffb703" stroke="#023047" stroke-width="2"/>`}
+ function placeSPD(p){const s=$('#spdSun');if(!s)return;if(p.alt<=0){s.setAttribute('opacity',0);return}const [x,y]=P(p.alt,p.az);s.setAttribute('cx',x);s.setAttribute('cy',y);s.setAttribute('opacity',1)}
+
+ /* ---------- UI state ---------- */
+ {const con=heroEl.querySelector('.console');new ResizeObserver(()=>heroEl.style.setProperty('--cb',con.offsetHeight+'px')).observe(con)}
+ const slider=$('#tSlider'),btn=$('#play'),ico=$('#playIco'),tag={};
+ let ymd=madridToday(),mode='today',playing=false,userTouched=false;
+ const dayChips=document.querySelectorAll('.days button');
+ function setDay(m){mode=m;const y=madridToday()[0];ymd=m==='jun'?[y,5,21]:m==='dec'?[y,11,21]:madridToday();dayChips.forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===m));computeDay();apply()}
+ dayChips.forEach(b=>b.addEventListener('click',()=>{userTouched=true;setDay(b.dataset.d)}));
+ function computeDay(){let s=0,sr=null,ss=null;for(let m=0;m<1440;m+=10){const p=sunPos(dateAt(ymd,m));s+=arrayKW(p.alt,p.az,10,TILT)/6;if(p.alt>0&&sr===null)sr=m;if(p.alt>0)ss=m}
+  slider.style.setProperty('--sr',(sr/1440*100)+'%');slider.style.setProperty('--ss',(ss/1440*100)+'%');
+  const fm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+  $('#spdTxt').textContent=`${T('Sunrise')} ${fm(sr)} · ${T('Sunset')} ${fm(ss)}`;
+  const dt=new Date(Date.UTC(ymd[0],ymd[1],ymd[2],12));$('#tDate').textContent='· '+dt.toLocaleDateString(LOC(),{day:'numeric',month:'short',timeZone:'UTC'});$('#rDay').textContent=NUM(Math.round(s))+' kWh';drawSPD()}
+ const cur=new THREE.Vector3(0,1,0),curTarget=new THREE.Vector3();let first=true,kwNow=0;
+ function apply(){const min=+slider.value;const p=sunPos(dateAt(ymd,min));
+  $('#tTime').textContent=String(Math.floor(min/60)).padStart(2,'0')+':'+String(min%60).padStart(2,'0');
+  $('#rAlt').textContent=NUM(p.alt/R,1)+'°';$('#rAz').textContent=NUM(p.az/R)+'°';
+  kwNow=arrayKW(p.alt,p.az,10,TILT);$('#rKw').textContent=NUM(kwNow,1)+' kW';
+  curTarget.set(Math.cos(p.alt)*Math.sin(p.az),Math.sin(p.alt),-Math.cos(p.alt)*Math.cos(p.az)).normalize();
+  if(first){cur.copy(curTarget);first=false}placeSPD(p)}
+ slider.addEventListener('input',()=>{userTouched=true;stop();apply()});
+ function stop(){playing=false;ico.innerHTML='<path d="M3 1.5v13L14 8z"/>';btn.setAttribute('aria-label',T('Play a full day'))}
+ btn.addEventListener('click',()=>{userTouched=true;if(playing)return stop();playing=true;ico.innerHTML='<path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/>';btn.setAttribute('aria-label',T('Pause'))});
+ addEventListener('langchange',()=>{computeDay();apply()});
+ (function init(){computeDay();const now=madridNowMin();const p=sunPos(dateAt(ymd,now));
+  if(p.alt>4*R){slider.value=now;tag.textContent='Live sun over Fuengirola · 36.54° N'}else{slider.value=600;tag.textContent='Sun study over Fuengirola · drag to explore'}apply()})();
+ setInterval(()=>{if(!userTouched&&mode==='today'){const now=madridNowMin();const p=sunPos(dateAt(ymd,now));if(p.alt>4*R){slider.value=now;apply()}}},60000);
+
+ /* ---------- camera: from the hillside above, looking south over the villa to the sea ---------- */
+ let mx=0,my=0,sx=0,sy=0;
+ heroEl.addEventListener('pointermove',e=>{const b=host.getBoundingClientRect();mx=(e.clientX-b.left)/b.width-.5;my=(e.clientY-b.top)/b.height-.5});
+ let visible=true;watch(host,v=>visible=v);
+ const clock=new THREE.Clock();const tmp=new THREE.Vector3(),fogC=new THREE.Color(),hz=new THREE.Color();
+ function frame(){
+  requestAnimationFrame(frame);if(!visible)return;
+  const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
+  if(playing){let v=+slider.value+dt*70;if(v>1439)v=0;slider.value=v;apply()}
+  cur.lerp(curTarget,RM?1:.07).normalize();
+  const altD=Math.asin(cur.y)/R;
+  const day=SS(altD,-5,12),dusk=Math.max(0,1-Math.abs(altD-3)/11),night=1-SS(altD,-8,1);
+  skyU.uSun.value.copy(cur);skyU.uDay.value=day;skyU.uDusk.value=dusk;seaU.uT.value=t;
+  hz.setRGB(.02+.6*day+.5*dusk,.12+.71*day+.18*dusk,.2+.73*day-.05*dusk);fogC.copy(hz);scene.fog.color.copy(fogC);seaU.uFog.value.copy(fogC);
+  sunL.position.copy(cur).multiplyScalar(150).add(sunL.target.position);
+  sunL.intensity=SS(altD,-1,8)*3.4;sunL.color.setHSL(.09+.035*day,1,.97-.25*dusk);
+  hemi.intensity=.08+.62*day+.1*dusk;hemi.color.setHSL(.55,.5,.55+.3*day);scene.environmentIntensity=.08+.45*day;
+  glow.position.copy(cur).multiplyScalar(4400);glow.material.opacity=SS(altD,-4,1)*(.55+.45*dusk);
+  stars.material.opacity=night*.9;
+  clouds.forEach((c,i)=>{c.position.z+=dt*(3+i);if(c.position.z>2600)c.position.z=-1200;c.material.color.setRGB(.25+.75*day+.5*dusk,.3+.7*day+.2*dusk,.4+.6*day);c.material.opacity=.25+.4*day});
+  const lit=night;interior.emissiveIntensity=lit*1.5;townMat.emissiveIntensity=lit*1.1;villaMat.emissiveIntensity=lit*1.1;lampMat.emissiveIntensity=lit*2.5;
+  water.emissiveIntensity=lit*.9;poolL.intensity=lit*30;terL.intensity=lit*25;
+  faceMat.emissiveIntensity=Math.min(1,kwNow/8.6)*.05;
+  // camera
+  sx+=(mx-sx)*.04;sy+=(my-sy)*.04;
+  const sc=Math.min(1,scrollY/innerHeight);
+  const W=host.clientWidth,Hh=host.clientHeight,asp=W/Hh,narrow=innerWidth<=760;
+  const k=narrow?2.1:asp<1.3?1.2:1;
+  tmp.set(PX0-31*k-sx*8,G+16+(k-1)*12-sy*4+sc*8,PZ0-41*k+sx*6);
+  cam.position.copy(tmp);
+  const az=(145+sx*4)*R,pt=(-8-(k-1)*10)*R;
+  cam.lookAt(tmp.x+Math.sin(az)*Math.cos(pt)*100,tmp.y+Math.sin(pt)*100,tmp.z-Math.cos(az)*Math.cos(pt)*100);
+  if(narrow)cam.setViewOffset(W,Hh,W*.06,Hh*.2,W,Hh);else cam.setViewOffset(W,Hh,-W*(asp>1.4?.15:.07),0,W,Hh);
+  r.render(scene,cam);
+  if(!window.__heroReady){window.__heroReady=1;dispatchEvent(new Event('st-ready'))}
+ }
+ frame();
+})();
+
+/* ================= MODULE ANATOMY ================= */
+(function anatomy(){
+ const sec=$('#module'),canvas=$('#modGL'),host=canvas.parentNode;
+ const r=makeRenderer(canvas);const scene=new THREE.Scene();
+ const cam=new THREE.PerspectiveCamera(30,1,.1,200);sizer(r,cam,canvas);
+ const pm=new THREE.PMREMGenerator(r);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
+ scene.add(new THREE.HemisphereLight(0xbfe3f2,0x02233a,.7));
+ const key=new THREE.DirectionalLight(0xfff0d0,2.4);key.position.set(6,10,8);scene.add(key);
+ const rim=new THREE.DirectionalLight(0x8ecae6,1.6);rim.position.set(-8,-2,-6);scene.add(rim);
+ const W=3.4,H=2,T=.03;
+ const L=[
+  ['Aluminium frame','Anodised, corner-keyed frame for rigidity and fixing — specified for salt-air coastal sites.',new THREE.MeshStandardMaterial({color:0xc4ccd3,metalness:.9,roughness:.3}),'frame'],
+  ['Tempered glass','3.2 mm low-iron glass with anti-reflective coating lets more light through and shrugs off hail.',new THREE.MeshPhysicalMaterial({color:0xe8f6fb,transmission:.92,thickness:.2,roughness:.04,ior:1.5,transparent:true,opacity:.35,envMapIntensity:1.6}),'glass'],
+  ['Encapsulant (front)','A clear polymer layer that bonds glass to cells and seals out moisture.',new THREE.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.28,roughness:.5}),'eva'],
+  ['Monocrystalline cells','High-efficiency half-cut cells: if one string is shaded, the other half keeps producing.',new THREE.MeshPhysicalMaterial({map:CELLS,roughness:.25,metalness:.4,clearcoat:.8,emissive:0xffb703,emissiveIntensity:0}),'cells'],
+  ['Encapsulant (rear)','A second protective layer cushioning the cells from behind.',new THREE.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.28,roughness:.5}),'eva'],
+  ['Backsheet','A durable, weather-resistant rear layer that insulates and protects the module.',new THREE.MeshStandardMaterial({color:0xf2f4f5,roughness:.7}),'back'],
+  ['Junction box','Bypass diodes and output cables connecting the module safely into your system.',new THREE.MeshStandardMaterial({color:0x1b2530,roughness:.6}),'jbox']
+ ];
+ const ul=$('#layerList');
+ ul.innerHTML=L.map((l,i)=>`<li data-i="${i}"><div class="t"><span>${l[0]}</span><span>${String(i+1)}/7</span></div><p>${l[1]}</p></li>`).join('');
+ const lis=[...ul.children];
+ const grp=new THREE.Group();scene.add(grp);const parts=[];
+ L.forEach((l,i)=>{let o;
+  if(l[3]==='frame'){o=new THREE.Group();const fb=.07,fd=.12;[[W+fb*2,fd,fb,0,0,H/2+fb/2],[W+fb*2,fd,fb,0,0,-H/2-fb/2],[fb,fd,H,W/2+fb/2,0,0],[fb,fd,H,-W/2-fb/2,0,0]].forEach(a=>{const m=new THREE.Mesh(new THREE.BoxGeometry(a[0],a[1],a[2]),l[2]);m.position.set(a[3],a[4],a[5]);o.add(m)})}
+  else if(l[3]==='jbox'){o=new THREE.Group();const b=new THREE.Mesh(new THREE.BoxGeometry(.5,.08,.32),l[2]);o.add(b);
+   [-.5,.5].forEach(x=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,1,10),l[2]);c.rotation.z=Math.PI/2;c.position.set(x*1.1,0,0);o.add(c)});o.position.z=-.55}
+  else{const g=new THREE.BoxGeometry(W,l[3]==='cells'?.012:T,H);o=new THREE.Mesh(g,l[3]==='cells'?[l[2].clone(),l[2].clone(),l[2],l[2].clone(),l[2].clone(),l[2].clone()]:l[2]);
+   if(l[3]==='cells'){o.material.forEach((m,k)=>{if(k!==2){m.map=null;m.color.set(0x1a2c3f)}})}}
+  grp.add(o);parts.push({o,base:-i*.035});
+ });
+ grp.rotation.set(-.62,.0,0);
+ let p=0,vis=false,active=-1;
+ watch(sec,v=>vis=v);
+ const progress=()=>{const b=sec.getBoundingClientRect();const tot=b.height-innerHeight;p=THREE.MathUtils.clamp(-b.top/tot,0,1)};
+ addEventListener('scroll',progress,{passive:true});progress();
+ lis.forEach(li=>li.addEventListener('click',()=>{const i=+li.dataset.i;const b=sec.getBoundingClientRect();const tot=b.height-innerHeight;scrollTo({top:scrollY+b.top+tot*((i+.5)/7*.8+.1),behavior:RM?'auto':'smooth'})}));
+ const bar=$('#modBar');let sp=0;const clock=new THREE.Clock();
+ function frame(){requestAnimationFrame(frame);if(!vis)return;const t=clock.getElapsedTime();
+  sp+=(p-sp)*(RM?1:.08);
+  const e=THREE.MathUtils.smoothstep(sp,.04,.5);// explode amount
+  const narrow=innerWidth<=820;
+  parts.forEach((q,i)=>{q.o.position.y=q.base-(i-3)*e*(narrow?.42:.55)});
+  const ai=Math.min(6,Math.floor(THREE.MathUtils.clamp((sp-.1)/.8,0,.999)*7));
+  if(ai!==active){active=ai;lis.forEach((li,i)=>li.classList.toggle('on',i===ai))}
+  parts.forEach((q,i)=>{const m=q.o.material;const on=i===active;
+   q.o.scale.setScalar(THREE.MathUtils.lerp(q.o.scale.x,on?1.02:1,.1));
+   if(i===3&&m[2])m[2].emissiveIntensity=THREE.MathUtils.lerp(m[2].emissiveIntensity,on?.05+.03*Math.sin(t*3):0,.1)});
+  bar.style.setProperty('--p',(sp*100).toFixed(1)+'%');
+  grp.rotation.y=-.5+sp*1.1+(RM?0:Math.sin(t*.3)*.04);grp.rotation.x=.62-e*.12;
+  const asp=canvas.clientWidth/canvas.clientHeight;const d=narrow?Math.min(24,10.5/Math.min(1,asp*1.5)):12.5;cam.position.set(0,narrow?1.4:.8,d);cam.lookAt(0,narrow?-.3:-.2,0);const Wd=canvas.clientWidth,Hd=canvas.clientHeight;cam.setViewOffset(Wd,Hd,narrow?0:-Wd*.19,0,Wd,Hd);
+  r.render(scene,cam)}
+ frame();
+})();
+
+/* ================= SYSTEM FLOW ================= */
+(function system(){
+ const canvas=$('#sysGL'),host=canvas.parentNode;
+ const r=makeRenderer(canvas);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+ const scene=new THREE.Scene();
+ const cam=new THREE.OrthographicCamera(-10,10,10,-10,.1,200);const S=7.2;sizer(r,cam,host,S);
+ cam.position.set(20,18,20);cam.lookAt(0,1.2,0);
+ const pm=new THREE.PMREMGenerator(r);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.6;
+ const hemi=new THREE.HemisphereLight(0xffffff,0x8ecae6,.9);scene.add(hemi);
+ const sun=new THREE.DirectionalLight(0xfff1d6,2.6);sun.position.set(8,16,10);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-14,right:14,top:14,bottom:-14});sun.shadow.bias=-.0005;scene.add(sun);
+ const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.8},o));
+ const white=M(0xf4f2ee),deep=M(0x023047,{roughness:.5}),grey=M(0x9aa6b1,{metalness:.6,roughness:.35});
+ const add=(g,m,x,y,z,ry=0)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.rotation.y=ry;o.castShadow=o.receiveShadow=true;scene.add(o);return o};
+ const ground=add(new THREE.BoxGeometry(20,.4,14),M(0xe9eef1),0,-.2,0);
+ // house
+ add(new THREE.BoxGeometry(6,3.2,4.6),white,-1.5,1.6,-1.2);
+ add(new THREE.BoxGeometry(4.2,2.4,4.6),white,-2.4,4.4,-1.2);
+ const win=M(0x0d2a3f,{roughness:.1,metalness:.3});
+ add(new THREE.BoxGeometry(4.6,1.8,.05),win,-1.5,1.4,1.12);
+ // roof array (on lower roof right part + upper)
+ const pmat=[grey,grey,new THREE.MeshPhysicalMaterial({map:CELLS,roughness:.2,metalness:.35,clearcoat:1}),grey,grey,grey];
+ const arr=[];for(let i=0;i<3;i++)for(let j=0;j<2;j++){const p=add(new THREE.BoxGeometry(.9,.05,1.5),pmat,-3.6+i*1,5.9,-2.1+j*1.75);p.rotation.x=.35;arr.push(p)}
+ // inverter on wall, battery cabinet
+ const inv=add(new THREE.BoxGeometry(.9,1.1,.3),M(0xffffff,{roughness:.3}),2.1,1.8,.2,Math.PI/2);
+ add(new THREE.BoxGeometry(.6,.08,.02),M(0xffb703,{emissive:0xffb703,emissiveIntensity:.6}),2.27,2.1,.2,Math.PI/2);
+ const bat=add(new THREE.BoxGeometry(1.1,2,.6),deep,2.2,1,-1.9,Math.PI/2);
+ const batLvl=[];for(let i=0;i<5;i++){batLvl.push(add(new THREE.BoxGeometry(.04,.22,.5),M(0x219ebc,{emissive:0x219ebc,emissiveIntensity:.8}),2.52,.4+i*.3,-1.9))}
+ // carport + EV
+ add(new THREE.BoxGeometry(.15,2.6,.15),grey,4.5,1.3,1.6);add(new THREE.BoxGeometry(.15,2.6,.15),grey,8.4,1.3,1.6);
+ add(new THREE.BoxGeometry(.15,2.6,.15),grey,4.5,1.3,5.6);add(new THREE.BoxGeometry(.15,2.6,.15),grey,8.4,1.3,5.6);
+ add(new THREE.BoxGeometry(4.4,.12,4.4),white,6.45,2.65,3.6);
+ const car=new THREE.Group();scene.add(car);car.position.set(6.4,0,3.8);
+ const body=new THREE.Mesh(new THREE.BoxGeometry(1.9,.7,3.6),M(0x219ebc,{roughness:.25,metalness:.5}));body.position.y=.65;body.castShadow=true;car.add(body);
+ const cab=new THREE.Mesh(new THREE.BoxGeometry(1.7,.6,1.9),M(0x0d2a3f,{roughness:.1,metalness:.4}));cab.position.set(0,1.25,-.2);cab.castShadow=true;car.add(cab);
+ [[-.95,1.1],[.95,1.1],[-.95,-1.1],[.95,-1.1]].forEach(([x,z])=>{const w=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.22,20),M(0x1a1f24));w.rotation.z=Math.PI/2;w.position.set(x,.34,z);car.add(w)});
+ const charger=add(new THREE.BoxGeometry(.35,.9,.2),M(0xffffff,{roughness:.3}),4.75,1.2,3.8,Math.PI/2);
+ // grid pylon
+ const pyl=new THREE.Group();scene.add(pyl);pyl.position.set(-7.6,0,4.2);
+ const pm2=M(0x8a96a3,{metalness:.5,roughness:.4});
+ [[-.4,-.4],[.4,-.4],[-.4,.4],[.4,.4]].forEach(([x,z])=>{const b=new THREE.Mesh(new THREE.CylinderGeometry(.04,.06,5,6),pm2);b.position.set(x*.6,2.5,z*.6);b.rotation.set(z*.12,0,-x*.12);pyl.add(b)});
+ const arm=new THREE.Mesh(new THREE.BoxGeometry(2.4,.08,.08),pm2);arm.position.y=4.4;pyl.add(arm);
+ // flows
+ const P=(...a)=>new THREE.Vector3(...a);
+ const paths={
+  solarHouse:[P(-2.6,6.1,-1.2),P(-.4,5.2,-.4),P(1.9,3.2,.2),P(2.1,1.8,.2),P(0,1.6,1.2)],
+  solarBat:[P(-2.6,6.1,-1.2),P(.6,5,-1.4),P(1.9,3,.2),P(2.2,1.6,-1.2),P(2.3,1.2,-1.9)],
+  solarEV:[P(-2.6,6.1,-1.2),P(.6,5,-.2),P(2.1,1.8,.2),P(3.6,1.4,2.4),P(4.75,1.3,3.8),P(6.0,.9,3.8)],
+  solarGrid:[P(-2.6,6.1,-1.2),P(-4.4,5.6,1),P(-6.4,5,3.2),P(-7.6,4.5,4.2)],
+  batHouse:[P(2.3,1.2,-1.9),P(1.6,1.4,-.6),P(0,1.6,1.2)],
+  batEV:[P(2.3,1.2,-1.9),P(2.8,1,.6),P(4.75,1.3,3.8),P(6,.9,3.8)],
+  gridHouse:[P(-7.6,4.5,4.2),P(-5,3.2,2.6),P(-2.2,1.8,1.4),P(0,1.6,1.2)],
+  gridEV:[P(-7.6,4.5,4.2),P(-2,3.4,5),P(3.6,1.6,4.6),P(4.75,1.3,3.8),P(6,.9,3.8)]
+ };
+ const col={solar:0xffb703,bat:0x219ebc,grid:0x8a96a3};
+ const flows={};const pg=new THREE.BoxGeometry(.11,.11,.11);
+ Object.entries(paths).forEach(([k,pts])=>{const curve=new THREE.CatmullRomCurve3(pts);const kind=k.startsWith('solar')?'solar':k.startsWith('bat')?'bat':'grid';
+  const tube=new THREE.Mesh(new THREE.TubeGeometry(curve,64,.025,6),new THREE.MeshBasicMaterial({color:col[kind],transparent:true,opacity:0}));scene.add(tube);
+  const n=16;const mesh=new THREE.InstancedMesh(pg,new THREE.MeshBasicMaterial({color:col[kind],transparent:true,opacity:0}),n);mesh.frustumCulled=false;scene.add(mesh);
+  flows[k]={curve,tube,mesh,n,a:0,target:0,speed:.14+Math.random()*.04}});
+ const modes=[
+  {name:'Midday',on:{solarHouse:1,solarBat:1,solarEV:1,solarGrid:1},sun:1,bat:[0,1],m:[['Solar',8.2,'var(--amber)'],['Home',2.1,'var(--deep)'],['Battery',+3.1,'var(--cer)'],['EV',1.9,'var(--cer)'],['Grid export',1.1,'#8a96a3']],note:'Panels cover the house, charge the battery and the car; the small surplus is exported.'},
+  {name:'Evening',on:{solarHouse:.5,batHouse:1,batEV:1},sun:.3,bat:[1,-1],m:[['Solar',1.2,'var(--amber)'],['Home',2.9,'var(--deep)'],['Battery',-2.4,'var(--cer)'],['EV',.7,'var(--cer)'],['Grid import',0,'#8a96a3']],note:'Stored midday energy now powers dinner, lights and AC — no grid import.'},
+  {name:'Night',on:{batHouse:.6,gridEV:1},sun:0,bat:[1,-.5],m:[['Solar',0,'var(--amber)'],['Home',.8,'var(--deep)'],['Battery',-.8,'var(--cer)'],['EV',3.7,'var(--cer)'],['Grid import',3.7,'#8a96a3']],note:'Battery covers the base load; the car tops up overnight on an off-peak tariff.'}
+ ];
+ let mode=0;const meter=$('#meter');
+ function setMode(i){mode=i;document.querySelectorAll('.modes button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===i));
+  Object.keys(flows).forEach(k=>flows[k].target=modes[i].on[k]||0);
+  const mm=modes[i];meter.innerHTML=`<h3>${T(mm.name)} · ${T('power flow')}</h3>`+mm.m.map(([n,v,c])=>`<div class="r"><span>${T(n)}</span><i style="--w:${Math.min(100,Math.abs(v)/8.2*100)}%;--c:${c}"></i><b>${v>0&&n==='Battery'?'+':''}${NUM(v,1)} kW</b></div>`).join('')+`<small>${T(mm.note)} ${T('Illustrative values for a 10 kWp home system.')}</small>`}
+ addEventListener('langchange',()=>setMode(mode));
+ document.querySelectorAll('.modes button').forEach(b=>b.addEventListener('click',()=>setMode(+b.dataset.m)));setMode(0);
+ let vis=false;watch(host,v=>vis=v);
+ const dummy=new THREE.Object3D(),clock=new THREE.Clock();let sunK=1,bl=.6;
+ const bg=new THREE.Color();
+ function frame(){requestAnimationFrame(frame);if(!vis)return;const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
+  const md=modes[mode];sunK+=(md.sun-sunK)*.05;
+  sun.intensity=.25+2.4*sunK;hemi.intensity=.35+.6*sunK;scene.environmentIntensity=.25+.4*sunK;
+  sun.color.setHSL(.09+.03*sunK,1,.75+.2*sunK);
+  bg.setRGB(.06+.85*sunK,.16+.77*sunK,.24+.72*sunK);r.setClearColor(bg,1);
+  bl=THREE.MathUtils.clamp(bl+md.bat[1]*dt*.08,.12,1);batLvl.forEach((b,i)=>b.material.emissiveIntensity=(i+1)/5<=bl+.05?.9:.05);
+  Object.values(flows).forEach(f=>{f.a+=(f.target-f.a)*.06;f.tube.material.opacity=f.a*.35;f.mesh.material.opacity=f.a;
+   for(let i=0;i<f.n;i++){const u=((t*f.speed*(RM?0:1))+i/f.n)%1;f.curve.getPointAt(u,dummy.position);dummy.scale.setScalar(f.a>.02?1:0);dummy.updateMatrix();f.mesh.setMatrixAt(i,dummy.matrix)}
+   f.mesh.instanceMatrix.needsUpdate=true});
+  r.render(scene,cam)}
+ frame();
+})();
+</script>
+</body>
+</html>
