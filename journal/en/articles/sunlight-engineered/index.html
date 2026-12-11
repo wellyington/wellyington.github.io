@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17484d">
+<script>
+  /* Set the theme before first paint — no flash. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("journal-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/journal/assets/css/journal.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="describedby" type="text/markdown" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Wellyington — Journal" href="/journal/en/feed.xml">
+<link rel="alternate" hreflang="en" href="https://wellyington.github.io/journal/en/articles/sunlight-engineered/">
+<link rel="alternate" hreflang="x-default" href="https://wellyington.github.io/journal/en/articles/sunlight-engineered/">
+<link rel="alternate" hreflang="es" href="https://wellyington.github.io/journal/es/articles/luz-solar-a-medida/">
+<link rel="alternate" hreflang="pt-BR" href="https://wellyington.github.io/journal/pt/articles/luz-do-sol-sob-medida/">
+<link rel="alternate" hreflang="ru" href="https://wellyington.github.io/journal/ru/articles/solntse-po-proektu/">
+<link rel="alternate" hreflang="de" href="https://wellyington.github.io/journal/de/articles/sonnenlicht-nach-mass/">
+<script src="/js/consent.js" data-ga="G-4XBY16BPLY" data-bg="rgb(var(--fg))" data-fg="rgb(var(--bg))" defer></script>
+<title>Solar Installer Website Design: SureTech, Fuengirola · Wellyington</title>
+<meta name="description" content="A one-page website for SureTech, bespoke solar energy systems in Fuengirola: a 3D villa lit by the real sun, an exploded solar module, a live power-flow dior...">
+<meta name="keywords" content="solar panel installer website design, website for a solar energy company in Spain, solar panel calculator for a website, how many solar panels do I need for my electricity bill, real-time sun position 3D website, exploded view of a solar panel layers, solar battery and EV charging explained, first website for a business that only has Facebook, web designer on the Costa del Sol, 100 days 100 websites challenge">
+<meta name="author" content="Wellyington">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://wellyington.github.io/journal/en/articles/sunlight-engineered/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wellyington — Journal">
+<meta property="og:title" content="Solar Installer Website Design: SureTech, Fuengirola">
+<meta property="og:description" content="A one-page website for SureTech, bespoke solar energy systems in Fuengirola: a 3D villa lit by the real sun, an exploded solar module, a live power-flow dior...">
+<meta property="og:url" content="https://wellyington.github.io/journal/en/articles/sunlight-engineered/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:image" content="https://wellyington.github.io/images/journal/100-days-day-22/10-landscape.webp">
+<meta property="og:image:alt" content="Case study cover of the SureTech website: Design Challenge Day 22, Bespoke solar energy systems, a desktop with a 3D villa with solar panels on a hillside above the sea under the headline Sunlight, engineered for your property, beside a phone with the full-screen menu.">
+<meta property="article:published_time" content="2026-12-11T13:00:00+01:00">
+<meta property="article:modified_time" content="2026-12-11T13:00:00+01:00">
+<meta property="article:author" content="https://wellyington.github.io/">
+<meta property="article:section" content="100 Days">
+<meta property="article:tag" content="solar panel installer website design">
+<meta property="article:tag" content="website for a solar energy company in Spain">
+<meta property="article:tag" content="solar panel calculator for a website">
+<meta property="article:tag" content="how many solar panels do I need for my electricity bill">
+<meta property="article:tag" content="real-time sun position 3D website">
+<meta property="article:tag" content="exploded view of a solar panel layers">
+<meta property="article:tag" content="solar battery and EV charging explained">
+<meta property="article:tag" content="first website for a business that only has Facebook">
+<meta property="article:tag" content="web designer on the Costa del Sol">
+<meta property="article:tag" content="100 days 100 websites challenge">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Solar Installer Website Design: SureTech, Fuengirola">
+<meta name="twitter:description" content="A one-page website for SureTech, bespoke solar energy systems in Fuengirola: a 3D villa lit by the real sun, an exploded solar module, a live power-flow dior...">
+<meta name="twitter:image" content="https://wellyington.github.io/images/journal/100-days-day-22/10-landscape.webp">
+<meta name="twitter:image:alt" content="Case study cover of the SureTech website: Design Challenge Day 22, Bespoke solar energy systems, a desktop with a 3D villa with solar panels on a hillside above the sea under the headline Sunlight, engineered for your property, beside a phone with the full-screen menu.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://wellyington.github.io/journal/en/articles/sunlight-engineered/#article",
+      "url": "https://wellyington.github.io/journal/en/articles/sunlight-engineered/",
+      "mainEntityOfPage": "https://wellyington.github.io/journal/en/articles/sunlight-engineered/",
+      "headline": "Solar Installer Website Design: SureTech, Fuengirola",
+      "alternativeHeadline": "sunlight, engineered",
+      "description": "A one-page website for SureTech, bespoke solar energy systems in Fuengirola: a 3D villa lit by the real sun, an exploded solar module, a live power-flow dior...",
+      "inLanguage": "en",
+      "datePublished": "2026-12-11T13:00:00+01:00",
+      "dateModified": "2026-12-11T13:00:00+01:00",
+      "articleSection": "100 Days",
+      "keywords": "solar panel installer website design, website for a solar energy company in Spain, solar panel calculator for a website, how many solar panels do I need for my electricity bill, real-time sun position 3D website, exploded view of a solar panel layers, solar battery and EV charging explained, first website for a business that only has Facebook, web designer on the Costa del Sol, 100 days 100 websites challenge",
+      "image": { "@type": "ImageObject", "url": "https://wellyington.github.io/images/journal/100-days-day-22/10-landscape.webp", "caption": "Case study cover of the SureTech website: Design Challenge Day 22, Bespoke solar energy systems, a desktop with a 3D villa with solar panels on a hillside above the sea under the headline Sunlight, engineered for your property, beside a phone with the full-screen menu." },
+      "about": {
+        "@type": "Organization",
+        "name": "SureTech"
+      },
+      "isPartOf": { "@type": "CreativeWorkSeries", "name": "100 Days", "url": "https://wellyington.github.io/journal/en/" },
+      "author": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" },
+      "publisher": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Journal", "item": "https://wellyington.github.io/journal/en/" },
+        { "@type": "ListItem", "position": 2, "name": "sunlight, engineered", "item": "https://wellyington.github.io/journal/en/articles/sunlight-engineered/" }
+      ]
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body class="layout-article">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="bar" data-header>
+  <a href="/journal/en/" class="bar-cell bar-brand" aria-label="Wellyington Journal">
+    <span class="wordmark">Wellyington</span>
+    <span class="wordmark-dot" aria-hidden="true"></span>
+    <span class="bar-kicker">/ journal</span>
+  </a>
+
+  <div class="bar-cell bar-ticker">
+    <p class="sr-only">Local times and what I'm working on.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" data-marquee><span class="tick tick--home">
+          <span>Estepona</span>
+          <span class="mono" data-clock="Europe/Madrid">--:--:--</span>
+          <span class="dim">CET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>London</span>
+          <span class="mono" data-clock="Europe/London">--:--:--</span>
+          <span class="dim">GMT</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>New York</span>
+          <span class="mono" data-clock="America/New_York">--:--:--</span>
+          <span class="dim">ET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>Dubai</span>
+          <span class="mono" data-clock="Asia/Dubai">--:--:--</span>
+          <span class="dim">GST</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Now writing</span><span>notes on shipping small</span></span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Now listening</span><span>Wellyington — studio drafts</span></span>
+        <span class="tick-sep">/</span></div>
+    </div>
+  </div>
+
+  <nav class="bar-cell lang-switch" aria-label="Language">
+    <a href="/journal/en/articles/sunlight-engineered/" hreflang="en" lang="en" data-set-lang="en" aria-current="true" title="English">EN</a><a href="/journal/es/articles/luz-solar-a-medida/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/luz-do-sol-sob-medida/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/solntse-po-proektu/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/sonnenlicht-nach-mass/" hreflang="de" lang="de" data-set-lang="de" title="Deutsch">DE</a>
+  </nav>
+
+  <button type="button" class="bar-cell theme-toggle" data-theme-toggle aria-pressed="false"
+          aria-label="Switch to dark theme" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme">
+    <span class="roll label"><span class="theme-word" data-light="Light" data-dark="Dark"></span><span class="theme-word" data-light="Light" data-dark="Dark" aria-hidden="true"></span></span>
+    <span class="theme-square" aria-hidden="true"><span></span></span>
+  </button><span class="progress" aria-hidden="true"><span data-progress></span></span></header>
+
+<button type="button" class="menu-btn" data-menu-btn aria-label="Open menu" data-label-open="Open menu" data-label-close="Close menu" aria-expanded="false" aria-controls="menu">
+  <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+</button>
+
+  <div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Navigation" aria-hidden="true" inert data-menu>
+  <div class="menu-grid">
+    <nav aria-label="Navigation">
+      <p class="label">Navigation</p>
+      <ul class="menu-links"><li>
+          <a href="/journal/en/" class="rollable">
+            <span class="roll"><span>journal.</span><span aria-hidden="true">journal.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/en/archive/" class="rollable">
+            <span class="roll"><span>archive.</span><span aria-hidden="true">archive.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/en/about/" class="rollable">
+            <span class="roll"><span>about.</span><span aria-hidden="true">about.</span></span>
+          </a>
+        </li><li>
+          <a href="https://wellyington.github.io/" target="_blank" rel="noopener" class="rollable">
+            <span class="roll"><span>main site.</span><span aria-hidden="true">main site.</span></span>
+          </a>
+        </li></ul>
+    </nav>
+
+    <div class="menu-latest">
+      <p class="label">Latest entries</p><ol><li>
+          <a href="/journal/en/articles/sunlight-engineered/" class="menu-entry">
+            <span class="mono dim">No. 025</span>
+            <span>sunlight, engineered<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/en/articles/no-scaffolding/" class="menu-entry">
+            <span class="mono dim">No. 024</span>
+            <span>no scaffolding<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/en/articles/every-website-starts-with-a-cube/" class="menu-entry">
+            <span class="mono dim">No. 023</span>
+            <span>every website starts with a cube<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/en/articles/hosted-like-home/" class="menu-entry">
+            <span class="mono dim">No. 022</span>
+            <span>hosted like home<span class="dot">.</span></span>
+          </a>
+        </li></ol></div>
+  </div>
+
+  <div class="menu-foot">
+    <nav class="lang-switch lang-switch--menu" aria-label="Language"><a href="/journal/en/articles/sunlight-engineered/" hreflang="en" lang="en" data-set-lang="en" aria-current="true" title="English">EN</a><a href="/journal/es/articles/luz-solar-a-medida/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/luz-do-sol-sob-medida/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/solntse-po-proektu/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/sonnenlicht-nach-mass/" hreflang="de" lang="de" data-set-lang="de" title="Deutsch">DE</a></nav>
+    <a class="label rollable" href="/journal/en/feed.xml"><span class="roll"><span>RSS feed →</span><span aria-hidden="true">RSS feed →</span></span></a>
+  </div>
+</div>
+
+
+  <main id="main" tabindex="-1">
+    <article class="entry">
+
+  <div class="rail entry-bar">
+    <a href="/journal/en/" class="entry-cell entry-back rollable"><span class="roll"><span>← journal</span><span aria-hidden="true">← journal</span></span></a>
+    <span class="entry-cell mono">No. 025</span>
+    <span class="entry-cell label">100 Days</span>
+    <time class="entry-cell" datetime="2026-12-11T13:00:00+01:00">11 December 2026</time>
+    <span class="entry-cell">16 min read</span>
+  </div>
+
+  <header class="rail entry-head">
+    <h1 class="entry-title">sunlight, engineered<span class="dot">.</span></h1><p class="entry-lede">Day twenty-two of a hundred: a first website for SureTech, a solar installer in Fuengirola that until now only had a Facebook page, with a 3D villa lit by the real position of the sun over the coast, a solar module that comes apart layer by layer, a house whose power flows change with the time of day, and an estimator that sizes a system from your electricity bill.</p></header>
+
+  <div class="rail entry-cover">
+    <div class="cover cover--lg"><img src="https://wellyington.github.io/images/journal/100-days-day-22/10-landscape.webp" alt="Case study cover of the SureTech website: Design Challenge Day 22, Bespoke solar energy systems, a desktop with a 3D villa with solar panels on a hillside above the sea under the headline Sunlight, engineered for your property, beside a phone with the full-screen menu." fetchpriority="high" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>No. 025</span>
+</div>
+<p class="caption label">Day twenty-two. A website for SureTech.</p></div>
+
+  <div class="rail entry-grid">
+    <aside class="entry-aside" aria-label="on this page.">
+      <div class="entry-aside-inner">
+        <nav class="toc" data-toc hidden>
+          <p class="label">on this page.</p>
+          <ol data-toc-list></ol>
+        </nav>
+        <div class="share">
+          <p class="label">share.</p>
+          <button type="button" class="share-btn rollable" data-copy-link data-copied="copied."><span class="roll"><span>copy link</span><span aria-hidden="true">copy link</span></span></button>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://x.com/intent/post?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fen%2Farticles%2Fsunlight-engineered%2F&text=sunlight%2C+engineered"><span class="roll"><span>post on X</span><span aria-hidden="true">post on X</span></span></a>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fen%2Farticles%2Fsunlight-engineered%2F"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="prose" data-prose>
+      <p>On 11 December I posted the twenty-second note of this run, the challenge Ramiah Trask set: a hundred days, a hundred businesses, a hundred websites. Day one was a family builder in the Marina Alta. <a href="https://wellyington.github.io/journal/en/articles/built-before-the-yes/">That page is here.</a> Day two was a theatre in Málaga. <a href="https://wellyington.github.io/journal/en/articles/room-for-a-whole-season/">That one is here.</a> Day three was a family restaurant in Estepona. <a href="https://wellyington.github.io/journal/en/articles/a-seat-at-the-long-table/">That one is here.</a> Day four was a private property practice in Málaga. <a href="https://wellyington.github.io/journal/en/articles/judgement-over-volume/">That one is here.</a> Day five was a tasting-menu restaurant in Motril. <a href="https://wellyington.github.io/journal/en/articles/as-careful-as-the-kitchen/">That one is here.</a> Day six was a rotisserie chicken house in Estepona. <a href="https://wellyington.github.io/journal/en/articles/from-the-counter-to-the-ticket/">That one is here.</a> Day seven was a family-run hotel in Kavos, Corfu. <a href="https://wellyington.github.io/journal/en/articles/the-same-pool-after-dark/">That one is here.</a> Day eight was three houses in Málaga’s old town. <a href="https://wellyington.github.io/journal/en/articles/three-houses-one-front-door/">That one is here.</a> Day nine was a model agency in Marbella and London. <a href="https://wellyington.github.io/journal/en/articles/let-the-photographs-talk/">That one is here.</a> Day ten was a Pilates studio in Marbella. <a href="https://wellyington.github.io/journal/en/articles/quality-over-trends/">That one is here.</a> Day eleven was a virtual assistant in Leeds. <a href="https://wellyington.github.io/journal/en/articles/everything-in-its-place/">That one is here.</a> Day twelve was a beach club in Estepona. <a href="https://wellyington.github.io/journal/en/articles/a-whole-day-by-the-sea/">That one is here.</a> Day thirteen was a creative agency in Riyadh and Fujairah. <a href="https://wellyington.github.io/journal/en/articles/a-brand-that-keeps-moving/">That one is here.</a> Day fourteen was an air-conditioning installer in Estepona. <a href="https://wellyington.github.io/journal/en/articles/designing-the-air/">That one is here.</a> Day fifteen was a DJ from Málaga. <a href="https://wellyington.github.io/journal/en/articles/order-in-the-mix/">That one is here.</a> Day sixteen was a Belgian chocolate boutique in Marbella. <a href="https://wellyington.github.io/journal/en/articles/by-weight-by-hand/">That one is here.</a> Day seventeen was a real estate agency in São José dos Pinhais, Brazil. <a href="https://wellyington.github.io/journal/en/articles/the-right-address/">That one is here.</a> Day eighteen was a private chauffeur service in Marbella. <a href="https://wellyington.github.io/journal/en/articles/arrive-unhurried/">That one is here.</a> Day nineteen was a small shop making western apparel to order. <a href="https://wellyington.github.io/journal/en/articles/a-lot-of-wild/">That one is here.</a> Day twenty was a hosting team that looks after nine holiday homes between Marbella and Estepona. <a href="https://wellyington.github.io/journal/en/articles/hosted-like-home/">That one is here.</a> Day twenty-one was a company that cleans tall buildings with drones. <a href="https://wellyington.github.io/journal/en/articles/no-scaffolding/">That one is here.</a></p>
+
+<p>Today’s business is SureTech, a solar energy company in Fuengirola. They design, supply and install solar systems for homes, villas, residential developments and businesses along the Costa del Sol, along with batteries, car chargers and monitoring. They don’t have a website at all. Everything they show the world is on a Facebook page.</p>
+
+<p>The site is here: <a href="https://wellyington.github.io/challenge/day22/">SureTech, day twenty-two</a>.</p>
+
+<h2 id="a-first-website-not-a-redesign">a first website, not a redesign</h2>
+
+<p>Most days in this challenge start with an existing site and the question of what it could be. This one started from nothing, which changes the job. There is no old page to improve on, no layout people are used to, no structure to keep. There is a company, its logo, its colours, its services and a Facebook page.</p>
+
+<p>It also changes who the page has to convince. Someone thinking about solar panels on their villa isn’t buying a product they can hold. They are buying a promise about the next twenty years: that the panels will make enough electricity, that the numbers on the quote are real, that the installer will still answer the phone in year eight. A solar company’s website has to explain something invisible, sunlight turning into money, and make it believable.</p>
+
+<p>So the brief from the client was the usual one, modern, high-end, easy to use, no rounded corners, their logo and their palette, and on top of it a good deal of 3D about the product itself. A few days ago I wrote a long joke about Three.js, <a href="https://wellyington.github.io/journal/en/articles/every-website-starts-with-a-cube/">every website starts with a cube</a>, and its serious point was that 3D only belongs on a page when it does a job. Here it has three: show where the sun is, show what is inside a panel, and show where the electricity goes.</p>
+
+<p><img src="/images/journal/100-days-day-22/01-cover.webp" alt="Design Challenge Day 22: Sunlight, engineered for your property. A desktop with a 3D villa above the coast, solar panels on its roof, and a sun slider along the bottom, beside a phone with the same hero and the estimate your system button." />
+<em>Day twenty-two: a solar company’s first website, lit by the actual sun.</em></p>
+
+<h2 id="the-real-sun-over-fuengirola">the real sun over Fuengirola</h2>
+
+<p>The hero is a 3D scene: a modern white villa on a hillside above the sea, with a pool, palm trees, a terrace with a pergola and a solar array across its flat roof. Around it, other buildings step down the slope towards the water, and clouds drift slowly across the sky. The camera looks from the hill above, south over the villa to the sea.</p>
+
+<p>The light on that villa isn’t decorative. The page works out where the sun is over Fuengirola, at 36.54 degrees north, for the date and time you open it, using the same kind of astronomical formulas that solar engineers use. If the sun is up when you visit, the scene shows the sun as it is right now, and a small label says live sun over Fuengirola. Leave the page open, and once a minute the sun moves on. If you visit at night, the scene starts at ten in the morning instead, so the first thing you see isn’t a dark hillside, and the label changes to sun study, drag to explore.</p>
+
+<p>Along the bottom of the hero sits a time bar. Drag the sun and the light sweeps across the scene: long shadows in the morning, the pool bright at midday, warm orange at dusk, and then night, with the windows of the villa and the town lit up, street lamps on, and stars over the sea. A play button runs a whole day in about twenty seconds. Three buttons switch the date: today, the 21st of June and the 21st of December, the longest and shortest days of the year.</p>
+
+<p>Beside the slider, four live readings: the sun’s altitude, its azimuth, what a ten-kilowatt array would be producing at that moment, and how much it would make over the whole day if the sky stayed clear. On the 11th of December, at lunchtime, it says about 30 degrees, 4.8 kW and 27 kWh. Switch to the 21st of June and the daily figure jumps.</p>
+
+<p>In the top corner, a small sun path diagram draws the day’s arc across a compass, with the June and December arcs for comparison, the sun’s current position on it, and today’s sunrise and sunset times.</p>
+
+<p>None of this is a gimmick for its own sake. The single most important thing about a solar installation is where the sun is, through the day and through the year, and this is the first thing the page shows you.</p>
+
+<h2 id="services-technology-systems-projects-estimate-contact">services, technology, systems, projects, estimate, contact</h2>
+
+<p>On a computer, the header holds the logo, six sections, a switch between English and Spanish, and a yellow book a site survey button. The page opens in Spanish if your browser is set to Spanish, and in English otherwise, and it remembers if you switch.</p>
+
+<p>On a phone, the menu opens a full-screen navy panel where each link has a short line beside it to say what you’ll find there: services, what we do; technology, inside a module; systems, store and charge; projects, our work; estimate, size your roof; contact, site survey. At the bottom, the survey button, Fuengirola, Costa del Sol, and a link to Facebook.</p>
+
+<p><img src="/images/journal/100-days-day-22/02-menu.webp" alt="The menu open on a phone: Services, Technology, Systems, Projects, Estimate and Contact, each with a short description, on a full-screen navy panel, with the EN and ES switch, the book a site survey button and a Facebook link." />
+<em>Six sections, each with a line that says what is behind it.</em></p>
+
+<h2 id="the-resource">the resource</h2>
+
+<p>Under the hero, the page states the case plainly: the Costa del Sol gives every roof an extraordinary resource, and SureTech designs the system that captures it, precisely, for your property.</p>
+
+<p>Three figures follow, and each one is there to answer a question. About 1,650 kilowatt hours per kilowatt peak, the typical yearly output of a well-oriented array in Málaga province, which answers how much a panel here actually makes. 36.5 degrees north, Fuengirola’s latitude, which is why the sun climbs high all year. And three times, the gap between a long June day and a short December one, which is why good design has to balance the seasons rather than size everything for summer. Under them, a line in small print says where the yield figure comes from: PVGIS, the European Commission’s solar data service, and that real output depends on orientation, tilt and shading.</p>
+
+<p><img src="/images/journal/100-days-day-22/03-resource.webp" alt="The Resource section on a phone and two desktops: The Costa del Sol gives every roof an extraordinary resource, with three figures, about 1,650 kWh per kWp, 36.5 degrees north and three times from winter to summer, above the services grid." />
+<em>Three figures, and a note on where the main one comes from.</em></p>
+
+<h2 id="one-partner-from-first-sketch-to-decades-of-output">one partner, from first sketch to decades of output</h2>
+
+<p>The services come next, in a grid of six, each with a simple line icon drawn for the page. System design and engineering, with the output modelled before anything is installed. Supply and installation, with panels, inverters and mounting from leading European manufacturers. Battery storage. EV charging integration, so a car runs on the roof’s own sunshine. Monitoring and energy management. And maintenance and support. Above them, one sentence that matters more than the six cards: every service is delivered in-house or with hand-picked partners, so one team is accountable for the whole system.</p>
+
+<p><img src="/images/journal/100-days-day-22/04-services.webp" alt="The Services section on a phone and two desktops: One partner, from first sketch to decades of output, with six service cards from system design and engineering to maintenance and support." />
+<em>Six services, and one team accountable for all of them.</em></p>
+
+<h2 id="seven-layers">seven layers</h2>
+
+<p>Most people have never looked closely at a solar panel. They know it is dark blue or black and sits on a roof. So the technology section takes one apart.</p>
+
+<p>On a dark background, a single 3D module floats at an angle. As you scroll, it separates, layer by layer, like an exploded drawing in an engineering manual. A list beside it names each layer as it lifts away, with its number out of seven and one line on what it does. The aluminium frame, anodised and corner-keyed, specified for salt-air coastal sites. Tempered glass, 3.2 millimetres of low-iron glass with an anti-reflective coating that lets more light through and shrugs off hail. The front encapsulant, a clear polymer that bonds the glass to the cells and keeps moisture out. The monocrystalline cells, half-cut, so if one half is shaded, the other keeps producing. The rear encapsulant. The backsheet. And the junction box, with the bypass diodes and output cables that connect the panel to the rest of the system.</p>
+
+<p>By the end, a visitor who started out thinking of a panel as a dark rectangle knows it is seven different things, each with a reason to be there. That is a much better place to start a conversation about quality than a list of brand names.</p>
+
+<p><img src="/images/journal/100-days-day-22/05-module.webp" alt="The Technology section on a phone and two desktops: Seven layers, built to work for decades. A 3D solar module separated into its frame, glass, encapsulant, cells and backsheet, with the encapsulant (rear) and backsheet layers highlighted in the list." />
+<em>One module, pulled apart as you scroll.</em></p>
+
+<h2 id="generate-store-drive">generate, store, drive</h2>
+
+<p>The next question a homeowner asks is what happens at night. The systems section answers it with a small 3D diorama: a white house with panels on the roof, a battery on the wall, a carport with an electric car and a charger, and an electricity pylon at the edge of the plot.</p>
+
+<p>Three buttons switch the time of day: midday, evening and night. Each one changes the light, and coloured streams of tiny blocks flow along the wires between the parts: amber for solar, blue for the battery, grey for the grid. At midday, the panels feed the house, fill the battery, charge the car and send a small surplus out to the grid. In the evening, the sun is low, and the battery takes over the house and the car, with nothing drawn from the grid. At night, the battery covers the small base load, and the car tops up from the grid on a cheaper overnight tariff. The battery on the wall fills and empties to match.</p>
+
+<p>A panel beside the diorama gives the power flow in kilowatts for each moment, Solar 8.2, Home 2.1, Battery plus 3.1, EV 1.9, Grid export 1.1 at midday, with a sentence explaining what is happening. It is labelled clearly as illustrative values for a ten-kilowatt home system, which is what they are. Under the diorama, three short cards describe battery storage, EV charging and monitoring.</p>
+
+<p><img src="/images/journal/100-days-day-22/06-system.webp" alt="The Systems section on a phone and two desktops: Generate, store, drive. Around the clock. A 3D house with solar panels, a battery and an electric car under a carport, with amber energy flows at midday, and a power-flow panel listing solar, home, battery, EV and grid export in kilowatts." />
+<em>Midday, evening and night, and where every kilowatt goes.</em></p>
+
+<h2 id="installed-on-the-coast-built-for-the-coast">installed on the coast, built for the coast</h2>
+
+<p>The work section opens with something specific to this coast: salt air, strong sun and wind off the Strait. Mounting, cabling and components are chosen for the conditions on the site.</p>
+
+<p>Then one project in detail, labelled as a SureTech installation: a seafront rooftop array on a flat roof, mounted on ballasted frames, which hold the panels down with weight rather than bolts, so there are no holes in the waterproofing. The array is split into fields to work around plant and access, with the Rock of Gibraltar on the horizon. Four facts sit beside the photo: the roof, the mounting, the setting and the scope, from design to commissioning.</p>
+
+<p>Below that, a strip of photos you can scroll sideways or step through with the arrow buttons: installers on a roof, all-black modules for discreet roofs, a pitched-roof installation, arrays in full sun, EV charging, and a commercial flat roof. These come from a free photo library, as the brief asked, and they stand in until SureTech’s own jobs are photographed.</p>
+
+<p>Then four steps across the page, from enquiry to energy: consultation and survey, engineering, supply and installation, and monitoring and care.</p>
+
+<p><img src="/images/journal/100-days-day-22/07-projects.webp" alt="The Work section on a phone and two desktops: Installed on the coast, built for the coast. A seafront rooftop array with its roof, mounting, setting and scope, a strip of installation photos, and the four steps from consultation to monitoring." />
+<em>One project in detail, and the path from the first visit to the first kilowatt hour.</em></p>
+
+<h2 id="what-could-your-roof-produce">what could your roof produce?</h2>
+
+<p>This is the part of the page I would point a client to first. Price is the question everyone has and almost nobody answers on a solar website. As I wrote in <a href="https://wellyington.github.io/journal/en/articles/why-your-website-isnt-bringing-clients/">ten reasons your website isn’t bringing in clients</a>, people who can’t tell whether something is roughly in their budget often go to the company that told them.</p>
+
+<p>The estimator asks for five things, all of which a homeowner knows or can find on a bill. Your average monthly electricity bill, on a slider. Your price per kilowatt hour, with a note saying it is on your bill and that 15 to 25 cents is common. When you use most energy: evenings, mixed or daytime, with a hint that pools, air conditioning and home offices shift use into daylight. Whether you want a battery. And roughly how much usable roof you have.</p>
+
+<p>From that, it works out your yearly consumption, sizes a system to cover about 95 per cent of it with a battery, or 75 per cent without, in 450-watt panels, and checks that they fit on your roof. If they don’t, it says so and caps the system at what fits. It then shows the recommended size, the number of panels, the yearly output, the yearly savings and the CO₂ avoided. With the default settings, a €180 monthly bill at 20 cents a kilowatt hour with a battery, that comes to 6.3 kilowatts peak, 14 panels, about 10,400 kilowatt hours a year, around €1,690 a year in savings and 1.2 tonnes of CO₂.</p>
+
+<p>Below the figures, a bar chart shows the expected output month by month against a line for your consumption, so you can see the summer surplus and the winter gap at a glance. And a paragraph spells out every assumption: about 1,650 kWh per kWp per year from PVGIS for Málaga, 450-watt modules at about 2.4 square metres each including spacing, five cents per kWh for exported surplus and 0.12 kilograms of CO₂ per grid kWh. Indicative only, it says, and a site survey confirms the real design. The button underneath says get my tailored proposal.</p>
+
+<p><img src="/images/journal/100-days-day-22/08-estimator.webp" alt="The Solar estimator on a phone and two desktops: What could your roof produce? A recommended system of 6.3 kWp with 14 panels, 10,395 kWh a year, €1,690 savings and 1.2 tonnes of CO₂ avoided, with a monthly bar chart against consumption and the assumptions below." />
+<em>Five questions, an honest range, and every assumption written down.</em></p>
+
+<p>I like that it shows its working. A calculator that hides its assumptions feels like a sales trick. One that tells you exactly what it assumed, and where the figures come from, feels like an engineer.</p>
+
+<h2 id="lets-power-your-next-project">let’s power your next project</h2>
+
+<p>After a short section on why SureTech, specified like an engineer and looked after like a neighbour, with four points on technology, expertise, tailored design and local support, the page ends with the enquiry.</p>
+
+<p>Here the site had to work around something real: SureTech doesn’t have a business email on a domain of its own yet. They talk to customers on Facebook. So instead of a form that sends into nothing, the form prepares the message for you. You fill in your name, email, phone, the type of property, its location and a few words about the project. Press prepare my enquiry, and the page writes it all out as a tidy message, with your estimator result added at the end, so SureTech knows what system you were looking at. Two buttons: copy enquiry, and open Facebook to paste it into a message to them.</p>
+
+<p>It is a small piece of honesty. The page doesn’t pretend to send something it can’t. It tells you exactly where your message goes.</p>
+
+<p>The footer closes with their line: renewable energy for a brighter tomorrow.</p>
+
+<p><img src="/images/journal/100-days-day-22/09-contact.webp" alt="The Contact section on a phone and two desktops: Tell us about your property, with SureTech based in Fuengirola, serving the Costa del Sol and a Facebook link, beside an enquiry form, and above it the Why SureTech section." />
+<em>An enquiry that tells you exactly where it is going.</em></p>
+
+<h2 id="the-details">the details</h2>
+
+<p>The palette is the client’s own: a deep navy, a cerulean blue, a soft sky blue, and an amber and orange that do the work of the sun. Amber marks everything you can press or drag: the main buttons, the sun handle on the slider, the solar flows in the diorama, the estimator’s bars. As the brief asked, there are no rounded corners anywhere.</p>
+
+<p>The type is Archivo, a sans that can be set narrower or wider as well as lighter or bolder, so the headings and the small labels come from one family without looking the same. The fonts and the 3D library are served from the site itself rather than from outside services.</p>
+
+<p>Each of the three 3D scenes only draws while it is on screen, so a phone isn’t rendering a villa, a module and a house at once. For anyone who has asked their device to reduce motion, the smooth scrolling is off, the sun jumps to its new position instead of gliding, and the energy flows stay still.</p>
+
+<h2 id="what-the-site-is-and-what-comes-next">what the site is, and what comes next</h2>
+
+<p>The facts on the page are SureTech’s: the services, the way they work, the logo, the palette and their location. The yield figures come from PVGIS, and the page says so. The sun’s position is calculated, not drawn. The power-flow values are labelled as illustrative, and so is the estimator.</p>
+
+<p>I have no figures for enquiries or installations, and I won’t make any up. To finish the site, these would come next: photos of SureTech’s own installations to replace the library pictures, and a project page for each job with the system size and its first year of real output; a business email on its own domain, so the form can send directly; a still image for the rare device that can’t draw 3D; and a check of every figure and assumption with the team before it goes live.</p>
+
+<h2 id="twenty-two-down">twenty-two down</h2>
+
+<p>A solar company sells something you can’t see. The panels are visible, but what you are paying for is the sunlight they catch and the electricity they make, every day for decades. A template with a stock photo of a roof and a contact form doesn’t explain any of that.</p>
+
+<p>So this page shows it. The real sun moves over a real place. A panel comes apart so you can see what you are buying. A house runs through a day and a night. And a calculator turns your electricity bill into a system size, with its working shown.</p>
+
+<p>I am a web designer based in Estepona, on the Costa del Sol, and I design and build websites for businesses in Spain and beyond, including first websites for businesses that have only ever had a social media page. If that sounds like your business, write to me from <a href="https://wellyington.github.io/">the main site</a>. Tell me what you do and where, and I will reply in plain language. The site is <a href="https://wellyington.github.io/challenge/day22/">here</a>. Twenty-two down, seventy-eight to go.</p>
+
+      <p class="fin" aria-label="End of entry">fin.</p>
+    </div>
+  </div><div class="rail entry-tags">
+    <span class="label">filed under</span>
+    <ul class="chips"><li>100 days</li><li>case study</li><li>solar energy</li><li>three.js</li><li>costa del sol</li></ul>
+  </div><nav class="rail pager" aria-label="more entries."><a class="pager-cell rollable" href="/journal/en/articles/no-scaffolding/">
+      <span class="label">← previous</span>
+      <span class="pager-title">no scaffolding<span class="dot">.</span></span>
+    </a><span class="pager-cell pager-cell--next pager-cell--empty"><span class="label">latest entry.</span></span></nav>
+</article><section class="section section--last" aria-labelledby="more-title">
+  <div class="rail section-head">
+    <span class="label">Keep reading</span>
+    <h2 id="more-title" class="h-section">more entries.</h2>
+  </div>
+  <div class="rail">
+    <ul class="cards"><li class="card"><a href="/journal/en/articles/no-scaffolding/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-21/10-landscape.webp" alt="Case study cover of the Skypro 360 website: Design Challenge Day 21, Drone and Data as a Service, a desktop with a dark navy 3D scene of a drone hovering beside a glass tower under the headline High-rise cleaning, no scaffolding, beside a phone with the full-screen menu." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>No. 024</span>
+</div>
+<span class="label">100 Days · 10.12.26</span><span class="card-title">no scaffolding<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/en/articles/hosted-like-home/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-20/10-landscape.webp" alt="Case study cover of the Marbella Superhost website: Design Challenge Day 20, hosted like home, a desktop with a white villa above an infinity pool and a search form, beside a phone with the full-screen blue menu." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>No. 022</span>
+</div>
+<span class="label">100 Days · 07.12.26</span><span class="card-title">hosted like home<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/en/articles/a-lot-of-wild/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-19/10-landscape.webp" alt="Case study cover of the Wild Doll Co. website: Design Challenge Day 19, a desktop showing A little western. A lot of wild. beside a photo of two women in cowboy hats and Wild Doll Co. sweatshirts under the boutique's sign, and a phone with the full-screen menu." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>No. 021</span>
+</div>
+<span class="label">100 Days · 06.12.26</span><span class="card-title">a lot of wild<span class="dot">.</span></span></a></li></ul>
+  </div>
+</section>
+  </main>
+
+  <footer class="foot"><div class="foot-banner">
+    <img src="/images/footer-city.webp" alt="" loading="lazy" decoding="async">
+    <p class="label">Independent by design · Written in public</p>
+  </div><nav class="foot-nav" aria-label="Footer"><a href="/journal/en/" class="rollable"><span class="roll"><span>journal</span><span aria-hidden="true">journal</span></span>
+    </a><a href="/journal/en/archive/" class="rollable"><span class="roll"><span>archive</span><span aria-hidden="true">archive</span></span>
+    </a><a href="/journal/en/about/" class="rollable"><span class="roll"><span>about</span><span aria-hidden="true">about</span></span>
+    </a><a href="https://wellyington.github.io/" target="_blank" rel="noopener" class="rollable"><span class="roll"><span>main site</span><span aria-hidden="true">main site</span></span>
+    </a></nav>
+
+  <div class="rail rail--light">
+    <div class="foot-cols">
+      <div class="foot-col">
+        <p class="label">elsewhere</p>
+        <ul class="foot-social"><li><a href="https://x.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>X</span><span aria-hidden="true">X</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://instagram.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>Instagram</span><span aria-hidden="true">Instagram</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://www.linkedin.com/in/wellyington/" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="/journal/en/feed.xml" class="rollable"><span class="roll"><span>RSS</span><span aria-hidden="true">RSS</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-col--right">
+        <p class="label">write back</p>
+        <a class="foot-mail" href="mailto:welly.almeida@gmail.com">welly.almeida@gmail.com</a>
+        <p class="foot-small">Replies are read. Every one.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="wordmark-xl" aria-hidden="true">Wellyington</p><nav class="foot-legal" aria-label="Legal">
+    <a href="/privacy/">Privacy</a>
+    <a href="/cookies/">Cookies</a>
+    <a href="/legal/">Legal notice</a>
+    <a href="#" data-cookie-settings>Cookie settings</a>
+  </nav>
+
+  <div class="foot-colophon">
+    <span>© 2026 Wellyington</span>
+    <span>Set in Space Grotesk · Built with Jekyll</span>
+    <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
+  </div>
+</footer>
+
+
+  <div class="hover-peek" aria-hidden="true" data-peek><img alt=""></div>
+  <script src="/journal/assets/js/journal.js" defer></script>
+</body>
+</html>

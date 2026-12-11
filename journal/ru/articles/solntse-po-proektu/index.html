@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17484d">
+<script>
+  /* Set the theme before first paint — no flash. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("journal-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/journal/assets/css/journal.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="describedby" type="text/markdown" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Wellyington — Журнал" href="/journal/ru/feed.xml">
+<link rel="alternate" hreflang="en" href="https://wellyington.github.io/journal/en/articles/sunlight-engineered/">
+<link rel="alternate" hreflang="x-default" href="https://wellyington.github.io/journal/en/articles/sunlight-engineered/">
+<link rel="alternate" hreflang="es" href="https://wellyington.github.io/journal/es/articles/luz-solar-a-medida/">
+<link rel="alternate" hreflang="pt-BR" href="https://wellyington.github.io/journal/pt/articles/luz-do-sol-sob-medida/">
+<link rel="alternate" hreflang="ru" href="https://wellyington.github.io/journal/ru/articles/solntse-po-proektu/">
+<link rel="alternate" hreflang="de" href="https://wellyington.github.io/journal/de/articles/sonnenlicht-nach-mass/">
+<script src="/js/consent.js" data-ga="G-4XBY16BPLY" data-bg="rgb(var(--fg))" data-fg="rgb(var(--bg))" defer></script>
+<title>Сайт для установщика солнечных панелей: SureTech, Фуэнхирола · Wellyington</title>
+<meta name="description" content="Одностраничный сайт для SureTech — солнечные системы под заказ в Фуэнхироле: 3D-вилла, освещённая настоящим солнцем, модуль в разобранном виде, диорама поток...">
+<meta name="keywords" content="сайт для установщика солнечных панелей, сайт для компании солнечной энергетики в Испании, калькулятор солнечных панелей для сайта, сколько солнечных панелей нужно по счёту за свет, 3D-сайт с положением солнца в реальном времени, слои солнечной панели в разобранном виде, солнечный аккумулятор и зарядка электромобиля простыми словами, первый сайт для бизнеса, у которого есть только Facebook, веб-дизайнер на Коста-дель-Соль, челлендж 100 дней 100 сайтов">
+<meta name="author" content="Wellyington">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://wellyington.github.io/journal/ru/articles/solntse-po-proektu/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wellyington — Журнал">
+<meta property="og:title" content="Сайт для установщика солнечных панелей: SureTech, Фуэнхирола">
+<meta property="og:description" content="Одностраничный сайт для SureTech — солнечные системы под заказ в Фуэнхироле: 3D-вилла, освещённая настоящим солнцем, модуль в разобранном виде, диорама поток...">
+<meta property="og:url" content="https://wellyington.github.io/journal/ru/articles/solntse-po-proektu/">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:image" content="https://wellyington.github.io/images/journal/100-days-day-22/10-landscape.webp">
+<meta property="og:image:alt" content="Обложка кейса SureTech: Design Challenge Day 22, Bespoke solar energy systems, компьютер с 3D-виллой с солнечными панелями на склоне над морем под заголовком Sunlight, engineered for your property, рядом телефон с полноэкранным меню.">
+<meta property="article:published_time" content="2026-12-11T13:00:00+01:00">
+<meta property="article:modified_time" content="2026-12-11T13:00:00+01:00">
+<meta property="article:author" content="https://wellyington.github.io/">
+<meta property="article:section" content="100 дней">
+<meta property="article:tag" content="сайт для установщика солнечных панелей">
+<meta property="article:tag" content="сайт для компании солнечной энергетики в Испании">
+<meta property="article:tag" content="калькулятор солнечных панелей для сайта">
+<meta property="article:tag" content="сколько солнечных панелей нужно по счёту за свет">
+<meta property="article:tag" content="3D-сайт с положением солнца в реальном времени">
+<meta property="article:tag" content="слои солнечной панели в разобранном виде">
+<meta property="article:tag" content="солнечный аккумулятор и зарядка электромобиля простыми словами">
+<meta property="article:tag" content="первый сайт для бизнеса, у которого есть только Facebook">
+<meta property="article:tag" content="веб-дизайнер на Коста-дель-Соль">
+<meta property="article:tag" content="челлендж 100 дней 100 сайтов">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Сайт для установщика солнечных панелей: SureTech, Фуэнхирола">
+<meta name="twitter:description" content="Одностраничный сайт для SureTech — солнечные системы под заказ в Фуэнхироле: 3D-вилла, освещённая настоящим солнцем, модуль в разобранном виде, диорама поток...">
+<meta name="twitter:image" content="https://wellyington.github.io/images/journal/100-days-day-22/10-landscape.webp">
+<meta name="twitter:image:alt" content="Обложка кейса SureTech: Design Challenge Day 22, Bespoke solar energy systems, компьютер с 3D-виллой с солнечными панелями на склоне над морем под заголовком Sunlight, engineered for your property, рядом телефон с полноэкранным меню.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://wellyington.github.io/journal/ru/articles/solntse-po-proektu/#article",
+      "url": "https://wellyington.github.io/journal/ru/articles/solntse-po-proektu/",
+      "mainEntityOfPage": "https://wellyington.github.io/journal/ru/articles/solntse-po-proektu/",
+      "headline": "Сайт для установщика солнечных панелей: SureTech, Фуэнхирола",
+      "alternativeHeadline": "солнце по проекту",
+      "description": "Одностраничный сайт для SureTech — солнечные системы под заказ в Фуэнхироле: 3D-вилла, освещённая настоящим солнцем, модуль в разобранном виде, диорама поток...",
+      "inLanguage": "ru",
+      "datePublished": "2026-12-11T13:00:00+01:00",
+      "dateModified": "2026-12-11T13:00:00+01:00",
+      "articleSection": "100 дней",
+      "keywords": "сайт для установщика солнечных панелей, сайт для компании солнечной энергетики в Испании, калькулятор солнечных панелей для сайта, сколько солнечных панелей нужно по счёту за свет, 3D-сайт с положением солнца в реальном времени, слои солнечной панели в разобранном виде, солнечный аккумулятор и зарядка электромобиля простыми словами, первый сайт для бизнеса, у которого есть только Facebook, веб-дизайнер на Коста-дель-Соль, челлендж 100 дней 100 сайтов",
+      "image": { "@type": "ImageObject", "url": "https://wellyington.github.io/images/journal/100-days-day-22/10-landscape.webp", "caption": "Обложка кейса SureTech: Design Challenge Day 22, Bespoke solar energy systems, компьютер с 3D-виллой с солнечными панелями на склоне над морем под заголовком Sunlight, engineered for your property, рядом телефон с полноэкранным меню." },
+      "about": {
+        "@type": "Organization",
+        "name": "SureTech"
+      },
+      "isPartOf": { "@type": "CreativeWorkSeries", "name": "100 дней", "url": "https://wellyington.github.io/journal/ru/" },
+      "author": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" },
+      "publisher": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Журнал", "item": "https://wellyington.github.io/journal/ru/" },
+        { "@type": "ListItem", "position": 2, "name": "солнце по проекту", "item": "https://wellyington.github.io/journal/ru/articles/solntse-po-proektu/" }
+      ]
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body class="layout-article">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <div class="grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="bar" data-header>
+  <a href="/journal/ru/" class="bar-cell bar-brand" aria-label="Wellyington Журнал">
+    <span class="wordmark">Wellyington</span>
+    <span class="wordmark-dot" aria-hidden="true"></span>
+    <span class="bar-kicker">/ журнал</span>
+  </a>
+
+  <div class="bar-cell bar-ticker">
+    <p class="sr-only">Местное время и над чем я сейчас работаю.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" data-marquee><span class="tick tick--home">
+          <span>Estepona</span>
+          <span class="mono" data-clock="Europe/Madrid">--:--:--</span>
+          <span class="dim">CET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>London</span>
+          <span class="mono" data-clock="Europe/London">--:--:--</span>
+          <span class="dim">GMT</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>New York</span>
+          <span class="mono" data-clock="America/New_York">--:--:--</span>
+          <span class="dim">ET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>Dubai</span>
+          <span class="mono" data-clock="Asia/Dubai">--:--:--</span>
+          <span class="dim">GST</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Пишу</span><span>заметки о маленьких запусках</span></span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Слушаю</span><span>Wellyington — студийные черновики</span></span>
+        <span class="tick-sep">/</span></div>
+    </div>
+  </div>
+
+  <nav class="bar-cell lang-switch" aria-label="Язык">
+    <a href="/journal/en/articles/sunlight-engineered/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/luz-solar-a-medida/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/luz-do-sol-sob-medida/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/solntse-po-proektu/" hreflang="ru" lang="ru" data-set-lang="ru" aria-current="true" title="Русский">RU</a><a href="/journal/de/articles/sonnenlicht-nach-mass/" hreflang="de" lang="de" data-set-lang="de" title="Deutsch">DE</a>
+  </nav>
+
+  <button type="button" class="bar-cell theme-toggle" data-theme-toggle aria-pressed="false"
+          aria-label="Включить тёмную тему" data-label-dark="Включить тёмную тему" data-label-light="Включить светлую тему">
+    <span class="roll label"><span class="theme-word" data-light="Светлая" data-dark="Тёмная"></span><span class="theme-word" data-light="Светлая" data-dark="Тёмная" aria-hidden="true"></span></span>
+    <span class="theme-square" aria-hidden="true"><span></span></span>
+  </button><span class="progress" aria-hidden="true"><span data-progress></span></span></header>
+
+<button type="button" class="menu-btn" data-menu-btn aria-label="Открыть меню" data-label-open="Открыть меню" data-label-close="Закрыть меню" aria-expanded="false" aria-controls="menu">
+  <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+</button>
+
+  <div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Навигация" aria-hidden="true" inert data-menu>
+  <div class="menu-grid">
+    <nav aria-label="Навигация">
+      <p class="label">Навигация</p>
+      <ul class="menu-links"><li>
+          <a href="/journal/ru/" class="rollable">
+            <span class="roll"><span>журнал.</span><span aria-hidden="true">журнал.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/archive/" class="rollable">
+            <span class="roll"><span>архив.</span><span aria-hidden="true">архив.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/about/" class="rollable">
+            <span class="roll"><span>обо мне.</span><span aria-hidden="true">обо мне.</span></span>
+          </a>
+        </li><li>
+          <a href="https://wellyington.github.io/ru/" target="_blank" rel="noopener" class="rollable">
+            <span class="roll"><span>основной сайт.</span><span aria-hidden="true">основной сайт.</span></span>
+          </a>
+        </li></ul>
+    </nav>
+
+    <div class="menu-latest">
+      <p class="label">Последние записи</p><ol><li>
+          <a href="/journal/ru/articles/solntse-po-proektu/" class="menu-entry">
+            <span class="mono dim">№ 025</span>
+            <span>солнце по проекту<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/articles/bez-lesov/" class="menu-entry">
+            <span class="mono dim">№ 024</span>
+            <span>без лесов<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/articles/kazhdyi-sait-nachinaetsya-s-kuba/" class="menu-entry">
+            <span class="mono dim">№ 023</span>
+            <span>каждый сайт начинается с куба<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/articles/kak-doma/" class="menu-entry">
+            <span class="mono dim">№ 022</span>
+            <span>как дома<span class="dot">.</span></span>
+          </a>
+        </li></ol></div>
+  </div>
+
+  <div class="menu-foot">
+    <nav class="lang-switch lang-switch--menu" aria-label="Язык"><a href="/journal/en/articles/sunlight-engineered/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/luz-solar-a-medida/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/luz-do-sol-sob-medida/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/solntse-po-proektu/" hreflang="ru" lang="ru" data-set-lang="ru" aria-current="true" title="Русский">RU</a><a href="/journal/de/articles/sonnenlicht-nach-mass/" hreflang="de" lang="de" data-set-lang="de" title="Deutsch">DE</a></nav>
+    <a class="label rollable" href="/journal/ru/feed.xml"><span class="roll"><span>RSS-лента →</span><span aria-hidden="true">RSS-лента →</span></span></a>
+  </div>
+</div>
+
+
+  <main id="main" tabindex="-1">
+    <article class="entry">
+
+  <div class="rail entry-bar">
+    <a href="/journal/ru/" class="entry-cell entry-back rollable"><span class="roll"><span>← журнал</span><span aria-hidden="true">← журнал</span></span></a>
+    <span class="entry-cell mono">№ 025</span>
+    <span class="entry-cell label">100 дней</span>
+    <time class="entry-cell" datetime="2026-12-11T13:00:00+01:00">11 декабря 2026</time>
+    <span class="entry-cell">12 мин чтения</span>
+  </div>
+
+  <header class="rail entry-head">
+    <h1 class="entry-title">солнце по проекту<span class="dot">.</span></h1><p class="entry-lede">День двадцать второй из ста: первый сайт для SureTech, установщика солнечных систем из Фуэнхиролы, у которого до сих пор была только страница в Facebook. 3D-вилла, освещённая реальным положением солнца над побережьем, солнечный модуль, который разбирается слой за слоем, дом, где потоки энергии меняются со временем суток, и калькулятор, который подбирает систему по счёту за электричество.</p></header>
+
+  <div class="rail entry-cover">
+    <div class="cover cover--lg"><img src="https://wellyington.github.io/images/journal/100-days-day-22/10-landscape.webp" alt="Обложка кейса SureTech: Design Challenge Day 22, Bespoke solar energy systems, компьютер с 3D-виллой с солнечными панелями на склоне над морем под заголовком Sunlight, engineered for your property, рядом телефон с полноэкранным меню." fetchpriority="high" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 025</span>
+</div>
+<p class="caption label">День двадцать второй. Сайт для SureTech.</p></div>
+
+  <div class="rail entry-grid">
+    <aside class="entry-aside" aria-label="на этой странице.">
+      <div class="entry-aside-inner">
+        <nav class="toc" data-toc hidden>
+          <p class="label">на этой странице.</p>
+          <ol data-toc-list></ol>
+        </nav>
+        <div class="share">
+          <p class="label">поделиться.</p>
+          <button type="button" class="share-btn rollable" data-copy-link data-copied="скопировано."><span class="roll"><span>скопировать ссылку</span><span aria-hidden="true">скопировать ссылку</span></span></button>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://x.com/intent/post?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fru%2Farticles%2Fsolntse-po-proektu%2F&text=%D1%81%D0%BE%D0%BB%D0%BD%D1%86%D0%B5+%D0%BF%D0%BE+%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%83"><span class="roll"><span>опубликовать в X</span><span aria-hidden="true">опубликовать в X</span></span></a>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fru%2Farticles%2Fsolntse-po-proektu%2F"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="prose" data-prose>
+      <p>11 декабря я опубликовал двадцать вторую заметку этой серии — челленджа, который придумал Рамайя Траск: сто дней, сто бизнесов, сто сайтов. День первый — семейная строительная компания с Марина-Альты. <a href="https://wellyington.github.io/journal/ru/articles/sait-do-slova-da/">Эта страница здесь.</a> День второй — театр в Малаге. <a href="https://wellyington.github.io/journal/ru/articles/mesto-dlya-tselogo-sezona/">Она здесь.</a> День третий — семейный ресторан в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/mesto-za-dlinnym-stolom/">Она здесь.</a> День четвёртый — частная консалтинговая компания по недвижимости в Малаге. <a href="https://wellyington.github.io/journal/ru/articles/suzhdenie-vazhnee-obema/">Она здесь.</a> День пятый — ресторан дегустационных меню в Мотриле. <a href="https://wellyington.github.io/journal/ru/articles/tak-zhe-tshchatelno-kak-na-kukhne/">Она здесь.</a> День шестой — заведение с курицей-гриль в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/ot-prilavka-do-cheka/">Она здесь.</a> День седьмой — семейный отель в Кавосе на Корфу. <a href="https://wellyington.github.io/journal/ru/articles/tot-zhe-bassein-nochyu/">Она здесь.</a> День восьмой — три дома в историческом центре Малаги. <a href="https://wellyington.github.io/journal/ru/articles/tri-doma-odna-dver/">Она здесь.</a> День девятый — модельное агентство из Марбельи и Лондона. <a href="https://wellyington.github.io/journal/ru/articles/pust-govoryat-fotografii/">Она здесь.</a> День десятый — студия пилатеса в Марбелье. <a href="https://wellyington.github.io/journal/ru/articles/kachestvo-vazhnee-mody/">Она здесь.</a> День одиннадцатый — виртуальный ассистент из Лидса. <a href="https://wellyington.github.io/journal/ru/articles/vsyo-na-svoikh-mestakh/">Она здесь.</a> День двенадцатый — бич-клуб в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/tselyi-den-u-morya/">Она здесь.</a> День тринадцатый — креативное агентство из Эр-Рияда и Фуджейры. <a href="https://wellyington.github.io/journal/ru/articles/brend-v-dvizhenii/">Она здесь.</a> День четырнадцатый — установщик кондиционеров в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/proektirovat-vozdukh/">Она здесь.</a> День пятнадцатый — диджей из Малаги. <a href="https://wellyington.github.io/journal/ru/articles/poryadok-v-mikse/">Она здесь.</a> День шестнадцатый — бутик бельгийского шоколада в Марбелье. <a href="https://wellyington.github.io/journal/ru/articles/na-ves-vruchnuyu/">Она здесь.</a> День семнадцатый — агентство недвижимости из Сан-Жозе-дус-Пиньяйса в Бразилии. <a href="https://wellyington.github.io/journal/ru/articles/pravilnyi-adres/">Она здесь.</a> День восемнадцатый — служба личного водителя в Марбелье. <a href="https://wellyington.github.io/journal/ru/articles/priekhat-ne-spesha/">Она здесь.</a> День девятнадцатый — маленький магазин одежды в стиле вестерн на заказ. <a href="https://wellyington.github.io/journal/ru/articles/mnogo-dikosti/">Она здесь.</a> День двадцатый — команда хозяев, которая присматривает за девятью домами для отпуска между Марбельей и Эстепоной. <a href="https://wellyington.github.io/journal/ru/articles/kak-doma/">Она здесь.</a> День двадцать первый — компания, которая моет высотные здания дронами. <a href="https://wellyington.github.io/journal/ru/articles/bez-lesov/">Она здесь.</a></p>
+
+<p>Сегодняшний бизнес — SureTech, компания солнечной энергетики из Фуэнхиролы. Они проектируют, поставляют и устанавливают солнечные системы для домов, вилл, жилых комплексов и бизнеса по всему Коста-дель-Соль, а также аккумуляторы, зарядки для автомобилей и мониторинг. Сайта у них нет вообще. Всё, что они показывают миру, лежит на странице в Facebook.</p>
+
+<p>Сайт здесь: <a href="https://wellyington.github.io/challenge/day22/">SureTech, день двадцать второй</a>.</p>
+
+<h2 id="первый-сайт-а-не-редизайн">первый сайт, а не редизайн</h2>
+
+<p>Большинство дней этого челленджа начинаются с уже существующего сайта и вопроса, каким он мог бы стать. Этот начался с нуля, и это меняет задачу. Нет старой страницы, которую нужно улучшить, нет структуры, к которой привыкли люди. Есть компания, её логотип, цвета, услуги и страница в Facebook.</p>
+
+<p>Меняется и то, кого странице нужно убедить. Человек, который думает о панелях на крыше своей виллы, покупает не вещь, которую можно подержать в руках. Он покупает обещание на следующие двадцать лет: что панели будут вырабатывать достаточно, что цифры в смете настоящие, что установщик всё ещё будет брать трубку на восьмой год. Сайт солнечной компании должен объяснить невидимое — солнечный свет, превращающийся в деньги, — и сделать это убедительно.</p>
+
+<p>Поэтому задача от клиента была обычной: современно, высокий уровень, удобно, без скруглённых углов, их логотип и их палитра, а сверху — изрядная доля 3D о самом продукте. Несколько дней назад я написал длинную шутку о Three.js, <a href="https://wellyington.github.io/journal/ru/articles/kazhdyi-sait-nachinaetsya-s-kuba/">каждый сайт начинается с куба</a>, и её серьёзная мысль была в том, что 3D уместен на странице только тогда, когда у него есть работа. Здесь у него три работы: показать, где солнце, показать, что внутри панели, и показать, куда уходит электричество.</p>
+
+<p><img src="/images/journal/100-days-day-22/01-cover.webp" alt="Design Challenge Day 22: Sunlight, engineered for your property. Компьютер с 3D-виллой над побережьем, солнечными панелями на крыше и ползунком солнца внизу, рядом телефон с тем же первым экраном и кнопкой расчёта системы." />
+<em>День двадцать второй: первый сайт солнечной компании, освещённый настоящим солнцем.</em></p>
+
+<h2 id="настоящее-солнце-над-фуэнхиролой">настоящее солнце над Фуэнхиролой</h2>
+
+<p>Первый экран — 3D-сцена: современная белая вилла на склоне над морем, с бассейном, пальмами, террасой с перголой и солнечными панелями на плоской крыше. Вокруг другие дома спускаются по склону к воде, по небу медленно плывут облака. Камера смотрит с холма на юг, через виллу к морю.</p>
+
+<p>Свет на этой вилле — не украшение. Страница вычисляет, где находится солнце над Фуэнхиролой, на 36,54 градуса северной широты, для даты и времени, когда вы её открыли, — по тем же астрономическим формулам, которыми пользуются инженеры-солнечники. Если солнце над горизонтом, сцена показывает его таким, каким оно стоит прямо сейчас, а маленькая подпись гласит: живое солнце над Фуэнхиролой. Оставьте страницу открытой — и раз в минуту солнце сдвигается. Если вы зашли ночью, сцена начинается с десяти утра, чтобы первым, что вы увидите, не был тёмный склон, а подпись меняется на «солнечная модель, потяните, чтобы исследовать».</p>
+
+<p>Внизу первого экрана — полоса времени. Потяните солнце, и свет пройдёт по сцене: длинные тени утром, сверкающий бассейн в полдень, тёплый оранжевый на закате, а потом ночь — с освещёнными окнами виллы и города, фонарями и звёздами над морем. Кнопка воспроизведения прокручивает весь день примерно за двадцать секунд. Три кнопки меняют дату: сегодня, 21 июня и 21 декабря — самый длинный и самый короткий день в году.</p>
+
+<p>Рядом с ползунком четыре живых показателя: высота солнца, азимут, сколько в этот момент выдавала бы система на десять киловатт и сколько она выработала бы за весь день при ясном небе. 11 декабря в обеденное время это примерно 30 градусов, 4,8 кВт и 27 кВт·ч. Переключитесь на 21 июня — и дневная цифра резко вырастет.</p>
+
+<p>В верхнем углу маленькая диаграмма солнечного пути рисует дугу дня на компасе, рядом для сравнения дуги июня и декабря, текущее положение солнца и сегодняшнее время восхода и заката.</p>
+
+<p>Ничего из этого не сделано ради эффекта. Самое важное в солнечной установке — где находится солнце в течение дня и года, и это первое, что показывает страница.</p>
+
+<h2 id="услуги-технология-системы-проекты-расчёт-контакты">услуги, технология, системы, проекты, расчёт, контакты</h2>
+
+<p>На компьютере в шапке логотип, шесть разделов, переключатель между английским и испанским и жёлтая кнопка «заказать выезд на объект». Страница открывается на испанском, если браузер настроен на испанский, иначе на английском, и запоминает ваш выбор.</p>
+
+<p>На телефоне меню открывает тёмно-синюю полноэкранную панель, где у каждой ссылки есть короткая строка о том, что там: услуги — что мы делаем; технология — внутри модуля; системы — хранение и зарядка; проекты — наши работы; расчёт — подберите систему под крышу; контакты — выезд на объект. Внизу кнопка выезда, Фуэнхирола, Коста-дель-Соль, и ссылка на Facebook.</p>
+
+<p><img src="/images/journal/100-days-day-22/02-menu.webp" alt="Меню, открытое на телефоне: Services, Technology, Systems, Projects, Estimate и Contact, у каждого короткое описание, на тёмно-синей полноэкранной панели, с переключателем EN и ES, кнопкой выезда и ссылкой на Facebook." />
+<em>Шесть разделов, у каждого строка о том, что за ним.</em></p>
+
+<h2 id="ресурс">ресурс</h2>
+
+<p>Под первым экраном страница прямо формулирует суть: Коста-дель-Соль даёт каждой крыше исключительный ресурс, а SureTech проектирует систему, которая его забирает, точно под ваш объект.</p>
+
+<p>Дальше три цифры, и каждая отвечает на вопрос. Около 1 650 кВт·ч на киловатт пиковой мощности — типичная годовая выработка правильно ориентированной системы в провинции Малага, то есть сколько на самом деле даёт панель здесь. 36,5 градуса северной широты — широта Фуэнхиролы, поэтому солнце круглый год поднимается высоко. И в три раза — разница между длинным июньским и коротким декабрьским днём, поэтому хороший проект должен уравновешивать сезоны, а не рассчитываться только на лето. Под ними мелким шрифтом указано, откуда цифра выработки: PVGIS, сервис солнечных данных Европейской комиссии, и что реальная выработка зависит от ориентации, наклона и затенения.</p>
+
+<p><img src="/images/journal/100-days-day-22/03-resource.webp" alt="Раздел «Ресурс» на телефоне и двух экранах компьютера: The Costa del Sol gives every roof an extraordinary resource, три цифры — около 1 650 кВт·ч на кВт пик, 36,5 градуса северной широты и в три раза от зимы к лету — над сеткой услуг." />
+<em>Три цифры и пояснение, откуда главная из них.</em></p>
+
+<h2 id="один-партнёр--от-первого-эскиза-до-десятилетий-выработки">один партнёр — от первого эскиза до десятилетий выработки</h2>
+
+<p>Потом услуги, сеткой из шести, у каждой линейная иконка, нарисованная для этой страницы. Проектирование и инженерия системы, с расчётом выработки до установки. Поставка и монтаж: панели, инверторы и крепления от ведущих европейских производителей. Аккумуляторы. Интеграция зарядки электромобиля, чтобы машина ездила на солнце с вашей собственной крыши. Мониторинг и управление энергией. И обслуживание и поддержка. Над ними фраза, которая важнее шести карточек: каждая услуга выполняется своими силами или с тщательно отобранными партнёрами, так что за всю систему отвечает одна команда.</p>
+
+<p><img src="/images/journal/100-days-day-22/04-services.webp" alt="Раздел услуг на телефоне и двух экранах компьютера: One partner, from first sketch to decades of output, шесть карточек — от проектирования системы до обслуживания и поддержки." />
+<em>Шесть услуг и одна команда, которая отвечает за все.</em></p>
+
+<h2 id="семь-слоёв">семь слоёв</h2>
+
+<p>Большинство людей никогда не разглядывали солнечную панель вблизи. Они знают, что она тёмно-синяя или чёрная и лежит на крыше. Поэтому раздел технологии одну такую панель разбирает.</p>
+
+<p>На тёмном фоне под углом висит 3D-модуль. При прокрутке он расслаивается, слой за слоем, как чертёж в разнесённом виде из инженерного руководства. Список рядом называет каждый слой, когда тот отходит, с номером из семи и одной строкой о его роли. Алюминиевая рама, анодированная, с угловыми ключами, рассчитанная на морской солёный воздух. Закалённое стекло — 3,2 миллиметра осветлённого стекла с антибликовым покрытием, которое пропускает больше света и не боится града. Передний инкапсулянт — прозрачный полимер, который соединяет стекло с элементами и не пускает влагу. Монокристаллические элементы, разрезанные пополам: если одна половина в тени, другая продолжает работать. Задний инкапсулянт. Тыльная плёнка. И распределительная коробка с шунтирующими диодами и выходными кабелями, которые подключают панель к остальной системе.</p>
+
+<p>В конце посетитель, который начинал с представления о панели как о тёмном прямоугольнике, знает, что это семь разных вещей, и у каждой есть причина там быть. Это гораздо лучшая отправная точка для разговора о качестве, чем список брендов.</p>
+
+<p><img src="/images/journal/100-days-day-22/05-module.webp" alt="Раздел технологии на телефоне и двух экранах компьютера: Seven layers, built to work for decades. 3D-модуль, разнесённый на раму, стекло, инкапсулянт, элементы и тыльную плёнку, в списке выделены задний инкапсулянт и тыльная плёнка." />
+<em>Один модуль, разобранный по мере прокрутки.</em></p>
+
+<h2 id="вырабатывать-хранить-ездить">вырабатывать, хранить, ездить</h2>
+
+<p>Следующий вопрос владельца — что происходит ночью. Раздел систем отвечает маленькой 3D-диорамой: белый дом с панелями на крыше, аккумулятор на стене, навес с электромобилем и зарядкой и опора ЛЭП на краю участка.</p>
+
+<p>Три кнопки переключают время суток: полдень, вечер и ночь. Каждая меняет освещение, а по проводам между частями бегут цепочки маленьких цветных блоков: янтарные — солнечная энергия, голубые — аккумулятор, серые — сеть. В полдень панели питают дом, заряжают аккумулятор и машину и отдают небольшой излишек в сеть. Вечером, когда солнце низко, аккумулятор берёт на себя дом и машину, ничего не забирая из сети. Ночью аккумулятор покрывает базовую нагрузку, а машина подзаряжается от сети по дешёвому ночному тарифу. Аккумулятор на стене заполняется и пустеет в соответствии с моментом.</p>
+
+<p>Панель рядом с диорамой показывает потоки энергии в киловаттах: в полдень Solar 8,2, Home 2,1, Battery плюс 3,1, EV 1,9, Grid export 1,1 — и фразу о том, что происходит. Она чётко подписана как ориентировочные значения для дома с системой на 10 кВт, чем они и являются. Под диорамой три короткие карточки: аккумуляторы, зарядка электромобиля и мониторинг.</p>
+
+<p><img src="/images/journal/100-days-day-22/06-system.webp" alt="Раздел систем на телефоне и двух экранах компьютера: Generate, store, drive. Around the clock. 3D-дом с солнечными панелями, аккумулятором и электромобилем под навесом, янтарные потоки в полдень и панель с солнцем, домом, аккумулятором, машиной и отдачей в сеть в киловаттах." />
+<em>Полдень, вечер и ночь — и куда уходит каждый киловатт.</em></p>
+
+<h2 id="установлено-на-побережье-рассчитано-на-побережье">установлено на побережье, рассчитано на побережье</h2>
+
+<p>Раздел проектов начинается с того, что свойственно именно этому побережью: солёный воздух, сильное солнце и ветер с пролива. Крепления, кабели и компоненты подбираются под условия конкретного объекта.</p>
+
+<p>Потом один проект подробно, подписанный как установка SureTech: система на плоской крыше у моря, на балластных рамах, которые держат панели весом, а не болтами, так что гидроизоляцию не сверлят. Система разбита на поля, чтобы обойти оборудование и проходы, а на горизонте — Гибралтарская скала. Рядом с фото четыре факта: крыша, крепление, место и объём работ — от проекта до ввода в эксплуатацию.</p>
+
+<p>Ниже — лента фотографий, которую можно листать вбок или стрелками: монтажники на крыше, полностью чёрные модули для неприметных крыш, монтаж на скатной крыше, панели на ярком солнце, зарядка электромобиля и коммерческая плоская крыша. Они взяты из бесплатного фотобанка, как и было в задаче, и стоят там, пока не будут сфотографированы собственные работы SureTech.</p>
+
+<p>Затем четыре шага во всю ширину страницы — от заявки до энергии: консультация и выезд, инженерия, поставка и монтаж, мониторинг и обслуживание.</p>
+
+<p><img src="/images/journal/100-days-day-22/07-projects.webp" alt="Раздел проектов на телефоне и двух экранах компьютера: Installed on the coast, built for the coast. Система на крыше у моря с указанием крыши, крепления, места и объёма работ, лента фото монтажей и четыре шага от консультации до мониторинга." />
+<em>Один проект подробно и путь от первого визита до первого киловатт-часа.</em></p>
+
+<h2 id="сколько-может-выработать-ваша-крыша">сколько может выработать ваша крыша?</h2>
+
+<p>Эту часть страницы я бы показал клиенту первой. Цена — вопрос, который есть у всех и на который почти не отвечают сайты солнечных компаний. Как я писал в статье <a href="https://wellyington.github.io/journal/ru/articles/pochemu-sait-ne-privodit-klientov/">десять причин, почему сайт не приводит клиентов</a>, человек, который не может понять, укладывается ли что-то примерно в его бюджет, часто уходит к той компании, которая это сказала.</p>
+
+<p>Калькулятор спрашивает пять вещей, и все их владелец знает или найдёт в счёте. Средний месячный счёт за электричество — ползунком. Цена за киловатт-час, с подсказкой, что она есть в счёте и что обычно это 15–25 центов. Когда вы больше всего потребляете: вечером, смешанно или днём, с пояснением, что бассейн, кондиционер и работа из дома сдвигают потребление на светлое время. Нужен ли аккумулятор. И сколько примерно полезной площади на крыше.</p>
+
+<p>Из этого он вычисляет годовое потребление, подбирает систему, покрывающую около 95 процентов с аккумулятором или 75 без него, из панелей по 450 ватт, и проверяет, поместятся ли они на крыше. Если нет — так и говорит и ограничивает систему тем, что помещается. Затем показывает рекомендуемую мощность, число панелей, годовую выработку, годовую экономию и предотвращённые выбросы CO₂. С начальными значениями — счёт 180 € в месяц, 20 центов за киловатт-час, с аккумулятором — получается 6,3 кВт пиковой мощности, 14 панелей, около 10 400 кВт·ч в год, примерно 1 690 € экономии в год и 1,2 тонны CO₂.</p>
+
+<p>Под цифрами столбчатая диаграмма показывает ожидаемую выработку по месяцам против линии вашего потребления, чтобы сразу увидеть летний излишек и зимнюю нехватку. А абзац перечисляет все допущения: около 1 650 кВт·ч на кВт пик в год по PVGIS для Малаги, модули на 450 ватт площадью около 2,4 квадратного метра с учётом зазоров, 5 центов за кВт·ч отданного в сеть излишка и 0,12 кг CO₂ на кВт·ч из сети. Только ориентировочно, сказано там, а реальный проект подтверждает выезд на объект. Кнопка ниже — «получить персональное предложение».</p>
+
+<p><img src="/images/journal/100-days-day-22/08-estimator.webp" alt="Калькулятор на телефоне и двух экранах компьютера: What could your roof produce? Рекомендуемая система 6,3 кВт пик, 14 панелей, 10 395 кВт·ч в год, 1 690 € экономии и 1,2 тонны CO₂, месячная диаграмма против потребления и допущения ниже." />
+<em>Пять вопросов, честная цифра и все допущения на виду.</em></p>
+
+<p>Мне нравится, что он показывает свои расчёты. Калькулятор, который прячет допущения, похож на уловку продавца. Тот, что говорит, что именно он предположил и откуда цифры, похож на инженера.</p>
+
+<h2 id="дадим-энергию-вашему-следующему-проекту">дадим энергию вашему следующему проекту</h2>
+
+<p>После короткого раздела о том, почему SureTech, — подход инженера, забота соседа, четыре пункта о технологиях, экспертизе, индивидуальном проекте и местной поддержке — страница заканчивается заявкой.</p>
+
+<p>Здесь сайту пришлось обойти реальное ограничение: у SureTech пока нет рабочей почты на собственном домене. С клиентами они общаются в Facebook. Поэтому вместо формы, которая отправляет в пустоту, форма готовит сообщение за вас. Вы заполняете имя, почту, телефон, тип объекта, местоположение и пару слов о проекте. Нажимаете «подготовить заявку», и страница оформляет всё аккуратным сообщением, добавляя в конце результат калькулятора, чтобы SureTech знала, какую систему вы смотрели. Две кнопки: «скопировать заявку» и «открыть Facebook», чтобы вставить её в сообщение им.</p>
+
+<p>Это маленький жест честности. Страница не делает вид, что отправляет то, что отправить не может. Она прямо говорит, куда уйдёт ваше сообщение.</p>
+
+<p>Подвал сайта закрывает их фраза: возобновляемая энергия для светлого завтра.</p>
+
+<p><img src="/images/journal/100-days-day-22/09-contact.webp" alt="Раздел контактов на телефоне и двух экранах компьютера: Tell us about your property, SureTech в Фуэнхироле, работает по всему Коста-дель-Соль, ссылка на Facebook, рядом форма заявки, а выше раздел «Почему SureTech»." />
+<em>Заявка, которая прямо говорит, куда она отправится.</em></p>
+
+<h2 id="детали">детали</h2>
+
+<p>Палитра — клиентская: глубокий тёмно-синий, лазурный, мягкий небесно-голубой и янтарный с оранжевым, которые играют роль солнца. Янтарным отмечено всё, что можно нажать или потянуть: главные кнопки, солнце на ползунке времени, солнечные потоки в диораме, столбцы калькулятора. Как и требовала задача, скруглённых углов нет нигде.</p>
+
+<p>Шрифт — Archivo, гротеск, который может быть уже или шире, а не только тоньше или жирнее, так что заголовки и мелкие подписи сделаны одним семейством, но не выглядят одинаково. Шрифты и 3D-библиотека отдаются с самого сайта, а не со сторонних сервисов.</p>
+
+<p>Каждая из трёх 3D-сцен рисуется только тогда, когда она на экране, чтобы телефон не отрисовывал одновременно виллу, модуль и дом. Для тех, кто попросил устройство уменьшить движение, плавная прокрутка отключена, солнце перескакивает на новое место, а не скользит, а потоки энергии стоят на месте.</p>
+
+<h2 id="что-это-за-сайт-и-что-дальше">что это за сайт и что дальше</h2>
+
+<p>Факты на странице принадлежат SureTech: услуги, их подход к работе, логотип, палитра и местоположение. Цифры выработки взяты из PVGIS, и страница об этом говорит. Положение солнца рассчитывается, а не рисуется. Значения в диораме подписаны как ориентировочные, как и калькулятор.</p>
+
+<p>У меня нет цифр по заявкам или установкам, и я не буду их придумывать. Чтобы довести сайт до конца, дальше нужно: фотографии собственных установок SureTech вместо фотобанка и страница на каждый проект с мощностью системы и её первым годом реальной выработки; рабочая почта на своём домене, чтобы форма отправляла напрямую; статичная картинка для редкого устройства, которое не умеет рисовать 3D; и проверка каждой цифры и допущения с командой перед публикацией.</p>
+
+<h2 id="двадцать-два-готово">двадцать два готово</h2>
+
+<p>Солнечная компания продаёт то, чего не видно. Панели видны, но платите вы за свет, который они ловят, и электричество, которое они вырабатывают, каждый день, десятилетиями. Шаблон со стоковым фото крыши и формой обратной связи ничего из этого не объясняет.</p>
+
+<p>Поэтому эта страница показывает. Настоящее солнце движется над настоящим местом. Панель разбирается, чтобы вы увидели, что покупаете. Дом проживает день и ночь. А калькулятор превращает ваш счёт за электричество в мощность системы, с расчётами на виду.</p>
+
+<p>Я веб-дизайнер из Эстепоны на Коста-дель-Соль, проектирую и делаю сайты для бизнеса в Испании и других странах, в том числе первые сайты для тех, у кого до сих пор была только страница в соцсети. Если это похоже на ваш бизнес, напишите мне через <a href="https://wellyington.github.io/ru/">основной сайт</a>. Расскажите, чем вы занимаетесь и где, и я отвечу понятным языком. Сайт <a href="https://wellyington.github.io/challenge/day22/">здесь</a>. Двадцать два готово, осталось семьдесят восемь.</p>
+
+      <p class="fin" aria-label="Конец записи">конец.</p>
+    </div>
+  </div><div class="rail entry-tags">
+    <span class="label">рубрики</span>
+    <ul class="chips"><li>100 дней</li><li>кейс</li><li>солнечная энергия</li><li>three.js</li><li>коста-дель-соль</li></ul>
+  </div><nav class="rail pager" aria-label="ещё записи."><a class="pager-cell rollable" href="/journal/ru/articles/bez-lesov/">
+      <span class="label">← предыдущая</span>
+      <span class="pager-title">без лесов<span class="dot">.</span></span>
+    </a><span class="pager-cell pager-cell--next pager-cell--empty"><span class="label">последняя запись.</span></span></nav>
+</article><section class="section section--last" aria-labelledby="more-title">
+  <div class="rail section-head">
+    <span class="label">Читайте дальше</span>
+    <h2 id="more-title" class="h-section">ещё записи.</h2>
+  </div>
+  <div class="rail">
+    <ul class="cards"><li class="card"><a href="/journal/ru/articles/bez-lesov/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-21/10-landscape.webp" alt="Обложка кейса Skypro 360: Design Challenge Day 21, Drone and Data as a Service, компьютер с тёмно-синей 3D-сценой, где дрон висит рядом со стеклянной башней под заголовком High-rise cleaning, no scaffolding, рядом телефон с полноэкранным меню." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 024</span>
+</div>
+<span class="label">100 дней · 10.12.26</span><span class="card-title">без лесов<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/ru/articles/kak-doma/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-20/10-landscape.webp" alt="Обложка кейса Marbella Superhost: Design Challenge Day 20, hosted like home, компьютер с белой виллой над бассейном-инфинити и формой поиска, рядом телефон с синим полноэкранным меню." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 022</span>
+</div>
+<span class="label">100 дней · 07.12.26</span><span class="card-title">как дома<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/ru/articles/mnogo-dikosti/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-19/10-landscape.webp" alt="Обложка кейса сайта Wild Doll Co.: Design Challenge Day 19, компьютер с заголовком A little western. A lot of wild. рядом с фото двух женщин в ковбойских шляпах и свитшотах Wild Doll Co. под вывеской бутика и телефон с полноэкранным меню." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 021</span>
+</div>
+<span class="label">100 дней · 06.12.26</span><span class="card-title">много дикости<span class="dot">.</span></span></a></li></ul>
+  </div>
+</section>
+  </main>
+
+  <footer class="foot"><div class="foot-banner">
+    <img src="/images/footer-city.webp" alt="" loading="lazy" decoding="async">
+    <p class="label">Независимый дизайн · Пишу открыто</p>
+  </div><nav class="foot-nav" aria-label="Footer"><a href="/journal/ru/" class="rollable"><span class="roll"><span>журнал</span><span aria-hidden="true">журнал</span></span>
+    </a><a href="/journal/ru/archive/" class="rollable"><span class="roll"><span>архив</span><span aria-hidden="true">архив</span></span>
+    </a><a href="/journal/ru/about/" class="rollable"><span class="roll"><span>обо мне</span><span aria-hidden="true">обо мне</span></span>
+    </a><a href="https://wellyington.github.io/ru/" target="_blank" rel="noopener" class="rollable"><span class="roll"><span>основной сайт</span><span aria-hidden="true">основной сайт</span></span>
+    </a></nav>
+
+  <div class="rail rail--light">
+    <div class="foot-cols">
+      <div class="foot-col">
+        <p class="label">в других местах</p>
+        <ul class="foot-social"><li><a href="https://x.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>X</span><span aria-hidden="true">X</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://instagram.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>Instagram</span><span aria-hidden="true">Instagram</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://www.linkedin.com/in/wellyington/" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="/journal/ru/feed.xml" class="rollable"><span class="roll"><span>RSS</span><span aria-hidden="true">RSS</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-col--right">
+        <p class="label">напишите мне</p>
+        <a class="foot-mail" href="mailto:welly.almeida@gmail.com">welly.almeida@gmail.com</a>
+        <p class="foot-small">Я читаю все ответы. Каждый.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="wordmark-xl" aria-hidden="true">Wellyington</p><nav class="foot-legal" aria-label="Правовая информация">
+    <a href="/ru/privacy/">Конфиденциальность</a>
+    <a href="/ru/cookies/">Cookies</a>
+    <a href="/ru/terms/">Правовая информация</a>
+    <a href="#" data-cookie-settings>Настройки cookies</a>
+  </nav>
+
+  <div class="foot-colophon">
+    <span>© 2026 Wellyington</span>
+    <span>Набрано Space Grotesk · Собрано на Jekyll</span>
+    <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
+  </div>
+</footer>
+
+
+  <div class="hover-peek" aria-hidden="true" data-peek><img alt=""></div>
+  <script src="/journal/assets/js/journal.js" defer></script>
+</body>
+</html>
