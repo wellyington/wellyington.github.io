@@ -48,20 +48,118 @@
     Object.keys(links).forEach(function (id) { var el = document.getElementById(id); if (el) navIO.observe(el); });
   }
 
-  /* ---------------- Reveal on scroll ---------------- */
-  var revealEls = document.querySelectorAll('.section-head, .card, .feature-copy, .plate, .fitout > *, .services li, .shot, .footer-grid > *');
+  /* ---------------- Loader → hero intro ---------------- */
+  var root = document.documentElement;
+  var loaderEl = document.getElementById('loader');
+  var loaderPct = document.getElementById('loader-pct');
+  var loaderStatus = document.getElementById('loader-status');
+  var STEPS = [[0, 'Levelling the posts'], [30, 'Fitting the arms'], [60, 'Locating the lift points'], [85, 'Raising the car'], [100, 'Ready']];
+  var shown = 0, target = 0, loaderDone = false, released = false;
+  var loadStart = performance.now(), MIN_SHOW = 1700; // long enough to see the lift, short enough not to annoy
+  if (reduceMotion) root.classList.add('skip-loader');
+
+  function setProgress(v) { target = Math.max(target, v); }
+  (function tick() {
+    if (loaderDone) return;
+    // ease toward the real progress, but never faster than the minimum display time allows
+    var cap = Math.min(100, ((performance.now() - loadStart) / MIN_SHOW) * 100);
+    var goal = released ? 100 : Math.min(target, cap, 99);
+    shown += (goal - shown) * (released ? 0.16 : 0.08);
+    if (released && shown > 99.5) shown = 100;
+    var n = Math.round(shown);
+    if (loaderEl) loaderEl.style.setProperty('--p', (shown / 100).toFixed(3));
+    if (loaderPct) loaderPct.textContent = n;
+    if (loaderStatus) { for (var s = STEPS.length - 1; s >= 0; s--) if (n >= STEPS[s][0]) { if (loaderStatus.textContent !== STEPS[s][1]) loaderStatus.textContent = STEPS[s][1]; break; } }
+    if (released && n === 100) { loaderDone = true; setTimeout(function () { root.classList.add('loaded'); }, 220); return; }
+    requestAnimationFrame(tick);
+  })();
+  function finishLoading() {
+    if (released) return;
+    if (root.classList.contains('skip-loader')) { released = true; loaderDone = true; root.classList.add('loaded'); return; }
+    var wait = Math.max(0, MIN_SHOW - (performance.now() - loadStart));
+    setTimeout(function () { released = true; }, wait);
+  }
+  if (reduceMotion) setTimeout(finishLoading, 0);
+  setProgress(20);
+  if (document.readyState !== 'loading') setProgress(35); else document.addEventListener('DOMContentLoaded', function () { setProgress(35); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setProgress(60); });
+  window.addEventListener('load', function () { setProgress(85); });
+  window.addEventListener('davies:scene', finishLoading);                              // first 3D frame drawn
+  window.addEventListener('load', function () { setTimeout(finishLoading, 900); });    // no WebGL / slow GPU
+  setTimeout(finishLoading, 4000);                                                     // never hold the page hostage
+
+  /* ---------------- Reveal on scroll (text, photos, rules — never buttons) ---------------- */
+  var revealGroups = [
+    ['.section-head .kicker, .feature-copy .kicker, .fitout .kicker, .contact .kicker', 'reveal'],
+    ['.h2, .display', 'reveal-clip'],
+    ['.year', 'reveal-clip'],
+    ['.lead, .card, .plate, .contact-list div', 'reveal'],
+    ['.faq-group', 'reveal'],
+    ['.services li', 'reveal'],
+    ['.card-media, .feature-photo, .fitout-frame, .shot', 'reveal-img']
+  ];
   if ('IntersectionObserver' in window && !reduceMotion) {
-    revealEls.forEach(function (el) { el.classList.add('reveal'); });
     var rIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add('in'); rIO.unobserve(en.target); }
+        if (!en.isIntersecting) return;
+        en.target.classList.add('in');
+        rIO.unobserve(en.target);
+        var c = en.target.querySelector('[data-count]');
+        if (c) countUp(c);
       });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    revealEls.forEach(function (el, i) {
-      el.style.transitionDelay = ((i % 3) * 80) + 'ms';
-      rIO.observe(el);
+    }, { rootMargin: '0px 0px -10% 0px' });
+    revealGroups.forEach(function (g) {
+      document.querySelectorAll(g[0]).forEach(function (el) {
+        if (el.closest('.hero')) return;
+        el.classList.add(g[1]);
+        // stagger siblings that sit side by side (cards, gallery tiles, service rows)
+        var sibs = el.parentElement ? Array.prototype.filter.call(el.parentElement.children, function (x) { return x.matches(g[0]); }) : [];
+        el.style.transitionDelay = (Math.max(0, sibs.indexOf(el)) % 4) * 90 + 'ms';
+        rIO.observe(el);
+      });
     });
   }
+
+  function countUp(el) {
+    var to = +el.getAttribute('data-count'), suf = el.getAttribute('data-suffix') || '', t0 = null;
+    function step(t) {
+      if (!t0) t0 = t;
+      var p = Math.min(1, (t - t0) / 1400), e = 1 - Math.pow(1 - p, 4);
+      el.textContent = Math.round(to * e).toLocaleString('en-AU') + suf;
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* ---------------- Lazy images fade in once decoded ---------------- */
+  document.querySelectorAll('img[loading="lazy"]').forEach(function (img) {
+    img.classList.add('lz');
+    function ok() { img.classList.add('ok'); }
+    if (img.complete && img.naturalWidth) ok();
+    else { img.addEventListener('load', ok); img.addEventListener('error', ok); }
+  });
+
+  /* ---------------- Scroll progress + photo parallax (one rAF loop) ---------------- */
+  var progressBar = document.getElementById('scroll-progress');
+  var plxImgs = Array.prototype.slice.call(document.querySelectorAll('img[data-parallax]'));
+  var ticking = false;
+  function onFrame() {
+    ticking = false;
+    var doc = document.documentElement, max = doc.scrollHeight - window.innerHeight;
+    if (progressBar) progressBar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ')';
+    if (reduceMotion) return;
+    var vh = window.innerHeight;
+    plxImgs.forEach(function (img) {
+      var r = img.parentElement.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > vh + 100) return;
+      var p = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2); // -1..1 across the viewport
+      img.style.transform = 'translate3d(0,' + (p * -6).toFixed(2) + '%,0) scale(1.14)';
+    });
+  }
+  function requestFrame() { if (!ticking) { ticking = true; requestAnimationFrame(onFrame); } }
+  window.addEventListener('scroll', requestFrame, { passive: true });
+  window.addEventListener('resize', requestFrame);
+  requestFrame();
 
   /* ---------------- Enquiry form (front-end only) ---------------- */
   var form = document.getElementById('enquiry');
@@ -91,6 +189,279 @@
 
   var yr = document.getElementById('yr');
   if (yr) yr.textContent = new Date().getFullYear();
+
+  /* =====================================================================
+     SHOP + CART  (front-end only; cart persists in localStorage)
+     Products and prices from daviesautomotiveequipment.com.au/shop
+     ===================================================================== */
+  var JACK = 'Jacking beam', RAMP = 'Ramps';
+  var PRODUCTS = [
+    { id: 'base-plate', cat: 'hoists', type: '2-post hoist', name: 'Davies 4.5T Base Plate', img: 'images/shop/base-plate.jpg', price: 3850, stock: 6 },
+    { id: 'clear-floor', cat: 'hoists', type: '2-post hoist', name: 'Davies 4.5T Clear Floor Hoist', img: 'images/shop/clear-floor.jpg', out: true,
+      options: [{ name: 'Height', values: ['Standard Height', '600mm Height Extension'] }, { name: 'Motor voltage', values: ['240V', '415V'] }],
+      priceFor: function (o) { return o['Height'] === '600mm Height Extension' ? 4466 : 3960; } },
+    { id: 'mid-rise', cat: 'hoists', type: 'Scissor lift', name: 'Davies 3.5T Mid Rise Scissor Lift', img: 'images/shop/mid-rise.jpg', price: 3600, out: true },
+    { id: 'stacker-std', cat: 'stackers', type: 'Car storage', name: 'Davies 2 Car Stacker – Standard Height', img: 'images/shop/stacker.jpg',
+      options: [{ name: JACK, values: ['No Jack', '1 Manual Jack', '2 Manual Jacks', '1 Air Jack', '2 Air Jacks'] }, { name: RAMP, values: ['Steel Ramps', 'Aluminium Ramps'] }],
+      table: { 'No Jack': [4190, 4690], '1 Manual Jack': [5190, 5690], '2 Manual Jacks': [6190, 6690], '1 Air Jack': [5390, 5890], '2 Air Jacks': [6590, 7090] } },
+    { id: 'stacker-xhl', cat: 'stackers', type: 'Car storage', name: 'Davies 2 Car Stacker – Extra High and Long', img: 'images/shop/stacker.jpg',
+      options: [{ name: JACK, values: ['No Jack', '1 Manual Jack', '2 Manual Jacks', '1 Air Jack', '2 Air Jacks'] }, { name: RAMP, values: ['Steel Ramps', 'Aluminium Ramps'] }],
+      table: { 'No Jack': [4490, 4990], '1 Manual Jack': [5490, 5990], '2 Manual Jacks': [6490, 6990], '1 Air Jack': [5690, 6190], '2 Air Jacks': [6890, 7390] } },
+    { id: 'stacker-wide', cat: 'stackers', type: 'Car storage', name: 'Davies 4T Extra Wide Stacker', img: 'images/4post-hoist.jpg', sale: true,
+      options: [{ name: JACK, values: ['No Jack', '1 Jack', '2 Jacks'] }, { name: RAMP, values: ['Steel Ramps', 'Aluminium Ramps'] }],
+      table: { 'No Jack': [4800, 5400], '1 Jack': [4800, 5400], '2 Jacks': [6000, 6600] },
+      was: { 'No Jack': [5200, 5800], '1 Jack': [6400, 7000], '2 Jacks': [7600, 8200] } },
+    { id: 'adaptor-kit', cat: 'accessories', type: 'Accessory', name: '4×4/SUV Adaptor Kit', img: 'images/shop/adaptor-kit.jpg', price: 499, stock: 14 },
+    { id: 'ramp-kit', cat: 'accessories', type: 'Accessory', name: 'Mid Rise Ramp Kit', img: 'images/shop/ramp-kit.jpg', price: 665, stock: 18 },
+    { id: 'wheel-lifter', cat: 'accessories', type: 'Accessory', name: 'Wheel Lifter', img: 'images/shop/wheel-lifter.jpg', price: 660 },
+    { id: 'bead-blaster', cat: 'accessories', type: 'Accessory', name: 'Bead Blaster', img: 'images/shop/bead-blaster.jpg', price: 600 },
+    { id: 'wheel-roller', cat: 'accessories', type: 'Accessory', name: 'Floor Plate, Wheel Roller', img: 'images/shop/wheel-roller.jpg', price: 190 }
+  ];
+  var ENQUIRE = ['Davies DA46 4.6T Clear Floor Hoist', 'Davies DA53 5.3T Clear Floor Hoist', 'DA50F 4 Post Hoist', 'DA60Z Wheel Aligner Hoist',
+    'Davies DA33s Full Rise Scissor', 'Davies DA50S Wheel Alignment Scissor Lift', 'Davies Full Rise 3.6t Scissor Lift',
+    'Davies 2 Post Parker', 'Davies Scissor Parker', 'Davies Triple Stacker', 'Davies Turntable', 'Davies Custom Parking'];
+  var MAX_QTY = 10;
+
+  function money(n) { return '$' + n.toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function byId(id) { for (var i = 0; i < PRODUCTS.length; i++) if (PRODUCTS[i].id === id) return PRODUCTS[i]; }
+  function unitPrice(p, o) {
+    if (p.table) return p.table[o[JACK]][o[RAMP] === 'Aluminium Ramps' ? 1 : 0];
+    if (p.priceFor) return p.priceFor(o);
+    return p.price;
+  }
+  function wasPrice(p, o) { return p.was ? p.was[o[JACK]][o[RAMP] === 'Aluminium Ramps' ? 1 : 0] : 0; }
+  function minPrice(p) {
+    if (p.table) { var m = Infinity; Object.keys(p.table).forEach(function (k) { m = Math.min(m, p.table[k][0], p.table[k][1]); }); return m; }
+    if (p.priceFor) return p.priceFor({});
+    return p.price;
+  }
+  function maxFor(p) { return Math.min(MAX_QTY, p.stock || MAX_QTY); }
+
+  /* ---- render product cards ---- */
+  var grid = document.getElementById('products');
+  if (grid) {
+    grid.innerHTML = PRODUCTS.map(function (p) {
+      var tag = p.out ? '<span class="p-tag out mono">Out of stock</span>' : (p.sale ? '<span class="p-tag sale mono">On sale</span>' : '');
+      var opts = (p.options || []).map(function (o) {
+        return '<label class="mono">' + esc(o.name) + '<select data-opt="' + esc(o.name) + '"' + (p.out ? ' disabled' : '') + '>' +
+          o.values.map(function (v) { return '<option>' + esc(v) + '</option>'; }).join('') + '</select></label>';
+      }).join('');
+      return '<article class="product" data-id="' + p.id + '" data-cat="' + p.cat + '">' +
+        '<div class="p-media">' + tag + '<img src="' + p.img + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async"></div>' +
+        '<p class="p-type mono">' + esc(p.type) + '</p>' +
+        '<h3 class="p-name">' + esc(p.name) + '</h3>' +
+        '<p class="p-price" data-price></p>' +
+        (p.stock && !p.out ? '<p class="p-stock mono">' + p.stock + ' in stock</p>' : '') +
+        (opts ? '<div class="p-opts">' + opts + '</div>' : '') +
+        (p.out
+          ? '<div class="p-buy" style="grid-template-columns:1fr"><button type="button" class="btn btn-primary" disabled>Out of stock</button></div>' +
+            '<a class="p-enquire mono" href="#contact" data-enquire="' + esc(p.name) + '">Enquire about availability →</a>'
+          : '<div class="p-buy"><div class="qty"><button type="button" data-step="-1" aria-label="Decrease quantity">−</button><output>1</output><button type="button" data-step="1" aria-label="Increase quantity">+</button></div>' +
+            '<button type="button" class="btn btn-primary" data-add>Add to cart</button></div>') +
+        '</article>';
+    }).join('');
+
+    function readOpts(card) {
+      var o = {};
+      card.querySelectorAll('select[data-opt]').forEach(function (s) { o[s.getAttribute('data-opt')] = s.value; });
+      return o;
+    }
+    function refreshCard(card) {
+      var p = byId(card.getAttribute('data-id')), o = readOpts(card), el = card.querySelector('[data-price]');
+      var now = (p.options && !p.out) ? unitPrice(p, o) : (p.options ? minPrice(p) : p.price);
+      var was = p.was && !p.out ? wasPrice(p, o) : 0;
+      el.innerHTML = (p.options && p.out ? '<span class="mono" style="font-size:11px;color:var(--text-dim)">From</span> ' : '') +
+        money(now) + (was > now ? ' <s>' + money(was) + '</s>' : '');
+    }
+    grid.querySelectorAll('.product').forEach(refreshCard);
+
+    grid.addEventListener('change', function (e) { if (e.target.matches('select[data-opt]')) refreshCard(e.target.closest('.product')); });
+    grid.addEventListener('click', function (e) {
+      var card = e.target.closest('.product'); if (!card) return;
+      var p = byId(card.getAttribute('data-id'));
+      var step = e.target.closest('[data-step]');
+      if (step) {
+        var out = card.querySelector('.qty output'), q = +out.textContent + +step.getAttribute('data-step');
+        out.textContent = Math.max(1, Math.min(maxFor(p), q));
+        return;
+      }
+      if (e.target.closest('[data-add]')) {
+        var qty = +card.querySelector('.qty output').textContent;
+        addToCart(p, readOpts(card), qty);
+        card.querySelector('.qty output').textContent = '1';
+        openCart();
+      }
+    });
+  }
+
+  /* ---- filters ---- */
+  var filterBtns = document.querySelectorAll('.filter');
+  function applyFilter(f) {
+    filterBtns.forEach(function (b) { var on = b.getAttribute('data-filter') === f; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', String(on)); });
+    if (grid) grid.querySelectorAll('.product').forEach(function (c) { c.hidden = !(f === 'all' || c.getAttribute('data-cat') === f); });
+  }
+  filterBtns.forEach(function (b) { b.addEventListener('click', function () { applyFilter(b.getAttribute('data-filter')); }); });
+  document.querySelectorAll('a[data-filter]').forEach(function (a) { a.addEventListener('click', function () { applyFilter(a.getAttribute('data-filter')); }); });
+
+  /* ---- enquire-only list → prefill the contact form ---- */
+  var enqList = document.getElementById('enquire-list');
+  if (enqList) enqList.innerHTML = ENQUIRE.map(function (n) { return '<li><a href="#contact" data-enquire="' + esc(n) + '">' + esc(n) + '<span>Enquire →</span></a></li>'; }).join('');
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-enquire]'); if (!a) return;
+    var msg = document.getElementById('f-msg');
+    if (msg) msg.value = "Hi, I'd like pricing and availability for the " + a.getAttribute('data-enquire') + '.';
+    closeCart(true);
+  });
+
+  /* ---- cart state ---- */
+  var cart = [];
+  try { cart = JSON.parse(localStorage.getItem('davies-cart') || '[]') || []; } catch (e) { cart = []; }
+  cart = cart.filter(function (l) { return byId(l.id) && !byId(l.id).out; });
+  function save() { try { localStorage.setItem('davies-cart', JSON.stringify(cart)); } catch (e) {} }
+  function keyOf(id, o) { return id + '|' + Object.keys(o).sort().map(function (k) { return k + '=' + o[k]; }).join('&'); }
+  function addToCart(p, o, qty) {
+    var k = keyOf(p.id, o), line = null;
+    cart.forEach(function (l) { if (l.key === k) line = l; });
+    if (line) line.qty = Math.min(maxFor(p), line.qty + qty);
+    else cart.push({ key: k, id: p.id, opts: o, qty: Math.min(maxFor(p), qty) });
+    save(); renderCart();
+  }
+  function totals() {
+    var sub = 0;
+    cart.forEach(function (l) { sub += unitPrice(byId(l.id), l.opts) * l.qty; });
+    return { sub: sub, gst: sub / 11 };
+  }
+
+  var cartEl = document.getElementById('cart'), scrim = document.getElementById('cart-scrim');
+  var itemsEl = document.getElementById('cart-items'), emptyEl = document.getElementById('cart-empty');
+  var countEl = document.getElementById('cart-count'), openBtn = document.getElementById('cart-open');
+  var footEl = document.getElementById('cart-foot'), nextBtn = document.getElementById('cart-next');
+  var subEl = document.getElementById('cart-subtotal'), gstEl = document.getElementById('cart-gst');
+  var checkoutForm = document.getElementById('checkout');
+  var view = 'items', lastFocus = null;
+
+  function renderCart() {
+    var n = cart.reduce(function (a, l) { return a + l.qty; }, 0);
+    countEl.textContent = n; countEl.setAttribute('data-n', n);
+    openBtn.setAttribute('aria-label', 'Open cart, ' + n + (n === 1 ? ' item' : ' items'));
+    itemsEl.innerHTML = cart.map(function (l, i) {
+      var p = byId(l.id), u = unitPrice(p, l.opts);
+      var optTxt = Object.keys(l.opts).map(function (k) { return esc(k) + ': ' + esc(l.opts[k]); }).join('<br>');
+      return '<li class="ci" data-i="' + i + '">' +
+        '<div class="ci-img"><img src="' + p.img + '" alt=""></div>' +
+        '<div><p class="ci-name">' + esc(p.name) + '</p>' + (optTxt ? '<p class="ci-opts mono">' + optTxt + '</p>' : '<p class="ci-opts mono">' + money(u) + ' each</p>') +
+        '<div class="qty"><button type="button" data-cstep="-1" aria-label="Decrease quantity"' + (l.qty <= 1 ? ' disabled' : '') + '>−</button><output>' + l.qty + '</output>' +
+        '<button type="button" data-cstep="1" aria-label="Increase quantity"' + (l.qty >= maxFor(p) ? ' disabled' : '') + '>+</button></div></div>' +
+        '<div class="ci-right"><span class="ci-price">' + money(u * l.qty) + '</span><button type="button" class="ci-remove" data-remove>Remove</button></div>' +
+        '</li>';
+    }).join('');
+    emptyEl.hidden = cart.length > 0;
+    var t = totals();
+    subEl.textContent = money(t.sub); gstEl.textContent = money(t.gst);
+    footEl.hidden = cart.length === 0 || view === 'done';
+    nextBtn.textContent = view === 'checkout' ? 'Place order · ' + money(t.sub) : 'Checkout';
+  }
+
+  itemsEl.addEventListener('click', function (e) {
+    var li = e.target.closest('.ci'); if (!li) return;
+    var l = cart[+li.getAttribute('data-i')];
+    if (e.target.closest('[data-remove]')) cart.splice(+li.getAttribute('data-i'), 1);
+    var s = e.target.closest('[data-cstep]');
+    if (s) l.qty = Math.max(1, Math.min(maxFor(byId(l.id)), l.qty + +s.getAttribute('data-cstep')));
+    save(); renderCart();
+  });
+
+  function setView(v) {
+    view = v;
+    cartEl.querySelectorAll('.cart-view').forEach(function (el) { el.hidden = el.getAttribute('data-view') !== v; });
+    document.getElementById('cart-title').textContent = v === 'checkout' ? 'Checkout' : (v === 'done' ? 'Thank you' : 'Your cart');
+    renderCart();
+    var first = v === 'checkout' ? document.getElementById('c-name') : (v === 'done' ? cartEl.querySelector('.cart-done') : null);
+    if (first) first.focus();
+  }
+
+  function openCart() {
+    if (cartEl.classList.contains('open')) return;
+    lastFocus = document.activeElement;
+    if (view === 'done') setView('items');
+    scrim.hidden = false;
+    requestAnimationFrame(function () { scrim.classList.add('on'); });
+    cartEl.classList.add('open'); cartEl.setAttribute('aria-hidden', 'false');
+    document.documentElement.classList.add('cart-open');
+    setTimeout(function () { document.getElementById('cart-close').focus(); }, 60);
+  }
+  function closeCart(silent) {
+    if (!cartEl.classList.contains('open')) return;
+    cartEl.classList.remove('open'); cartEl.setAttribute('aria-hidden', 'true');
+    scrim.classList.remove('on');
+    setTimeout(function () { scrim.hidden = true; }, 350);
+    document.documentElement.classList.remove('cart-open');
+    if (view === 'done') setView('items');
+    if (!silent && lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  openBtn.addEventListener('click', function () { closeMenu(); openCart(); });
+  document.getElementById('cart-close').addEventListener('click', function () { closeCart(); });
+  scrim.addEventListener('click', function () { closeCart(); });
+  document.addEventListener('keydown', function (e) {
+    if (!cartEl.classList.contains('open')) return;
+    if (e.key === 'Escape') { closeCart(); return; }
+    if (e.key === 'Tab') { // keep focus inside the drawer
+      var f = Array.prototype.filter.call(cartEl.querySelectorAll('button, a[href], input, select, textarea, [tabindex="0"]'), function (x) { return !x.disabled && x.offsetParent !== null; });
+      if (!f.length) return;
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+  cartEl.addEventListener('click', function (e) {
+    if (e.target.closest('[data-close-cart]')) closeCart(true);
+    var g = e.target.closest('[data-goto]'); if (g) setView(g.getAttribute('data-goto'));
+  });
+
+  var errBoxC = document.getElementById('checkout-error');
+  nextBtn.addEventListener('click', function () {
+    if (view === 'items') { if (cart.length) setView('checkout'); return; }
+    // validate checkout
+    var f = checkoutForm.elements, bad = [];
+    ['name', 'email', 'phone', 'address', 'suburb', 'postcode'].forEach(function (n) { f[n].classList.remove('invalid'); if (!f[n].value.trim()) bad.push(f[n]); });
+    if (f.email.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim())) bad.push(f.email);
+    if (f.postcode.value.trim() && !/^\d{4}$/.test(f.postcode.value.trim())) bad.push(f.postcode);
+    if (bad.length) {
+      bad.forEach(function (x) { x.classList.add('invalid'); });
+      errBoxC.textContent = 'Please check the highlighted fields.'; errBoxC.hidden = false; bad[0].focus();
+      return;
+    }
+    errBoxC.hidden = true;
+    var t = totals(), ref = 'DAE-' + Date.now().toString().slice(-6);
+    document.getElementById('order-ref').textContent = 'Order ' + ref;
+    document.getElementById('done-items').innerHTML = cart.map(function (l) {
+      var p = byId(l.id); return '<li><span>' + l.qty + ' × ' + esc(p.name) + '</span><span>' + money(unitPrice(p, l.opts) * l.qty) + '</span></li>';
+    }).join('') + '<li><span>Total incl. GST</span><span>' + money(t.sub) + '</span></li>';
+    cart = []; save(); checkoutForm.reset();
+    setView('done');
+  });
+  checkoutForm.addEventListener('submit', function (e) { e.preventDefault(); nextBtn.click(); });
+  checkoutForm.addEventListener('input', function (e) { e.target.classList.remove('invalid'); });
+  renderCart();
+
+  /* ---------------- FAQ: smooth open/close for <details> (works without JS too) ---------------- */
+  document.querySelectorAll('.faq-item').forEach(function (d) {
+    var sum = d.querySelector('summary'), body = d.querySelector('.faq-a'), anim = null;
+    sum.addEventListener('click', function (e) {
+      if (reduceMotion || !body.animate) return;
+      e.preventDefault();
+      if (anim) anim.cancel();
+      if (d.open) {
+        anim = body.animate({ height: [body.offsetHeight + 'px', '0px'], opacity: [1, 0] }, { duration: 320, easing: 'cubic-bezier(.4,0,.2,1)' });
+        anim.onfinish = function () { d.open = false; anim = null; };
+      } else {
+        d.open = true;
+        var hgt = body.offsetHeight;
+        anim = body.animate({ height: ['0px', hgt + 'px'], opacity: [0, 1] }, { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)' });
+        anim.onfinish = function () { anim = null; };
+      }
+    });
+  });
 
   /* ---------------- Mobile hero: fit scene + copy + both buttons in the first screen ---------------- */
   var heroCanvas = document.getElementById('hero-canvas');
@@ -625,6 +996,7 @@
     apply(current);
     renderer.render(scene, camera);
     canvas.classList.add('ready');
+    window.dispatchEvent(new Event('davies:scene'));
     requestAnimationFrame(frame);
 
     // Tiny hook for testing poses: window.__daviesLift(0..1)
