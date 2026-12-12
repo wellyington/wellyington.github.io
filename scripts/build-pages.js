@@ -242,7 +242,7 @@ function jsonLd(locale) {
         description: locale.schemaPerson,
         url: url,
         email: "welly.almeida@gmail.com",
-        telephone: "+34604286691",
+        telephone: "+34613455834",
         knowsLanguage: ["en", "pt", "es"],
         image: origin + "/images/welly-portrait.jpg",
         alumniOf: {
@@ -277,7 +277,7 @@ function jsonLd(locale) {
         name: "Wellyington",
         url: url,
         email: "welly.almeida@gmail.com",
-        telephone: "+34604286691",
+        telephone: "+34613455834",
         image: origin + "/images/welly-portrait.jpg",
         description: locale.schemaBusiness,
         inLanguage: locale.htmlLang,
@@ -707,7 +707,7 @@ function validate(locale, html) {
     assert(html.includes(escapeHtml(question.acceptedAnswer.text)), locale.code + " FAQ answer not visible");
   });
   assert(html.includes("welly.almeida@gmail.com"), locale.code + " email");
-  assert(html.includes("+34 604 286 691"), locale.code + " phone");
+  assert(html.includes("+34 613 455 834"), locale.code + " phone");
   assert(html.includes("data-cat=\"real-estate\""), locale.code + " filters");
   assert((html.match(/data-set-lang="de"/g) || []).length === 2, locale.code + " switcher links");
   const journal = require("./journal-entries");
