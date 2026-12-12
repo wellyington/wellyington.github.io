@@ -77,7 +77,7 @@ function jsonLd(locale, pageUrl) {
         alternateName: "Wellyington",
         url: origin + "/",
         email: "welly.almeida@gmail.com",
-        telephone: "+34604286691",
+        telephone: "+34613455834",
         knowsLanguage: ["en", "es", "pt"],
         sameAs: [
           origin + "/",

@@ -109,7 +109,7 @@ function build() {
   out.push("- Languages of work: English, Spanish and Portuguese. This site is published in English, Spanish, Portuguese and Russian.");
   out.push("- Pricing: no fixed packages. Each project gets a clear price after a conversation about what it needs, before work starts.");
   out.push("- Brine Club: his landing-page service, from €99, delivered in 24–48 hours.");
-  out.push("- Contact: the form on the homepage, email welly.almeida@gmail.com, or WhatsApp +34 604 286 691.");
+  out.push("- Contact: the form on the homepage, email welly.almeida@gmail.com, or WhatsApp +34 613 455 834.");
   out.push("");
   out.push("Services:", "");
   offers.forEach(function (o) {
