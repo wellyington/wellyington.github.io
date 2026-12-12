@@ -9,14 +9,47 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="davies-logo.png">
   <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.className += ' js';</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do you deliver Australia-wide?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. In metro Melbourne, large freight comes straight to your door. Elsewhere it usually goes to a depot within roughly 30–40 km of you, unless your site can unload it. Parts and smaller items travel by post or courier. Ask us for a freight price."}}, {"@type": "Question", "name": "What do I need on site to receive a hoist?", "acceptedAnswer": {"@type": "Answer", "text": "Hoists and other oversized items need a forklift or suitable unloading equipment at the delivery address — there is no tailgate delivery and drivers won’t unload them by hand. The site must be reachable by a large truck, with someone there to receive it during business hours (Mon–Fri 7:00am–3:30pm). Otherwise re-delivery fees or delays can apply."}}, {"@type": "Question", "name": "Can I collect from your factory?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — just call ahead first. We’re at 15 Brooklyn Avenue, Dandenong VIC 3175, open Monday to Friday, 7:00am–3:30pm."}}, {"@type": "Question", "name": "Is there a discount for paying cash?", "acceptedAnswer": {"@type": "Answer", "text": "We accept cash, but there’s no cash discount. If you need several hoists or installation as well, ask us for a quote."}}, {"@type": "Question", "name": "Can you install anywhere in Australia?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We have installers in every state. Request a quote that covers freight and installation together."}}, {"@type": "Question", "name": "How much does installation cost?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on your location and the hoist you choose, so we quote each job. Send us an enquiry with your suburb and the model."}}, {"@type": "Question", "name": "Can I install the hoist myself?", "acceptedAnswer": {"@type": "Answer", "text": "You can, but an incorrect installation isn’t covered by warranty and you are fully responsible for any incident. Mid-rise scissors arrive largely pre-assembled and car stackers need a couple of people. Two-post hoists need levelling and shimming skills, and four-post hoists and full-rise scissors should be installed professionally."}}, {"@type": "Question", "name": "How thick does my concrete need to be?", "acceptedAnswer": {"@type": "Answer", "text": "As a general rule, hoists under 5 tonnes need around 120 mm of concrete and 5 tonnes or more need around 150 mm. Always check the specific product."}}, {"@type": "Question", "name": "What if my slab isn’t thick enough?", "acceptedAnswer": {"@type": "Answer", "text": "You don’t need a new floor — only the section where the hoist sits is upgraded. We can include this in an installation package; ask for a quote."}}, {"@type": "Question", "name": "How much ceiling height do I need?", "acceptedAnswer": {"@type": "Answer", "text": "Add your vehicle’s height to the hoist’s maximum lift height. Scissor lifts suit lower ceilings. Two-post clear-floor hoists always travel to their full height; running a hoist below its maximum is at your own risk."}}, {"@type": "Question", "name": "Do I need three-phase power?", "acceptedAnswer": {"@type": "Answer", "text": "No. Single-phase options include the CL240, the Car Stacker, the Mid-Rise and the CX36, and some second-hand hoists can be converted to 240V on request."}}, {"@type": "Question", "name": "Are your hoists WorkSafe approved?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. All of our hoists are WorkSafe approved — we don’t sell cheap or unsafe workshop equipment."}}, {"@type": "Question", "name": "What warranty comes with a hoist?", "acceptedAnswer": {"@type": "Answer", "text": "It varies by hoist, so check the product. Warranty covers parts only and is void if the hoist is installed incorrectly."}}, {"@type": "Question", "name": "Do you sell second-hand hoists?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — two-post, four-post and scissor lifts. They sell quickly, so send an enquiry and we’ll add you to the interest list."}}]}</script>
 </head>
 <body>
 
   <a class="skip" href="#main">Skip to content</a>
 
+  <!-- LOADER -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-top">
+      <img src="davies-logo.png" alt="" width="1212" height="98">
+      <span class="mono">Dandenong VIC · Est. 1974</span>
+    </div>
+
+    <svg class="loader-hoist" viewBox="0 0 220 150" aria-hidden="true">
+      <rect class="lh-floor" x="0" y="139" width="220" height="2"/>
+      <rect class="lh-post" x="26" y="14" width="12" height="125"/>
+      <rect class="lh-post" x="182" y="14" width="12" height="125"/>
+      <rect class="lh-beam" x="26" y="8" width="168" height="7"/>
+      <rect class="lh-cap" x="23" y="5" width="18" height="4"/><rect class="lh-cap" x="179" y="5" width="18" height="4"/>
+      <g class="lh-lift">
+        <rect class="lh-arm" x="38" y="124" width="12" height="14"/><rect class="lh-arm" x="170" y="124" width="12" height="14"/>
+        <rect class="lh-arm" x="38" y="128" width="40" height="4"/><rect class="lh-arm" x="142" y="128" width="40" height="4"/>
+        <path class="lh-car" d="M58 126 L58 114 L72 112 L88 98 L132 98 L150 111 L164 114 L164 126 Z"/>
+        <path class="lh-glass" d="M92 101 L108 101 L108 111 L80 111 Z M112 101 L130 101 L142 111 L112 111 Z"/>
+        <circle class="lh-wheel" cx="80" cy="127" r="9"/><circle class="lh-wheel" cx="142" cy="127" r="9"/>
+      </g>
+    </svg>
+
+    <div class="loader-bottom">
+      <div class="loader-count"><span id="loader-pct">0</span><small>%</small></div>
+      <p class="loader-status mono" id="loader-status">Levelling the posts</p>
+    </div>
+    <div class="loader-bar"><span id="loader-fill"></span></div>
+  </div>
+
   <!-- HEADER -->
   <header class="site-header" id="top">
+    <span class="scroll-progress" id="scroll-progress" aria-hidden="true"></span>
     <div class="wrap header-inner">
       <a class="brand" href="#top" aria-label="Davies Automotive Equipment — home">
         <picture>
@@ -30,7 +63,9 @@
         <a href="#stacker">Stacker</a>
         <a href="#fitouts">Fitouts</a>
         <a href="#services">Services</a>
+        <a href="#shop">Shop</a>
         <a href="#projects">Projects</a>
+        <a href="#faq">FAQ</a>
         <a href="#contact">Contact</a>
         <div class="nav-foot">
           <a class="btn btn-primary btn-block" href="tel:+61397023258">Call (03) 9702 3258</a>
@@ -41,6 +76,11 @@
       <a class="header-phone" href="tel:+61397023258">
         <span class="mono">CALL</span><svg class="phone-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span class="phone-num">(03) 9702 3258</span>
       </a>
+
+      <button class="cart-btn" type="button" id="cart-open" aria-controls="cart" aria-label="Open cart, 0 items">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 9V6a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        <span class="cart-count" id="cart-count">0</span>
+      </button>
 
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
         <span></span><span></span><span></span>
@@ -56,7 +96,7 @@
         <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
 
         <div class="wrap hero-content">
-          <h1 class="hero-title">Workshops<br>that keep<br><span class="accent">turning.</span></h1>
+          <h1 class="hero-title"><span class="ln"><span>Workshops</span></span><span class="ln"><span>that keep</span></span><span class="ln"><span class="accent">turning.</span></span></h1>
           <p class="hero-sub">Hoists, stackers and complete workshop fitouts — supplied, installed and serviced Australia-wide since 1974.</p>
           <div class="hero-ctas">
             <a class="btn btn-primary" href="#lifts">Browse hoists</a>
@@ -88,20 +128,20 @@
         </header>
 
         <div class="cards">
-          <a class="card" href="#contact">
+          <a class="card" href="#shop" data-filter="hoists">
             <span class="card-num mono">A</span>
             <div class="card-media"><img src="images/2post-hoist.jpg" alt="Davies 2-post hoist lifting a ute" width="476" height="318" loading="lazy" decoding="async"></div>
             <h3 class="card-title">2-Post Hoists</h3>
             <p class="card-text">Open access underneath for servicing, brakes and exhausts — the everyday workhorse.</p>
-            <span class="card-link mono">Enquire →</span>
+            <span class="card-link mono">Shop hoists →</span>
           </a>
 
-          <a class="card" href="#contact">
+          <a class="card" href="#shop" data-filter="hoists">
             <span class="card-num mono">B</span>
             <div class="card-media"><img src="images/4post-hoist.jpg" alt="Davies DAP440 4-post hoist" width="476" height="318" loading="lazy" decoding="async"></div>
             <h3 class="card-title">4-Post &amp; Alignment</h3>
             <p class="card-text">Drive-on runways for wheel alignment, inspections and long-term vehicle storage.</p>
-            <span class="card-link mono">Enquire →</span>
+            <span class="card-link mono">Shop hoists →</span>
           </a>
 
           <a class="card" href="#stacker">
@@ -130,7 +170,7 @@
 
         <div class="feature-visual">
           <figure class="feature-photo">
-            <img src="images/stacker-install.jpg" alt="A Davies two-car parking stacker installed in a garage" width="2016" height="1512" loading="lazy" decoding="async">
+            <img src="images/stacker-install.jpg" alt="A Davies two-car parking stacker installed in a garage" width="2016" height="1512" loading="lazy" decoding="async" data-parallax>
           </figure>
         <figure class="plate" aria-label="DAP436 specifications">
           <span class="rivet r1"></span><span class="rivet r2"></span><span class="rivet r3"></span><span class="rivet r4"></span>
@@ -141,7 +181,7 @@
           <div class="plate-model">DAP436</div>
           <dl class="plate-specs mono">
             <div><dt>Type</dt><dd>2-car parking stacker</dd></div>
-            <div><dt>Capacity</dt><dd>3,600 kg</dd></div>
+            <div><dt>Capacity</dt><dd data-count="3600" data-suffix=" kg">3,600 kg</dd></div>
             <div><dt>Mounting</dt><dd>Portable — no bolting into concrete</dd></div>
             <div><dt>Footprint</dt><dd>Two cars · one bay</dd></div>
           </dl>
@@ -165,7 +205,7 @@
         </div>
       </div>
       <figure class="wrap fitout-photo">
-        <img src="images/workshop-fitout.jpg" alt="A workshop fitted out with Davies 2-post hoists" width="1700" height="1080" loading="lazy" decoding="async">
+        <div class="fitout-frame"><img src="images/workshop-fitout.jpg" alt="A workshop fitted out with Davies 2-post hoists" width="1700" height="1080" loading="lazy" decoding="async" data-parallax></div>
         <figcaption class="mono">Workshop fitout · 2-post hoists</figcaption>
       </figure>
     </section>
@@ -198,10 +238,36 @@
     </section>
 
     <!-- 5. PROJECTS -->
+    <!-- 5. SHOP -->
+    <section class="section section-shop" id="shop">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker mono">05 / Shop online</p>
+          <h2 class="h2">Order direct.</h2>
+        </header>
+        <div class="shop-bar">
+          <div class="filters" role="group" aria-label="Filter products">
+            <button type="button" class="filter is-on" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter" data-filter="hoists" aria-pressed="false">Hoists &amp; lifts</button>
+            <button type="button" class="filter" data-filter="stackers" aria-pressed="false">Stackers</button>
+            <button type="button" class="filter" data-filter="accessories" aria-pressed="false">Accessories</button>
+          </div>
+          <p class="shop-note mono">Prices in AUD, incl. GST</p>
+        </div>
+        <div class="products" id="products" aria-live="polite"></div>
+
+        <div class="enquire-block">
+          <h3 class="h3">Price on enquiry</h3>
+          <p class="enquire-intro">These machines are quoted to your site. Tap one to send us an enquiry.</p>
+          <ul class="enquire-list" id="enquire-list"></ul>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="projects">
       <div class="wrap">
         <header class="section-head">
-          <p class="kicker mono">05 / Projects</p>
+          <p class="kicker mono">06 / Projects</p>
           <h2 class="h2">On the floor.</h2>
         </header>
         <div class="gallery">
@@ -225,6 +291,85 @@
       </div>
     </section>
 
+    <!-- 7. FAQ -->
+    <section class="section" id="faq">
+      <div class="wrap faq">
+        <div class="faq-side">
+          <p class="kicker mono">07 / FAQ</p>
+          <h2 class="h2">Good<br>questions.</h2>
+          <p class="lead">Delivery, installation, concrete, power — the things workshops ask us before they order.</p>
+          <p class="faq-contact mono">Still unsure? <a href="tel:+61397023258">(03) 9702 3258</a> · <a href="mailto:sales@daviesauto.com.au">sales@daviesauto.com.au</a></p>
+        </div>
+        <div class="faq-list">
+          <div class="faq-group">
+            <h3 class="faq-group-title mono">Ordering &amp; delivery</h3>
+            <details class="faq-item">
+              <summary><span>Do you deliver Australia-wide?</span><i aria-hidden="true"></i></summary>
+              <div class="faq-a"><p>Yes. In metro Melbourne, large freight comes straight to your door. Elsewhere it usually goes to a depot within roughly 30–40 km of you, unless your site can unload it. Parts and smaller items travel by post or courier. Ask us for a freight price.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span>What do I need on site to receive a hoist?</span><i aria-hidden="true"></i></summary>
+              <div class="faq-a"><p>Hoists and other oversized items need a forklift or suitable unloading equipment at the delivery address — there is no tailgate delivery and drivers won’t unload them by hand. The site must be reachable by a large truck, with someone there to receive it during business hours (Mon–Fri 7:00am–3:30pm). Otherwise re-delivery fees or delays can apply.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span>Can I collect from your factory?</span><i aria-hidden="true"></i></summary>
+              <div class="faq-a"><p>Yes — just call ahead first. We’re at 15 Brooklyn Avenue, Dandenong VIC 3175, open Monday to Friday, 7:00am–3:30pm.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span>Is there a discount for paying cash?</span><i aria-hidden="true"></i></summary>
+              <div class="faq-a"><p>We accept cash, but there’s no cash discount. If you need several hoists or installation as well, ask us for a quote.</p></div>
+            </details>
+          </div>
+          <div class="faq-group">
+            <h3 class="faq-group-title mono">Installation</h3>
+            <details class="faq-item">
+              <summary><span>Can you install anywhere in Australia?</span><i aria-hidden="true"></i></summary>
+              <div class="faq-a"><p>Yes. We have installers in every state. Request a quote that covers freight and installation together.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span>How much does installation cost?</span><i aria-hidden="true"></i></summary>
+              <div class="faq-a"><p>It depends on your location and the hoist you choose, so we quote each job. Send us an enquiry with your suburb and the model.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span>Can I install the hoist myself?</span><i aria-hidden="true"></i></summary>
+              <div class="faq-a"><p>You can, but an incorrect installation isn’t covered by warranty and you are fully responsible for any incident. Mid-rise scissors arrive largely pre-assembled and car stackers need a couple of people. Two-post hoists need levelling and shimming skills, and four-post hoists and full-rise scissors should be installed professionally.</p></div>
+            </details>
+          </div>
+          <div class="faq-group">
+            <h3 class="faq-group-title mono">Hoists &amp; your site</h3>
+            <details class="faq-item">
+              <summary><span>How thick does my concrete need to be?</span><i aria-hidden="true"></i></summary>
+              <div class="faq-a"><p>As a general rule, hoists under 5 tonnes need around 120 mm of concrete and 5 tonnes or more need around 150 mm. Always check the specific product.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span>What if my slab isn’t thick enough?</span><i aria-hidden="true"></i></summary>
+              <div class="faq-a"><p>You don’t need a new floor — only the section where the hoist sits is upgraded. We can include this in an installation package; ask for a quote.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span>How much ceiling height do I need?</span><i aria-hidden="true"></i></summary>
+              <div class="faq-a"><p>Add your vehicle’s height to the hoist’s maximum lift height. Scissor lifts suit lower ceilings. Two-post clear-floor hoists always travel to their full height; running a hoist below its maximum is at your own risk.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span>Do I need three-phase power?</span><i aria-hidden="true"></i></summary>
+              <div class="faq-a"><p>No. Single-phase options include the CL240, the Car Stacker, the Mid-Rise and the CX36, and some second-hand hoists can be converted to 240V on request.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span>Are your hoists WorkSafe approved?</span><i aria-hidden="true"></i></summary>
+              <div class="faq-a"><p>Yes. All of our hoists are WorkSafe approved — we don’t sell cheap or unsafe workshop equipment.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span>What warranty comes with a hoist?</span><i aria-hidden="true"></i></summary>
+              <div class="faq-a"><p>It varies by hoist, so check the product. Warranty covers parts only and is void if the hoist is installed incorrectly.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span>Do you sell second-hand hoists?</span><i aria-hidden="true"></i></summary>
+              <div class="faq-a"><p>Yes — two-post, four-post and scissor lifts. They sell quickly, so send an enquiry and we’ll add you to the interest list.</p></div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- 6. FOOTER -->
@@ -234,7 +379,7 @@
 
       <div class="footer-grid">
         <div class="contact">
-          <p class="kicker mono">06 / Contact</p>
+          <p class="kicker mono">08 / Contact</p>
           <h2 class="h2">Talk to Davies.</h2>
           <dl class="contact-list">
             <div><dt class="mono">Phone</dt><dd><a href="tel:+61397023258">(03) 9702 3258</a></dd></div>
@@ -291,6 +436,61 @@
       </div>
     </div>
   </footer>
+
+  <!-- CART DRAWER -->
+  <div class="cart-scrim" id="cart-scrim" hidden></div>
+  <aside class="cart" id="cart" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true">
+    <header class="cart-head">
+      <h2 class="cart-title" id="cart-title">Your cart</h2>
+      <button type="button" class="cart-close" id="cart-close" aria-label="Close cart"><span></span><span></span></button>
+    </header>
+
+    <div class="cart-view" data-view="items">
+      <ul class="cart-items" id="cart-items"></ul>
+      <div class="cart-empty" id="cart-empty">
+        <p>Your cart is empty.</p>
+        <a class="btn btn-ghost" href="#shop" data-close-cart>Browse the shop</a>
+      </div>
+    </div>
+
+    <form class="cart-view checkout" data-view="checkout" id="checkout" novalidate hidden>
+      <button type="button" class="cart-back mono" data-goto="items">← Back to cart</button>
+      <p class="kicker mono">Checkout</p>
+      <div class="field"><label class="mono" for="c-name">Full name</label><input id="c-name" name="name" autocomplete="name" required></div>
+      <div class="field-row">
+        <div class="field"><label class="mono" for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label class="mono" for="c-phone">Phone</label><input id="c-phone" name="phone" type="tel" autocomplete="tel" required></div>
+      </div>
+      <div class="field"><label class="mono" for="c-business">Business name <span class="opt">(optional)</span></label><input id="c-business" name="business" autocomplete="organization"></div>
+      <div class="field"><label class="mono" for="c-address">Delivery address</label><input id="c-address" name="address" autocomplete="street-address" required></div>
+      <div class="field-row">
+        <div class="field"><label class="mono" for="c-suburb">Suburb</label><input id="c-suburb" name="suburb" autocomplete="address-level2" required></div>
+        <div class="field-row tight">
+          <div class="field"><label class="mono" for="c-state">State</label>
+            <select id="c-state" name="state" autocomplete="address-level1"><option>VIC</option><option>NSW</option><option>QLD</option><option>SA</option><option>WA</option><option>TAS</option><option>ACT</option><option>NT</option></select></div>
+          <div class="field"><label class="mono" for="c-post">Postcode</label><input id="c-post" name="postcode" inputmode="numeric" maxlength="4" autocomplete="postal-code" required></div>
+        </div>
+      </div>
+      <div class="field"><label class="mono" for="c-notes">Notes <span class="opt">(site access, install timing)</span></label><textarea id="c-notes" name="notes" rows="3"></textarea></div>
+      <p class="form-error mono" id="checkout-error" role="alert" hidden></p>
+    </form>
+
+    <div class="cart-view cart-done" data-view="done" hidden tabindex="-1">
+      <span class="thanks-mark" aria-hidden="true"></span>
+      <p class="kicker mono" id="order-ref">Order</p>
+      <h3 class="h3">Order received.</h3>
+      <p>Thanks — we've got your order. We'll be in touch to confirm delivery, installation and payment. Questions? Call <a href="tel:+61397023258">(03) 9702 3258</a>.</p>
+      <ul class="done-items" id="done-items"></ul>
+      <button type="button" class="btn btn-ghost btn-block" data-close-cart>Back to the site</button>
+    </div>
+
+    <footer class="cart-foot" id="cart-foot">
+      <div class="cart-sum"><span>Subtotal</span><strong id="cart-subtotal">$0.00</strong></div>
+      <div class="cart-sum small mono"><span>Includes GST</span><span id="cart-gst">$0.00</span></div>
+      <p class="cart-fine">Delivery and installation are not included in this total.</p>
+      <button type="button" class="btn btn-primary btn-block" id="cart-next">Checkout</button>
+    </footer>
+  </aside>
 
   <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js" defer></script>
   <script src="script.js" defer></script>
