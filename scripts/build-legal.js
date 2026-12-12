@@ -116,6 +116,7 @@ function render(L, doc, all) {
 <html lang="${L.htmlLang}">
 <head>
   <meta charset="utf-8">
+  <meta name="google-site-verification" content="ptOX4Nblk0HEPAUqhB0MfkWI-QZh4OxOJSxmOHCPCws">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(d.title)} · Wellyington</title>
   <meta name="description" content="${esc(d.description)}">
