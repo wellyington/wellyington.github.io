@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quints Design Co. — Brand & Web Studio, Jersey</title>
+<meta name="claude:search" content="A scroll-driven Three.js website concept for a brand and web design studio. Hand-drawn illustrations become paper stickers that orbit a 3D star and rearrange themselves as you scroll through services, process, founders and clients. Warm cream, peach, olive and terracotta palette with a soft serif.">
+<meta name="description" content="Quints Design Co. is a female-led brand and web studio in St Helier, Jersey.">
+
+<meta name="theme-color" content="#f1ede6">
+<link rel="icon" href="assets/star.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,50..100;1,9..144,300..600,50..100&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+
+<!-- Preloader -->
+<div class="loader" id="loader" aria-hidden="true">
+  <img class="loader__star" src="assets/star.svg" alt="">
+  <div class="loader__count"><span id="loadPct">0</span>%</div>
+  <p class="loader__line">Unpacking the good stuff</p>
+</div>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
+
+<!-- Nav -->
+<header class="nav" id="nav">
+  <a href="#top" class="nav__logo" aria-label="Quints Design Co. — home">
+    <img class="logo-dark" src="assets/quints-logo.svg" alt="Quints Design Co.">
+    <img class="logo-light" src="assets/quints-logo-light.svg" alt="" aria-hidden="true">
+  </a>
+  <nav class="nav__links" aria-label="Main">
+    <a href="#services">Services</a>
+    <a href="#work">Work</a>
+    <a href="#studio">Studio</a>
+    <a href="#clients">Clients</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <a href="#contact" class="btn btn--small nav__cta">Start your project</a>
+  <button class="nav__burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <nav aria-label="Mobile">
+    <a href="#services">Services</a>
+    <a href="#industries">Who we work with</a>
+    <a href="#work">Work</a>
+    <a href="#process">Process</a>
+    <a href="#studio">Studio</a>
+    <a href="#clients">Clients</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Get in touch</a>
+  </nav>
+  <p class="menu__foot">hello@quintsdesignco.com<br>St Helier, Jersey</p>
+</div>
+
+<main id="top">
+
+  <!-- 01 HERO -->
+  <section class="s hero" data-scene="hero" data-bg="#f1ede6">
+    <div class="wrap hero__inner">
+      <div class="stage" data-stage="hero" aria-hidden="true"></div>
+      <h1 class="hero__title split">Your brand shouldn’t be <em>holding you back.</em></h1>
+      <p class="hero__lede reveal">A female-led studio for ambitious founders who want to grow with purpose. Branding, rebrands, websites and ongoing support — so your business finally gets seen.</p>
+      <div class="hero__actions reveal">
+        <a href="#contact" class="btn">Start your project <span class="btn__star">✷</span></a>
+      </div>
+    </div>
+    <div class="scroll-hint" aria-hidden="true"><span></span>Scroll</div>
+  </section>
+
+  <!-- 02 MANIFESTO -->
+  <section class="s manifesto" data-scene="manifesto" data-bg="#e6ceb9">
+    <div class="sticky">
+      <div class="wrap">
+        <p class="eyebrow">The Quints way</p>
+        <p class="manifesto__text scrub" id="manifesto">We obsess over the details that make your brand unforgettable. Every colour, every curve, every word — chosen so the right people stop, look and remember you.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 NUMBERS -->
+  <section class="s numbers" data-scene="numbers" data-bg="#f1ede6">
+    <div class="wrap numbers__grid">
+      <div class="num reveal"><span class="num__big" data-count="150">0</span><span class="num__plus">+</span><p>brands designed, supported and launched</p></div>
+      <div class="num reveal"><span class="num__big" data-count="13">0</span><span class="num__plus">+</span><p>years building brands, since 2013</p></div>
+      <div class="num reveal"><span class="num__big">2</span><p>founders, one shared obsession with detail</p></div>
+    </div>
+  </section>
+
+  <!-- 04 SERVICES (pinned) -->
+  <section class="s services" id="services" data-scene="services" data-bg="#c1b47c" data-pin>
+    <div class="sticky">
+      <div class="wrap services__inner">
+        <p class="eyebrow">Services <span class="services__count"><b id="svcNum">01</b> / 03</span></p>
+        <div class="services__stack">
+          <article class="svc is-active">
+            <h2>Brand Identity <em>&amp; Strategy</em></h2>
+            <p>Logos, palettes, type and the thinking underneath. We read your business, your people and your future customers — then build an identity that feels unmistakably yours.</p>
+            <ul><li>Brand strategy</li><li>Visual identity</li><li>Rebrands</li></ul>
+          </article>
+          <article class="svc">
+            <h2>Website Design <em>&amp; Development</em></h2>
+            <p>A website is your brand’s home. We design and build sites that feel as considered as walking into a beautiful room — easy to find your way around, hard to leave.</p>
+            <ul><li>Web design</li><li>Development</li><li>Launches</li></ul>
+          </article>
+          <article class="svc">
+            <h2>Ongoing <em>Brand Support</em></h2>
+            <p>Content, campaigns and social media, every week. Think of us as an extension of your team — the people who keep your brand consistent long after launch day.</p>
+            <ul><li>Content</li><li>Campaigns</li><li>Social media</li></ul>
+          </article>
+        </div>
+        <div class="services__bar"><span id="svcBar"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 INDUSTRIES -->
+  <section class="s industries" id="industries" data-scene="industries" data-bg="#c17d5d" data-theme="dark">
+    <div class="wrap">
+      <div class="stage" data-stage="industries" aria-hidden="true"></div>
+      <p class="eyebrow">Who we work with</p>
+      <h2 class="h2 split">Brands people <em>want to be part of.</em></h2>
+      <ul class="ind" id="indList">
+        <li data-i="0"><span>01</span>Resort &amp; hospitality</li>
+        <li data-i="1"><span>02</span>Lifestyle</li>
+        <li data-i="2"><span>03</span>Travel</li>
+        <li data-i="3"><span>04</span>Wellness</li>
+        <li data-i="4"><span>05</span>Boutique brands</li>
+      </ul>
+      <p class="ind__note reveal">Also coaching and e-commerce — if you’re building something with heart, we’d love to hear about it.</p>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="s work" id="work" data-scene="work" data-bg="#f1ede6">
+    <div class="work__sticky">
+      <div class="wrap work__head">
+        <div>
+          <p class="eyebrow">Selected work</p>
+          <h2 class="h2 split">Brands we’ve <em>brought to life.</em></h2>
+        </div>
+        <div class="work__ctrl">
+          <span class="work__count"><b id="workNum">01</b> / 06</span>
+          <button class="work__btn" id="workPrev" aria-label="Previous project">←</button>
+          <button class="work__btn" id="workNext" aria-label="Next project">→</button>
+        </div>
+      </div>
+      <div class="work__track" id="workTrack">
+        <article class="work__card">
+          <figure class="work__media" style="--bg:#c1b47c;--ink:#4b3f36">
+            <img src="assets/portfolio/advante.webp" alt="Advante Aesthetics — branding and website design by Quints Design Co." loading="lazy" onerror="this.closest('.work__card').classList.add('noimg');this.remove()">
+            <div class="work__cover" aria-hidden="true"><span class="work__cover-name">Advante Aesthetics</span><img class="work__sticker" src="assets/yoga.webp" alt=""></div>
+          </figure>
+          <div class="work__meta">
+            <span class="work__n">01</span>
+            <h3>Advante Aesthetics</h3>
+            <ul class="work__tags"><li>Branding</li><li>Website design</li></ul>
+            <a class="work__link" href="https://www.quintsdesignco.com/advante/" target="_blank" rel="noopener">View case study <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="work__card">
+          <figure class="work__media" style="--bg:#c17d5d;--ink:#f1ede6">
+            <img src="assets/portfolio/the-beach-club.webp" alt="The Beach Club — branding and website design by Quints Design Co." loading="lazy" onerror="this.closest('.work__card').classList.add('noimg');this.remove()">
+            <div class="work__cover" aria-hidden="true"><span class="work__cover-name">The Beach Club</span><img class="work__sticker" src="assets/poolfloat.webp" alt=""></div>
+          </figure>
+          <div class="work__meta">
+            <span class="work__n">02</span>
+            <h3>The Beach Club</h3>
+            <ul class="work__tags"><li>Branding</li><li>Website design</li></ul>
+            <a class="work__link" href="https://www.quintsdesignco.com/the-beach-club/" target="_blank" rel="noopener">View case study <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="work__card">
+          <figure class="work__media" style="--bg:#e6ceb9;--ink:#4b3f36">
+            <img src="assets/portfolio/beautiful-things.webp" alt="Beautiful Things — branding and website design by Quints Design Co." loading="lazy" onerror="this.closest('.work__card').classList.add('noimg');this.remove()">
+            <div class="work__cover" aria-hidden="true"><span class="work__cover-name">Beautiful Things</span><img class="work__sticker" src="assets/basket.webp" alt=""></div>
+          </figure>
+          <div class="work__meta">
+            <span class="work__n">03</span>
+            <h3>Beautiful Things</h3>
+            <ul class="work__tags"><li>Branding</li><li>Website design</li></ul>
+            <a class="work__link" href="https://www.quintsdesignco.com/beautiful-things/" target="_blank" rel="noopener">View case study <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="work__card">
+          <figure class="work__media" style="--bg:#4b3f36;--ink:#f1ede6">
+            <img src="assets/portfolio/botana.webp" alt="Botana — website design and social media by Quints Design Co." loading="lazy" onerror="this.closest('.work__card').classList.add('noimg');this.remove()">
+            <div class="work__cover" aria-hidden="true"><span class="work__cover-name">Botana</span><img class="work__sticker" src="assets/icedlatte.webp" alt=""></div>
+          </figure>
+          <div class="work__meta">
+            <span class="work__n">04</span>
+            <h3>Botana</h3>
+            <ul class="work__tags"><li>Website design</li><li>Social media</li></ul>
+            <a class="work__link" href="https://www.quintsdesignco.com/botana/" target="_blank" rel="noopener">View case study <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="work__card">
+          <figure class="work__media" style="--bg:#d9a487;--ink:#2f2722">
+            <img src="assets/portfolio/somerville-hotel.webp" alt="Somerville Hotel — branding and social media by Quints Design Co." loading="lazy" onerror="this.closest('.work__card').classList.add('noimg');this.remove()">
+            <div class="work__cover" aria-hidden="true"><span class="work__cover-name">Somerville Hotel</span><img class="work__sticker" src="assets/keyring.webp" alt=""></div>
+          </figure>
+          <div class="work__meta">
+            <span class="work__n">05</span>
+            <h3>Somerville Hotel</h3>
+            <ul class="work__tags"><li>Branding</li><li>Social media</li></ul>
+            <span class="work__soon">Coming soon</span>
+          </div>
+        </article>
+        <article class="work__card">
+          <figure class="work__media" style="--bg:#c1b47c;--ink:#4b3f36">
+            <img src="assets/portfolio/amelie.webp" alt="Amelie — branding and website design by Quints Design Co." loading="lazy" onerror="this.closest('.work__card').classList.add('noimg');this.remove()">
+            <div class="work__cover" aria-hidden="true"><span class="work__cover-name">Amelie</span><img class="work__sticker" src="assets/cocktail.webp" alt=""></div>
+          </figure>
+          <div class="work__meta">
+            <span class="work__n">06</span>
+            <h3>Amelie</h3>
+            <ul class="work__tags"><li>Branding</li><li>Website design</li></ul>
+            <span class="work__soon">Coming soon</span>
+          </div>
+        </article>
+        <a class="work__card work__all" href="https://www.quintsdesignco.com/portfolio" target="_blank" rel="noopener">
+          <span>See the full<br><em>portfolio</em></span><span class="work__all-star" aria-hidden="true">✷</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 PROCESS (pinned) -->
+  <section class="s process" id="process" data-scene="process" data-bg="#f1ede6" data-pin>
+    <div class="sticky">
+      <div class="wrap process__inner">
+        <p class="eyebrow">How it works</p>
+        <h2 class="h2">Five steps, <em>zero guesswork.</em></h2>
+        <ol class="steps" id="steps">
+          <li><b>01</b><div><h3>Enquiry</h3><p>Tell us a little about you through our enquiry form.</p></div></li>
+          <li><b>02</b><div><h3>Questionnaire</h3><p>An in-depth look at your business, your goals and where you want to go.</p></div></li>
+          <li><b>03</b><div><h3>Creative consultation</h3><p>A complimentary call to talk ideas, timing and fit.</p></div></li>
+          <li><b>04</b><div><h3>Proposal</h3><p>A tailored proposal built around what your business actually needs.</p></div></li>
+          <li><b>05</b><div><h3>Onboarding</h3><p>We get you set up — and the fun part begins.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 STUDIO -->
+  <section class="s studio" id="studio" data-scene="studio" data-bg="#e6ceb9">
+    <div class="wrap">
+      <p class="eyebrow">The studio</p>
+      <h2 class="h2 split">Behind every brand is a story, an idea and <em>a founder with a vision.</em></h2>
+      <div class="founders">
+        <article class="founder reveal">
+          <figure class="founder__photo founder__photo--tiff"><img src="assets/tiff.webp" alt="Tiff, co-owner and director of Quints Design Co., in the studio" loading="lazy" width="1100" height="939"></figure>
+          <p class="founder__role">Co-owner &amp; Director</p>
+          <h3>Tiff</h3>
+          <p>The techy creative. Fifteen-plus years in design, starting out at a local magazine and online shop. Tiff runs the timelines and the technical detail, so nothing slips.</p>
+        </article>
+        <article class="founder reveal">
+          <figure class="founder__photo founder__photo--yas"><img src="assets/yas.webp" alt="Yas, co-owner and director of Quints Design Co., in the studio" loading="lazy" width="1100" height="1042"></figure>
+          <p class="founder__role">Co-owner &amp; Director</p>
+          <h3>Yas</h3>
+          <p>A decade across hospitality, hotels and attractions, then travel documentary editing for Netflix and Sky — in Sydney, London and Madrid. Yas builds brands from strategy to finish.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 CLIENTS -->
+  <section class="s clients" id="clients" data-scene="clients" data-bg="#f1ede6">
+    <div class="wrap">
+      <p class="eyebrow">Brands that trust us</p>
+      <ul class="clients__list" id="clientList">
+        <li class="feat">Advante Aesthetics</li><li class="feat">The Beach Club</li><li class="feat">Beautiful Things</li>
+        <li>Amelie</li><li>Botana</li><li>Genesis AV</li><li>Hotel Ambassadeur</li><li>Island Pharmacy</li>
+        <li>La Brise</li><li>Nicolle Marshall</li><li>Randalls</li><li>Somerville Hotel</li>
+      </ul>
+      <p class="clients__note reveal"><a class="link" href="https://www.quintsdesignco.com/" target="_blank" rel="noopener">See the portfolio</a></p>
+    </div>
+  </section>
+
+  <!-- 09 FAQ -->
+  <section class="s faq" id="faq" data-scene="faq" data-bg="#e6ceb9">
+    <div class="wrap faq__inner">
+      <div class="faq__head">
+        <p class="eyebrow">FAQ</p>
+        <h2 class="h2 split">Good questions, <em>honest answers.</em></h2>
+        <p class="faq__more reveal">Something else on your mind? <a class="link" href="#contact">Ask us directly</a></p>
+      </div>
+      <ul class="faq__list reveal">
+        <li class="faq__item">
+          <button class="faq__q" aria-expanded="false" aria-controls="faq-a0" id="faq-q0"><span class="faq__n">01</span><span class="faq__t">What does Quints do?</span><span class="faq__icon" aria-hidden="true"></span></button>
+          <div class="faq__a" id="faq-a0" role="region" aria-labelledby="faq-q0"><div><p>We’re a female-led brand studio working across three things: branding and brand strategy, website design and development, and ongoing brand support once you’ve launched.</p></div></div>
+        </li>
+        <li class="faq__item">
+          <button class="faq__q" aria-expanded="false" aria-controls="faq-a1" id="faq-q1"><span class="faq__n">02</span><span class="faq__t">Who do you typically work with?</span><span class="faq__icon" aria-hidden="true"></span></button>
+          <div class="faq__a" id="faq-a1" role="region" aria-labelledby="faq-q1"><div><p>Both startups launching for the very first time and established businesses ready for a refresh — in Jersey and internationally. We’ve worked across hospitality, wellness, coaching and e-commerce, among others.</p></div></div>
+        </li>
+        <li class="faq__item">
+          <button class="faq__q" aria-expanded="false" aria-controls="faq-a2" id="faq-q2"><span class="faq__n">03</span><span class="faq__t">Where are you based — can we work together remotely?</span><span class="faq__icon" aria-hidden="true"></span></button>
+          <div class="faq__a" id="faq-a2" role="region" aria-labelledby="faq-q2"><div><p>We’re based in St Helier, Jersey, in the Channel Islands. Plenty of our clients are elsewhere: we work together through calls, email, shared boards and regular online check-ins.</p></div></div>
+        </li>
+        <li class="faq__item">
+          <button class="faq__q" aria-expanded="false" aria-controls="faq-a3" id="faq-q3"><span class="faq__n">04</span><span class="faq__t">How do I get started?</span><span class="faq__icon" aria-hidden="true"></span></button>
+          <div class="faq__a" id="faq-a3" role="region" aria-labelledby="faq-q3"><div><p>Get in touch and we’ll book a Discovery Call to talk through your project, your timing and whether we’re the right fit. From there it’s a questionnaire, a creative consultation, a tailored proposal and onboarding.</p></div></div>
+        </li>
+        <li class="faq__item">
+          <button class="faq__q" aria-expanded="false" aria-controls="faq-a4" id="faq-q4"><span class="faq__n">05</span><span class="faq__t">How much does it cost?</span><span class="faq__icon" aria-hidden="true"></span></button>
+          <div class="faq__a" id="faq-a4" role="region" aria-labelledby="faq-q4"><div><p>It depends on what your business needs. Projects typically range from £3k to £20k, and rather than pushing a fixed package, we’ll recommend what genuinely suits you.</p></div></div>
+        </li>
+        <li class="faq__item">
+          <button class="faq__q" aria-expanded="false" aria-controls="faq-a5" id="faq-q5"><span class="faq__n">06</span><span class="faq__t">Do you offer support after my project is finished?</span><span class="faq__icon" aria-hidden="true"></span></button>
+          <div class="faq__a" id="faq-a5" role="region" aria-labelledby="faq-q5"><div><p>Yes. Our ongoing brand support covers content, campaigns and social media, so your brand stays consistent long after launch day.</p></div></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 10 CONTACT -->
+  <section class="s contact" id="contact" data-scene="contact" data-bg="#4b3f36" data-theme="dark">
+    <div class="wrap contact__inner">
+      <div class="stage" data-stage="contact" aria-hidden="true"></div>
+      <p class="eyebrow">Get in touch</p>
+      <h2 class="contact__title split">Let’s get your brand <em>seen.</em></h2>
+      <p class="contact__lede reveal">It starts with a discovery call — your project, your timing and whether we’re the right fit.</p>
+      <div class="contact__actions reveal">
+        <a class="btn btn--light" href="mailto:hello@quintsdesignco.com?subject=New%20project">hello@quintsdesignco.com <span class="btn__star">✷</span></a>
+        <a class="link link--light" href="tel:+441534747311">01534 747311</a>
+      </div>
+    </div>
+    <footer class="foot wrap">
+      <img class="foot__logo" src="assets/quints-logo-light.svg" alt="Quints Design Co.">
+      <div>
+        <p>2nd Floor, 45 Halkett Place<br>St Helier, Jersey</p>
+      </div>
+      <div class="foot__social">
+        <a href="https://www.instagram.com/quintsdesignco/" target="_blank" rel="noopener" aria-label="Quints Design Co. on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.5" cy="6.5" r="1.25" fill="currentColor"/></svg></a>
+        <a href="https://www.facebook.com/quintsdesignco" target="_blank" rel="noopener" aria-label="Quints Design Co. on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a>
+        <a href="https://www.linkedin.com/company/quintsdesignco" target="_blank" rel="noopener" aria-label="Quints Design Co. on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+      </div>
+      <div class="foot__legal">
+        <p>© 2026 Quints Design Co Ltd · Company no. 156714</p>
+        <p><a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a></p>
+      </div>
+    </footer>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="module" src="script.js"></script>
+</body>
+</html>
