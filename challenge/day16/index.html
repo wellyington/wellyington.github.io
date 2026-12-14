@@ -362,7 +362,6 @@ footer{background:var(--ink);padding:clamp(80px,12vh,130px) var(--pad) 28px;over
 @media (max-width:820px){.acct-btn .dot{top:9px;right:8px}}
 @media (max-width:360px){.nav .menu-btn,.cart-btn{width:40px!important;height:40px!important}.burger{width:24px}.burger::before{width:24px}}
 #account .dr-body{padding-top:20px}
-#acFoot[hidden]{display:none}
 .tabs{display:flex;border:1px solid rgba(7,12,31,.2)}
 .tabs button{flex:1;padding:12px 6px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:rgba(7,12,31,.65)}
 .tabs button+button{border-left:1px solid rgba(7,12,31,.2)}
@@ -582,7 +581,6 @@ body.cart-open,body.acct-open{overflow:hidden}
 <aside class="drawer" id="account" aria-label="Cuenta" aria-hidden="true">
   <div class="dr-head"><h2 id="acTitle"></h2><button class="dr-close" id="acClose" aria-label="Cerrar"></button></div>
   <div class="dr-body" id="acBody"></div>
-  <div class="dr-foot" id="acFoot"><div class="notice" style="font-size:13px"><span lang="es">Versión de presentación: el acceso se conectará al sistema de socios de Leonidas. La contraseña no se guarda ni se envía; los datos de la cuenta solo quedan en este navegador.</span><span lang="en">Presentation build: sign-in will connect to Leonidas' member system. Your password is never stored or sent; account details stay only in this browser.</span></div></div>
 </aside>
 <div class="reader" id="reader" aria-hidden="true" role="dialog" aria-label="Journal">
   <div class="r-bar"><button class="r-back label" data-close-reader>← Journal</button><button class="dr-close" data-close-reader aria-label="Cerrar"></button></div>
@@ -1004,7 +1002,7 @@ body.cart-open,body.acct-open{overflow:hidden}
   function isMember(){return me&&(me.club||me.orders.some(o=>o.items.some(i=>i.id==='club')))}
   const pw=(name,ac)=>`<div class="pw"><input name="${name}" type="password" autocomplete="${ac}" minlength="8" required><button type="button" data-pw>${T('Ver','Show')}</button></div>`;
   function render(){
-    const body=$('acBody');$('acFoot').hidden=!!me;
+    const body=$('acBody');
     if(!me){
       $('acTitle').innerHTML=view==='register'?T('Crear <em>cuenta</em>','Create <em>account</em>'):T('Acceso <em>socios</em>','Member <em>sign in</em>');
       const tabs=`<div class="tabs"><button data-v="login" class="${view==='login'?'on':''}">${T('Entrar','Sign in')}</button><button data-v="register" class="${view==='register'?'on':''}">${T('Crear cuenta','Create account')}</button></div>`;
@@ -1064,7 +1062,7 @@ body.cart-open,body.acct-open{overflow:hidden}
         <div class="row2" style="padding-top:10px"><button type="button" class="signout" data-out>${T('Cerrar sesión','Sign out')}</button><button type="button" class="signout ${confirmDel?'danger':''}" data-del>${confirmDel?T('Pulsa otra vez para borrar','Tap again to delete'):T('Eliminar cuenta','Delete account')}</button></div>
       </form>`;
     }
-    body.innerHTML=tabs+h+`<p class="acct-note">${T('Versión de presentación: la contraseña no se guarda ni se envía; los datos de la cuenta solo quedan en este navegador.','Presentation build: your password is never stored or sent; account details stay only in this browser.')}</p>`;
+    body.innerHTML=tabs+h;
   }
   function blank(name,email){return{name,email,since:Date.now(),phone:'',street:'',zip:'',city:'Marbella',news:false,club:false,orders:[],saved:[]}}
   document.addEventListener('submit',e=>{
