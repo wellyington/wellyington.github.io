@@ -43,7 +43,6 @@ FAMILIES = {
     "IBM Plex Sans Arabic": ("@fontsource/ibm-plex-sans-arabic", ["300", "400", "500"]),
     "JetBrains Mono": ("@fontsource/jetbrains-mono", ["400", "500"]),
     "Archivo": ("@fontsource-variable/archivo", ["standard"]),
-    "Bodoni Moda Variable": ("@fontsource-variable/bodoni-moda", ["opsz", "opsz-italic"]),
     "Geist": ("@fontsource/geist", ["300", "400", "500", "600"]),
 }
 
@@ -55,7 +54,6 @@ EXTRA_SUBSETS = {
 # family as the font file is published -> family as the page names it
 CSS_NAME = {
     "Montserrat Variable": "Montserrat",
-    "Bodoni Moda Variable": "Bodoni Moda",
 }
 
 # day -> families, with the weights each page actually asks Google for
@@ -79,7 +77,7 @@ PAGES = {
     13: {"Montserrat Variable": ["wght", "wght-italic"], "IBM Plex Sans Arabic": ["300", "400", "500"]},
     14: {"Instrument Serif": ["400", "400-italic"], "Inter Tight": ["wght"], "JetBrains Mono": ["400", "500"]},
     15: {"Archivo": ["standard"], "JetBrains Mono": ["400", "600"]},
-    16: {"Bodoni Moda Variable": ["opsz", "opsz-italic"], "Jost": ["400", "500"]},
+    16: {"DM Serif Display": ["400", "400-italic"], "Jost": ["400", "500"]},
     17: {"Montserrat": ["500", "600", "500-italic"], "Inter": ["400", "500", "600", "700"]},
     18: {"Cormorant Garamond": ["300", "400", "500", "300-italic", "400-italic"], "Jost": ["300", "400", "500"]},
     19: {"Instrument Serif": ["400", "400-italic"], "Geist": ["300", "400", "500", "600"]},

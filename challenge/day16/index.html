@@ -18,14 +18,14 @@
   --cocoa:#2a140b; --ganache:#3d2116; --milk:#7a4a2c;
   --cream:#f3ece1; --paper:#ebe2d3; --gold:#c9a45c; --gold-2:#e3c88d;
   --be-black:#111; --be-yellow:#F5C400; --be-red:#D7262C;
-  --serif:'Bodoni Moda', 'Didot', 'Times New Roman', serif;
+  --serif:'DM Serif Display', Georgia, 'Times New Roman', serif;
   --sans:'Jost', 'Helvetica Neue', Arial, sans-serif;
   --pad:clamp(20px,4.2vw,64px);
   --ease:cubic-bezier(.7,0,.2,1);
 }
 *,*::before,*::after{box-sizing:border-box;border-radius:0!important;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--ink);color:var(--cream);font-family:var(--sans);font-weight:400;font-size:16.5px;line-height:1.65;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{background:var(--ink);color:var(--cream);font-family:var(--sans);font-weight:400;font-size:16.5px;line-height:1.65;overflow-x:clip;font-synthesis-weight:none;-webkit-font-smoothing:antialiased}
 html[data-lang="es"] [lang="en"], html[data-lang="en"] [lang="es"]{display:none!important}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -304,8 +304,8 @@ section{position:relative}
 .binfo .rows{display:grid;border-top:1px solid rgba(7,12,31,.16)}
 .binfo .rows div{display:grid;grid-template-columns:140px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid rgba(7,12,31,.16);font-size:16px}
 .binfo .rows .label{color:rgba(7,12,31,.8);padding-top:3px}
-.binfo .lead{font-weight:500;font-family:var(--serif);font-size:clamp(1.3rem,2vw,1.75rem);line-height:1.3}
-.binfo .lead em{font-style:italic;color:var(--milk)}
+.binfo .lead{font-weight:400;font-family:var(--sans);line-height:1.45;font-size:clamp(1.3rem,2vw,1.75rem);line-height:1.3}
+.binfo .lead em{font-family:var(--serif);font-style:italic;color:var(--milk)}
 @media (max-width:900px){#boutique{grid-template-columns:1fr}.binfo .rows div{grid-template-columns:110px 1fr}}
 
 /* ---------- services ---------- */
