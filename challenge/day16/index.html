@@ -69,12 +69,12 @@ body.menu-open .burger::after{width:28px;transform:translateY(-4.5px) rotate(-45
 .nav .cta{border:1px solid rgba(243,236,225,.4);padding:10px 18px;transition:background .4s,color .4s,border-color .4s}
 .nav .cta:hover{background:var(--cream);color:var(--ink);border-color:var(--cream)}
 @media (max-width:820px){
-  .nav{grid-template-columns:88px 1fr 88px;padding:14px 20px;gap:8px}
+  .nav{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);padding:14px clamp(12px,4vw,20px);gap:8px}
   .nav .right{justify-self:end}
   .nav.scrolled{padding-top:12px;padding-bottom:12px}
   .nav .cta,.nav .menu-btn .label,.nav .lang{display:none}
   .nav .menu-btn{width:44px;height:44px}
-  .nav .brand{justify-self:center;width:116px}
+  .nav .brand{justify-self:center;width:clamp(92px,30vw,116px)}
   .nav .right{gap:0}
   .cart-btn{width:44px;height:44px;justify-content:center;padding:0}
   .cart-btn svg{width:22px;height:22px}
@@ -351,6 +351,7 @@ footer{background:var(--ink);padding:clamp(80px,12vh,130px) var(--pad) 28px;over
   .f-grid li{margin:0;font-size:15.5px;line-height:1.45;overflow-wrap:anywhere}
   .f-base{flex-direction:column;align-items:flex-start;gap:8px}
 }
+@media (max-width:400px){.f-grid>div:not(:first-child){grid-template-columns:minmax(0,1fr);gap:10px}.f-grid li{overflow-wrap:normal;word-break:normal}}
 
 
 
@@ -359,6 +360,7 @@ footer{background:var(--ink);padding:clamp(80px,12vh,130px) var(--pad) 28px;over
 .acct-btn .dot{display:none;width:7px;height:7px;background:var(--gold);position:absolute;top:6px;right:-2px}
 .acct-btn.in .dot{display:block}
 @media (max-width:820px){.acct-btn .dot{top:9px;right:8px}}
+@media (max-width:360px){.nav .menu-btn,.cart-btn{width:40px!important;height:40px!important}.burger{width:24px}.burger::before{width:24px}}
 #account .dr-body{padding-top:20px}
 #acFoot[hidden]{display:none}
 .tabs{display:flex;border:1px solid rgba(7,12,31,.2)}
