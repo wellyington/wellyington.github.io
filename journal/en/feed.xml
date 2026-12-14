@@ -5,8 +5,205 @@
   <link href="https://wellyington.github.io/journal/en/feed.xml" rel="self"/>
   <link href="https://wellyington.github.io/journal/en/"/>
   <id>https://wellyington.github.io/journal/en/</id>
-  <updated>2026-12-13T13:00:00+01:00</updated>
+  <updated>2026-12-14T08:30:00+01:00</updated>
   <author><name>Wellyington</name></author>
+  <entry>
+    <title>the server is fine</title>
+    <link href="https://wellyington.github.io/journal/en/articles/the-server-is-fine/"/>
+    <id>https://wellyington.github.io/journal/en/articles/the-server-is-fine/</id>
+    <updated>2026-12-14T08:30:00+01:00</updated><category term="Web Cafe"/>
+    <summary>A website that kept dying while its server looked perfectly healthy: an old Next.js vulnerability, bots knocking on a door the site never used, five more weaknesses hiding in the walls, and what it took to make it reliable rather than merely running.</summary>
+    <content type="html">&lt;p&gt;There is a particular kind of silence that only happens in web development. It is the silence of a website that is not down, exactly. It is not throwing errors at visitors. It is not showing a sad cloud or a 502. It is simply not answering. You type the address, the little circle in the browser tab starts to spin, and it keeps spinning, politely, forever, like a waiter who has taken your order and then emigrated.&lt;/p&gt;
+
+&lt;p&gt;Then you open the server dashboard, and everything is fine.&lt;/p&gt;
+
+&lt;p&gt;Memory is fine. CPU is fine. The container is running. Nothing has restarted. Nothing has been killed. The monitoring is a field of green lights, the digital equivalent of a doctor telling the family that the patient’s vital signs are excellent while the patient lies there not breathing.&lt;/p&gt;
+
+&lt;p&gt;This is the story of one of those websites, a client site I recently had to bring back from the dead. It is also the story of how a site can be killed by a feature it never used, why a bigger server would have changed nothing, and why “it builds and the homepage loads” is the web’s most dangerous sentence.&lt;/p&gt;
+
+&lt;h2 id=&quot;the-crime-scene&quot;&gt;the crime scene&lt;/h2&gt;
+
+&lt;p&gt;The site ran on a self-hosted virtual machine on Google Cloud, managed through Coolify, with the application in its own Docker container behind Traefik. A respectable setup. You control your own deployments, your own resources, your own network. You also control your own disasters, which is the part nobody puts on the landing page.&lt;/p&gt;
+
+&lt;p&gt;The symptoms were simple and cruel. Every so often, the website stopped responding. Pages stopped loading. Requests went in and nothing came out. Restarting the application brought everything back to life, which is the most suspicious thing a broken system can do. A website that recovers after a restart is not healed. It is just waiting for its next appointment.&lt;/p&gt;
+
+&lt;p&gt;The framework was Next.js 13.5.1.&lt;/p&gt;
+
+&lt;p&gt;Keep that number in mind. It is the murder weapon.&lt;/p&gt;
+
+&lt;h2 id=&quot;the-vital-signs-were-excellent&quot;&gt;the vital signs were excellent&lt;/h2&gt;
+
+&lt;p&gt;The first instinct with a frozen website is to blame the machine. It must be out of memory. The CPU must be pinned at a hundred per cent. Something must be crashing and restarting in a loop. So you check, and the checks come back like a clean blood test:&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;About 3.8 GB of server memory still available.&lt;/li&gt;
+  &lt;li&gt;Around 312 MB used by the affected application.&lt;/li&gt;
+  &lt;li&gt;Negligible CPU usage.&lt;/li&gt;
+  &lt;li&gt;No Docker container restarts.&lt;/li&gt;
+  &lt;li&gt;No sign of an out-of-memory kill.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;The container stayed up even while the website was unreachable. That is the detail that matters. This was not a server crash. A crashed server at least has the decency to look dead. This was something inside the application, alive and well and holding the door shut.&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/images/journal/the-server-is-fine/en/02-autopsy.webp&quot; alt=&quot;Infographic: the autopsy report. Memory available, 3.8 GB, normal. Application memory, 312 MB, normal. CPU, negligible, normal. Container restarts, zero, normal. Out-of-memory kills, zero, normal. Website, not answering, deceased. Cause of death: pending.&quot; /&gt;
+&lt;em&gt;The autopsy report. Everything normal, except the part anyone can see.&lt;/em&gt;&lt;/p&gt;
+
+&lt;p&gt;This is where a lot of people do the expensive thing. They upgrade the server. More memory, more cores, a bigger machine, a bigger invoice. And for a few days it might even look as if it worked, because most problems take a while to come back. But if your request handler is waiting forever, a bigger server only gives it a more comfortable room to wait in.&lt;/p&gt;
+
+&lt;h2 id=&quot;the-clue-in-the-logs&quot;&gt;the clue in the logs&lt;/h2&gt;
+
+&lt;p&gt;The application logs had one line that stood out from the noise:&lt;/p&gt;
+
+&lt;p&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;TypeError: Cannot read properties of undefined (reading &apos;workers&apos;)&lt;/code&gt;&lt;/p&gt;
+
+&lt;p&gt;It is not a dramatic line. There is no screaming in it. It is the kind of message you scroll past fifty times on a normal day. But it pointed away from the machine and straight at the framework, and in this kind of investigation, that is the moment the detective puts down the coffee.&lt;/p&gt;
+
+&lt;h2 id=&quot;the-door-nobody-installed&quot;&gt;the door nobody installed&lt;/h2&gt;
+
+&lt;p&gt;The culprit was CVE-2024-56332, a denial-of-service vulnerability in older Next.js releases.&lt;/p&gt;
+
+&lt;p&gt;It concerns Server Actions, a Next.js feature that lets a form or a button call code on the server directly. Requests for Server Actions carry a special header called &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;Next-Action&lt;/code&gt;. Automated bots, which spend their whole lives trying every door handle on the internet, send POST requests with that header to see what happens. On the affected versions, what happens is that Next.js runs into an internal error while handling the request and leaves the connection open. Not for a while. Indefinitely.&lt;/p&gt;
+
+&lt;p&gt;Here is the dark part. This application did not use Server Actions. Not once. Nobody had built a single one.&lt;/p&gt;
+
+&lt;p&gt;It did not matter. The old framework still exposed the request path that handled them. It is like being burgled through a back door you never had installed, in a house you were told came without back doors, by someone who only found it because they try every wall in the street.&lt;/p&gt;
+
+&lt;p&gt;One hanging request is nothing. Bots, however, do not send one. As those requests piled up, each one holding a connection open and going nowhere, the application slowly ran out of room for real visitors. The container stayed alive. The memory graph stayed calm. The CPU had a quiet day. And the website, from the outside, was dead.&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/images/journal/the-server-is-fine/en/03-hanging-request.webp&quot; alt=&quot;Infographic: how an unused feature kills a website. Step one, a bot sends a POST request with a Next-Action header. Step two, Next.js 13.5.1 hits an internal error. Step three, the connection stays open forever. Step four, the bot sends another one. Step five, real visitors wait in a queue that never moves. Server Actions used by the site: none.&quot; /&gt;
+&lt;em&gt;How a feature you never used can still take you down.&lt;/em&gt;&lt;/p&gt;
+
+&lt;p&gt;The fix existed. The vulnerability was patched in Next.js 13.5.8 and later releases. The site was sitting on 13.5.1, a few small numbers away from safety, the way people always are in horror films: one door, one flight of stairs, one patch release.&lt;/p&gt;
+
+&lt;p&gt;So upgrading the framework was not optional. But when you open up a wall to fix one pipe, you tend to find other things in there.&lt;/p&gt;
+
+&lt;h2 id=&quot;five-more-bodies-in-the-walls&quot;&gt;five more bodies in the walls&lt;/h2&gt;
+
+&lt;p&gt;The security audit turned up five other weaknesses. None of them caused the freeze on their own, but each one either gave the server work it did not need or left a window open for abuse. A good incident is never just one thing. It is one thing and a supporting cast.&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;One: an image optimiser nobody was using.&lt;/strong&gt; Next.js has a built-in image optimisation endpoint. On this site it was configured to accept images from wildcard Supabase hostnames, with a cache lifetime of thirty days. The application did not use &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;next/image&lt;/code&gt; at all. Its images were already being turned into WebP files during the build and served directly. So the site was running a public service that resized pictures for anyone who asked, for no benefit to itself. It is the server equivalent of leaving the shop open all night with the lights on and nobody inside. It was switched off.&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;Two: database requests with no timeout.&lt;/strong&gt; The Supabase client had no explicit request timeout. If a database request got stuck, the application would wait. And wait. There was no point at which it would give up, which is admirable in a dog and catastrophic in a web server. An eight-second timeout went in, so a stuck request now fails, cleanly, instead of holding a connection open until the heat death of the universe.&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;Three: a cache with no sense of proportion.&lt;/strong&gt; The content management system was clearing the cache for the entire website after ordinary content updates. Fix a typo in one article, and the whole site was told to forget everything it knew and start again. The caching was redesigned around targeted revalidation: cache tags per database table and more careful invalidation of specific paths, so a change only refreshes what it actually touches. Shared database readers were also wrapped in React’s &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;cache()&lt;/code&gt;, so the same query is not run three times in a single request by three parts of the page that never talk to each other.&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;Four: a journal that answered every knock.&lt;/strong&gt; Unknown journal addresses were rendered on the fly, which meant every made-up URL triggered a database query. Bots love made-up URLs. The routing was changed so an unknown article slug simply returns a 404 without asking the database anything. There is one honest trade-off here: publishing a brand new journal address now needs a redeployment. Editing existing articles still works without rebuilding anything.&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;Five: a lock with the key taped to it.&lt;/strong&gt; The private studio, the area where content is edited, was using a fixed cookie value for its login. Some of its API routes did not check whether the person calling them was logged in at all; they trusted the middleware to have done it. Middleware alone was not enough, because of a known Next.js middleware-bypass vulnerability. If the only guard is at the gate, and the gate has a known way round it, you do not have a guard. You have a decoration.&lt;/p&gt;
+
+&lt;p&gt;The studio login was rebuilt around signed HMAC-SHA256 sessions with an expiry time. Protected pages and API routes now check the session on the server, each one, every time. That was not a performance tweak. That was a security fix that happened to be found during a performance investigation, which is how most security fixes are found: while looking for something else.&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/images/journal/the-server-is-fine/en/04-line-up.webp&quot; alt=&quot;Infographic: the line-up of five other suspects, before and after. Image optimiser: public, wildcard Supabase, thirty-day cache, then disabled. Database requests: no timeout, then eight seconds. Cache invalidation: the whole site, then targeted tags and paths. Unknown journal URLs: a database query each, then a 404. Studio login: fixed cookie value, then signed HMAC-SHA256 sessions checked on the server.&quot; /&gt;
+&lt;em&gt;The supporting cast. None of them did it alone. All of them were in the room.&lt;/em&gt;&lt;/p&gt;
+
+&lt;h2 id=&quot;the-upgrade-or-how-to-move-house-without-packing&quot;&gt;the upgrade, or how to move house without packing&lt;/h2&gt;
+
+&lt;p&gt;The framework upgrade was not a patch-level nudge. It was a move.&lt;/p&gt;
+
+&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Component&lt;/th&gt;
+      &lt;th&gt;Before&lt;/th&gt;
+      &lt;th&gt;After&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Next.js&lt;/td&gt;
+      &lt;td&gt;13.5.1&lt;/td&gt;
+      &lt;td&gt;15.5.29&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;React&lt;/td&gt;
+      &lt;td&gt;18.2.0&lt;/td&gt;
+      &lt;td&gt;19.3.1&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Node.js&lt;/td&gt;
+      &lt;td&gt;not explicitly pinned&lt;/td&gt;
+      &lt;td&gt;22.x&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;p&gt;“Not explicitly pinned” deserves its own moment of silence. It means the version of Node.js running the site was whatever the build environment felt like that day. Most of the time that works. Most of the time.&lt;/p&gt;
+
+&lt;p&gt;Moving to React 19 did what major upgrades always do: it found the one old package that still thinks it is 2023. The first deployment through Coolify failed because an older version of &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;cmdk&lt;/code&gt; declared a React 18 peer dependency and refused to cooperate.&lt;/p&gt;
+
+&lt;p&gt;There is a famous way around that. You add &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;--legacy-peer-deps&lt;/code&gt; to the install, npm stops complaining, the build goes green and everybody goes to lunch. It is the software equivalent of taking the batteries out of the smoke alarm because it keeps beeping. It did not go in. The incompatible packages were updated to versions that support React 19, and the new set of dependencies was tested with a normal npm install, strict peer-dependency checks and full production builds.&lt;/p&gt;
+
+&lt;p&gt;The successful deployment went out through Coolify using Railpack.&lt;/p&gt;
+
+&lt;p&gt;And here is the one piece of good news in this whole story that nobody had to fight for: the failed build did not take the website offline. Coolify kept the previous container serving traffic until the replacement built successfully. Visitors never saw the failure. Somewhere in the infrastructure, something was being sensible, quietly, without being asked.&lt;/p&gt;
+
+&lt;h2 id=&quot;the-tests-or-checking-the-body-is-really-dead&quot;&gt;the tests, or checking the body is really dead&lt;/h2&gt;
+
+&lt;p&gt;A fix you have not tested is a theory. So the updated application was poked with exactly the kinds of requests that used to hurt it, and some ordinary ones to make sure nothing normal had broken.&lt;/p&gt;
+
+&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Test&lt;/th&gt;
+      &lt;th&gt;Result after the fix&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Invalid Server Action request&lt;/td&gt;
+      &lt;td&gt;404 in about 4 ms&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Public image optimiser endpoint&lt;/td&gt;
+      &lt;td&gt;404&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Unknown journal article&lt;/td&gt;
+      &lt;td&gt;404 in about 18 ms&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Unauthenticated write to the studio API&lt;/td&gt;
+      &lt;td&gt;401&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Normal public pages&lt;/td&gt;
+      &lt;td&gt;200&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;p&gt;Look at that first line again. The same kind of request that used to hang the site forever now gets told no in about four milliseconds. That is the whole incident in one row: the difference between a door that swallows people and a door that is simply locked.&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/images/journal/the-server-is-fine/en/05-toe-tags.webp&quot; alt=&quot;Infographic: the toe tags. Invalid Server Action request, 404, about 4 ms. Public image optimiser, 404. Unknown journal article, 404, about 18 ms. Unauthenticated studio API write, 401. Normal public pages, 200. Redeployed and confirmed live on 14 December 2026.&quot; /&gt;
+&lt;em&gt;The test results. Four polite refusals and one welcome.&lt;/em&gt;&lt;/p&gt;
+
+&lt;p&gt;The site was redeployed and confirmed live on 14 December 2026.&lt;/p&gt;
+
+&lt;p&gt;To be precise about what is and is not done: the full incident report also lists extra protections at the proxy, healthchecks and resource limits as follow-up work. Not all of them were confirmed as deployed at the time of the report. I would rather say that plainly than let a tidy ending imply a finished one. The fire is out. The fire alarms are on the shopping list.&lt;/p&gt;
+
+&lt;h2 id=&quot;what-the-green-lights-dont-tell-you&quot;&gt;what the green lights don’t tell you&lt;/h2&gt;
+
+&lt;p&gt;Running your own infrastructure is a lot like owning a house instead of renting. You choose everything. You also fix everything, including the things you did not know a house could have.&lt;/p&gt;
+
+&lt;p&gt;A container marked as running does not mean the application inside it is healthy. It means a process exists. A dead website can be a perfectly running container, in the same way a shop can be open with the door jammed shut. Low CPU does not mean everything is working; sometimes it means nothing is working and the machine is very relaxed about it. And adding capacity will never fix a request that waits forever. It just gives the waiting more space.&lt;/p&gt;
+
+&lt;p&gt;The lesson I keep coming back to is the boring one. Investigate the application, not just the machine it lives on. For a production Next.js site, keeping the framework up to date, keeping dependencies compatible, putting timeouts on the database, caching with some discipline and enforcing authentication on the server are not chores you do after the infrastructure. They are the infrastructure.&lt;/p&gt;
+
+&lt;p&gt;I wrote a while ago about &lt;a href=&quot;https://wellyington.github.io/journal/en/articles/the-website-that-looks-after-itself/&quot;&gt;the website that looks after itself&lt;/a&gt;, and about what is actually worth paying for once a site is live. This is the less glamorous side of that same idea. A website does not look after itself because it was built well once. It looks after itself because somebody keeps the framework current, closes the doors nobody uses and checks the locks on the ones they do.&lt;/p&gt;
+
+&lt;p&gt;It is also a useful counterweight to my own &lt;a href=&quot;https://wellyington.github.io/journal/en/articles/every-website-starts-with-a-cube/&quot;&gt;every website starts with a cube&lt;/a&gt;, where the danger was a 3D scene that wanted too much. Here the danger was the opposite: a site that looked calm and simple and was quietly being strangled by requests it was never meant to receive.&lt;/p&gt;
+
+&lt;h2 id=&quot;the-takeaway&quot;&gt;the takeaway&lt;/h2&gt;
+
+&lt;p&gt;A deployment is not finished because the build succeeded and the homepage loaded. That is just the moment the patient sits up. The real question is what happens at three in the morning, when the site is alone with the internet, and a bot that never sleeps starts trying every handle on every door, including the ones you forgot you had.&lt;/p&gt;
+
+&lt;p&gt;This website did not need a bigger server. It needed a safer framework, database requests that know when to give up, a cache that only forgets what it should, routes that say no quickly, and a login that checks who you are every single time.&lt;/p&gt;
+
+&lt;p&gt;That is the difference between getting a website running and making it reliable enough to run in production. One of them looks fine on the dashboard. The other one is fine.&lt;/p&gt;
+
+&lt;p&gt;I am a web designer in Estepona, on the Costa del Sol, and I build and look after websites for businesses in Spain and beyond, including the unglamorous part that happens after launch. If your site keeps falling over while your server swears it is fine, write to me from &lt;a href=&quot;https://wellyington.github.io/&quot;&gt;the main site&lt;/a&gt;. I will tell you in plain language whether it needs a bigger machine, or, much more likely, a better look at what is running inside it.&lt;/p&gt;
+</content>
+  </entry>
   <entry>
     <title>we build your vision</title>
     <link href="https://wellyington.github.io/journal/en/articles/we-build-your-vision/"/>
@@ -2981,150 +3178,6 @@
 &lt;p&gt;What helps is the same as here. Say what they have in common first, then let each place keep its own character. Give each one a colour and stick to it. Put every address next to the thing it belongs to, never only in the footer. Make the location a reason to choose you, with real distances rather than adjectives. And put the booking button where people look first, not where there was space left.&lt;/p&gt;
 
 &lt;p&gt;I am a web designer based in Estepona, on the Costa del Sol, and I design and build websites for businesses in Spain and beyond. If that sounds like your business, write to me from &lt;a href=&quot;https://wellyington.github.io/&quot;&gt;the main site&lt;/a&gt;. Tell me what you do and where, and I will reply in plain language. The concept is &lt;a href=&quot;https://wellyington.github.io/challenge/day8/&quot;&gt;here&lt;/a&gt;, and The Lights’ current site is &lt;a href=&quot;https://www.thelights.es/&quot;&gt;here&lt;/a&gt;, so you can compare the two. Eight down, ninety-two to go.&lt;/p&gt;
-</content>
-  </entry>
-  <entry>
-    <title>the same pool after dark</title>
-    <link href="https://wellyington.github.io/journal/en/articles/the-same-pool-after-dark/"/>
-    <id>https://wellyington.github.io/journal/en/articles/the-same-pool-after-dark/</id>
-    <updated>2026-11-23T19:30:00+01:00</updated><category term="100 Days"/>
-    <summary>Day seven of a hundred: a website concept for Morfeas Hotel, a family-run hotel in Kavos, Corfu, that changes with the time of day, from a pool in the sun to the same pool under the moon.</summary>
-    <content type="html">&lt;p&gt;On 23 November I posted the seventh note of this run, the challenge Ramiah Trask set: a hundred days, a hundred businesses, a hundred websites. Day one was a family builder in the Marina Alta. &lt;a href=&quot;https://wellyington.github.io/journal/en/articles/built-before-the-yes/&quot;&gt;That page is here.&lt;/a&gt; Day two was a theatre in Málaga. &lt;a href=&quot;https://wellyington.github.io/journal/en/articles/room-for-a-whole-season/&quot;&gt;That one is here.&lt;/a&gt; Day three was a family restaurant in Estepona. &lt;a href=&quot;https://wellyington.github.io/journal/en/articles/a-seat-at-the-long-table/&quot;&gt;That one is here.&lt;/a&gt; Day four was a private property practice in Málaga. &lt;a href=&quot;https://wellyington.github.io/journal/en/articles/judgement-over-volume/&quot;&gt;That one is here.&lt;/a&gt; Day five was a tasting-menu restaurant in Motril. &lt;a href=&quot;https://wellyington.github.io/journal/en/articles/as-careful-as-the-kitchen/&quot;&gt;That one is here.&lt;/a&gt; Day six was a rotisserie chicken house in Estepona. &lt;a href=&quot;https://wellyington.github.io/journal/en/articles/from-the-counter-to-the-ticket/&quot;&gt;That one is here.&lt;/a&gt;&lt;/p&gt;
-
-&lt;p&gt;Today is the first business of the run outside Spain. Morfeas Hotel is a family-run hotel with rooms and apartments in Kavos, at the southern tip of Corfu. It is a minute from the Ionian Sea and a few minutes’ walk from the main street of Kavos, which is famous for one thing: going out. The hotel is named after Morpheus, the Greek god of dreams. Its own website is at &lt;a href=&quot;https://www.morfeashotel.com/&quot;&gt;morfeashotel.com&lt;/a&gt;.&lt;/p&gt;
-
-&lt;p&gt;The concept is here: &lt;a href=&quot;https://wellyington.github.io/challenge/day7/&quot;&gt;Morfeas Hotel, day seven&lt;/a&gt;.&lt;/p&gt;
-
-&lt;p&gt;This is an independent redesign concept. It is not an official collaboration with Morfeas Hotel, nobody there asked me for it, and nothing on the page means they have approved it. Like the six before it, it lives on my own address for now.&lt;/p&gt;
-
-&lt;h2 id=&quot;one-hotel-two-holidays&quot;&gt;one hotel, two holidays&lt;/h2&gt;
-
-&lt;p&gt;Most hotel websites describe one holiday. A pool, a room, a breakfast, a sunset. That works for a quiet hotel. It does not work for a hotel in Kavos.&lt;/p&gt;
-
-&lt;p&gt;Guests at Morfeas have two holidays in the same week, sometimes in the same day. By day it is the pool: loungers, cold drinks, the resident DJ. By night it is dinner from the hotel kitchen, then the party, either at the hotel or on the strip around the corner. The same people, the same pool, two different moods. The hotel already puts this in one of its lines: dream by day, dance by night.&lt;/p&gt;
-
-&lt;p&gt;So instead of choosing one of the two, the concept shows both, and lets the visitor decide which one they are looking at.&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;/images/journal/100-days-day-7/01-cover.webp&quot; alt=&quot;Design Challenge Day 7: Morfeas Hotel, dream by day, dance by night. A desktop showing the hero split between day and night, and a phone with the same scene.&quot; /&gt;
-&lt;em&gt;Day seven: one hotel, one pool, two moods.&lt;/em&gt;&lt;/p&gt;
-
-&lt;h2 id=&quot;slide-from-day-to-night&quot;&gt;slide from day to night&lt;/h2&gt;
-
-&lt;p&gt;The top of the page is a drawing rather than a photograph: the white hotel building with its blue shutters, a beach umbrella, two loungers, the sea behind and a pool in the foreground. The word Morfeas sits across it in a large serif, as big as the screen allows.&lt;/p&gt;
-
-&lt;p&gt;The drawing exists twice, once by day and once by night, laid exactly on top of each other. A small handle with a sun on one side and a moon on the other sits in the middle. Drag it, and the line between the two drawings moves with your finger. On the left, a pale blue sky and the line dream by day. On the right, a navy sky, stars, a crescent moon, a palm tree in silhouette, a string of party lights over the water and a beam of light rising from the pool. The line there reads dance by night. Drag the handle all the way and the whole hotel goes from noon to midnight.&lt;/p&gt;
-
-&lt;p&gt;When the page opens, the handle is not in the middle. It leans towards whatever time it is in Kavos. A visitor arriving in the afternoon sees mostly day. Someone looking at eleven at night, Corfu time, sees mostly night. A small clock in the header shows the time in Kavos with a sun or a moon beside it, which is a small thing but useful for anyone planning a holiday from another time zone.&lt;/p&gt;
-
-&lt;p&gt;I drew the scene instead of using photographs for two reasons. A drawing can change from day to night without a second photo shoot. And at a small size on a phone, a simple drawing reads faster than a busy photograph of a pool full of people.&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;/images/journal/100-days-day-7/02-day-night.webp&quot; alt=&quot;The day-to-night hero: the illustrated hotel and pool split down the middle by a sun-and-moon handle, with day on the left and a moonlit night on the right, and two smaller views showing mostly day and mostly night.&quot; /&gt;
-&lt;em&gt;Drag the handle and the poolside turns from noon to midnight. When the page opens, it leans towards the time in Kavos.&lt;/em&gt;&lt;/p&gt;
-
-&lt;h2 id=&quot;a-light-theme-and-a-dark-one&quot;&gt;a light theme and a dark one&lt;/h2&gt;
-
-&lt;p&gt;The hero is not the only thing that changes. The whole site has a light theme and a dark one.&lt;/p&gt;
-
-&lt;p&gt;The light theme is a pool day: white pages, the deep Aegean blue of Greek shutters and doors, and touches of lemon yellow. The dark theme is the same site after sunset: deep navy pages, light blue for links and buttons, the same lemon yellow. Neither is an afterthought. I designed both, section by section, so that the dark version is not just the light one with the colours inverted.&lt;/p&gt;
-
-&lt;p&gt;A button with a moon or a sun in the header switches between them. The site remembers the choice for the next visit. If a visitor has never pressed it, the site follows whatever their phone or computer is already set to. Switching the theme also moves the hero handle, so the drawing at the top agrees with the rest of the page.&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;/images/journal/100-days-day-7/03-light-theme.webp&quot; alt=&quot;The light theme: the hero leaning towards day, the section Named after the god of dreams with a note from the family, and a phone showing the How do you holiday section with mood buttons.&quot; /&gt;
-&lt;em&gt;The light theme: white pages, Aegean blue and lemon yellow, with the family’s own note near the top.&lt;/em&gt;&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;/images/journal/100-days-day-7/04-dark-theme.webp&quot; alt=&quot;The dark theme: the accommodation section, Your key to Kavos, with a blue key-tag for hotel rooms and a yellow one for apartments, and the start of the events section, on a desktop and a phone.&quot; /&gt;
-&lt;em&gt;The dark theme. One tap on the moon and the whole site turns navy, and it stays that way next time.&lt;/em&gt;&lt;/p&gt;
-
-&lt;h2 id=&quot;a-note-from-the-family&quot;&gt;a note from the family&lt;/h2&gt;
-
-&lt;p&gt;Under the hero, the first thing to read is not a list of services. It is a short note from the family, signed in handwriting: Morfeas is a family-run hotel at the southern tip of Corfu, a minute from the sea and a few minutes’ walk from the main street. By day, the pool. By night, dinner from their own kitchen and then the party. Stay a week and you leave feeling like part of the family.&lt;/p&gt;
-
-&lt;p&gt;Beside it, three numbers in large type: 55 rooms and apartments, one minute to the sea, 30 kilometres from the airport. They answer the three questions people ask about any island hotel before they ask anything else: how big is it, how far is the sea, how far is the airport.&lt;/p&gt;
-
-&lt;h2 id=&quot;your-key-to-kavos&quot;&gt;your key to Kavos&lt;/h2&gt;
-
-&lt;p&gt;The accommodation section is called your key to Kavos, and each type of stay has a key-tag of its own, the old-fashioned kind that hangs from a room key at reception. A blue one for the hotel rooms. A yellow one for the apartments. They swing gently when they come into view.&lt;/p&gt;
-
-&lt;p&gt;The rooms are double or twin, each with its own balcony, air conditioning, a television, a safe, a hair dryer and a shower room. The apartments have more space, for friends and families travelling together, with cots on request and free parking. Each type has a button to check dates, which opens the booking drawer with that type already selected.&lt;/p&gt;
-
-&lt;h2 id=&quot;a-menu-that-fills-the-screen&quot;&gt;a menu that fills the screen&lt;/h2&gt;
-
-&lt;p&gt;On a phone, the header shrinks to three things: the logo, a Book button and the menu button. Tap the menu and it fills the whole screen with the six sections of the site in large italic serif letters, an online reservation button, and a Greek key border along the bottom, the pattern you see on plates and tiles all over the islands. It works the same in both themes.&lt;/p&gt;
-
-&lt;p&gt;Once you scroll past the top, a bar settles at the bottom of the screen with two things in it: check availability, and a button that calls reception. On a hotel website, booking should never be more than a tap away.&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;/images/journal/100-days-day-7/05-mobile-menu.webp&quot; alt=&quot;Two phones showing the full-screen mobile menu, one in the light theme and one in the dark, with large italic links, an Online Reservation button and a Greek key border.&quot; /&gt;
-&lt;em&gt;The menu fills the screen: big serif links, a booking button and a Greek key border, in light or dark.&lt;/em&gt;&lt;/p&gt;
-
-&lt;h2 id=&quot;pick-a-mood-get-a-day-plan&quot;&gt;pick a mood, get a day plan&lt;/h2&gt;
-
-&lt;p&gt;This is the part I would most like a hotel to steal.&lt;/p&gt;
-
-&lt;p&gt;People do not choose a hotel in Kavos for its towels. They choose it for the kind of holiday they want. So the section asks: how do you holiday? There are four answers, as buttons: sun-seeker, night owl, foodie, and friends and family. Pick one, and the site sketches out a day at Morfeas for that kind of guest, hour by hour.&lt;/p&gt;
-
-&lt;p&gt;The sun-seeker’s day is all about the pool: breakfast at ten, then first pick of the loungers, the DJ at one, the hot tub and a cocktail at four, a walk down to the sea before dinner. The night owl’s day starts at noon on the balcony, with no alarm, warms up at the pool party at three, goes to Greek Night or a theme night at nine and reaches the strip at midnight. The foodie’s day is built around breakfast, the pool bar and dinner at the hotel restaurant. The friends and family day ends with everyone on the balcony, because every room and apartment has one.&lt;/p&gt;
-
-&lt;p&gt;Every line of those plans comes from things the hotel actually has. Nothing is invented to make the day sound better. The point is that a visitor sees themselves in it, and in four lines knows whether this is their kind of hotel. You can also move between the four moods with the arrow keys on a keyboard.&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;/images/journal/100-days-day-7/06-plan-your-day.webp&quot; alt=&quot;The Plan your day section on a desktop and a phone: four mood buttons, and a day plan with times, such as Built for late nights for the night owl and Eat like you mean it for the foodie.&quot; /&gt;
-&lt;em&gt;Four holiday moods. Each one sketches a different day at the hotel, hour by hour.&lt;/em&gt;&lt;/p&gt;
-
-&lt;h2 id=&quot;three-nights-to-remember&quot;&gt;three nights to remember&lt;/h2&gt;
-
-&lt;p&gt;The evening at Morfeas has three regular events: the pool party, Greek Night and theme nights. On most hotel websites they would be three lines in a list. Here they are three posters, the kind you would see taped up by the reception desk.&lt;/p&gt;
-
-&lt;p&gt;The pool party poster is lemon yellow with wavy lines like water. Greek Night is white with a blue Greek key border and Opa! written by hand across the top. Theme nights is navy with a big yellow moon. On a computer they lean against each other like posters on a wall. On a phone you swipe through them one by one, with small dots to show where you are. Above them, one honest line: ask at reception what’s on during your stay. Dates change every season, and a website that promises a date it cannot keep is worse than one that sends you to the desk.&lt;/p&gt;
-
-&lt;p&gt;Next comes the food, with the hotel restaurant, breakfast, the pool bar, dinner and the music lounge, and a link to the menus. Then the facilities: the outdoor pool, the resident DJ, the hot tub, two bars, the restaurant, air conditioning, free Wi-Fi, free parking and a reception that is open 24 hours.&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;/images/journal/100-days-day-7/07-events.webp&quot; alt=&quot;The events section with three posters, Pool Party in yellow, Greek Night in white with a Greek key border, and Theme Nights in navy, on a desktop and a phone, above a row of facilities.&quot; /&gt;
-&lt;em&gt;Pool Party, Greek Night and Theme Nights as hand-made posters you can swipe through on a phone.&lt;/em&gt;&lt;/p&gt;
-
-&lt;h2 id=&quot;your-stay-in-one-drawer&quot;&gt;your stay, in one drawer&lt;/h2&gt;
-
-&lt;p&gt;Every booking button on the page, whether in the header, under a room type or at the bottom, opens the same thing: a drawer that slides in from the side, called your stay. It asks for four things: check-in date, check-out date, a hotel room or an apartment, and how many guests, from one adult up to two adults and two children.&lt;/p&gt;
-
-&lt;p&gt;It counts the nights as you go and writes it back in one line: 7 nights, apartment, 3 adults. Then it hands you on to the hotel’s secure booking page. If a date is missing, it says so and puts the cursor in the right field, rather than letting you press the button and wonder why nothing happened.&lt;/p&gt;
-
-&lt;p&gt;At the bottom of the drawer there is one more line: prefer to talk? Call reception, with the number ready to tap. Plenty of people still book a family holiday by phone, and the drawer treats that as a perfectly good answer.&lt;/p&gt;
-
-&lt;p&gt;To be clear about what the concept does at that point: the drawer gathers the details and sends the visitor to the hotel’s current website. It does not pass the dates across in the concept. In a real build it would open the hotel’s booking system with the dates and room type already filled in.&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;/images/journal/100-days-day-7/08-booking.webp&quot; alt=&quot;The Your stay booking drawer open over the blurred hero, with check-in and check-out dates, Apartment, 3 adults, a summary line and a Check availability button, in the light and dark themes.&quot; /&gt;
-&lt;em&gt;Choose dates, room type and guests. It counts the nights, then hands you on. Every drawer ends with a number to call.&lt;/em&gt;&lt;/p&gt;
-
-&lt;h2 id=&quot;a-postcard-from-kavos&quot;&gt;a postcard from Kavos&lt;/h2&gt;
-
-&lt;p&gt;The contact section is a postcard. It is headed wish you were here. On the left half there is a hand-drawn map of the south of Corfu in blue and white, with a yellow pin and we’re here written beside it in handwriting. On the right, where you would write the message, there is a short note: the sea’s a minute away, the strip’s round the corner, come and stay. Under that, the distances: the Ionian Sea, one minute’s walk; the centre of Kavos and the strip, 0.2 km; Kavos beach, 1.2 km; the port at Lefkimmi, 5 km; Corfu airport, 30 km. In the corner there is a stamp, a Greek key tile with a little yellow sun, and a postmark.&lt;/p&gt;
-
-&lt;p&gt;Then the guest rating, as large as the hotel’s name at the top: 4.6 out of 5, the average from 1,340 guest reviews on easyJet holidays, as it appears on the hotel’s own site. A line from the family, a button to check availability and the phone number. A Greek key border closes the page.&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;/images/journal/100-days-day-7/09-contact-reviews.webp&quot; alt=&quot;The contact section as a postcard, Wish you were here, with a hand-drawn map, distances to the sea, the strip and the airport, and the guest rating of 4.6 out of 5 on a phone.&quot; /&gt;
-&lt;em&gt;A hand-drawn postcard with the distances that matter, and the guest rating front and centre.&lt;/em&gt;&lt;/p&gt;
-
-&lt;h2 id=&quot;the-details&quot;&gt;the details&lt;/h2&gt;
-
-&lt;p&gt;The type is DM Serif Display for the headlines, set large and tight, with italics for the warmer words. Jost, a clean geometric sans, for everything you read. Caveat, a handwriting face, for the family’s signature, Opa! and we’re here.&lt;/p&gt;
-
-&lt;p&gt;The colours stay close to the island: the Aegean blue of shutters and doors, a deep night navy, lemon yellow and plenty of white. The logo is the hotel’s own.&lt;/p&gt;
-
-&lt;p&gt;Headlines rise into place word by word as you scroll, sections fade in, the key-tags swing and the stars over the night pool twinkle. All of it switches off for visitors who have asked their phone or computer to reduce motion, and the page works exactly the same without it. The day-and-night handle can be moved with the keyboard as well as the mouse or a finger.&lt;/p&gt;
-
-&lt;h2 id=&quot;what-the-concept-is-and-what-it-is-not&quot;&gt;what the concept is, and what it is not&lt;/h2&gt;
-
-&lt;p&gt;The facts on the page come from the hotel’s current website and public listings: the rooms and apartments, the facilities, the events, the address, the phone numbers, the distances and the guest rating. The family note and the day plans are my own writing, built only from those facts. If the family ever wanted it, they would replace my words with theirs.&lt;/p&gt;
-
-&lt;p&gt;What is new is the way it all fits together: one hotel shown in two moods, a page that knows what time it is in Kavos, a planner that speaks to the kind of guest rather than the kind of room, and a booking step that never makes you leave the page until you are ready.&lt;/p&gt;
-
-&lt;p&gt;I have no figures on bookings, and I will not make any up. If nobody at Morfeas wants this, the concept stays where it is as day seven. If they do, the rest is practical: their own words in place of mine, their photographs alongside the drawings, the booking drawer connected to their booking system, a Greek version, and the site moved onto morfeashotel.com.&lt;/p&gt;
-
-&lt;h2 id=&quot;if-your-business-changes-with-the-hour&quot;&gt;if your business changes with the hour&lt;/h2&gt;
-
-&lt;p&gt;You may not run a hotel in Kavos. A lot of businesses still have two faces, though: a beach bar that turns into a cocktail bar, a café that serves dinner, a restaurant with a quiet lunch and a loud Saturday night, a venue that hosts weddings by day and concerts by night. Their websites usually show only one of the two, and the other half of the customers have to guess.&lt;/p&gt;
-
-&lt;p&gt;What helps is the same as here. Show both moods, and let people choose. Use the time of day if it matters. Describe the experience in the order a guest lives it, not in the order of your price list. Keep the booking button within reach on every screen. And always leave a phone number for the people who would rather talk.&lt;/p&gt;
-
-&lt;p&gt;I am a web designer based in Estepona, on the Costa del Sol, and I design and build websites for businesses in Spain and beyond. If that sounds like your business, write to me from &lt;a href=&quot;https://wellyington.github.io/&quot;&gt;the main site&lt;/a&gt;. Tell me what you do and where, and I will reply in plain language. The concept is &lt;a href=&quot;https://wellyington.github.io/challenge/day7/&quot;&gt;here&lt;/a&gt;, and Morfeas Hotel’s current site is &lt;a href=&quot;https://www.morfeashotel.com/&quot;&gt;here&lt;/a&gt;, so you can compare the two. Seven down, ninety-three to go.&lt;/p&gt;
 </content>
   </entry>
 </feed>

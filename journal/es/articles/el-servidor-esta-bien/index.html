@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="google-site-verification" content="ptOX4Nblk0HEPAUqhB0MfkWI-QZh4OxOJSxmOHCPCws">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17484d">
+<script>
+  /* Set the theme before first paint — no flash. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("journal-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/journal/assets/css/journal.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="describedby" type="text/markdown" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Wellyington — Diario" href="/journal/es/feed.xml">
+<link rel="alternate" hreflang="en" href="https://wellyington.github.io/journal/en/articles/the-server-is-fine/">
+<link rel="alternate" hreflang="x-default" href="https://wellyington.github.io/journal/en/articles/the-server-is-fine/">
+<link rel="alternate" hreflang="es" href="https://wellyington.github.io/journal/es/articles/el-servidor-esta-bien/">
+<link rel="alternate" hreflang="pt-BR" href="https://wellyington.github.io/journal/pt/articles/o-servidor-esta-bem/">
+<link rel="alternate" hreflang="ru" href="https://wellyington.github.io/journal/ru/articles/server-v-poryadke/">
+<link rel="alternate" hreflang="de" href="https://wellyington.github.io/journal/de/articles/der-server-ist-in-ordnung/">
+<script src="/js/consent.js" data-ga="G-4XBY16BPLY" data-bg="rgb(var(--fg))" data-fg="rgb(var(--bg))" defer></script>
+<title>Web en Next.js que se cuelga con el servidor bien: un incidente real · Wellyington</title>
+<meta name="description" content="Un informe de incidencia con humor negro: una web Next.js 13.5.1 autoalojada en Google Cloud con Coolify, Docker y Traefik se quedaba congelada con CPU y mem...">
+<meta name="keywords" content="web Next.js se cuelga pero el servidor está bien, CVE-2024-56332 denegación de servicio en Server Actions de Next.js, bots que envían POST con la cabecera Next-Action, Next.js autoalojado con Coolify Docker y Traefik, actualizar de Next.js 13 a Next.js 15 y React 19, errores de peer dependencies en React 19 sin legacy-peer-deps, tiempo límite en el cliente de Supabase en Next.js, desactivar el optimizador de imágenes de Next.js sin next/image, por qué el middleware de Next.js no basta para la autenticación, historias de terror del desarrollo web">
+<meta name="author" content="Wellyington">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://wellyington.github.io/journal/es/articles/el-servidor-esta-bien/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wellyington — Diario">
+<meta property="og:title" content="Web en Next.js que se cuelga con el servidor bien: un incidente real">
+<meta property="og:description" content="Un informe de incidencia con humor negro: una web Next.js 13.5.1 autoalojada en Google Cloud con Coolify, Docker y Traefik se quedaba congelada con CPU y mem...">
+<meta property="og:url" content="https://wellyington.github.io/journal/es/articles/el-servidor-esta-bien/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:image" content="https://wellyington.github.io/images/journal/the-server-is-fine/es/01-cover.webp">
+<meta property="og:image:alt" content="Ilustración: un panel de servidor con todas las constantes en verde, memoria de la app 312 MB, CPU insignificante, reinicios cero, contenedor en marcha, junto a una ventana de navegador con un círculo de carga que no para nunca, bajo el titular El servidor está bien.">
+<meta property="article:published_time" content="2026-12-14T08:30:00+01:00">
+<meta property="article:modified_time" content="2026-12-14T08:30:00+01:00">
+<meta property="article:author" content="https://wellyington.github.io/">
+<meta property="article:section" content="Web Cafe">
+<meta property="article:tag" content="web Next.js se cuelga pero el servidor está bien">
+<meta property="article:tag" content="CVE-2024-56332 denegación de servicio en Server Actions de Next.js">
+<meta property="article:tag" content="bots que envían POST con la cabecera Next-Action">
+<meta property="article:tag" content="Next.js autoalojado con Coolify Docker y Traefik">
+<meta property="article:tag" content="actualizar de Next.js 13 a Next.js 15 y React 19">
+<meta property="article:tag" content="errores de peer dependencies en React 19 sin legacy-peer-deps">
+<meta property="article:tag" content="tiempo límite en el cliente de Supabase en Next.js">
+<meta property="article:tag" content="desactivar el optimizador de imágenes de Next.js sin next/image">
+<meta property="article:tag" content="por qué el middleware de Next.js no basta para la autenticación">
+<meta property="article:tag" content="historias de terror del desarrollo web">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Web en Next.js que se cuelga con el servidor bien: un incidente real">
+<meta name="twitter:description" content="Un informe de incidencia con humor negro: una web Next.js 13.5.1 autoalojada en Google Cloud con Coolify, Docker y Traefik se quedaba congelada con CPU y mem...">
+<meta name="twitter:image" content="https://wellyington.github.io/images/journal/the-server-is-fine/es/01-cover.webp">
+<meta name="twitter:image:alt" content="Ilustración: un panel de servidor con todas las constantes en verde, memoria de la app 312 MB, CPU insignificante, reinicios cero, contenedor en marcha, junto a una ventana de navegador con un círculo de carga que no para nunca, bajo el titular El servidor está bien.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://wellyington.github.io/journal/es/articles/el-servidor-esta-bien/#article",
+      "url": "https://wellyington.github.io/journal/es/articles/el-servidor-esta-bien/",
+      "mainEntityOfPage": "https://wellyington.github.io/journal/es/articles/el-servidor-esta-bien/",
+      "headline": "Web en Next.js que se cuelga con el servidor bien: un incidente real",
+      "alternativeHeadline": "el servidor está bien",
+      "description": "Un informe de incidencia con humor negro: una web Next.js 13.5.1 autoalojada en Google Cloud con Coolify, Docker y Traefik se quedaba congelada con CPU y mem...",
+      "inLanguage": "es",
+      "datePublished": "2026-12-14T08:30:00+01:00",
+      "dateModified": "2026-12-14T08:30:00+01:00",
+      "articleSection": "Web Cafe",
+      "keywords": "web Next.js se cuelga pero el servidor está bien, CVE-2024-56332 denegación de servicio en Server Actions de Next.js, bots que envían POST con la cabecera Next-Action, Next.js autoalojado con Coolify Docker y Traefik, actualizar de Next.js 13 a Next.js 15 y React 19, errores de peer dependencies en React 19 sin legacy-peer-deps, tiempo límite en el cliente de Supabase en Next.js, desactivar el optimizador de imágenes de Next.js sin next/image, por qué el middleware de Next.js no basta para la autenticación, historias de terror del desarrollo web",
+      "image": { "@type": "ImageObject", "url": "https://wellyington.github.io/images/journal/the-server-is-fine/es/01-cover.webp", "caption": "Ilustración: un panel de servidor con todas las constantes en verde, memoria de la app 312 MB, CPU insignificante, reinicios cero, contenedor en marcha, junto a una ventana de navegador con un círculo de carga que no para nunca, bajo el titular El servidor está bien." },
+      "isPartOf": { "@type": "CreativeWorkSeries", "name": "Web Cafe", "url": "https://wellyington.github.io/journal/es/" },
+      "author": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" },
+      "publisher": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Diario", "item": "https://wellyington.github.io/journal/es/" },
+        { "@type": "ListItem", "position": 2, "name": "el servidor está bien", "item": "https://wellyington.github.io/journal/es/articles/el-servidor-esta-bien/" }
+      ]
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body class="layout-article">
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <div class="grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="bar" data-header>
+  <a href="/journal/es/" class="bar-cell bar-brand" aria-label="Wellyington Diario">
+    <span class="wordmark">Wellyington</span>
+    <span class="wordmark-dot" aria-hidden="true"></span>
+    <span class="bar-kicker">/ diario</span>
+  </a>
+
+  <div class="bar-cell bar-ticker">
+    <p class="sr-only">Hora local y en qué estoy trabajando.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" data-marquee><span class="tick tick--home">
+          <span>Estepona</span>
+          <span class="mono" data-clock="Europe/Madrid">--:--:--</span>
+          <span class="dim">CET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>London</span>
+          <span class="mono" data-clock="Europe/London">--:--:--</span>
+          <span class="dim">GMT</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>New York</span>
+          <span class="mono" data-clock="America/New_York">--:--:--</span>
+          <span class="dim">ET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>Dubai</span>
+          <span class="mono" data-clock="Asia/Dubai">--:--:--</span>
+          <span class="dim">GST</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Escribiendo</span><span>notas sobre lanzar en pequeño</span></span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Escuchando</span><span>Wellyington — maquetas de estudio</span></span>
+        <span class="tick-sep">/</span></div>
+    </div>
+  </div>
+
+  <nav class="bar-cell lang-switch" aria-label="Idioma">
+    <a href="/journal/en/articles/the-server-is-fine/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/el-servidor-esta-bien/" hreflang="es" lang="es" data-set-lang="es" aria-current="true" title="Español">ES</a><a href="/journal/pt/articles/o-servidor-esta-bem/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/server-v-poryadke/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/der-server-ist-in-ordnung/" hreflang="de" lang="de" data-set-lang="de" title="Deutsch">DE</a>
+  </nav>
+
+  <button type="button" class="bar-cell theme-toggle" data-theme-toggle aria-pressed="false"
+          aria-label="Cambiar a tema oscuro" data-label-dark="Cambiar a tema oscuro" data-label-light="Cambiar a tema claro">
+    <span class="roll label"><span class="theme-word" data-light="Claro" data-dark="Oscuro"></span><span class="theme-word" data-light="Claro" data-dark="Oscuro" aria-hidden="true"></span></span>
+    <span class="theme-square" aria-hidden="true"><span></span></span>
+  </button><span class="progress" aria-hidden="true"><span data-progress></span></span></header>
+
+<button type="button" class="menu-btn" data-menu-btn aria-label="Abrir menú" data-label-open="Abrir menú" data-label-close="Cerrar menú" aria-expanded="false" aria-controls="menu">
+  <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+</button>
+
+  <div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Navegación" aria-hidden="true" inert data-menu>
+  <div class="menu-grid">
+    <nav aria-label="Navegación">
+      <p class="label">Navegación</p>
+      <ul class="menu-links"><li>
+          <a href="/journal/es/" class="rollable">
+            <span class="roll"><span>diario.</span><span aria-hidden="true">diario.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/es/archive/" class="rollable">
+            <span class="roll"><span>archivo.</span><span aria-hidden="true">archivo.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/es/about/" class="rollable">
+            <span class="roll"><span>sobre mí.</span><span aria-hidden="true">sobre mí.</span></span>
+          </a>
+        </li><li>
+          <a href="https://wellyington.github.io/es/" target="_blank" rel="noopener" class="rollable">
+            <span class="roll"><span>web principal.</span><span aria-hidden="true">web principal.</span></span>
+          </a>
+        </li></ul>
+    </nav>
+
+    <div class="menu-latest">
+      <p class="label">Últimas entradas</p><ol><li>
+          <a href="/journal/es/articles/el-servidor-esta-bien/" class="menu-entry">
+            <span class="mono dim">N.º 028</span>
+            <span>el servidor está bien<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/es/articles/construimos-tu-vision/" class="menu-entry">
+            <span class="mono dim">N.º 027</span>
+            <span>construimos tu visión<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/es/articles/talleres-que-no-paran/" class="menu-entry">
+            <span class="mono dim">N.º 026</span>
+            <span>talleres que no paran<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/es/articles/luz-solar-a-medida/" class="menu-entry">
+            <span class="mono dim">N.º 025</span>
+            <span>luz solar, a medida<span class="dot">.</span></span>
+          </a>
+        </li></ol></div>
+  </div>
+
+  <div class="menu-foot">
+    <nav class="lang-switch lang-switch--menu" aria-label="Idioma"><a href="/journal/en/articles/the-server-is-fine/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/el-servidor-esta-bien/" hreflang="es" lang="es" data-set-lang="es" aria-current="true" title="Español">ES</a><a href="/journal/pt/articles/o-servidor-esta-bem/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/server-v-poryadke/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/der-server-ist-in-ordnung/" hreflang="de" lang="de" data-set-lang="de" title="Deutsch">DE</a></nav>
+    <a class="label rollable" href="/journal/es/feed.xml"><span class="roll"><span>Feed RSS →</span><span aria-hidden="true">Feed RSS →</span></span></a>
+  </div>
+</div>
+
+
+  <main id="main" tabindex="-1">
+    <article class="entry">
+
+  <div class="rail entry-bar">
+    <a href="/journal/es/" class="entry-cell entry-back rollable"><span class="roll"><span>← diario</span><span aria-hidden="true">← diario</span></span></a>
+    <span class="entry-cell mono">N.º 028</span>
+    <span class="entry-cell label">Web Cafe</span>
+    <time class="entry-cell" datetime="2026-12-14T08:30:00+01:00">14 de diciembre de 2026</time>
+    <span class="entry-cell">12 min de lectura</span>
+  </div>
+
+  <header class="rail entry-head">
+    <h1 class="entry-title">el servidor está bien<span class="dot">.</span></h1><p class="entry-lede">Una web que se moría una y otra vez mientras su servidor parecía perfectamente sano: una vulnerabilidad antigua de Next.js, bots llamando a una puerta que la web nunca usó, cinco debilidades más escondidas en las paredes, y lo que hizo falta para que fuera fiable y no solo estuviera encendida.</p></header>
+
+  <div class="rail entry-cover">
+    <div class="cover cover--lg"><img src="https://wellyington.github.io/images/journal/the-server-is-fine/es/01-cover.webp" alt="Ilustración: un panel de servidor con todas las constantes en verde, memoria de la app 312 MB, CPU insignificante, reinicios cero, contenedor en marcha, junto a una ventana de navegador con un círculo de carga que no para nunca, bajo el titular El servidor está bien." fetchpriority="high" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>N.º 028</span>
+</div>
+<p class="caption label">Todas las luces en verde. Nadie puede abrir la web.</p></div>
+
+  <div class="rail entry-grid">
+    <aside class="entry-aside" aria-label="en esta página.">
+      <div class="entry-aside-inner">
+        <nav class="toc" data-toc hidden>
+          <p class="label">en esta página.</p>
+          <ol data-toc-list></ol>
+        </nav>
+        <div class="share">
+          <p class="label">compartir.</p>
+          <button type="button" class="share-btn rollable" data-copy-link data-copied="copiado."><span class="roll"><span>copiar enlace</span><span aria-hidden="true">copiar enlace</span></span></button>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://x.com/intent/post?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fes%2Farticles%2Fel-servidor-esta-bien%2F&text=el+servidor+est%C3%A1+bien"><span class="roll"><span>publicar en X</span><span aria-hidden="true">publicar en X</span></span></a>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fes%2Farticles%2Fel-servidor-esta-bien%2F"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="prose" data-prose>
+      <p>Hay un tipo de silencio que solo existe en el desarrollo web. Es el silencio de una web que no está caída, exactamente. No le lanza errores a nadie. No enseña una nube triste ni un 502. Sencillamente no contesta. Escribes la dirección, el circulito de la pestaña empieza a girar y sigue girando, educadamente, para siempre, como un camarero que te toma nota y luego emigra.</p>
+
+<p>Entonces abres el panel del servidor, y todo está bien.</p>
+
+<p>La memoria está bien. La CPU está bien. El contenedor está en marcha. No se ha reiniciado nada. No se ha matado nada. La monitorización es un campo de luces verdes, el equivalente digital de un médico que le dice a la familia que las constantes del paciente son excelentes mientras el paciente está ahí tumbado sin respirar.</p>
+
+<p>Esta es la historia de una de esas webs, la web de un cliente que hace poco tuve que traer de vuelta de entre los muertos. También es la historia de cómo a una web la puede matar una función que nunca usó, de por qué un servidor más grande no habría cambiado nada, y de por qué «compila y la home carga» es la frase más peligrosa de internet.</p>
+
+<h2 id="la-escena-del-crimen">la escena del crimen</h2>
+
+<p>La web corría en una máquina virtual autoalojada en Google Cloud, gestionada con Coolify, con la aplicación en su propio contenedor Docker detrás de Traefik. Un montaje respetable. Controlas tus despliegues, tus recursos, tu red. También controlas tus propios desastres, que es la parte que nadie pone en la página de inicio.</p>
+
+<p>Los síntomas eran simples y crueles. Cada cierto tiempo, la web dejaba de responder. Las páginas no cargaban. Las peticiones entraban y no salía nada. Reiniciar la aplicación lo devolvía todo a la vida, que es lo más sospechoso que puede hacer un sistema roto. Una web que se recupera al reiniciarla no está curada. Solo está esperando su próxima cita.</p>
+
+<p>El framework era Next.js 13.5.1.</p>
+
+<p>Quédate con ese número. Es el arma del crimen.</p>
+
+<h2 id="las-constantes-eran-excelentes">las constantes eran excelentes</h2>
+
+<p>El primer instinto con una web congelada es culpar a la máquina. Se habrá quedado sin memoria. La CPU estará al cien por cien. Algo se estará cayendo y reiniciando en bucle. Así que miras, y los resultados vuelven como un análisis de sangre impecable:</p>
+
+<ul>
+  <li>Unos 3,8 GB de memoria libre en el servidor.</li>
+  <li>Unos 312 MB de memoria usados por la aplicación afectada.</li>
+  <li>Un uso de CPU insignificante.</li>
+  <li>Ningún reinicio del contenedor Docker.</li>
+  <li>Ni rastro de una muerte por falta de memoria.</li>
+</ul>
+
+<p>El contenedor seguía en pie incluso cuando la web era inaccesible. Ese es el detalle que importa. Esto no era un servidor caído. Un servidor caído, al menos, tiene la decencia de parecer muerto. Esto era algo dentro de la aplicación, vivo y coleando, sujetando la puerta para que no se abriera.</p>
+
+<p><img src="/images/journal/the-server-is-fine/es/02-autopsy.webp" alt="Infografía: el informe de autopsia. Memoria disponible, 3,8 GB, normal. Memoria de la aplicación, 312 MB, normal. CPU, insignificante, normal. Reinicios del contenedor, cero, normal. Muertes por falta de memoria, cero, normal. Web, no responde, fallecida. Causa de la muerte: pendiente." />
+<em>El informe de autopsia. Todo normal, salvo lo único que ve la gente.</em></p>
+
+<p>Aquí es donde mucha gente hace lo caro. Amplía el servidor. Más memoria, más núcleos, una máquina más grande, una factura más grande. Y durante unos días hasta puede parecer que ha funcionado, porque la mayoría de los problemas tardan un poco en volver. Pero si tu gestor de peticiones espera para siempre, un servidor más grande solo le da una habitación más cómoda en la que esperar.</p>
+
+<h2 id="la-pista-en-los-logs">la pista en los logs</h2>
+
+<p>Los logs de la aplicación tenían una línea que destacaba entre el ruido:</p>
+
+<p><code class="language-plaintext highlighter-rouge">TypeError: Cannot read properties of undefined (reading 'workers')</code></p>
+
+<p>No es una línea dramática. No grita. Es el tipo de mensaje que pasas de largo cincuenta veces en un día normal. Pero señalaba lejos de la máquina y directamente al framework, y en este tipo de investigación ese es el momento en que el detective deja el café.</p>
+
+<h2 id="la-puerta-que-nadie-instaló">la puerta que nadie instaló</h2>
+
+<p>El culpable era CVE-2024-56332, una vulnerabilidad de denegación de servicio en versiones antiguas de Next.js.</p>
+
+<p>Tiene que ver con las Server Actions, una función de Next.js que permite que un formulario o un botón llamen directamente a código del servidor. Las peticiones de Server Actions llevan una cabecera especial llamada <code class="language-plaintext highlighter-rouge">Next-Action</code>. Los bots automáticos, que se pasan la vida probando todos los picaportes de internet, envían peticiones POST con esa cabecera a ver qué pasa. En las versiones afectadas, lo que pasa es que Next.js sufre un error interno al procesar la petición y deja la conexión abierta. No un rato. Indefinidamente.</p>
+
+<p>Aquí viene la parte negra. Esta aplicación no usaba Server Actions. Ni una. Nadie había creado ninguna.</p>
+
+<p>Daba igual. El framework antiguo seguía exponiendo el camino que las gestionaba. Es como si te robaran por una puerta trasera que nunca mandaste instalar, en una casa que te vendieron sin puerta trasera, alguien que solo la encontró porque prueba todas las paredes de la calle.</p>
+
+<p>Una petición colgada no es nada. Pero los bots no mandan una. A medida que esas peticiones se acumulaban, cada una con una conexión abierta y sin ir a ninguna parte, la aplicación se iba quedando sin sitio para las visitas reales. El contenedor seguía vivo. La gráfica de memoria seguía tranquila. La CPU tenía un día relajado. Y la web, vista desde fuera, estaba muerta.</p>
+
+<p><img src="/images/journal/the-server-is-fine/es/03-hanging-request.webp" alt="Infografía: cómo mata a una web una función que no usa. Uno, un bot envía una petición POST con la cabecera Next-Action. Dos, Next.js 13.5.1 sufre un error interno. Tres, la conexión se queda abierta para siempre. Cuatro, el bot manda otra. Cinco, las visitas reales esperan en una cola que no avanza. Server Actions que usa la web: ninguna." />
+<em>Cómo te puede tumbar una función que nunca usaste.</em></p>
+
+<p>El arreglo existía. La vulnerabilidad se corrigió en Next.js 13.5.8 y versiones posteriores. La web estaba en la 13.5.1, a unos pocos números de la salvación, como siempre pasa en las películas de terror: una puerta, un tramo de escalera, una versión de parche.</p>
+
+<p>Así que actualizar el framework no era opcional. Pero cuando abres una pared para arreglar una tubería, sueles encontrar otras cosas dentro.</p>
+
+<h2 id="cinco-cadáveres-más-en-las-paredes">cinco cadáveres más en las paredes</h2>
+
+<p>La auditoría de seguridad encontró otras cinco debilidades. Ninguna causaba el bloqueo por sí sola, pero cada una le daba al servidor trabajo que no necesitaba o dejaba una ventana abierta al abuso. Un buen incidente nunca es una sola cosa. Es una cosa y su reparto secundario.</p>
+
+<p><strong>Una: un optimizador de imágenes que nadie usaba.</strong> Next.js trae un endpoint de optimización de imágenes. En esta web estaba configurado para aceptar imágenes de dominios de Supabase con comodín, con una caché de treinta días. La aplicación no usaba <code class="language-plaintext highlighter-rouge">next/image</code> para nada. Sus imágenes ya se convertían a WebP durante la compilación y se servían directamente. O sea, la web mantenía un servicio público que redimensionaba fotos para quien lo pidiera, sin ningún beneficio propio. Es el equivalente servidor de dejar la tienda abierta toda la noche, con las luces encendidas y nadie dentro. Se desactivó.</p>
+
+<p><strong>Dos: peticiones a la base de datos sin tiempo límite.</strong> El cliente de Supabase no tenía un tiempo límite explícito. Si una petición a la base de datos se atascaba, la aplicación esperaba. Y esperaba. No había ningún momento en que se rindiera, lo cual es admirable en un perro y catastrófico en un servidor web. Se puso un límite de ocho segundos, así que una petición atascada ahora falla, limpiamente, en lugar de tener una conexión abierta hasta la muerte térmica del universo.</p>
+
+<p><strong>Tres: una caché sin sentido de la proporción.</strong> El gestor de contenidos vaciaba la caché de toda la web después de actualizaciones normales de contenido. Corriges una errata en un artículo y a toda la web se le dice que olvide todo lo que sabía y empiece de cero. La caché se rediseñó en torno a la revalidación dirigida: etiquetas de caché por tabla de la base de datos e invalidación más cuidadosa de rutas concretas, para que un cambio solo refresque lo que de verdad toca. Además, las lecturas compartidas de la base de datos se envolvieron en <code class="language-plaintext highlighter-rouge">cache()</code> de React, para que la misma consulta no se ejecute tres veces en una sola petición por tres partes de la página que nunca hablan entre sí.</p>
+
+<p><strong>Cuatro: un journal que abría a cualquiera.</strong> Las direcciones desconocidas del journal se generaban al vuelo, así que cada URL inventada lanzaba una consulta a la base de datos. A los bots les encantan las URLs inventadas. Se cambió el enrutado para que un slug de artículo desconocido devuelva sin más un 404, sin preguntarle nada a la base de datos. Hay una contrapartida honesta: publicar una dirección completamente nueva en el journal ahora requiere redesplegar. Editar artículos existentes sigue funcionando sin recompilar nada.</p>
+
+<p><strong>Cinco: una cerradura con la llave pegada con celo.</strong> El estudio privado, la zona donde se edita el contenido, usaba un valor fijo de cookie para el acceso. Algunas de sus rutas de API no comprobaban si quien las llamaba había iniciado sesión; confiaban en que el middleware ya lo hubiera hecho. El middleware solo no bastaba, por una vulnerabilidad conocida de Next.js que permite saltárselo. Si el único guardia está en la puerta, y la puerta tiene un rodeo conocido, no tienes guardia. Tienes decoración.</p>
+
+<p>El acceso al estudio se rehízo con sesiones firmadas HMAC-SHA256 con caducidad. Las páginas y las rutas de API protegidas comprueban ahora la sesión en el servidor, cada una, cada vez. Eso no fue un ajuste de rendimiento. Fue un arreglo de seguridad que apareció durante una investigación de rendimiento, que es como se encuentran casi todos: buscando otra cosa.</p>
+
+<p><img src="/images/journal/the-server-is-fine/es/04-line-up.webp" alt="Infografía: la rueda de reconocimiento de los otros cinco sospechosos, antes y después. Optimizador de imágenes: público, Supabase con comodín, caché de treinta días; después, desactivado. Peticiones a la base de datos: sin tiempo límite; después, ocho segundos. Invalidación de caché: toda la web; después, etiquetas y rutas concretas. URLs desconocidas del journal: una consulta cada una; después, un 404. Acceso al estudio: cookie con valor fijo; después, sesiones firmadas HMAC-SHA256 comprobadas en el servidor." />
+<em>El reparto secundario. Ninguno lo hizo solo. Todos estaban en la habitación.</em></p>
+
+<h2 id="la-actualización-o-cómo-mudarse-sin-hacer-cajas">la actualización, o cómo mudarse sin hacer cajas</h2>
+
+<p>La actualización del framework no fue un retoque de parche. Fue una mudanza.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Componente</th>
+      <th>Antes</th>
+      <th>Después</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Next.js</td>
+      <td>13.5.1</td>
+      <td>15.5.29</td>
+    </tr>
+    <tr>
+      <td>React</td>
+      <td>18.2.0</td>
+      <td>19.3.1</td>
+    </tr>
+    <tr>
+      <td>Node.js</td>
+      <td>sin fijar explícitamente</td>
+      <td>22.x</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>«Sin fijar explícitamente» merece su propio minuto de silencio. Significa que la versión de Node.js que movía la web era la que le apeteciera ese día al entorno de compilación. Casi siempre funciona. Casi siempre.</p>
+
+<p>Pasar a React 19 hizo lo que hacen siempre las actualizaciones grandes: encontró el único paquete viejo que aún cree que estamos en 2023. El primer despliegue en Coolify falló porque una versión antigua de <code class="language-plaintext highlighter-rouge">cmdk</code> declaraba una dependencia peer de React 18 y se negaba a colaborar.</p>
+
+<p>Hay un atajo famoso. Añades <code class="language-plaintext highlighter-rouge">--legacy-peer-deps</code> a la instalación, npm deja de quejarse, la compilación sale en verde y todo el mundo se va a comer. Es el equivalente informático de quitarle las pilas al detector de humo porque no para de pitar. No se usó. Los paquetes incompatibles se actualizaron a versiones compatibles con React 19, y el nuevo conjunto de dependencias se probó con una instalación normal de npm, comprobaciones estrictas de dependencias peer y compilaciones de producción completas.</p>
+
+<p>El despliegue bueno salió por Coolify usando Railpack.</p>
+
+<p>Y aquí está la única buena noticia de toda la historia por la que nadie tuvo que pelear: la compilación fallida no tumbó la web. Coolify mantuvo el contenedor anterior sirviendo tráfico hasta que el nuevo compiló bien. Las visitas nunca vieron el fallo. En algún rincón de la infraestructura, algo estaba siendo sensato, en silencio, sin que nadie se lo pidiera.</p>
+
+<h2 id="las-pruebas-o-comprobar-que-el-muerto-está-muerto">las pruebas, o comprobar que el muerto está muerto</h2>
+
+<p>Un arreglo sin probar es una teoría. Así que a la aplicación actualizada se le lanzaron justo las peticiones que antes le hacían daño, y algunas normales para asegurarse de que no se había roto nada.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Prueba</th>
+      <th>Resultado tras el arreglo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Petición inválida de Server Action</td>
+      <td>404 en unos 4 ms</td>
+    </tr>
+    <tr>
+      <td>Endpoint público del optimizador de imágenes</td>
+      <td>404</td>
+    </tr>
+    <tr>
+      <td>Artículo del journal desconocido</td>
+      <td>404 en unos 18 ms</td>
+    </tr>
+    <tr>
+      <td>Escritura en la API del estudio sin sesión</td>
+      <td>401</td>
+    </tr>
+    <tr>
+      <td>Páginas públicas normales</td>
+      <td>200</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Mira otra vez la primera fila. El mismo tipo de petición que antes dejaba la web colgada para siempre ahora recibe un no en unos cuatro milisegundos. Ahí está todo el incidente en una fila: la diferencia entre una puerta que se traga a la gente y una puerta que simplemente está cerrada con llave.</p>
+
+<p><img src="/images/journal/the-server-is-fine/es/05-toe-tags.webp" alt="Infografía: las etiquetas del depósito. Petición inválida de Server Action, 404, unos 4 ms. Optimizador de imágenes público, 404. Artículo del journal desconocido, 404, unos 18 ms. Escritura en la API del estudio sin sesión, 401. Páginas públicas normales, 200. Redesplegada y confirmada en línea el 14 de diciembre de 2026." />
+<em>Los resultados. Cuatro negativas educadas y una bienvenida.</em></p>
+
+<p>La web se redesplegó y se confirmó en línea el 14 de diciembre de 2026.</p>
+
+<p>Para ser preciso con lo que está hecho y lo que no: el informe completo de la incidencia también recoge protecciones extra en el proxy, healthchecks y límites de recursos como trabajo pendiente. No todo estaba confirmado como desplegado en el momento del informe. Prefiero decirlo claro antes que dejar que un final bonito parezca un final terminado. El fuego está apagado. Las alarmas de incendio están en la lista de la compra.</p>
+
+<h2 id="lo-que-no-te-dicen-las-luces-verdes">lo que no te dicen las luces verdes</h2>
+
+<p>Tener tu propia infraestructura se parece mucho a ser dueño de una casa en lugar de alquilar. Eliges todo. También arreglas todo, incluidas cosas que no sabías que una casa podía tener.</p>
+
+<p>Un contenedor marcado como en marcha no significa que la aplicación de dentro esté sana. Significa que existe un proceso. Una web muerta puede ser un contenedor funcionando perfectamente, igual que una tienda puede estar abierta con la puerta atascada. Una CPU baja no significa que todo funcione; a veces significa que no funciona nada y la máquina está muy tranquila al respecto. Y añadir capacidad nunca arreglará una petición que espera para siempre. Solo le da más espacio a la espera.</p>
+
+<p>La lección a la que siempre vuelvo es la aburrida. Investiga la aplicación, no solo la máquina en la que vive. En una web Next.js en producción, mantener el framework al día, mantener las dependencias compatibles, ponerle tiempos límite a la base de datos, cachear con algo de disciplina y exigir la autenticación en el servidor no son tareas que se hacen después de la infraestructura. Son la infraestructura.</p>
+
+<p>Hace un tiempo escribí sobre <a href="https://wellyington.github.io/journal/es/articles/la-web-que-se-cuida-sola/">la web que se cuida sola</a> y sobre qué merece la pena pagar una vez que una web está en línea. Esta es la cara menos glamurosa de esa misma idea. Una web no se cuida sola porque se construyó bien una vez. Se cuida sola porque alguien mantiene el framework al día, cierra las puertas que nadie usa y revisa las cerraduras de las que sí.</p>
+
+<p>También es un buen contrapeso a mi propio <a href="https://wellyington.github.io/journal/es/articles/toda-web-empieza-con-un-cubo/">toda web empieza con un cubo</a>, donde el peligro era una escena 3D que quería demasiado. Aquí el peligro era el contrario: una web que parecía tranquila y sencilla y a la que estaban estrangulando en silencio peticiones que nunca debió recibir.</p>
+
+<h2 id="la-conclusión">la conclusión</h2>
+
+<p>Un despliegue no está terminado porque la compilación salió bien y la home cargó. Ese es solo el momento en que el paciente se incorpora. La pregunta de verdad es qué pasa a las tres de la mañana, cuando la web está sola con internet y un bot que no duerme empieza a probar todos los picaportes de todas las puertas, incluidas las que olvidaste que tenías.</p>
+
+<p>Esta web no necesitaba un servidor más grande. Necesitaba un framework más seguro, peticiones a la base de datos que sepan cuándo rendirse, una caché que solo olvide lo que debe, rutas que digan que no rápido y un acceso que compruebe quién eres cada vez.</p>
+
+<p>Esa es la diferencia entre poner una web en marcha y hacerla lo bastante fiable para producción. Una de las dos se ve bien en el panel. La otra está bien.</p>
+
+<p>Soy diseñador web en Estepona, en la Costa del Sol, y construyo y mantengo webs para negocios de España y otros países, incluida la parte poco glamurosa que viene después del lanzamiento. Si tu web se cae una y otra vez mientras tu servidor jura que está bien, escríbeme desde <a href="https://wellyington.github.io/es/">la web principal</a>. Te diré en un lenguaje claro si necesita una máquina más grande o, mucho más probable, que alguien mire bien lo que corre dentro.</p>
+
+      <p class="fin" aria-label="Fin de la entrada">fin.</p>
+    </div>
+  </div><div class="rail entry-tags">
+    <span class="label">archivado en</span>
+    <ul class="chips"><li>web cafe</li><li>next.js</li><li>self-hosting</li><li>informe de incidencia</li><li>seguridad web</li></ul>
+  </div><nav class="rail pager" aria-label="más entradas."><a class="pager-cell rollable" href="/journal/es/articles/construimos-tu-vision/">
+      <span class="label">← anterior</span>
+      <span class="pager-title">construimos tu visión<span class="dot">.</span></span>
+    </a><span class="pager-cell pager-cell--next pager-cell--empty"><span class="label">la última entrada.</span></span></nav>
+</article><section class="section section--last" aria-labelledby="more-title">
+  <div class="rail section-head">
+    <span class="label">Sigue leyendo</span>
+    <h2 id="more-title" class="h-section">más entradas.</h2>
+  </div>
+  <div class="rail">
+    <ul class="cards"><li class="card"><a href="/journal/es/articles/toda-web-empieza-con-un-cubo/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/three-js-cube/es/01-cover.webp" alt="Ilustración: un cubo de cristal con un núcleo naranja brillante dentro de dos cubos de alambre, rodeado de órbitas como un satélite, bajo el titular Toda web empieza con un cubo, con telemetría de misión que marca 9 fps y una nota amarilla del cliente que pide el logo un poco más grande." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>N.º 023</span>
+</div>
+<span class="label">Web Cafe · 08.12.26</span><span class="card-title">toda web empieza con un cubo<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/es/articles/construimos-tu-vision/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-24/10-landscape.webp" alt="Portada del caso de Sart Obra: Design Challenge Day 24, Builders in Xàbia, un ordenador en modo oscuro con una villa dibujada a línea en terracota junto al titular We build your vision, y un móvil con el menú abierto, el selector de idioma y el botón de tema." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>N.º 027</span>
+</div>
+<span class="label">100 días · 13.12.26</span><span class="card-title">construimos tu visión<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/es/articles/talleres-que-no-paran/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-23/10-landscape.webp" alt="Portada del caso de Davies Automotive Equipment: Design Challenge Day 23, Hoists, stackers and fitouts, un ordenador con un elevador de dos columnas en 3D y un coche sobre un suelo de taller rojo oscuro bajo el titular Workshops that keep turning, junto a un móvil con el menú a pantalla completa." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>N.º 026</span>
+</div>
+<span class="label">100 días · 12.12.26</span><span class="card-title">talleres que no paran<span class="dot">.</span></span></a></li></ul>
+  </div>
+</section>
+  </main>
+
+  <footer class="foot"><div class="foot-banner">
+    <img src="/images/footer-city.webp" alt="" loading="lazy" decoding="async">
+    <p class="label">Independiente por diseño · Escrito en público</p>
+  </div><nav class="foot-nav" aria-label="Footer"><a href="/journal/es/" class="rollable"><span class="roll"><span>diario</span><span aria-hidden="true">diario</span></span>
+    </a><a href="/journal/es/archive/" class="rollable"><span class="roll"><span>archivo</span><span aria-hidden="true">archivo</span></span>
+    </a><a href="/journal/es/about/" class="rollable"><span class="roll"><span>sobre mí</span><span aria-hidden="true">sobre mí</span></span>
+    </a><a href="https://wellyington.github.io/es/" target="_blank" rel="noopener" class="rollable"><span class="roll"><span>web principal</span><span aria-hidden="true">web principal</span></span>
+    </a></nav>
+
+  <div class="rail rail--light">
+    <div class="foot-cols">
+      <div class="foot-col">
+        <p class="label">en otros sitios</p>
+        <ul class="foot-social"><li><a href="https://x.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>X</span><span aria-hidden="true">X</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://instagram.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>Instagram</span><span aria-hidden="true">Instagram</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://www.linkedin.com/in/wellyington/" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="/journal/es/feed.xml" class="rollable"><span class="roll"><span>RSS</span><span aria-hidden="true">RSS</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-col--right">
+        <p class="label">escríbeme</p>
+        <a class="foot-mail" href="mailto:welly.almeida@gmail.com">welly.almeida@gmail.com</a>
+        <p class="foot-small">Leo todas las respuestas. Todas.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="wordmark-xl" aria-hidden="true">Wellyington</p><nav class="foot-legal" aria-label="Legal">
+    <a href="/es/privacidad/">Privacidad</a>
+    <a href="/es/cookies/">Cookies</a>
+    <a href="/es/aviso-legal/">Aviso legal</a>
+    <a href="#" data-cookie-settings>Configurar cookies</a>
+  </nav>
+
+  <div class="foot-colophon">
+    <span>© 2026 Wellyington</span>
+    <span>Compuesto en Space Grotesk · Hecho con Jekyll</span>
+    <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
+  </div>
+</footer>
+
+
+  <div class="hover-peek" aria-hidden="true" data-peek><img alt=""></div>
+  <script src="/journal/assets/js/journal.js" defer></script>
+</body>
+</html>

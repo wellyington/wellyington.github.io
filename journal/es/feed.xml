@@ -5,8 +5,205 @@
   <link href="https://wellyington.github.io/journal/es/feed.xml" rel="self"/>
   <link href="https://wellyington.github.io/journal/es/"/>
   <id>https://wellyington.github.io/journal/es/</id>
-  <updated>2026-12-13T13:00:00+01:00</updated>
+  <updated>2026-12-14T08:30:00+01:00</updated>
   <author><name>Wellyington</name></author>
+  <entry>
+    <title>el servidor está bien</title>
+    <link href="https://wellyington.github.io/journal/es/articles/el-servidor-esta-bien/"/>
+    <id>https://wellyington.github.io/journal/es/articles/el-servidor-esta-bien/</id>
+    <updated>2026-12-14T08:30:00+01:00</updated><category term="Web Cafe"/>
+    <summary>Una web que se moría una y otra vez mientras su servidor parecía perfectamente sano: una vulnerabilidad antigua de Next.js, bots llamando a una puerta que la web nunca usó, cinco debilidades más escondidas en las paredes, y lo que hizo falta para que fuera fiable y no solo estuviera encendida.</summary>
+    <content type="html">&lt;p&gt;Hay un tipo de silencio que solo existe en el desarrollo web. Es el silencio de una web que no está caída, exactamente. No le lanza errores a nadie. No enseña una nube triste ni un 502. Sencillamente no contesta. Escribes la dirección, el circulito de la pestaña empieza a girar y sigue girando, educadamente, para siempre, como un camarero que te toma nota y luego emigra.&lt;/p&gt;
+
+&lt;p&gt;Entonces abres el panel del servidor, y todo está bien.&lt;/p&gt;
+
+&lt;p&gt;La memoria está bien. La CPU está bien. El contenedor está en marcha. No se ha reiniciado nada. No se ha matado nada. La monitorización es un campo de luces verdes, el equivalente digital de un médico que le dice a la familia que las constantes del paciente son excelentes mientras el paciente está ahí tumbado sin respirar.&lt;/p&gt;
+
+&lt;p&gt;Esta es la historia de una de esas webs, la web de un cliente que hace poco tuve que traer de vuelta de entre los muertos. También es la historia de cómo a una web la puede matar una función que nunca usó, de por qué un servidor más grande no habría cambiado nada, y de por qué «compila y la home carga» es la frase más peligrosa de internet.&lt;/p&gt;
+
+&lt;h2 id=&quot;la-escena-del-crimen&quot;&gt;la escena del crimen&lt;/h2&gt;
+
+&lt;p&gt;La web corría en una máquina virtual autoalojada en Google Cloud, gestionada con Coolify, con la aplicación en su propio contenedor Docker detrás de Traefik. Un montaje respetable. Controlas tus despliegues, tus recursos, tu red. También controlas tus propios desastres, que es la parte que nadie pone en la página de inicio.&lt;/p&gt;
+
+&lt;p&gt;Los síntomas eran simples y crueles. Cada cierto tiempo, la web dejaba de responder. Las páginas no cargaban. Las peticiones entraban y no salía nada. Reiniciar la aplicación lo devolvía todo a la vida, que es lo más sospechoso que puede hacer un sistema roto. Una web que se recupera al reiniciarla no está curada. Solo está esperando su próxima cita.&lt;/p&gt;
+
+&lt;p&gt;El framework era Next.js 13.5.1.&lt;/p&gt;
+
+&lt;p&gt;Quédate con ese número. Es el arma del crimen.&lt;/p&gt;
+
+&lt;h2 id=&quot;las-constantes-eran-excelentes&quot;&gt;las constantes eran excelentes&lt;/h2&gt;
+
+&lt;p&gt;El primer instinto con una web congelada es culpar a la máquina. Se habrá quedado sin memoria. La CPU estará al cien por cien. Algo se estará cayendo y reiniciando en bucle. Así que miras, y los resultados vuelven como un análisis de sangre impecable:&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;Unos 3,8 GB de memoria libre en el servidor.&lt;/li&gt;
+  &lt;li&gt;Unos 312 MB de memoria usados por la aplicación afectada.&lt;/li&gt;
+  &lt;li&gt;Un uso de CPU insignificante.&lt;/li&gt;
+  &lt;li&gt;Ningún reinicio del contenedor Docker.&lt;/li&gt;
+  &lt;li&gt;Ni rastro de una muerte por falta de memoria.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;El contenedor seguía en pie incluso cuando la web era inaccesible. Ese es el detalle que importa. Esto no era un servidor caído. Un servidor caído, al menos, tiene la decencia de parecer muerto. Esto era algo dentro de la aplicación, vivo y coleando, sujetando la puerta para que no se abriera.&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/images/journal/the-server-is-fine/es/02-autopsy.webp&quot; alt=&quot;Infografía: el informe de autopsia. Memoria disponible, 3,8 GB, normal. Memoria de la aplicación, 312 MB, normal. CPU, insignificante, normal. Reinicios del contenedor, cero, normal. Muertes por falta de memoria, cero, normal. Web, no responde, fallecida. Causa de la muerte: pendiente.&quot; /&gt;
+&lt;em&gt;El informe de autopsia. Todo normal, salvo lo único que ve la gente.&lt;/em&gt;&lt;/p&gt;
+
+&lt;p&gt;Aquí es donde mucha gente hace lo caro. Amplía el servidor. Más memoria, más núcleos, una máquina más grande, una factura más grande. Y durante unos días hasta puede parecer que ha funcionado, porque la mayoría de los problemas tardan un poco en volver. Pero si tu gestor de peticiones espera para siempre, un servidor más grande solo le da una habitación más cómoda en la que esperar.&lt;/p&gt;
+
+&lt;h2 id=&quot;la-pista-en-los-logs&quot;&gt;la pista en los logs&lt;/h2&gt;
+
+&lt;p&gt;Los logs de la aplicación tenían una línea que destacaba entre el ruido:&lt;/p&gt;
+
+&lt;p&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;TypeError: Cannot read properties of undefined (reading &apos;workers&apos;)&lt;/code&gt;&lt;/p&gt;
+
+&lt;p&gt;No es una línea dramática. No grita. Es el tipo de mensaje que pasas de largo cincuenta veces en un día normal. Pero señalaba lejos de la máquina y directamente al framework, y en este tipo de investigación ese es el momento en que el detective deja el café.&lt;/p&gt;
+
+&lt;h2 id=&quot;la-puerta-que-nadie-instaló&quot;&gt;la puerta que nadie instaló&lt;/h2&gt;
+
+&lt;p&gt;El culpable era CVE-2024-56332, una vulnerabilidad de denegación de servicio en versiones antiguas de Next.js.&lt;/p&gt;
+
+&lt;p&gt;Tiene que ver con las Server Actions, una función de Next.js que permite que un formulario o un botón llamen directamente a código del servidor. Las peticiones de Server Actions llevan una cabecera especial llamada &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;Next-Action&lt;/code&gt;. Los bots automáticos, que se pasan la vida probando todos los picaportes de internet, envían peticiones POST con esa cabecera a ver qué pasa. En las versiones afectadas, lo que pasa es que Next.js sufre un error interno al procesar la petición y deja la conexión abierta. No un rato. Indefinidamente.&lt;/p&gt;
+
+&lt;p&gt;Aquí viene la parte negra. Esta aplicación no usaba Server Actions. Ni una. Nadie había creado ninguna.&lt;/p&gt;
+
+&lt;p&gt;Daba igual. El framework antiguo seguía exponiendo el camino que las gestionaba. Es como si te robaran por una puerta trasera que nunca mandaste instalar, en una casa que te vendieron sin puerta trasera, alguien que solo la encontró porque prueba todas las paredes de la calle.&lt;/p&gt;
+
+&lt;p&gt;Una petición colgada no es nada. Pero los bots no mandan una. A medida que esas peticiones se acumulaban, cada una con una conexión abierta y sin ir a ninguna parte, la aplicación se iba quedando sin sitio para las visitas reales. El contenedor seguía vivo. La gráfica de memoria seguía tranquila. La CPU tenía un día relajado. Y la web, vista desde fuera, estaba muerta.&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/images/journal/the-server-is-fine/es/03-hanging-request.webp&quot; alt=&quot;Infografía: cómo mata a una web una función que no usa. Uno, un bot envía una petición POST con la cabecera Next-Action. Dos, Next.js 13.5.1 sufre un error interno. Tres, la conexión se queda abierta para siempre. Cuatro, el bot manda otra. Cinco, las visitas reales esperan en una cola que no avanza. Server Actions que usa la web: ninguna.&quot; /&gt;
+&lt;em&gt;Cómo te puede tumbar una función que nunca usaste.&lt;/em&gt;&lt;/p&gt;
+
+&lt;p&gt;El arreglo existía. La vulnerabilidad se corrigió en Next.js 13.5.8 y versiones posteriores. La web estaba en la 13.5.1, a unos pocos números de la salvación, como siempre pasa en las películas de terror: una puerta, un tramo de escalera, una versión de parche.&lt;/p&gt;
+
+&lt;p&gt;Así que actualizar el framework no era opcional. Pero cuando abres una pared para arreglar una tubería, sueles encontrar otras cosas dentro.&lt;/p&gt;
+
+&lt;h2 id=&quot;cinco-cadáveres-más-en-las-paredes&quot;&gt;cinco cadáveres más en las paredes&lt;/h2&gt;
+
+&lt;p&gt;La auditoría de seguridad encontró otras cinco debilidades. Ninguna causaba el bloqueo por sí sola, pero cada una le daba al servidor trabajo que no necesitaba o dejaba una ventana abierta al abuso. Un buen incidente nunca es una sola cosa. Es una cosa y su reparto secundario.&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;Una: un optimizador de imágenes que nadie usaba.&lt;/strong&gt; Next.js trae un endpoint de optimización de imágenes. En esta web estaba configurado para aceptar imágenes de dominios de Supabase con comodín, con una caché de treinta días. La aplicación no usaba &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;next/image&lt;/code&gt; para nada. Sus imágenes ya se convertían a WebP durante la compilación y se servían directamente. O sea, la web mantenía un servicio público que redimensionaba fotos para quien lo pidiera, sin ningún beneficio propio. Es el equivalente servidor de dejar la tienda abierta toda la noche, con las luces encendidas y nadie dentro. Se desactivó.&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;Dos: peticiones a la base de datos sin tiempo límite.&lt;/strong&gt; El cliente de Supabase no tenía un tiempo límite explícito. Si una petición a la base de datos se atascaba, la aplicación esperaba. Y esperaba. No había ningún momento en que se rindiera, lo cual es admirable en un perro y catastrófico en un servidor web. Se puso un límite de ocho segundos, así que una petición atascada ahora falla, limpiamente, en lugar de tener una conexión abierta hasta la muerte térmica del universo.&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;Tres: una caché sin sentido de la proporción.&lt;/strong&gt; El gestor de contenidos vaciaba la caché de toda la web después de actualizaciones normales de contenido. Corriges una errata en un artículo y a toda la web se le dice que olvide todo lo que sabía y empiece de cero. La caché se rediseñó en torno a la revalidación dirigida: etiquetas de caché por tabla de la base de datos e invalidación más cuidadosa de rutas concretas, para que un cambio solo refresque lo que de verdad toca. Además, las lecturas compartidas de la base de datos se envolvieron en &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;cache()&lt;/code&gt; de React, para que la misma consulta no se ejecute tres veces en una sola petición por tres partes de la página que nunca hablan entre sí.&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;Cuatro: un journal que abría a cualquiera.&lt;/strong&gt; Las direcciones desconocidas del journal se generaban al vuelo, así que cada URL inventada lanzaba una consulta a la base de datos. A los bots les encantan las URLs inventadas. Se cambió el enrutado para que un slug de artículo desconocido devuelva sin más un 404, sin preguntarle nada a la base de datos. Hay una contrapartida honesta: publicar una dirección completamente nueva en el journal ahora requiere redesplegar. Editar artículos existentes sigue funcionando sin recompilar nada.&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;Cinco: una cerradura con la llave pegada con celo.&lt;/strong&gt; El estudio privado, la zona donde se edita el contenido, usaba un valor fijo de cookie para el acceso. Algunas de sus rutas de API no comprobaban si quien las llamaba había iniciado sesión; confiaban en que el middleware ya lo hubiera hecho. El middleware solo no bastaba, por una vulnerabilidad conocida de Next.js que permite saltárselo. Si el único guardia está en la puerta, y la puerta tiene un rodeo conocido, no tienes guardia. Tienes decoración.&lt;/p&gt;
+
+&lt;p&gt;El acceso al estudio se rehízo con sesiones firmadas HMAC-SHA256 con caducidad. Las páginas y las rutas de API protegidas comprueban ahora la sesión en el servidor, cada una, cada vez. Eso no fue un ajuste de rendimiento. Fue un arreglo de seguridad que apareció durante una investigación de rendimiento, que es como se encuentran casi todos: buscando otra cosa.&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/images/journal/the-server-is-fine/es/04-line-up.webp&quot; alt=&quot;Infografía: la rueda de reconocimiento de los otros cinco sospechosos, antes y después. Optimizador de imágenes: público, Supabase con comodín, caché de treinta días; después, desactivado. Peticiones a la base de datos: sin tiempo límite; después, ocho segundos. Invalidación de caché: toda la web; después, etiquetas y rutas concretas. URLs desconocidas del journal: una consulta cada una; después, un 404. Acceso al estudio: cookie con valor fijo; después, sesiones firmadas HMAC-SHA256 comprobadas en el servidor.&quot; /&gt;
+&lt;em&gt;El reparto secundario. Ninguno lo hizo solo. Todos estaban en la habitación.&lt;/em&gt;&lt;/p&gt;
+
+&lt;h2 id=&quot;la-actualización-o-cómo-mudarse-sin-hacer-cajas&quot;&gt;la actualización, o cómo mudarse sin hacer cajas&lt;/h2&gt;
+
+&lt;p&gt;La actualización del framework no fue un retoque de parche. Fue una mudanza.&lt;/p&gt;
+
+&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Componente&lt;/th&gt;
+      &lt;th&gt;Antes&lt;/th&gt;
+      &lt;th&gt;Después&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Next.js&lt;/td&gt;
+      &lt;td&gt;13.5.1&lt;/td&gt;
+      &lt;td&gt;15.5.29&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;React&lt;/td&gt;
+      &lt;td&gt;18.2.0&lt;/td&gt;
+      &lt;td&gt;19.3.1&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Node.js&lt;/td&gt;
+      &lt;td&gt;sin fijar explícitamente&lt;/td&gt;
+      &lt;td&gt;22.x&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;p&gt;«Sin fijar explícitamente» merece su propio minuto de silencio. Significa que la versión de Node.js que movía la web era la que le apeteciera ese día al entorno de compilación. Casi siempre funciona. Casi siempre.&lt;/p&gt;
+
+&lt;p&gt;Pasar a React 19 hizo lo que hacen siempre las actualizaciones grandes: encontró el único paquete viejo que aún cree que estamos en 2023. El primer despliegue en Coolify falló porque una versión antigua de &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;cmdk&lt;/code&gt; declaraba una dependencia peer de React 18 y se negaba a colaborar.&lt;/p&gt;
+
+&lt;p&gt;Hay un atajo famoso. Añades &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;--legacy-peer-deps&lt;/code&gt; a la instalación, npm deja de quejarse, la compilación sale en verde y todo el mundo se va a comer. Es el equivalente informático de quitarle las pilas al detector de humo porque no para de pitar. No se usó. Los paquetes incompatibles se actualizaron a versiones compatibles con React 19, y el nuevo conjunto de dependencias se probó con una instalación normal de npm, comprobaciones estrictas de dependencias peer y compilaciones de producción completas.&lt;/p&gt;
+
+&lt;p&gt;El despliegue bueno salió por Coolify usando Railpack.&lt;/p&gt;
+
+&lt;p&gt;Y aquí está la única buena noticia de toda la historia por la que nadie tuvo que pelear: la compilación fallida no tumbó la web. Coolify mantuvo el contenedor anterior sirviendo tráfico hasta que el nuevo compiló bien. Las visitas nunca vieron el fallo. En algún rincón de la infraestructura, algo estaba siendo sensato, en silencio, sin que nadie se lo pidiera.&lt;/p&gt;
+
+&lt;h2 id=&quot;las-pruebas-o-comprobar-que-el-muerto-está-muerto&quot;&gt;las pruebas, o comprobar que el muerto está muerto&lt;/h2&gt;
+
+&lt;p&gt;Un arreglo sin probar es una teoría. Así que a la aplicación actualizada se le lanzaron justo las peticiones que antes le hacían daño, y algunas normales para asegurarse de que no se había roto nada.&lt;/p&gt;
+
+&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Prueba&lt;/th&gt;
+      &lt;th&gt;Resultado tras el arreglo&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Petición inválida de Server Action&lt;/td&gt;
+      &lt;td&gt;404 en unos 4 ms&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Endpoint público del optimizador de imágenes&lt;/td&gt;
+      &lt;td&gt;404&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Artículo del journal desconocido&lt;/td&gt;
+      &lt;td&gt;404 en unos 18 ms&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Escritura en la API del estudio sin sesión&lt;/td&gt;
+      &lt;td&gt;401&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Páginas públicas normales&lt;/td&gt;
+      &lt;td&gt;200&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;p&gt;Mira otra vez la primera fila. El mismo tipo de petición que antes dejaba la web colgada para siempre ahora recibe un no en unos cuatro milisegundos. Ahí está todo el incidente en una fila: la diferencia entre una puerta que se traga a la gente y una puerta que simplemente está cerrada con llave.&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/images/journal/the-server-is-fine/es/05-toe-tags.webp&quot; alt=&quot;Infografía: las etiquetas del depósito. Petición inválida de Server Action, 404, unos 4 ms. Optimizador de imágenes público, 404. Artículo del journal desconocido, 404, unos 18 ms. Escritura en la API del estudio sin sesión, 401. Páginas públicas normales, 200. Redesplegada y confirmada en línea el 14 de diciembre de 2026.&quot; /&gt;
+&lt;em&gt;Los resultados. Cuatro negativas educadas y una bienvenida.&lt;/em&gt;&lt;/p&gt;
+
+&lt;p&gt;La web se redesplegó y se confirmó en línea el 14 de diciembre de 2026.&lt;/p&gt;
+
+&lt;p&gt;Para ser preciso con lo que está hecho y lo que no: el informe completo de la incidencia también recoge protecciones extra en el proxy, healthchecks y límites de recursos como trabajo pendiente. No todo estaba confirmado como desplegado en el momento del informe. Prefiero decirlo claro antes que dejar que un final bonito parezca un final terminado. El fuego está apagado. Las alarmas de incendio están en la lista de la compra.&lt;/p&gt;
+
+&lt;h2 id=&quot;lo-que-no-te-dicen-las-luces-verdes&quot;&gt;lo que no te dicen las luces verdes&lt;/h2&gt;
+
+&lt;p&gt;Tener tu propia infraestructura se parece mucho a ser dueño de una casa en lugar de alquilar. Eliges todo. También arreglas todo, incluidas cosas que no sabías que una casa podía tener.&lt;/p&gt;
+
+&lt;p&gt;Un contenedor marcado como en marcha no significa que la aplicación de dentro esté sana. Significa que existe un proceso. Una web muerta puede ser un contenedor funcionando perfectamente, igual que una tienda puede estar abierta con la puerta atascada. Una CPU baja no significa que todo funcione; a veces significa que no funciona nada y la máquina está muy tranquila al respecto. Y añadir capacidad nunca arreglará una petición que espera para siempre. Solo le da más espacio a la espera.&lt;/p&gt;
+
+&lt;p&gt;La lección a la que siempre vuelvo es la aburrida. Investiga la aplicación, no solo la máquina en la que vive. En una web Next.js en producción, mantener el framework al día, mantener las dependencias compatibles, ponerle tiempos límite a la base de datos, cachear con algo de disciplina y exigir la autenticación en el servidor no son tareas que se hacen después de la infraestructura. Son la infraestructura.&lt;/p&gt;
+
+&lt;p&gt;Hace un tiempo escribí sobre &lt;a href=&quot;https://wellyington.github.io/journal/es/articles/la-web-que-se-cuida-sola/&quot;&gt;la web que se cuida sola&lt;/a&gt; y sobre qué merece la pena pagar una vez que una web está en línea. Esta es la cara menos glamurosa de esa misma idea. Una web no se cuida sola porque se construyó bien una vez. Se cuida sola porque alguien mantiene el framework al día, cierra las puertas que nadie usa y revisa las cerraduras de las que sí.&lt;/p&gt;
+
+&lt;p&gt;También es un buen contrapeso a mi propio &lt;a href=&quot;https://wellyington.github.io/journal/es/articles/toda-web-empieza-con-un-cubo/&quot;&gt;toda web empieza con un cubo&lt;/a&gt;, donde el peligro era una escena 3D que quería demasiado. Aquí el peligro era el contrario: una web que parecía tranquila y sencilla y a la que estaban estrangulando en silencio peticiones que nunca debió recibir.&lt;/p&gt;
+
+&lt;h2 id=&quot;la-conclusión&quot;&gt;la conclusión&lt;/h2&gt;
+
+&lt;p&gt;Un despliegue no está terminado porque la compilación salió bien y la home cargó. Ese es solo el momento en que el paciente se incorpora. La pregunta de verdad es qué pasa a las tres de la mañana, cuando la web está sola con internet y un bot que no duerme empieza a probar todos los picaportes de todas las puertas, incluidas las que olvidaste que tenías.&lt;/p&gt;
+
+&lt;p&gt;Esta web no necesitaba un servidor más grande. Necesitaba un framework más seguro, peticiones a la base de datos que sepan cuándo rendirse, una caché que solo olvide lo que debe, rutas que digan que no rápido y un acceso que compruebe quién eres cada vez.&lt;/p&gt;
+
+&lt;p&gt;Esa es la diferencia entre poner una web en marcha y hacerla lo bastante fiable para producción. Una de las dos se ve bien en el panel. La otra está bien.&lt;/p&gt;
+
+&lt;p&gt;Soy diseñador web en Estepona, en la Costa del Sol, y construyo y mantengo webs para negocios de España y otros países, incluida la parte poco glamurosa que viene después del lanzamiento. Si tu web se cae una y otra vez mientras tu servidor jura que está bien, escríbeme desde &lt;a href=&quot;https://wellyington.github.io/es/&quot;&gt;la web principal&lt;/a&gt;. Te diré en un lenguaje claro si necesita una máquina más grande o, mucho más probable, que alguien mire bien lo que corre dentro.&lt;/p&gt;
+</content>
+  </entry>
   <entry>
     <title>construimos tu visión</title>
     <link href="https://wellyington.github.io/journal/es/articles/construimos-tu-vision/"/>
@@ -2981,150 +3178,6 @@
 &lt;p&gt;Lo que ayuda es lo mismo que aquí. Di primero lo que tienen en común y luego deja que cada sitio conserve su carácter. Dale a cada uno un color y mantenlo. Pon cada dirección junto a lo que le corresponde, nunca solo en el pie de página. Convierte la ubicación en un motivo para elegirte, con distancias reales en lugar de adjetivos. Y coloca el botón de reserva donde la gente mira primero, no donde quedaba sitio.&lt;/p&gt;
 
 &lt;p&gt;Soy diseñador web en Estepona, en la Costa del Sol, y diseño y construyo webs para negocios de España y de fuera. Si esto se parece a tu negocio, escríbeme desde &lt;a href=&quot;https://wellyington.github.io/es/&quot;&gt;la web principal&lt;/a&gt;. Cuéntame a qué te dedicas y dónde, y te contestaré en un lenguaje claro. El concepto está &lt;a href=&quot;https://wellyington.github.io/challenge/day8/&quot;&gt;aquí&lt;/a&gt;, y la web actual de The Lights &lt;a href=&quot;https://www.thelights.es/&quot;&gt;aquí&lt;/a&gt;, para que puedas compararlas. Ocho hechas, quedan noventa y dos.&lt;/p&gt;
-</content>
-  </entry>
-  <entry>
-    <title>la misma piscina de noche</title>
-    <link href="https://wellyington.github.io/journal/es/articles/la-misma-piscina-de-noche/"/>
-    <id>https://wellyington.github.io/journal/es/articles/la-misma-piscina-de-noche/</id>
-    <updated>2026-11-23T19:30:00+01:00</updated><category term="100 días"/>
-    <summary>Día siete de cien: un concepto de web para Morfeas Hotel, un hotel familiar en Kavos, Corfú, que cambia con la hora del día, de una piscina al sol a la misma piscina bajo la luna.</summary>
-    <content type="html">&lt;p&gt;El 23 de noviembre publiqué la séptima nota de esta serie, el reto que planteó Ramiah Trask: cien días, cien negocios, cien webs. El día uno fue un constructor familiar de la Marina Alta. &lt;a href=&quot;https://wellyington.github.io/journal/es/articles/la-web-antes-del-si/&quot;&gt;Esa página está aquí.&lt;/a&gt; El día dos, un teatro de Málaga. &lt;a href=&quot;https://wellyington.github.io/journal/es/articles/sitio-para-toda-la-temporada/&quot;&gt;Esa está aquí.&lt;/a&gt; El día tres, un restaurante familiar de Estepona. &lt;a href=&quot;https://wellyington.github.io/journal/es/articles/un-sitio-en-la-mesa-larga/&quot;&gt;Esa está aquí.&lt;/a&gt; El día cuatro, una consultora inmobiliaria privada de Málaga. &lt;a href=&quot;https://wellyington.github.io/journal/es/articles/criterio-antes-que-volumen/&quot;&gt;Esa está aquí.&lt;/a&gt; El día cinco, un restaurante de menús degustación en Motril. &lt;a href=&quot;https://wellyington.github.io/journal/es/articles/tan-cuidada-como-la-cocina/&quot;&gt;Esa está aquí.&lt;/a&gt; El día seis, un asador de pollos de Estepona. &lt;a href=&quot;https://wellyington.github.io/journal/es/articles/del-mostrador-a-la-comanda/&quot;&gt;Esa está aquí.&lt;/a&gt;&lt;/p&gt;
-
-&lt;p&gt;Hoy toca el primer negocio de la serie fuera de España. Morfeas Hotel es un hotel familiar con habitaciones y apartamentos en Kavos, en la punta sur de Corfú. Está a un minuto del mar Jónico y a pocos minutos a pie de la calle principal de Kavos, famosa por una cosa: salir de fiesta. El hotel lleva el nombre de Morfeo, el dios griego de los sueños. Su web está en &lt;a href=&quot;https://www.morfeashotel.com/&quot;&gt;morfeashotel.com&lt;/a&gt;.&lt;/p&gt;
-
-&lt;p&gt;El concepto está aquí: &lt;a href=&quot;https://wellyington.github.io/challenge/day7/&quot;&gt;Morfeas Hotel, día siete&lt;/a&gt;.&lt;/p&gt;
-
-&lt;p&gt;Este es un concepto de rediseño independiente. No es una colaboración oficial con Morfeas Hotel, nadie allí me lo ha pedido y nada en la página significa que lo hayan aprobado. Como los seis anteriores, por ahora vive en mi propia dirección.&lt;/p&gt;
-
-&lt;h2 id=&quot;un-hotel-dos-vacaciones&quot;&gt;un hotel, dos vacaciones&lt;/h2&gt;
-
-&lt;p&gt;La mayoría de las webs de hotel describen unas vacaciones. Una piscina, una habitación, un desayuno, una puesta de sol. Eso funciona para un hotel tranquilo. No funciona para un hotel en Kavos.&lt;/p&gt;
-
-&lt;p&gt;Los huéspedes de Morfeas tienen dos vacaciones en la misma semana, a veces en el mismo día. De día es la piscina: tumbonas, bebidas frías, el DJ residente. De noche es la cena de la cocina del hotel y luego la fiesta, en el hotel o en la calle de al lado. La misma gente, la misma piscina, dos ambientes distintos. El hotel ya lo dice en una de sus frases: dream by day, dance by night. Sueña de día, baila de noche.&lt;/p&gt;
-
-&lt;p&gt;Así que, en lugar de elegir uno de los dos, el concepto enseña los dos, y deja que quien visita decida cuál está mirando.&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;/images/journal/100-days-day-7/01-cover.webp&quot; alt=&quot;Design Challenge Day 7: Morfeas Hotel, dream by day, dance by night. Un ordenador con la portada dividida entre el día y la noche, y un móvil con la misma escena.&quot; /&gt;
-&lt;em&gt;Día siete: un hotel, una piscina, dos ambientes.&lt;/em&gt;&lt;/p&gt;
-
-&lt;h2 id=&quot;deslizar-del-día-a-la-noche&quot;&gt;deslizar del día a la noche&lt;/h2&gt;
-
-&lt;p&gt;Lo alto de la página es un dibujo, no una fotografía: el edificio blanco del hotel con sus contraventanas azules, una sombrilla, dos tumbonas, el mar detrás y una piscina en primer plano. La palabra Morfeas lo cruza en una serifa grande, tan grande como permite la pantalla.&lt;/p&gt;
-
-&lt;p&gt;El dibujo existe dos veces, una de día y otra de noche, colocadas exactamente una encima de la otra. En el centro hay un pequeño tirador con un sol en un lado y una luna en el otro. Arrástralo y la línea entre los dos dibujos se mueve con tu dedo. A la izquierda, un cielo azul claro y la frase dream by day. A la derecha, un cielo azul marino, estrellas, una luna creciente, la silueta de una palmera, una guirnalda de luces de fiesta sobre el agua y un haz de luz que sube desde la piscina. Ahí la frase dice dance by night. Lleva el tirador hasta el final y todo el hotel pasa del mediodía a la medianoche.&lt;/p&gt;
-
-&lt;p&gt;Al abrir la página, el tirador no está en el centro. Se inclina hacia la hora que sea en Kavos. Quien llega por la tarde ve sobre todo el día. Quien mira a las once de la noche, hora de Corfú, ve sobre todo la noche. Un pequeño reloj en la cabecera muestra la hora de Kavos con un sol o una luna al lado, que es poca cosa pero resulta útil para quien planea las vacaciones desde otro huso horario.&lt;/p&gt;
-
-&lt;p&gt;Dibujé la escena en vez de usar fotografías por dos razones. Un dibujo puede pasar del día a la noche sin una segunda sesión de fotos. Y en tamaño pequeño, en un móvil, un dibujo sencillo se entiende antes que la foto recargada de una piscina llena de gente.&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;/images/journal/100-days-day-7/02-day-night.webp&quot; alt=&quot;La portada de día a noche: el hotel y la piscina ilustrados, divididos en el centro por un tirador con sol y luna, con el día a la izquierda y una noche de luna a la derecha, y dos vistas más pequeñas con casi todo día y casi todo noche.&quot; /&gt;
-&lt;em&gt;Arrastra el tirador y la piscina pasa del mediodía a la medianoche. Al abrir la página, se inclina hacia la hora de Kavos.&lt;/em&gt;&lt;/p&gt;
-
-&lt;h2 id=&quot;un-tema-claro-y-uno-oscuro&quot;&gt;un tema claro y uno oscuro&lt;/h2&gt;
-
-&lt;p&gt;La portada no es lo único que cambia. Toda la web tiene un tema claro y uno oscuro.&lt;/p&gt;
-
-&lt;p&gt;El tema claro es un día de piscina: páginas blancas, el azul Egeo de las contraventanas y las puertas griegas, y toques de amarillo limón. El tema oscuro es la misma web después de la puesta de sol: páginas azul marino profundo, azul claro para los enlaces y los botones, el mismo amarillo limón. Ninguno de los dos es un añadido de última hora. Diseñé los dos, sección por sección, para que la versión oscura no sea solo la clara con los colores invertidos.&lt;/p&gt;
-
-&lt;p&gt;Un botón con una luna o un sol en la cabecera cambia de uno a otro. La web recuerda la elección para la siguiente visita. Si alguien no lo ha pulsado nunca, la web sigue lo que ya tenga configurado su móvil u ordenador. Al cambiar el tema también se mueve el tirador de la portada, para que el dibujo de arriba esté de acuerdo con el resto de la página.&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;/images/journal/100-days-day-7/03-light-theme.webp&quot; alt=&quot;El tema claro: la portada inclinada hacia el día, la sección Named after the god of dreams con una nota de la familia, y un móvil con la sección How do you holiday y sus botones de estilo.&quot; /&gt;
-&lt;em&gt;El tema claro: páginas blancas, azul Egeo y amarillo limón, con la nota de la propia familia cerca del principio.&lt;/em&gt;&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;/images/journal/100-days-day-7/04-dark-theme.webp&quot; alt=&quot;El tema oscuro: la sección de alojamiento, Your key to Kavos, con un llavero azul para las habitaciones y uno amarillo para los apartamentos, y el comienzo de la sección de eventos, en un ordenador y un móvil.&quot; /&gt;
-&lt;em&gt;El tema oscuro. Un toque en la luna y toda la web se vuelve azul marino, y así sigue la próxima vez.&lt;/em&gt;&lt;/p&gt;
-
-&lt;h2 id=&quot;una-nota-de-la-familia&quot;&gt;una nota de la familia&lt;/h2&gt;
-
-&lt;p&gt;Bajo la portada, lo primero que se lee no es una lista de servicios. Es una nota breve de la familia, firmada a mano: Morfeas es un hotel familiar en la punta sur de Corfú, a un minuto del mar y a pocos minutos a pie de la calle principal. De día, la piscina. De noche, la cena de su propia cocina y luego la fiesta. Quédate una semana y te irás sintiéndote parte de la familia.&lt;/p&gt;
-
-&lt;p&gt;Al lado, tres cifras en letra grande: 55 habitaciones y apartamentos, un minuto al mar, 30 kilómetros del aeropuerto. Responden a las tres preguntas que la gente hace sobre cualquier hotel de isla antes que nada: qué tamaño tiene, a qué distancia está el mar, a qué distancia está el aeropuerto.&lt;/p&gt;
-
-&lt;h2 id=&quot;tu-llave-de-kavos&quot;&gt;tu llave de Kavos&lt;/h2&gt;
-
-&lt;p&gt;La sección de alojamiento se llama your key to Kavos, tu llave de Kavos, y cada tipo de estancia tiene su propio llavero, de los de antes, que cuelgan de la llave en recepción. Uno azul para las habitaciones del hotel. Uno amarillo para los apartamentos. Se balancean suavemente al aparecer.&lt;/p&gt;
-
-&lt;p&gt;Las habitaciones son dobles o twin, cada una con su balcón, aire acondicionado, televisión, caja fuerte, secador de pelo y ducha. Los apartamentos tienen más espacio, para grupos de amigos y familias que viajan juntos, con cunas bajo petición y aparcamiento gratuito. Cada tipo tiene un botón para consultar fechas, que abre el cajón de reserva con ese tipo ya seleccionado.&lt;/p&gt;
-
-&lt;h2 id=&quot;un-menú-que-llena-la-pantalla&quot;&gt;un menú que llena la pantalla&lt;/h2&gt;
-
-&lt;p&gt;En el móvil, la cabecera se reduce a tres cosas: el logotipo, un botón Book y el botón del menú. Toca el menú y llena toda la pantalla con las seis secciones de la web en letras grandes, en serifa cursiva, un botón de reserva online y una greca en la parte de abajo, el dibujo que se ve en platos y azulejos por todas las islas. Funciona igual en los dos temas.&lt;/p&gt;
-
-&lt;p&gt;En cuanto bajas un poco, se asienta abajo de la pantalla una barra con dos cosas: consultar disponibilidad y un botón que llama a recepción. En la web de un hotel, reservar nunca debería estar a más de un toque.&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;/images/journal/100-days-day-7/05-mobile-menu.webp&quot; alt=&quot;Dos móviles con el menú a pantalla completa, uno en tema claro y otro en oscuro, con enlaces grandes en cursiva, un botón Online Reservation y una greca.&quot; /&gt;
-&lt;em&gt;El menú llena la pantalla: enlaces grandes en serifa, un botón de reserva y una greca, en claro o en oscuro.&lt;/em&gt;&lt;/p&gt;
-
-&lt;h2 id=&quot;elige-tu-estilo-recibe-un-plan&quot;&gt;elige tu estilo, recibe un plan&lt;/h2&gt;
-
-&lt;p&gt;Esta es la parte que más me gustaría que un hotel copiara.&lt;/p&gt;
-
-&lt;p&gt;Nadie elige un hotel en Kavos por sus toallas. Lo elige por el tipo de vacaciones que quiere. Así que la sección pregunta: how do you holiday?, ¿cómo te gustan las vacaciones? Hay cuatro respuestas, en botones: sun-seeker, el que busca sol; night owl, el noctámbulo; foodie, el que viaja por la comida; y friends and family, amigos y familia. Elige una y la web te dibuja un día en Morfeas para ese tipo de huésped, hora a hora.&lt;/p&gt;
-
-&lt;p&gt;El día del que busca sol gira en torno a la piscina: desayuno a las diez y luego la primera elección de tumbona, el DJ a la una, el jacuzzi y un cóctel a las cuatro, un paseo hasta el mar antes de cenar. El día del noctámbulo empieza a mediodía en el balcón, sin despertador, se calienta en la fiesta de la piscina a las tres, sigue con la noche griega o una noche temática a las nueve y llega a la calle de fiesta a medianoche. El día del que viaja por la comida se organiza alrededor del desayuno, el bar de la piscina y la cena en el restaurante del hotel. El de amigos y familia termina con todos en el balcón, porque cada habitación y cada apartamento tiene uno.&lt;/p&gt;
-
-&lt;p&gt;Cada línea de esos planes sale de cosas que el hotel tiene de verdad. No hay nada inventado para que el día suene mejor. La idea es que quien visita se vea a sí mismo en él y, en cuatro líneas, sepa si este es su tipo de hotel. También puedes pasar de un estilo a otro con las flechas del teclado.&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;/images/journal/100-days-day-7/06-plan-your-day.webp&quot; alt=&quot;La sección Plan your day en un ordenador y un móvil: cuatro botones de estilo y un plan del día con horas, como Built for late nights para el noctámbulo y Eat like you mean it para el que viaja por la comida.&quot; /&gt;
-&lt;em&gt;Cuatro estilos de vacaciones. Cada uno dibuja un día distinto en el hotel, hora a hora.&lt;/em&gt;&lt;/p&gt;
-
-&lt;h2 id=&quot;tres-noches-para-recordar&quot;&gt;tres noches para recordar&lt;/h2&gt;
-
-&lt;p&gt;La noche en Morfeas tiene tres citas habituales: la fiesta de la piscina, la noche griega y las noches temáticas. En la mayoría de las webs de hotel serían tres líneas en una lista. Aquí son tres carteles, de los que verías pegados junto a recepción.&lt;/p&gt;
-
-&lt;p&gt;El cartel de la fiesta de la piscina es amarillo limón con líneas onduladas como el agua. El de la noche griega es blanco, con una greca azul y Opa! escrito a mano arriba. El de las noches temáticas es azul marino con una gran luna amarilla. En un ordenador se apoyan unos en otros como carteles en una pared. En un móvil pasas de uno a otro deslizando, con unos puntos pequeños que indican dónde estás. Encima, una frase honesta: pregunta en recepción qué hay durante tu estancia. Las fechas cambian cada temporada, y una web que promete una fecha que no puede cumplir es peor que una que te manda al mostrador.&lt;/p&gt;
-
-&lt;p&gt;Después viene la comida, con el restaurante del hotel, el desayuno, el bar de la piscina, la cena y el music lounge, y un enlace a las cartas. Luego las instalaciones: la piscina exterior, el DJ residente, el jacuzzi, dos bares, el restaurante, aire acondicionado, wifi gratis, aparcamiento gratuito y una recepción abierta 24 horas.&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;/images/journal/100-days-day-7/07-events.webp&quot; alt=&quot;La sección de eventos con tres carteles, Pool Party en amarillo, Greek Night en blanco con greca y Theme Nights en azul marino, en un ordenador y un móvil, sobre una fila de instalaciones.&quot; /&gt;
-&lt;em&gt;Pool Party, Greek Night y Theme Nights como carteles hechos a mano que se pasan deslizando en el móvil.&lt;/em&gt;&lt;/p&gt;
-
-&lt;h2 id=&quot;tu-estancia-en-un-cajón&quot;&gt;tu estancia, en un cajón&lt;/h2&gt;
-
-&lt;p&gt;Todos los botones de reserva de la página, ya estén en la cabecera, bajo un tipo de habitación o al final, abren lo mismo: un cajón que entra desde un lado, llamado your stay, tu estancia. Pide cuatro cosas: fecha de entrada, fecha de salida, habitación de hotel o apartamento, y cuántas personas, de un adulto a dos adultos y dos niños.&lt;/p&gt;
-
-&lt;p&gt;Cuenta las noches sobre la marcha y te lo devuelve en una línea: 7 noches, apartamento, 3 adultos. Luego te pasa a la página de reserva segura del hotel. Si falta una fecha, lo dice y pone el cursor en el campo correcto, en lugar de dejarte pulsar el botón y preguntarte por qué no pasa nada.&lt;/p&gt;
-
-&lt;p&gt;Al final del cajón hay una línea más: ¿prefieres hablar? Llama a recepción, con el número listo para tocar. Mucha gente sigue reservando las vacaciones en familia por teléfono, y el cajón lo trata como una respuesta perfectamente válida.&lt;/p&gt;
-
-&lt;p&gt;Para ser claro sobre lo que hace el concepto en ese punto: el cajón recoge los datos y lleva a quien visita a la web actual del hotel. En el concepto no pasa las fechas de un sitio a otro. En una versión real abriría el sistema de reservas del hotel con las fechas y el tipo de habitación ya rellenados.&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;/images/journal/100-days-day-7/08-booking.webp&quot; alt=&quot;El cajón de reserva Your stay abierto sobre la portada desenfocada, con fechas de entrada y salida, Apartment, 3 adults, una línea de resumen y un botón Check availability, en tema claro y oscuro.&quot; /&gt;
-&lt;em&gt;Elige fechas, tipo de habitación y personas. Cuenta las noches y luego te pasa. Cada cajón termina con un número al que llamar.&lt;/em&gt;&lt;/p&gt;
-
-&lt;h2 id=&quot;una-postal-desde-kavos&quot;&gt;una postal desde Kavos&lt;/h2&gt;
-
-&lt;p&gt;La sección de contacto es una postal. Se titula wish you were here, ojalá estuvieras aquí. En la mitad izquierda hay un mapa dibujado a mano del sur de Corfú en azul y blanco, con un alfiler amarillo y we’re here, estamos aquí, escrito a mano al lado. A la derecha, donde escribirías el mensaje, hay una nota corta: el mar está a un minuto, la calle de fiesta a la vuelta de la esquina, ven a quedarte. Debajo, las distancias: el mar Jónico, a un minuto a pie; el centro de Kavos y la calle de fiesta, a 0,2 km; la playa de Kavos, a 1,2 km; el puerto de Lefkimmi, a 5 km; el aeropuerto de Corfú, a 30 km. En una esquina hay un sello, una baldosa con greca y un pequeño sol amarillo, y un matasellos.&lt;/p&gt;
-
-&lt;p&gt;Después, la valoración de los huéspedes, tan grande como el nombre del hotel arriba: 4,6 sobre 5, la media de 1.340 opiniones de huéspedes en easyJet holidays, tal como aparece en la propia web del hotel. Una frase de la familia, un botón para consultar disponibilidad y el teléfono. Una greca cierra la página.&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;/images/journal/100-days-day-7/09-contact-reviews.webp&quot; alt=&quot;La sección de contacto como una postal, Wish you were here, con un mapa dibujado a mano, distancias al mar, a la calle de fiesta y al aeropuerto, y la valoración de 4,6 sobre 5 en un móvil.&quot; /&gt;
-&lt;em&gt;Una postal dibujada a mano con las distancias que importan, y la valoración de los huéspedes bien a la vista.&lt;/em&gt;&lt;/p&gt;
-
-&lt;h2 id=&quot;los-detalles&quot;&gt;los detalles&lt;/h2&gt;
-
-&lt;p&gt;La tipografía es DM Serif Display para los titulares, grande y apretada, con cursiva para las palabras más cálidas. Jost, una palo seco geométrica y limpia, para todo lo que se lee. Caveat, una letra manuscrita, para la firma de la familia, Opa! y we’re here.&lt;/p&gt;
-
-&lt;p&gt;Los colores se quedan cerca de la isla: el azul Egeo de las contraventanas y las puertas, un azul marino de noche profundo, amarillo limón y mucho blanco. El logotipo es el del propio hotel.&lt;/p&gt;
-
-&lt;p&gt;Los titulares suben a su sitio palabra a palabra al hacer scroll, las secciones aparecen suavemente, los llaveros se balancean y las estrellas sobre la piscina nocturna titilan. Todo eso se apaga para quien ha pedido a su móvil u ordenador que reduzca las animaciones, y la página funciona exactamente igual sin ello. El tirador del día y la noche se puede mover también con el teclado, no solo con el ratón o el dedo.&lt;/p&gt;
-
-&lt;h2 id=&quot;qué-es-el-concepto-y-qué-no-es&quot;&gt;qué es el concepto, y qué no es&lt;/h2&gt;
-
-&lt;p&gt;Los datos de la página salen de la web actual del hotel y de sus fichas públicas: las habitaciones y los apartamentos, las instalaciones, los eventos, la dirección, los teléfonos, las distancias y la valoración de los huéspedes. La nota de la familia y los planes del día los he escrito yo, solo a partir de esos datos. Si algún día la familia lo quisiera, cambiaría mis palabras por las suyas.&lt;/p&gt;
-
-&lt;p&gt;Lo nuevo es cómo encaja todo: un hotel mostrado en dos ambientes, una página que sabe qué hora es en Kavos, un planificador que habla del tipo de huésped y no del tipo de habitación, y un paso de reserva que no te hace salir de la página hasta que estás listo.&lt;/p&gt;
-
-&lt;p&gt;No tengo cifras de reservas, y no me las voy a inventar. Si nadie en Morfeas quiere esto, el concepto se queda donde está, como día siete. Si lo quieren, lo demás es práctico: sus palabras en lugar de las mías, sus fotografías junto a los dibujos, el cajón de reserva conectado a su sistema de reservas, una versión en griego y la web trasladada a morfeashotel.com.&lt;/p&gt;
-
-&lt;h2 id=&quot;si-tu-negocio-cambia-con-la-hora&quot;&gt;si tu negocio cambia con la hora&lt;/h2&gt;
-
-&lt;p&gt;Puede que no lleves un hotel en Kavos. Pero muchos negocios tienen dos caras: un chiringuito que se convierte en coctelería, una cafetería que sirve cenas, un restaurante con un mediodía tranquilo y un sábado por la noche ruidoso, un espacio que acoge bodas de día y conciertos de noche. Sus webs suelen enseñar solo una de las dos, y la otra mitad de los clientes tiene que adivinar.&lt;/p&gt;
-
-&lt;p&gt;Lo que ayuda es lo mismo que aquí. Enseña los dos ambientes y deja que la gente elija. Usa la hora del día si importa. Describe la experiencia en el orden en que la vive el cliente, no en el orden de tu lista de precios. Mantén el botón de reserva a mano en cada pantalla. Y deja siempre un teléfono para quien prefiera hablar.&lt;/p&gt;
-
-&lt;p&gt;Soy diseñador web en Estepona, en la Costa del Sol, y diseño y construyo webs para negocios de España y de fuera. Si esto se parece a tu negocio, escríbeme desde &lt;a href=&quot;https://wellyington.github.io/es/&quot;&gt;la web principal&lt;/a&gt;. Cuéntame a qué te dedicas y dónde, y te contestaré en un lenguaje claro. El concepto está &lt;a href=&quot;https://wellyington.github.io/challenge/day7/&quot;&gt;aquí&lt;/a&gt;, y la web actual de Morfeas Hotel &lt;a href=&quot;https://www.morfeashotel.com/&quot;&gt;aquí&lt;/a&gt;, para que puedas compararlas. Siete hechas, quedan noventa y tres.&lt;/p&gt;
 </content>
   </entry>
 </feed>
