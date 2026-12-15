@@ -212,7 +212,16 @@ body.pinned .hud{opacity:0}
 .work:not(.h) .track-wrap{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .work:not(.h) .track-wrap::-webkit-scrollbar{display:none}
 .work:not(.h) .track{padding:0 var(--pad);width:max-content}
-.work:not(.h) .wc{scroll-snap-align:start;scroll-margin-left:var(--pad)}
+.work:not(.h) .wc{scroll-snap-align:start;scroll-margin-left:var(--pad);scroll-margin-right:var(--pad)}
+.work:not(.h) .track-wrap{scroll-behavior:smooth}
+.w-btn:disabled{opacity:.35;cursor:default}
+@media (min-width:901px){
+  .work{min-height:100vh;min-height:100svh;padding-bottom:max(200px,24vh)}
+  .work:not(.h) .wc{width:min(34vw,540px)}
+  .work:not(.h) .wc:nth-child(even){margin-top:4vh}
+  .work:not(.h) .wend{width:min(24vw,340px)}
+}
+@media (prefers-reduced-motion:reduce){.work:not(.h) .track-wrap{scroll-behavior:auto}}
 
 /* contact */
 .contact h2{font-size:clamp(32px,4.6vw,72px)}
@@ -528,9 +537,10 @@ track.innerHTML=W.map((p,i)=>{
 }).join('')+`<div class="wc wend" role="listitem"><p class="k"><span data-t="nextK">Next</span></p><h3 data-t="nextH">Your brand, next.</h3><a class="btn" href="#contact" data-t="ctaStart">Start a project</a></div>`;
 const cards=[...track.querySelectorAll('.wc')],N=W.length;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const mq=matchMedia('(min-width: 901px) and (hover: hover) and (pointer: fine)');
+const mq=matchMedia('not all'); /* no scroll-locking: the page always scrolls past the work */
 let H=false,maxX=0,cur=0,tgt=0,act=-1;
-function setAct(i){i=Math.max(0,Math.min(N-1,i));if(i===act)return;act=i;cnt.textContent=`${i+1} / ${N}`;bar.style.width=((i+1)/N*100)+'%'}
+const bPrev=document.getElementById('wPrev'),bNext=document.getElementById('wNext');
+function setAct(i){i=Math.max(0,Math.min(N-1,i));if(i===act)return;act=i;cnt.textContent=`${i+1} / ${N}`;bar.style.width=((i+1)/N*100)+'%';bPrev.disabled=i===0;bNext.disabled=wrap.scrollLeft>=wrap.scrollWidth-wrap.clientWidth-4}
 function layout(){
   H=mq.matches;sec.classList.toggle('h',H);
   if(H){track.style.transform='';maxX=Math.max(0,track.scrollWidth-innerWidth);sec.style.height=(maxX+innerHeight)+'px'}
@@ -560,7 +570,7 @@ cards.forEach(c=>{c.addEventListener('mouseenter',()=>H&&vplay(c,true));c.addEve
 let idle=0;const touched=()=>{idle=performance.now()};
 ['pointerdown','touchstart','wheel','keydown'].forEach(ev=>wrap.addEventListener(ev,touched,{passive:true}));
 let visible=false;new IntersectionObserver(es=>{visible=es[0].isIntersecting},{threshold:.4}).observe(wrap);
-wrap.addEventListener('scroll',()=>{if(H)return;window.__wp=wrap.scrollLeft/Math.max(1,wrap.scrollWidth-wrap.clientWidth);const x=wrap.scrollLeft,w=cards[0].offsetWidth+parseFloat(getComputedStyle(track).columnGap||0);setAct(Math.round(x/w))},{passive:true});
+wrap.addEventListener('scroll',()=>{if(H)return;bPrev.disabled=wrap.scrollLeft<4;bNext.disabled=wrap.scrollLeft>=wrap.scrollWidth-wrap.clientWidth-4;window.__wp=wrap.scrollLeft/Math.max(1,wrap.scrollWidth-wrap.clientWidth);const x=wrap.scrollLeft,w=cards[0].offsetWidth+parseFloat(getComputedStyle(track).columnGap||0);setAct(Math.round(x/w))},{passive:true});
 function go(i){
   i=Math.max(0,Math.min(N,i));
   if(H){const c=cards[i],span=sec.offsetHeight-innerHeight;const x=Math.min(maxX,Math.max(0,c.offsetLeft-(innerWidth-c.offsetWidth)/2));scrollTo({top:sec.offsetTop+(maxX?x/maxX*span:0),behavior:'smooth'})}
@@ -569,7 +579,6 @@ function go(i){
 document.getElementById('wPrev').onclick=()=>{touched();go(act-1)};
 document.getElementById('wNext').onclick=()=>{touched();go(act+1>N-1?N:act+1)};
 wrap.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(act+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(act-1)}});
-setInterval(()=>{if(H||reduce||!visible||document.hidden||performance.now()-idle<7000)return;go(act+1>=N?0:act+1)},4500);
 setAct(0);
 }
 
@@ -607,8 +616,9 @@ addEventListener('scroll',()=>bar.classList.toggle('scrolled',scrollY>40),{passi
 
 /* ---------- active nav ---------- */
 const navA=[...document.querySelectorAll('.links a')];
-const navIo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)navA.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
-document.querySelectorAll('main section[id]').forEach(s=>navIo.observe(s));
+const navSecs=[...document.querySelectorAll('main section[id]')];let navT=0;
+function navOn(){navT=0;const y=innerHeight*.45;let cur='';for(const sc of navSecs){const r=sc.getBoundingClientRect();if(r.top<=y&&r.bottom>y){cur=sc.id;break}}navA.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))}
+addEventListener('scroll',()=>{if(!navT)navT=requestAnimationFrame(navOn)},{passive:true});navOn();
 
 /* ---------- cursor ---------- */
 const cur=document.getElementById('cur');let cx=-99,cy=-99,tx=-99,ty=-99;cur.style.opacity=0;document.addEventListener('pointerleave',()=>cur.style.opacity=0);document.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')cur.style.opacity=1});addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&cur.style.opacity!=='1'){cur.style.opacity=1;if(cx<0){cx=e.clientX;cy=e.clientY}}},{passive:true});
