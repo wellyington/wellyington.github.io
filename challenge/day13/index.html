@@ -295,6 +295,44 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 [dir=rtl] .wc{direction:rtl;text-align:right}
 @media (min-width:901px){[dir=rtl] .sec{padding-right:var(--pad);padding-left:calc(var(--pad) + 96px)}[dir=rtl] .work.h{padding:0}}
 @media (max-width:900px){.lang{margin-left:auto}[dir=rtl] .lang{margin-left:0;margin-right:auto}.stage-m{display:none!important}}
+
+/* team */
+.team-head{display:grid;gap:14px;max-width:620px;margin-bottom:clamp(32px,6vh,64px)}
+.crafts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--hair)}
+.craft{padding:24px 24px 26px 0;border-bottom:1px solid var(--hair);display:grid;gap:8px;align-content:start}
+.craft+.craft{padding-left:24px}.craft:nth-child(3n+1){padding-left:0}
+.crafts .craft:not(:nth-child(3n)){border-right:1px solid var(--hair)}
+.craft .ic{width:44px;height:44px;fill:none;stroke:var(--coral);stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round;margin-bottom:6px;overflow:visible}
+.craft .ic *{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s cubic-bezier(.6,0,.2,1)}
+.craft.in .ic *{stroke-dashoffset:0}
+.craft:hover .ic *{animation:redraw 1.4s cubic-bezier(.6,0,.2,1)}
+@keyframes redraw{0%{stroke-dashoffset:0}45%{stroke-dashoffset:1}100%{stroke-dashoffset:0}}
+.craft h3{font-size:16px;font-weight:800;text-transform:uppercase;line-height:1.2}
+.craft p{color:var(--mute);font-size:14px;max-width:34ch}
+/* clients */
+.cl-grid{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair)}
+.cl{position:relative;display:grid;align-content:end;gap:6px;min-height:150px;padding:20px;text-decoration:none;color:inherit;background:var(--panel);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);height:100%;transition:background .4s}
+.cn{font-size:clamp(16px,1.5vw,21px);font-weight:800;text-transform:uppercase;line-height:1.1;transition:color .3s}
+.ca{font-size:14px;color:var(--mute)}
+.cs{font-size:12px;color:var(--mute)}
+.cl::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--coral);transform:scaleX(0);transform-origin:left;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+a.cl:hover::after,a.cl:focus-visible::after{transform:scaleX(1)}
+a.cl:hover .cn{color:var(--coral)}
+.cgo{position:absolute;right:20px;top:20px;width:22px;height:1px;background:currentColor;opacity:.5;transition:width .35s,opacity .35s}
+a.cl:hover .cgo{width:36px;opacity:1}
+[dir=rtl] .cgo{right:auto;left:20px}
+[dir=rtl] .cl::after{transform-origin:right}
+[dir=rtl] .craft{padding:24px 0 26px 24px}[dir=rtl] .craft+.craft{padding-right:24px}[dir=rtl] .craft:nth-child(3n+1){padding-right:0}
+[dir=rtl] .crafts .craft:not(:nth-child(3n)){border-right:0;border-left:1px solid var(--hair)}
+@media (max-width:900px){
+  .crafts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .craft,.craft+.craft,.craft:nth-child(3n+1),[dir=rtl] .craft,[dir=rtl] .craft+.craft,[dir=rtl] .craft:nth-child(3n+1){padding:20px 16px 22px}
+  .crafts .craft:not(:nth-child(3n)),[dir=rtl] .crafts .craft:not(:nth-child(3n)){border-right:0;border-left:0}
+  .cl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cl{min-height:120px;padding:16px}
+}
+@media (max-width:600px){.craft .ic{width:36px;height:36px}.cs{display:none}}
+@media (prefers-reduced-motion:reduce){.craft .ic *{stroke-dashoffset:0;transition:none;animation:none!important}}
 </style>
 </head>
 <body>
@@ -305,7 +343,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 <header class="bar" id="bar">
   <a class="mark" href="#top" aria-label="Damorph, home"><svg class="logo" viewBox="70.0 29.2 369.0 119.0" role="img" aria-label="Damorph"><use class="li" href="#lg-ink"/><use class="ll" href="#lg-line"/></svg></a>
   <nav class="links" aria-label="Main">
-    <a href="#why" data-t="navWhy">Why Morph</a><a href="#disciplines" data-t="navDisc">Disciplines</a><a href="#work" data-t="navWork">Work</a><a href="#contact" data-t="navContact">Contact</a>
+    <a href="#why" data-t="navWhy">Why Morph</a><a href="#disciplines" data-t="navDisc">Disciplines</a><a href="#work" data-t="navWork">Work</a><a href="#team" data-t="navTeam">Team</a><a href="#clients" data-t="navClients">Clients</a><a href="#contact" data-t="navContact">Contact</a>
   </nav>
   <button class="lang" type="button" lang="ar">عربي</button>
   <span class="stage-m" id="stageM" aria-hidden="true">Waves</span>
@@ -317,13 +355,15 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
     <a href="#why"><span data-t="navWhy">Why Morph</span> <span class="alt alt-ar" lang="ar">لماذا دامورف</span><span class="alt alt-en" lang="en">Why Morph</span></a>
     <a href="#disciplines"><span data-t="navDisc">Disciplines</span> <span class="alt alt-ar" lang="ar">خدماتنا</span><span class="alt alt-en" lang="en">Disciplines</span></a>
     <a href="#work"><span data-t="navWork">Work</span> <span class="alt alt-ar" lang="ar">أعمالنا</span><span class="alt alt-en" lang="en">Work</span></a>
+    <a href="#team"><span data-t="navTeam">Team</span> <span class="alt alt-ar" lang="ar">الفريق</span><span class="alt alt-en" lang="en">Team</span></a>
+    <a href="#clients"><span data-t="navClients">Clients</span> <span class="alt alt-ar" lang="ar">العملاء</span><span class="alt alt-en" lang="en">Clients</span></a>
     <a href="#contact"><span data-t="navContact">Contact</span> <span class="alt alt-ar" lang="ar">تواصل معنا</span><span class="alt alt-en" lang="en">Contact</span></a>
   </nav>
   <div class="m-foot"><a href="mailto:hello@damorph.com">hello@damorph.com</a><span>Riyadh · Fujairah</span></div>
 </div>
 
 <ul class="hud" id="hud" aria-hidden="true">
-  <li class="on"><b>Waves</b></li><li><b>Voices</b></li><li><b>Faces</b></li><li><b>Studio</b></li><li><b>People</b></li>
+  <li class="on"><b>Waves</b></li><li><b>Voices</b></li><li><b>Faces</b></li><li><b>Studio</b></li><li><b>Kit</b></li><li><b>People</b></li><li><b>Echo</b></li>
 </ul>
 
 <main>
@@ -369,6 +409,21 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
       </div>
       <div class="track-wrap" id="trackWrap"><div class="track" id="track" role="list"></div></div>
     </div>
+  </section>
+
+  <section class="sec team" id="team">
+    <div class="team-head">
+      <p class="k rv"><span data-t="teamK">Team</span></p>
+      <h2 class="rv" data-t="teamH">The people behind the morph.</h2>
+      <p class="lede rv" data-t="teamL">Strategists, designers, filmmakers and animators across two studios, in Riyadh and Fujairah.</p>
+    </div>
+    <ul class="crafts"><li class="craft rv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 4.5h16a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-5 4v-4H4A1.5 1.5 0 0 1 2.5 15V6A1.5 1.5 0 0 1 4 4.5z"/><path pathLength="1" d="M7 9h10M7 12h6"/></svg><h3 data-t="c1h">Strategy</h3><p data-t="c1">Positioning, naming and the story a brand tells.</p></li><li class="craft rv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M12 2.5l6.5 7.5L12 21.5 5.5 10z"/><circle pathLength="1" cx="12" cy="10.5" r="1.7"/><path pathLength="1" d="M12 12.2v9.3"/></svg><h3 data-t="c2h">Design & illustration</h3><p data-t="c2">Identities, packaging and the line drawings you see here.</p></li><li class="craft rv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect pathLength="1" x="2.5" y="9" width="13" height="10" rx="2"/><path pathLength="1" d="M15.5 12.5l6-3v9l-6-3"/><circle pathLength="1" cx="6" cy="5.5" r="2.6"/><circle pathLength="1" cx="12" cy="5.5" r="2.6"/></svg><h3 data-t="c3h">Film & photo</h3><p data-t="c3">Campaign films, product shoots and brand stories.</p></li><li class="craft rv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z"/><path pathLength="1" d="M3.5 7.3L12 12l8.5-4.7M12 12v9.5"/></svg><h3 data-t="c4h">Motion & 3D</h3><p data-t="c4">Animation, 3D and motion graphics.</p></li><li class="craft rv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect pathLength="1" x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path pathLength="1" d="M10.5 5.2h3M10.5 18.8h3"/><path pathLength="1" d="M9 13.5l2-2 1.8 1.3 2.4-2.8"/></svg><h3 data-t="c5h">Content & social</h3><p data-t="c5">Posts, stories and community, every day.</p></li><li class="craft rv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect pathLength="1" x="4" y="4.5" width="16" height="11" rx="1.5"/><path pathLength="1" d="M2 19h20"/><path pathLength="1" d="M10.2 7.8l4 2.2-4 2.2z"/></svg><h3 data-t="c6h">Digital & AI</h3><p data-t="c6">Performance media, automation and AI-made content.</p></li></ul>
+  </section>
+
+  <section class="sec clients" id="clients">
+    <p class="k rv"><span data-t="clientsK">Clients</span></p>
+    <h2 class="rv" data-t="clientsH">Brands that trust the morph.</h2>
+    <ul class="cl-grid" id="clGrid"></ul>
   </section>
 
   <section class="sec contact" id="contact">
@@ -431,6 +486,22 @@ const discEl=document.getElementById('disc');
 discEl.innerHTML=DISC.map(([n,caps],i)=>`<li data-i="${i}"><button class="row" type="button" aria-expanded="false" aria-controls="cap${i}"><h3 data-t="d_${esc(n)}">${esc(n)}</h3><span class="pm" aria-hidden="true"></span></button><div class="caps" id="cap${i}"><div><ul>${caps.map(c=>`<li dir="auto">${esc(c)}</li>`).join('')}</ul></div></div></li>`).join('');
 
 
+/* ---------- clients ---------- */
+{
+const CL=[["Royal Commission for AlUla","الهيئة الملكية لمحافظة العلا","Culture & tourism","the-echo-of-alula"],
+["GOV.SA","الخدمات الحكومية الموحدة","Government services","gov-sa"],
+["Indomie","إندومي","Food","indomie-social-media"],
+["Golden Chicken","الفروج الذهبي","Food","golden-chicken-frozen"],
+["SEPCO Environment","سيبكو","Environment","sepco"],
+["Al Tanfeethi","","","al-tanfeethi"],
+["AlJazeera Paints","","Paints",""],
+["Dessert Room","","Bakery & coffee","dessert-room"],
+["Pup Culture","","Pet supplies","pup-culture"]];
+document.getElementById('clGrid').innerHTML=CL.map(([n,ar,sec,slug])=>{
+  const inner=`<span class="cn" dir="ltr">${esc(n)}</span>${ar?`<span class="ca" lang="ar" dir="rtl">${esc(ar)}</span>`:''}${sec?`<span class="cs" data-t="s_${esc(sec)}">${esc(sec)}</span>`:''}${slug?'<span class="cgo" aria-hidden="true"></span>':''}`;
+  return `<li class="rv">${slug?`<a class="cl" href="work.html#${esc(slug)}">${inner}</a>`:`<div class="cl">${inner}</div>`}</li>`;
+}).join('');
+}
 /* ---------- discipline accordion ---------- */
 window.__disc=-1;
 discEl.addEventListener('click',e=>{
@@ -569,20 +640,26 @@ const STAGES=[
   {name:'Voices', art:'crowd',  kind:'ill',  h:3.9,  mob:.95,  depth:.55},
   {name:'Faces',  art:'trio',   kind:'ill',  h:3.9,  mob:.95,  depth:.5},
   {name:'Studio', art:'studio', kind:'ill',  h:2.05, mob:2.6,  depth:.45},
-  {name:'People', art:'crowd2', kind:'ill',  h:3.6,  mob:.95,  depth:.55}
+  {name:'Kit',    art:'kit',    kind:'ill',  h:1.6,  mob:1.05, depth:.45},
+  {name:'People', art:'crowd2', kind:'ill',  h:3.6,  mob:.95,  depth:.55},
+  {name:'Echo',   art:'waves',  kind:'wave', h:1.05, mob:1.2,  copies:small?5:7, spread:.02}
 ];
 //          sway tilt offX(d) offY(d) offY(m) scale(d) opacity(d) opacity(m)
 const CFG=[[.24,.14, 0,  .95, 1.05, 1,  .96,.95],
            [.2, 0,  2.5, -.05, .15, .9, .9, .42],
            [.22,0,  2.25,-.15,.2,  1,  .92,.38],
            [.1, .1,  0, -1.72,-1.7, 1,  .95,.8 ],
-           [.2, 0,  2.55, 1.05, .45, .78, .62, .4 ]];
+           [.16,.1, 1.75, 1.1, 1.15, .95, .92, .55],
+           [.2, 0,  2.6,  .2,  .35, .85, .5, .3 ],
+           [.22,.12, 1.75, 1.72, 1.35, 1, .72, .5]];
 //          background, near line, far line, light pulse
 const PAL=[['#200000','#ff5c74','#8c1a2c','#ffd6dd'],
            ['#950101','#ff3b52','#3d0000','#ff9aa6'],
            ['#3d0000','#ff0000','#950101','#ff7a7a'],
            ['#e6e7e2','#f63f5a','#efb3bc','#950101'],
-           ['#200000','#f63f5a','#4a0606','#ff9aa6']].map(p=>p.map(c=>new THREE.Color(c)));
+           ['#200000','#f63f5a','#4a0606','#ff9aa6'],
+           ['#3d0000','#ff0000','#950101','#ff7a7a'],
+           ['#200000','#ff5c74','#8c1a2c','#ffd6dd']].map(p=>p.map(c=>new THREE.Color(c)));
 const NAMES=STAGES.map(s=>s.name);
 
 let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
@@ -676,10 +753,10 @@ function frame(now){
   const intro=reduce?1:clamp((now-t0)/2600);
   energy=Math.min(1.4,energy+Math.abs(scrollY-lastY)*.0016);lastY=scrollY;energy*=.94;
   P+=(target()-P)*(reduce?1:.075);
-  const a=Math.min(3,Math.floor(P)),t=clamp(P-a),b=a+1,G=sm(t);
+  const a=Math.min(STAGES.length-2,Math.floor(P)),t=clamp(P-a),b=a+1,G=sm(t);
   const SA=shapes[a],SB=shapes[b],ca=CFG[a],cb=CFG[b];
   const r=Math.round(P);
-  if(r!==act){act=r;hud.forEach((h,i)=>h.classList.toggle('on',i===r));stageM.textContent=NAMES[r];document.body.classList.toggle('field',r===1);document.body.classList.toggle('deep',r===2);document.body.classList.toggle('light',r===3)}
+  if(r!==act){act=r;hud.forEach((h,i)=>h.classList.toggle('on',i===r));stageM.textContent=NAMES[r];document.body.classList.toggle('field',r===1);document.body.classList.toggle('deep',r===2||r===5);document.body.classList.toggle('light',r===3)}
   const GB=sm(clamp((t-.35)/.4));cBg.copy(PAL[a][0]).lerp(PAL[b][0],GB);renderer.setClearColor(cBg);
   cN.copy(PAL[a][1]).lerp(PAL[b][1],G);cF.copy(PAL[a][2]).lerp(PAL[b][2],G);cH.copy(PAL[a][3]).lerp(PAL[b][3],G);
   const ya=Math.sin(time*.23)*ca[0],yb=Math.sin(time*.23+1)*cb[0];
