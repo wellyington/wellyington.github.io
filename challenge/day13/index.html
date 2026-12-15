@@ -681,10 +681,15 @@ function resample(pts,n){ // even spacing along the polyline
   return out;
 }
 function build(st){
-  const src=ART[st.art],H=st.h,P=new Float32Array(V*3),AL=new Float32Array(V),NX=new Float32Array(V),NY=new Float32Array(V),S=new Float32Array(V),O=new Float32Array(V),PH=new Float32Array(V);
+  const src=ART[st.art],H=st.h,P=new Float32Array(V*3),AL=new Float32Array(V),NX=new Float32Array(V),NY=new Float32Array(V),S=new Float32Array(V),O=new Float32Array(V),PH=new Float32Array(V),D=new Float32Array(V);
   let items=[];
   const base=src.paths.map((a,pi)=>{const p=[],w=src.w&&src.w[pi];for(let k=0;k<a.length;k+=2)p.push([a[k]/1000*H,a[k+1]/1000*H,w?w[k/2]/1000*H:(st.spread||0)*((st.copies||1)-1)]);return p});
   const copies=st.kind==='wave'?st.copies:1;
+  /* pen order: strokes are written one after another (slightly overlapping), copies of a wave together */
+  const bl=base.map(p=>{let l=0;for(let q=1;q<p.length;q++)l+=Math.hypot(p[q][0]-p[q-1][0],p[q][1]-p[q-1][1]);return l});
+  const BT=bl.reduce((a,b)=>a+b,0)||1,OV=st.kind==='wave'?0:.3;let acc=0;
+  const pen=bl.map(l=>{const r=[acc/BT*(1-OV),l/BT*(1-OV)+OV*.35];acc+=l;return r});
+  const penMax=Math.max(...pen.map(r=>r[0]+r[1]));
   for(let c=0;c<copies;c++)base.forEach((p,k)=>{
     let len=0;for(let q=1;q<p.length;q++)len+=Math.hypot(p[q][0]-p[q-1][0],p[q][1]-p[q-1][1]);
     items.push({p,len,off:copies>1?(c-(copies-1)/2)/(copies-1)*.92:0,z:st.kind==='ill'?(rnd()-.5)*st.depth:0,ph:rnd()*6.283,k})});
@@ -692,40 +697,42 @@ function build(st){
   while(avail<items.length*3&&items.length>1){items.sort((x,y)=>y.len-x.len);items.pop();avail=V-items.length*2-N}
   const tot=items.reduce((a,b)=>a+b.len,0),dens=avail/tot;
   let s=0,j=0,v=0,last=null,run=0;
-  const put=(x,y,z,a,nx,ny,ss,o,ph)=>{if(s>=N)return false;v=s*M+j;P[v*3]=x;P[v*3+1]=y;P[v*3+2]=z;AL[v]=a;NX[v]=nx;NY[v]=ny;S[v]=ss;O[v]=o;PH[v]=ph;last=[x,y,z,nx,ny,ss,o,ph];j++;if(j===M){s++;j=0}return true};
+  let dd=0;
+  const put=(x,y,z,a,nx,ny,ss,o,ph)=>{if(s>=N)return false;v=s*M+j;P[v*3]=x;P[v*3+1]=y;P[v*3+2]=z;AL[v]=a;NX[v]=nx;NY[v]=ny;S[v]=ss;O[v]=o;PH[v]=ph;D[v]=dd;last=[x,y,z,nx,ny,ss,o,ph];j++;if(j===M){s++;j=0}return true};
   for(const it of items){
     if(s>=N)break;
-    const n=Math.max(2,Math.floor(it.len*dens)),R=resample(it.p,n);
+    const n=Math.max(2,Math.floor(it.len*dens)),R=resample(it.p,n),pk=pen[it.k],dOf=q=>(pk[0]+R[q][2]/(it.len||1)*pk[1])/penMax;
     const nrm=q=>{const a=R[Math.max(0,q-1)],b=R[Math.min(n-1,q+1)];const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;return[-dy/l,dx/l]};
     const z0=st.kind==='ill'?st.depth*(.6*Math.sin(R[0][0]*.85+.6)+.4*Math.cos(R[0][1]*1.25-.3)):it.z,p0=st.kind==='ill'?R[0][0]*.8+R[0][1]*.55:it.ph;
-    if(j>0){if(j+2>=M){const cur=s;while(s===cur)put(last[0],last[1],last[2],0,last[3],last[4],last[5],last[6],last[7])}else{put(last[0],last[1],last[2],0,last[3],last[4],last[5],last[6],last[7]);const n0=nrm(0);put(R[0][0],R[0][1],z0,0,n0[0],n0[1],run,it.off*R[0][3],p0)}}
+    if(j>0){if(j+2>=M){const cur=s;while(s===cur)put(last[0],last[1],last[2],0,last[3],last[4],last[5],last[6],last[7])}else{put(last[0],last[1],last[2],0,last[3],last[4],last[5],last[6],last[7]);const n0=nrm(0);dd=dOf(0);put(R[0][0],R[0][1],z0,0,n0[0],n0[1],run,it.off*R[0][3],p0)}}
     for(let q=0;q<n;q++){
       if(j===0&&q>0&&last){if(!put(last[0],last[1],last[2],1,last[3],last[4],last[5],last[6],last[7]))break}
       const nn=nrm(q),X=R[q][0],Y=R[q][1];
       const zz=st.kind==='ill'?st.depth*(.6*Math.sin(X*.85+.6)+.4*Math.cos(Y*1.25-.3)):it.z, ph=st.kind==='ill'?X*.8+Y*.55:it.ph;
-      if(!put(X,Y,zz,1,nn[0],nn[1],run+R[q][2],it.off*R[q][3],ph))break;
+      dd=dOf(q);if(!put(X,Y,zz,1,nn[0],nn[1],run+R[q][2],it.off*R[q][3],ph))break;
     }
     run+=it.len;
   }
-  if(last)while(s<N)put(last[0],last[1],last[2],0,last[3],last[4],last[5],last[6],last[7]);
+  dd=1;if(last)while(s<N)put(last[0],last[1],last[2],0,last[3],last[4],last[5],last[6],last[7]);
   let w=0;for(const p of base)for(const q of p)w=Math.max(w,Math.abs(q[0]));
-  return{P,AL,NX,NY,S,O,PH,kind:st.kind,width:w*2};
+  return{P,AL,NX,NY,S,O,PH,D,kind:st.kind,width:w*2};
 }
 STAGES.forEach(st=>{if(!ART[st.art]){st.art='waves';st.kind='wave';st.copies=st.copies||5;st.h=Math.min(st.h,1.6)}});
 const shapes=STAGES.map(build);
 
-const geo=new THREE.BufferGeometry();
-const pos=new Float32Array(V*3),col=new Float32Array(V*4);
-geo.setAttribute('position',new THREE.BufferAttribute(pos,3).setUsage(THREE.DynamicDrawUsage));
-geo.setAttribute('color',new THREE.BufferAttribute(col,4).setUsage(THREE.DynamicDrawUsage));
 const idx=new Uint16Array(N*(M-1)*2);let q=0;
 for(let i=0;i<N;i++)for(let j=0;j<M-1;j++){idx[q++]=i*M+j;idx[q++]=i*M+j+1}
-geo.setIndex(new THREE.BufferAttribute(idx,1));
-geo.boundingSphere=new THREE.Sphere(new THREE.Vector3(),12);
 const mat=new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:.95,depthWrite:false});
 const group=new THREE.Group();
-const lines=new THREE.LineSegments(geo,mat),lines2=new THREE.LineSegments(geo,mat); // second pass gives the strokes weight
-lines2.position.set(.0055,-.0045,0);group.add(lines,lines2);
+function layer(){ // one drawing: its own lines, plus a second pass that gives the strokes weight
+  const geo=new THREE.BufferGeometry(),pos=new Float32Array(V*3),col=new Float32Array(V*4);
+  geo.setAttribute('position',new THREE.BufferAttribute(pos,3).setUsage(THREE.DynamicDrawUsage));
+  geo.setAttribute('color',new THREE.BufferAttribute(col,4).setUsage(THREE.DynamicDrawUsage));
+  geo.setIndex(new THREE.BufferAttribute(idx,1));geo.boundingSphere=new THREE.Sphere(new THREE.Vector3(),12);
+  const l1=new THREE.LineSegments(geo,mat),l2=new THREE.LineSegments(geo,mat);l2.position.set(.0055,-.0045,0);
+  const g=new THREE.Group();g.add(l1,l2);group.add(g);return{geo,pos,col,g};
+}
+const LA=layer(),LB=layer();
 const scene=new THREE.Scene();scene.add(group);
 const cam=new THREE.PerspectiveCamera(40,1,.1,100);cam.position.set(0,0,7.2);
 function size(){const w=innerWidth,h=innerHeight;renderer.setPixelRatio(Math.min(devicePixelRatio,small?1.75:2));renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
@@ -760,9 +767,9 @@ const t0=performance.now();
 function frame(now){
   if(document.documentElement.classList.contains('menu-open')&&now-(window.__mo||0)>800){requestAnimationFrame(frame);return}
   const time=(now-t0)/1000*(reduce?.25:1);
-  const intro=reduce?1:clamp((now-t0)/2600);
+  const intro=reduce?1:clamp((now-t0)/3200);
   energy=Math.min(1.4,energy+Math.abs(scrollY-lastY)*.0016);lastY=scrollY;energy*=.94;
-  P+=(target()-P)*(reduce?1:.075);
+  P+=(target()-P)*(reduce?1:.06);
   const a=Math.min(STAGES.length-2,Math.floor(P)),t=clamp(P-a),b=a+1,G=sm(t);
   const SA=shapes[a],SB=shapes[b],ca=CFG[a],cb=CFG[b];
   const r=Math.round(P);
@@ -775,35 +782,37 @@ function frame(now){
   const w2=Math.max(0,1-Math.abs(P-2)),d=window.__disc;
   rip+=((d>=0?.14:0)*w2-rip)*.05;
   const amp=energy*.012,plK=(SA.kind==='wave'?.4:.8)*(1-G)+(SB.kind==='wave'?.4:.8)*G;
-  for(let i=0;i<N;i++){
-    const u=i/(N-1);
-    const lt=sm(clamp(t*1.6-u*.6));
-    const bulge=1+Math.sin(lt*Math.PI)*.22;
-    const swirl=Math.sin(lt*Math.PI)*.9;
-    const doA=lt<1,doB=lt>0;
-    for(let j=0;j<M;j++){
-      const v=i*M+j,o=v*3,o4=v*4;
-      if(doA)place(SA,v,time,cya,sya,cxa,sxa,A3);
-      if(doB)place(SB,v,time,cyb,syb,cxb,sxb,B3);
-      let X,Y,Z,al;
-      if(!doB){X=A3[0];Y=A3[1];Z=A3[2];al=SA.AL[v]}
-      else if(!doA){X=B3[0];Y=B3[1];Z=B3[2];al=SB.AL[v]}
-      else{X=A3[0]+(B3[0]-A3[0])*lt;Y=A3[1]+(B3[1]-A3[1])*lt;Z=A3[2]+(B3[2]-A3[2])*lt+swirl*Math.sin(j*.05+i);al=SA.AL[v]+(SB.AL[v]-SA.AL[v])*lt}
+  /* transitions are written like the logo signature: one pen un-writes the outgoing drawing
+     along its stroke order while the next drawing is written right behind it, led by a bright tip */
+  const W8=.16,SOFT=.012,g=sm(t);
+  const eA=g*(1+W8),dB=eA-W8;
+  const ih=intro*1.08;
+  function fill(L,sh,cy,sy,cx,sx,mode){
+    const pos=L.pos,col=L.col;
+    for(let i=0;i<N;i++)for(let j=0;j<M;j++){
+      const v=i*M+j,o=v*3,o4=v*4,dv=sh.D[v];
+      let al=sh.AL[v],hd=0;
+      if(mode===1)al*=clamp((dv-eA)/SOFT);                                   // un-writing
+      else if(mode===2){al*=clamp((dB-dv)/SOFT);hd=Math.max(0,1-Math.abs(dv-dB)/.03)} // writing
+      if(intro<1){al*=clamp((ih-dv)/SOFT);hd=Math.max(hd,1-Math.min(1,Math.abs(dv-ih)/.03))}
+      place(sh,v,time,cy,sy,cx,sx,A3);
+      let X=A3[0],Y=A3[1],Z=A3[2];
       if(rip>.002)Z+=rip*Math.sin(Y*3.2-time*3);
-      if(amp>.001&&!(SA.kind==='wave'&&!doB)){X+=amp*Math.cos(j*.07-time*1.1+i*.31);Y+=amp*Math.sin(j*.09+time*1.3+i*.73)}
-      pos[o]=X*bulge;pos[o+1]=Y*bulge;pos[o+2]=Z*bulge;
-      // light travelling along the strokes
+      pos[o]=X;pos[o+1]=Y;pos[o+2]=Z;
       let pl=Math.sin(j*.04-time*1.6);pl=pl>0?pl*pl*pl*pl*pl*pl*pl*pl*plK:0;
+      pl=Math.min(1,pl+hd*hd*1.2);
       const k=clamp(.7+Z*.4);
       col[o4]=cF.r+(cN.r-cF.r)*k+(cH.r-cN.r)*pl*.8;
       col[o4+1]=cF.g+(cN.g-cF.g)*k+(cH.g-cN.g)*pl*.8;
       col[o4+2]=cF.b+(cN.b-cF.b)*k+(cH.b-cN.b)*pl*.8;
-      // draw-on at load
-      const dr=intro>=1?1:clamp((intro*1.5-(j/M)*.7-u*.3)*5);
-      col[o4+3]=al*dr;
+      col[o4+3]=al;
     }
+    L.geo.attributes.position.needsUpdate=true;L.geo.attributes.color.needsUpdate=true;
   }
-  geo.attributes.position.needsUpdate=true;geo.attributes.color.needsUpdate=true;
+  const showA=g<1,showB=g>0;
+  LA.g.visible=showA;LB.g.visible=showB;
+  if(showA)fill(LA,SA,cya,sya,cxa,sxa,showB?1:0);
+  if(showB)fill(LB,SB,cyb,syb,cxb,sxb,showA?2:0);
   // placement: desktop beside the text, phones centred and sized to the screen
   const portrait=innerWidth<900;
   const L=n=>ca[n]+(cb[n]-ca[n])*G;
