@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="google-site-verification" content="ptOX4Nblk0HEPAUqhB0MfkWI-QZh4OxOJSxmOHCPCws">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17484d">
+<script>
+  /* Set the theme before first paint — no flash. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("journal-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/journal/assets/css/journal.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="describedby" type="text/markdown" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Wellyington — Journal" href="/journal/en/feed.xml">
+<link rel="alternate" hreflang="en" href="https://wellyington.github.io/journal/en/articles/one-dark-room/">
+<link rel="alternate" hreflang="x-default" href="https://wellyington.github.io/journal/en/articles/one-dark-room/">
+<link rel="alternate" hreflang="es" href="https://wellyington.github.io/journal/es/articles/una-sala-oscura/">
+<link rel="alternate" hreflang="pt-BR" href="https://wellyington.github.io/journal/pt/articles/uma-sala-escura/">
+<link rel="alternate" hreflang="ru" href="https://wellyington.github.io/journal/ru/articles/odna-tyomnaya-komnata/">
+<link rel="alternate" hreflang="de" href="https://wellyington.github.io/journal/de/articles/ein-dunkler-raum/">
+<script src="/js/consent.js" data-ga="G-4XBY16BPLY" data-bg="rgb(var(--fg))" data-fg="rgb(var(--bg))" defer></script>
+<title>Website for a Nightclub in Málaga: THECLUB, Plaza de San Francisco · Wellyington</title>
+<meta name="description" content="A no-scroll, custom-coded website for THECLUB, an underground club and live room in Málaga&#39;s historic centre: a WebGL room of red neon and a laser pulsing at...">
+<meta name="keywords" content="website for a nightclub in Málaga, web design for an underground club, nightclub website without scrolling, Three.js website for a club or music venue, 3D photo gallery you can drag and swipe, website for a live music room, club night events list with guest list, website for a venue that only has Instagram, web designer for clubs and bars on the Costa del Sol, 100 days 100 websites challenge">
+<meta name="author" content="Wellyington">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://wellyington.github.io/journal/en/articles/one-dark-room/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wellyington — Journal">
+<meta property="og:title" content="Website for a Nightclub in Málaga: THECLUB, Plaza de San Francisco">
+<meta property="og:description" content="A no-scroll, custom-coded website for THECLUB, an underground club and live room in Málaga&#39;s historic centre: a WebGL room of red neon and a laser pulsing at...">
+<meta property="og:url" content="https://wellyington.github.io/journal/en/articles/one-dark-room/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:image" content="https://wellyington.github.io/images/journal/100-days-day-26/10-landscape.webp">
+<meta property="og:image:alt" content="Case study cover of the THECLUB website: Design Challenge Day 26, Music room, Málaga, a desktop with red neon tubes, two stacked 3D slabs with glowing red edges and the giant word THECLUB over a dark crowd photo, and a phone with the black menu open.">
+<meta property="article:published_time" content="2026-12-15T15:00:00+01:00">
+<meta property="article:modified_time" content="2026-12-15T15:00:00+01:00">
+<meta property="article:author" content="https://wellyington.github.io/">
+<meta property="article:section" content="100 Days">
+<meta property="article:tag" content="website for a nightclub in Málaga">
+<meta property="article:tag" content="web design for an underground club">
+<meta property="article:tag" content="nightclub website without scrolling">
+<meta property="article:tag" content="Three.js website for a club or music venue">
+<meta property="article:tag" content="3D photo gallery you can drag and swipe">
+<meta property="article:tag" content="website for a live music room">
+<meta property="article:tag" content="club night events list with guest list">
+<meta property="article:tag" content="website for a venue that only has Instagram">
+<meta property="article:tag" content="web designer for clubs and bars on the Costa del Sol">
+<meta property="article:tag" content="100 days 100 websites challenge">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Website for a Nightclub in Málaga: THECLUB, Plaza de San Francisco">
+<meta name="twitter:description" content="A no-scroll, custom-coded website for THECLUB, an underground club and live room in Málaga&#39;s historic centre: a WebGL room of red neon and a laser pulsing at...">
+<meta name="twitter:image" content="https://wellyington.github.io/images/journal/100-days-day-26/10-landscape.webp">
+<meta name="twitter:image:alt" content="Case study cover of the THECLUB website: Design Challenge Day 26, Music room, Málaga, a desktop with red neon tubes, two stacked 3D slabs with glowing red edges and the giant word THECLUB over a dark crowd photo, and a phone with the black menu open.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://wellyington.github.io/journal/en/articles/one-dark-room/#article",
+      "url": "https://wellyington.github.io/journal/en/articles/one-dark-room/",
+      "mainEntityOfPage": "https://wellyington.github.io/journal/en/articles/one-dark-room/",
+      "headline": "Website for a Nightclub in Málaga: THECLUB, Plaza de San Francisco",
+      "alternativeHeadline": "one dark room",
+      "description": "A no-scroll, custom-coded website for THECLUB, an underground club and live room in Málaga's historic centre: a WebGL room of red neon and a laser pulsing at...",
+      "inLanguage": "en",
+      "datePublished": "2026-12-15T15:00:00+01:00",
+      "dateModified": "2026-12-15T15:00:00+01:00",
+      "articleSection": "100 Days",
+      "keywords": "website for a nightclub in Málaga, web design for an underground club, nightclub website without scrolling, Three.js website for a club or music venue, 3D photo gallery you can drag and swipe, website for a live music room, club night events list with guest list, website for a venue that only has Instagram, web designer for clubs and bars on the Costa del Sol, 100 days 100 websites challenge",
+      "image": { "@type": "ImageObject", "url": "https://wellyington.github.io/images/journal/100-days-day-26/10-landscape.webp", "caption": "Case study cover of the THECLUB website: Design Challenge Day 26, Music room, Málaga, a desktop with red neon tubes, two stacked 3D slabs with glowing red edges and the giant word THECLUB over a dark crowd photo, and a phone with the black menu open." },
+      "about": {
+        "@type": "NightClub",
+        "name": "THECLUB", "url": "https://www.instagram.com/theclubmlg/", "address": { "@type": "PostalAddress", "addressLocality": "Málaga", "addressCountry": "ES" }
+      },
+      "isPartOf": { "@type": "CreativeWorkSeries", "name": "100 Days", "url": "https://wellyington.github.io/journal/en/" },
+      "author": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" },
+      "publisher": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Journal", "item": "https://wellyington.github.io/journal/en/" },
+        { "@type": "ListItem", "position": 2, "name": "one dark room", "item": "https://wellyington.github.io/journal/en/articles/one-dark-room/" }
+      ]
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body class="layout-article">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="bar" data-header>
+  <a href="/journal/en/" class="bar-cell bar-brand" aria-label="Wellyington Journal">
+    <span class="wordmark">Wellyington</span>
+    <span class="wordmark-dot" aria-hidden="true"></span>
+    <span class="bar-kicker">/ journal</span>
+  </a>
+
+  <div class="bar-cell bar-ticker">
+    <p class="sr-only">Local times and what I'm working on.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" data-marquee><span class="tick tick--home">
+          <span>Estepona</span>
+          <span class="mono" data-clock="Europe/Madrid">--:--:--</span>
+          <span class="dim">CET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>London</span>
+          <span class="mono" data-clock="Europe/London">--:--:--</span>
+          <span class="dim">GMT</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>New York</span>
+          <span class="mono" data-clock="America/New_York">--:--:--</span>
+          <span class="dim">ET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>Dubai</span>
+          <span class="mono" data-clock="Asia/Dubai">--:--:--</span>
+          <span class="dim">GST</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Now writing</span><span>notes on shipping small</span></span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Now listening</span><span>Wellyington — studio drafts</span></span>
+        <span class="tick-sep">/</span></div>
+    </div>
+  </div>
+
+  <nav class="bar-cell lang-switch" aria-label="Language">
+    <a href="/journal/en/articles/one-dark-room/" hreflang="en" lang="en" data-set-lang="en" aria-current="true" title="English">EN</a><a href="/journal/es/articles/una-sala-oscura/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/uma-sala-escura/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/odna-tyomnaya-komnata/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/ein-dunkler-raum/" hreflang="de" lang="de" data-set-lang="de" title="Deutsch">DE</a>
+  </nav>
+
+  <button type="button" class="bar-cell theme-toggle" data-theme-toggle aria-pressed="false"
+          aria-label="Switch to dark theme" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme">
+    <span class="roll label"><span class="theme-word" data-light="Light" data-dark="Dark"></span><span class="theme-word" data-light="Light" data-dark="Dark" aria-hidden="true"></span></span>
+    <span class="theme-square" aria-hidden="true"><span></span></span>
+  </button><span class="progress" aria-hidden="true"><span data-progress></span></span></header>
+
+<button type="button" class="menu-btn" data-menu-btn aria-label="Open menu" data-label-open="Open menu" data-label-close="Close menu" aria-expanded="false" aria-controls="menu">
+  <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+</button>
+
+  <div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Navigation" aria-hidden="true" inert data-menu>
+  <div class="menu-grid">
+    <nav aria-label="Navigation">
+      <p class="label">Navigation</p>
+      <ul class="menu-links"><li>
+          <a href="/journal/en/" class="rollable">
+            <span class="roll"><span>journal.</span><span aria-hidden="true">journal.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/en/archive/" class="rollable">
+            <span class="roll"><span>archive.</span><span aria-hidden="true">archive.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/en/about/" class="rollable">
+            <span class="roll"><span>about.</span><span aria-hidden="true">about.</span></span>
+          </a>
+        </li><li>
+          <a href="https://wellyington.github.io/" target="_blank" rel="noopener" class="rollable">
+            <span class="roll"><span>main site.</span><span aria-hidden="true">main site.</span></span>
+          </a>
+        </li></ul>
+    </nav>
+
+    <div class="menu-latest">
+      <p class="label">Latest entries</p><ol><li>
+          <a href="/journal/en/articles/one-dark-room/" class="menu-entry">
+            <span class="mono dim">No. 030</span>
+            <span>one dark room<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/en/articles/brands-that-stick/" class="menu-entry">
+            <span class="mono dim">No. 029</span>
+            <span>brands that stick<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/en/articles/the-server-is-fine/" class="menu-entry">
+            <span class="mono dim">No. 028</span>
+            <span>the server is fine<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/en/articles/we-build-your-vision/" class="menu-entry">
+            <span class="mono dim">No. 027</span>
+            <span>we build your vision<span class="dot">.</span></span>
+          </a>
+        </li></ol></div>
+  </div>
+
+  <div class="menu-foot">
+    <nav class="lang-switch lang-switch--menu" aria-label="Language"><a href="/journal/en/articles/one-dark-room/" hreflang="en" lang="en" data-set-lang="en" aria-current="true" title="English">EN</a><a href="/journal/es/articles/una-sala-oscura/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/uma-sala-escura/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/odna-tyomnaya-komnata/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/ein-dunkler-raum/" hreflang="de" lang="de" data-set-lang="de" title="Deutsch">DE</a></nav>
+    <a class="label rollable" href="/journal/en/feed.xml"><span class="roll"><span>RSS feed →</span><span aria-hidden="true">RSS feed →</span></span></a>
+  </div>
+</div>
+
+
+  <main id="main" tabindex="-1">
+    <article class="entry">
+
+  <div class="rail entry-bar">
+    <a href="/journal/en/" class="entry-cell entry-back rollable"><span class="roll"><span>← journal</span><span aria-hidden="true">← journal</span></span></a>
+    <span class="entry-cell mono">No. 030</span>
+    <span class="entry-cell label">100 Days</span>
+    <time class="entry-cell" datetime="2026-12-15T15:00:00+01:00">15 December 2026</time>
+    <span class="entry-cell">13 min read</span>
+  </div>
+
+  <header class="rail entry-head">
+    <h1 class="entry-title">one dark room<span class="dot">.</span></h1><p class="entry-lede">Day twenty-six of a hundred: a website for THECLUB, an underground club and live room on Plaza de San Francisco in Málaga's old town, built as one dark room on a screen, with red neon, a mirror ball, one laser, the logo floating as a 3D object, and the next night impossible to miss.</p></header>
+
+  <div class="rail entry-cover">
+    <div class="cover cover--lg"><img src="https://wellyington.github.io/images/journal/100-days-day-26/10-landscape.webp" alt="Case study cover of the THECLUB website: Design Challenge Day 26, Music room, Málaga, a desktop with red neon tubes, two stacked 3D slabs with glowing red edges and the giant word THECLUB over a dark crowd photo, and a phone with the black menu open." fetchpriority="high" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>No. 030</span>
+</div>
+<p class="caption label">Day twenty-six. A website for THECLUB.</p></div>
+
+  <div class="rail entry-grid">
+    <aside class="entry-aside" aria-label="on this page.">
+      <div class="entry-aside-inner">
+        <nav class="toc" data-toc hidden>
+          <p class="label">on this page.</p>
+          <ol data-toc-list></ol>
+        </nav>
+        <div class="share">
+          <p class="label">share.</p>
+          <button type="button" class="share-btn rollable" data-copy-link data-copied="copied."><span class="roll"><span>copy link</span><span aria-hidden="true">copy link</span></span></button>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://x.com/intent/post?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fen%2Farticles%2Fone-dark-room%2F&text=one+dark+room"><span class="roll"><span>post on X</span><span aria-hidden="true">post on X</span></span></a>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fen%2Farticles%2Fone-dark-room%2F"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="prose" data-prose>
+      <p>On 15 December I posted the twenty-sixth note of this run, the challenge Ramiah Trask set: a hundred days, a hundred businesses, a hundred websites. Day one was a family builder in the Marina Alta. <a href="https://wellyington.github.io/journal/en/articles/built-before-the-yes/">That page is here.</a> Day two was a theatre in Málaga. <a href="https://wellyington.github.io/journal/en/articles/room-for-a-whole-season/">That one is here.</a> Day three was a family restaurant in Estepona. <a href="https://wellyington.github.io/journal/en/articles/a-seat-at-the-long-table/">That one is here.</a> Day four was a private property practice in Málaga. <a href="https://wellyington.github.io/journal/en/articles/judgement-over-volume/">That one is here.</a> Day five was a tasting-menu restaurant in Motril. <a href="https://wellyington.github.io/journal/en/articles/as-careful-as-the-kitchen/">That one is here.</a> Day six was a rotisserie chicken house in Estepona. <a href="https://wellyington.github.io/journal/en/articles/from-the-counter-to-the-ticket/">That one is here.</a> Day seven was a family-run hotel in Kavos, Corfu. <a href="https://wellyington.github.io/journal/en/articles/the-same-pool-after-dark/">That one is here.</a> Day eight was three houses in Málaga’s old town. <a href="https://wellyington.github.io/journal/en/articles/three-houses-one-front-door/">That one is here.</a> Day nine was a model agency in Marbella and London. <a href="https://wellyington.github.io/journal/en/articles/let-the-photographs-talk/">That one is here.</a> Day ten was a Pilates studio in Marbella. <a href="https://wellyington.github.io/journal/en/articles/quality-over-trends/">That one is here.</a> Day eleven was a virtual assistant in Leeds. <a href="https://wellyington.github.io/journal/en/articles/everything-in-its-place/">That one is here.</a> Day twelve was a beach club in Estepona. <a href="https://wellyington.github.io/journal/en/articles/a-whole-day-by-the-sea/">That one is here.</a> Day thirteen was a creative agency in Riyadh and Fujairah. <a href="https://wellyington.github.io/journal/en/articles/a-brand-that-keeps-moving/">That one is here.</a> Day fourteen was an air-conditioning installer in Estepona. <a href="https://wellyington.github.io/journal/en/articles/designing-the-air/">That one is here.</a> Day fifteen was a DJ from Málaga. <a href="https://wellyington.github.io/journal/en/articles/order-in-the-mix/">That one is here.</a> Day sixteen was a Belgian chocolate boutique in Marbella. <a href="https://wellyington.github.io/journal/en/articles/by-weight-by-hand/">That one is here.</a> Day seventeen was a real estate agency in São José dos Pinhais, Brazil. <a href="https://wellyington.github.io/journal/en/articles/the-right-address/">That one is here.</a> Day eighteen was a private chauffeur service in Marbella. <a href="https://wellyington.github.io/journal/en/articles/arrive-unhurried/">That one is here.</a> Day nineteen was a small shop making western apparel to order. <a href="https://wellyington.github.io/journal/en/articles/a-lot-of-wild/">That one is here.</a> Day twenty was a hosting team that looks after nine holiday homes between Marbella and Estepona. <a href="https://wellyington.github.io/journal/en/articles/hosted-like-home/">That one is here.</a> Day twenty-one was a company that cleans tall buildings with drones. <a href="https://wellyington.github.io/journal/en/articles/no-scaffolding/">That one is here.</a> Day twenty-two was a solar installer in Fuengirola with no website at all. <a href="https://wellyington.github.io/journal/en/articles/sunlight-engineered/">That one is here.</a> Day twenty-three was a supplier of car hoists and workshop equipment in Dandenong, Australia. <a href="https://wellyington.github.io/journal/en/articles/workshops-that-keep-turning/">That one is here.</a> Day twenty-four was a family building firm in Xàbia, on the Marina Alta. <a href="https://wellyington.github.io/journal/en/articles/we-build-your-vision/">That one is here.</a> Day twenty-five was a brand and web studio in St Helier, Jersey. <a href="https://wellyington.github.io/journal/en/articles/brands-that-stick/">That one is here.</a></p>
+
+<p>Today’s business opens when everyone else closes. THECLUB is an underground club and live room on Plaza de San Francisco, 8, in the historic centre of Málaga. Small floor, loud system, red light, no VIP. Live shows in the evening, club nights after midnight, and the booth is never more than a few steps away. Until now, the club had no website at all, only its Instagram, <a href="https://www.instagram.com/theclubmlg/">@theclubmlg</a>.</p>
+
+<p>The site is here: <a href="https://wellyington.github.io/challenge/day26/">THECLUB, day twenty-six</a>.</p>
+
+<h2 id="a-club-doesnt-need-a-corporate-website">a club doesn’t need a corporate website</h2>
+
+<p>Most venue websites I have seen fall into two traps. The first is the corporate one: a white page, a stock photo of a crowd with their hands up, a paragraph about “an unforgettable experience”, and an events page that was last updated in spring. The second is the opposite: so much atmosphere that you cannot find out what is on tonight, or where the door is.</p>
+
+<p>A small club needs neither. It needs to feel like the room, and it needs to answer three questions faster than an Instagram story: what is on next, who is playing, and how do I get in. Everything on this site exists to do one of those two things, the feeling or the answers.</p>
+
+<p>The brief made it harder, in a good way. No scrolling at all. Everything happens inside one screen, like an app or a flyer, on a phone and on a computer. The club’s own logo, in two versions. Their own photos of the crowd and the DJs in the background, but never in the way of the content or the navigation. And an underground, creative touch without losing a gram of usability.</p>
+
+<p><img src="/images/journal/100-days-day-26/01-cover.webp" alt="Design Challenge Day 26: THECLUB, music room, mlg. A desktop with red neon tubes, two stacked 3D slabs with glowing red edges and the word THECLUB in giant letters, and a phone with the same room, the slabs floating above the wordmark and the next night card at the bottom." />
+<em>Day twenty-six: an underground club in Málaga, and a dark room on a screen.</em></p>
+
+<h2 id="the-room">the room</h2>
+
+<p>The whole site sits inside one 3D scene. Behind everything, the club’s own photos: the crowd, the dancers, the DJs. They are graded down to near black and red, with a little film grain, so they read like memories of last Saturday rather than pictures on a wall. They sit far enough back that white text always stays readable on top.</p>
+
+<p>In front of them hangs a wall of thin red neon tubes, like the light strips in the club itself. One of them flickers now and then, the way one tube always does. A single red laser sweeps slowly across the room from one corner. A haze of tiny particles drifts upwards through the light.</p>
+
+<p>And in the middle of it all floats the logo. The club’s mark is two stacked slabs drawn in an isometric angle, so I built it as a real object: two dark blocks, one on top of the other, with glowing red edges. It turns slowly, bobs a little, and leans with your mouse on a computer. The camera follows the mouse too, a few centimetres each way, so the room has depth instead of feeling like a flat poster.</p>
+
+<p>Here is the detail I like most. The room keeps time. Everything that glows, the edges of the logo, the neon wall and the laser, pulses gently at 124 beats per minute, a common house tempo. You don’t hear anything, but you feel it, the way you feel the bass through the door before you get inside. The footer says it plainly: the current time in Málaga, and 124 BPM.</p>
+
+<p>Earlier this month I wrote, in a long joke about Three.js called <a href="https://wellyington.github.io/journal/en/articles/every-website-starts-with-a-cube/">every website starts with a cube</a>, that 3D only earns its place on a page when it does a job. The job here is atmosphere, and for a club, atmosphere is not decoration. It is the product.</p>
+
+<h2 id="one-screen-six-views">one screen, six views</h2>
+
+<p>There is no scrolling on this site. Not on the home page, not anywhere. The site is six views inside one screen: home, the venue, events, photos, artists and contact. You move between them with the menu, and when you do, the room rearranges itself. The logo glides to a new place and a new angle, the background photo changes with a short glitch, like a screen losing signal for a moment, and the new text arrives with its heading scrambling into place, letters flickering through symbols before they settle.</p>
+
+<p>Each view has its own address, so you can share a link straight to the events, and the back button on your phone or browser takes you back to the view you were on, as you would expect. That matters more than it sounds. Someone sends a friend a link to the next nights; the friend should land on the next nights, not on a home page they have to figure out.</p>
+
+<p>On the home view, the club’s name fills the bottom of the screen in huge letters, THE in outline and CLUB in solid white, scrambling in when the page opens. Under it, one line: an underground club and live room in Málaga’s old town; small floor, loud system, red light, no VIP. Every seven seconds, the photo behind slowly changes to another shot of the crowd.</p>
+
+<p>And in the corner, a small card with the next night. Day, date, name, the music and the door: Thursday the 17th, Fontango, live hardware, electro and acid, free list until one. That card is the most important thing on the site. It is the answer to the first question anyone asks about a club, and it is on the first screen, with an arrow that takes you to the full list.</p>
+
+<h2 id="the-menu">the menu</h2>
+
+<p>On a computer the header is small: the logo, five links, and a white Guestlist button cut at one corner, like a ticket stub. On a phone, the menu opens a full-screen black panel with five huge bold links, The Venue, Events, Photos, Artists and Contact, each with a small tag on the right in a typewriter font: room, nights, ring, booth, door. At the bottom, the address and the Instagram handle.</p>
+
+<p><img src="/images/journal/100-days-day-26/02-menu.webp" alt="The menu open on a phone: a full-screen black panel with The Venue, Events, Photos, Artists and Contact in large bold letters, each with a small tag on the right, room, nights, ring, booth and door, and the address with the Instagram handle at the bottom." />
+<em>Five links, five small words, and the address.</em></p>
+
+<h2 id="one-dark-room-one-booth">one dark room, one booth</h2>
+
+<p>The venue view says what the place is in one paragraph: a music room on Plaza de San Francisco, in the historic centre of Málaga, live shows in the evening, club nights after midnight, on a compact floor where the booth is never more than a few steps away.</p>
+
+<p>Then four short facts, each under a small red label. Booth: a Pioneer DJ setup, with space for live hardware and modular rigs. Light: red neon, a mirror ball and one laser; that’s the show. Door: free list before one on selected nights, via Fourvenue. Rules: respect the floor and everyone on it; zero tolerance for harassment.</p>
+
+<p>That last one deserves its place on a venue’s website, in the same size as everything else, not hidden in small print. People decide where to spend their night partly on whether they will feel safe there. Saying it on the page is part of the welcome.</p>
+
+<p>In this view, the logo stands up on its end, like a speaker stack.</p>
+
+<p><img src="/images/journal/100-days-day-26/03-venue.webp" alt="The venue view on a phone and two desktops: One dark room. One booth., with a paragraph about the club and four short facts on the booth, the light, the door and the rules, and the 3D logo standing on its end beside it." />
+<em>One paragraph and four facts: booth, light, door, rules.</em></p>
+
+<h2 id="next-nights">next nights</h2>
+
+<p>The events view is a list of the next five nights, each in one row: the day and date in bold, the name of the night, a short line about the music, a small white tag when there is something special to know, and a List button. Fontango, live hardware, electro and acid. Music Room, house, minimal and groove. Rojo, techno, all night long. Prisma, a queer club night from pop to hard dance, tagged everyone welcome. Nochevieja, New Year’s Eve, from half past midnight to close.</p>
+
+<p>The list keeps itself up to date. The site reads the dates, hides any night that has already happened, and always shows the next five, so the club never ends up with a website announcing last month’s party. The card with the next night on the home view comes from the same list.</p>
+
+<p><img src="/images/journal/100-days-day-26/04-events.webp" alt="The events view on a phone and two desktops: Next nights, a list of five upcoming nights with dates, names, music and a List button on each, beside the 3D logo lying flat; and the contact view below." />
+<em>Five nights, one row each, and nothing from last month.</em></p>
+
+<h2 id="nights-in-the-ring">nights in the ring</h2>
+
+<p>The photos view is the one people will play with. Seventeen of the club’s photos stand in a ring in the middle of the room, like flyers pasted round a column. You can drag the ring with the mouse, swipe it with your thumb, turn it with the mouse wheel, or step through it with the arrow keys on a keyboard. A counter in the corner says which photo is at the front, 01 of 17. Click the one at the front, or press Open photo, and it opens full screen, where you can keep going with arrows, swipes or the keyboard, and close it with the cross or the Escape key.</p>
+
+<p>On a phone, the ring shows one photo at a time across the screen, with the counter, two arrows and a red Open photo button at the bottom. Swipe through the nights like flyers on a wall.</p>
+
+<p><img src="/images/journal/100-days-day-26/05-photos.webp" alt="The photos view on a phone and two desktops: a 3D ring of club photos, a crowd under a mirror ball and red laser at the front, with a counter, arrows and an Open photo button; and on the phone, a single photo opened full screen with a counter at the top." />
+<em>Seventeen photos in a ring: drag, swipe, use the keys, or open one.</em></p>
+
+<p><img src="/images/journal/100-days-day-26/07-mobile-photos.webp" alt="The photos view on a phone and two desktops: on the phone, one photo at a time with the counter 01 of 17, two arrows and a red Open photo button; on the desktops, the ring of photos and the venue view." />
+<em>On a phone, the ring becomes one photo at a time.</em></p>
+
+<h2 id="residents-and-guests">residents and guests</h2>
+
+<p>The artists view is a short list of names, each with its style in small type next to it: Rosa Croma, house and disco; Kilómetro 0, breaks and electro; Nox &amp; Ámbar, techno back to back; Hardware Club, live modular; Ultravioleta, hard groove; and the Room Residents, all-nighters.</p>
+
+<p>Pick a name and the room answers. A photo of that DJ appears in a tilted frame with a red edge, floating in the room, and the background behind everything changes to the same photo, with that brief glitch in between. Under the list, one useful line: the artist’s next set and the date, worked out from the events list, so it is always the next one, not an old one.</p>
+
+<p><img src="/images/journal/100-days-day-26/06-artists.webp" alt="The artists view on a phone and two desktops: Residents and guests, a list of six names with their styles, a DJ photo in a tilted red frame floating in the room, and the line Next set: Fontango, Thursday 17.12 under the list." />
+<em>Pick a name, and their photo floats into the room.</em></p>
+
+<p><img src="/images/journal/100-days-day-26/08-mobile-artists.webp" alt="The artists view on a phone and a desktop: on the phone, the artist list under the floating DJ photo with the line Next set: Music Room, Friday 18.12; on the desktop, the events list." />
+<em>The next set for every name, worked out from the calendar.</em></p>
+
+<h2 id="find-the-door">find the door</h2>
+
+<p>The contact view is the address, in bold: Plaza de San Francisco, 8, 29008 Málaga. One line under it says that doors and set times change from night to night, so check each event. Then four tiles: directions, which opens the address in Maps; Instagram, @theclubmlg; a call button with the phone number; and bookings, which says simply, DM your mix. That last tile is for the DJs and live acts who want to play there, and it tells them exactly what to do.</p>
+
+<p>The footer runs along the bottom of every view: the address on the left, the time in Málaga and the tempo in the middle, and on the right, Instagram and the small line that says I made the site.</p>
+
+<p><img src="/images/journal/100-days-day-26/09-contact.webp" alt="The contact view on a phone and two desktops: Find the door., with the address on Plaza de San Francisco, a note that doors and set times change per night, and four tiles for directions, Instagram, a call and bookings." />
+<em>The address, and four ways to get to the door.</em></p>
+
+<h2 id="the-details">the details</h2>
+
+<p>The type is Inter Tight, heavy and tightly spaced, for everything that has to hit hard: the name, the headings, the names of the nights. The small labels, the counter, the clock and the tags are in JetBrains Mono, a typewriter-style font that looks like the text on a mixer or a set time printed on a wristband.</p>
+
+<p>The colour is mostly black, with one red, the red of the neon. The background photos are graded to match it, so the club’s own pictures look like they were all taken under the same light.</p>
+
+<p>The page opens with a short black loading screen that says opening the room, with a percentage, while the photos and the 3D scene load. If anything goes wrong, it never keeps anyone waiting for more than twelve seconds.</p>
+
+<p>If you have asked your device to reduce motion, the glitches and the scrambling letters are switched off, the logo stops bobbing, the laser stays still and the home photo stops changing on its own. If your phone or computer cannot draw 3D at all, every view still works: the text, the menu, the events, the artist list, the contact tiles and the photo counter with its arrows and its full-screen viewer. The room stops drawing when you switch to another tab, so it does not drain the battery in the background.</p>
+
+<h2 id="what-the-site-is-and-what-comes-next">what the site is, and what comes next</h2>
+
+<p>The club’s own material is on the page: the address, the phone, the Instagram, the door policy and the rules, the logo and every photo, the crowd and the DJs. Everything the brief asked for is there: no scrolling, the logo, the photos behind the content, and a menu that works with one thumb.</p>
+
+<p>What is new is the room: their photos, their red, their logo as an object, and a calendar that looks after itself.</p>
+
+<p>I have no figures on visits or guest list sign-ups, and I won’t make any up. To finish the site, the next steps would be: linking each night’s List button straight to that night’s guest list on Fourvenue, since today it leads to the club’s Instagram; a simple way for the club to add next week’s nights without touching the code; and a domain of its own, so the club finally has an address on the web as well as on Plaza de San Francisco.</p>
+
+<h2 id="twenty-six-down">twenty-six down</h2>
+
+<p>A club that has only ever lived on Instagram doesn’t need to become a company with a website. It needs a door on the internet that feels like its real one: dark, loud, a bit of red light, and a clear answer to what’s on and how to get in.</p>
+
+<p>This one is a single dark room that keeps time at 124 BPM, puts the next night on the first screen, and lets you swipe through the nights like flyers on a wall.</p>
+
+<p>I’m a web designer in Estepona, on the Costa del Sol, and I design and build websites for businesses in Spain and beyond, from St Helier to Plaza de San Francisco. If this sounds like your business, write to me through <a href="https://wellyington.github.io/">the main site</a>. Tell me what you do and where, and I’ll answer in plain language. The site is <a href="https://wellyington.github.io/challenge/day26/">here</a>, and the club is on Instagram <a href="https://www.instagram.com/theclubmlg/">here</a>. Twenty-six down, seventy-four to go.</p>
+
+      <p class="fin" aria-label="End of entry">fin.</p>
+    </div>
+  </div><div class="rail entry-tags">
+    <span class="label">filed under</span>
+    <ul class="chips"><li>100 days</li><li>case study</li><li>nightclub</li><li>three.js</li><li>web design</li></ul>
+  </div><nav class="rail pager" aria-label="more entries."><a class="pager-cell rollable" href="/journal/en/articles/brands-that-stick/">
+      <span class="label">← previous</span>
+      <span class="pager-title">brands that stick<span class="dot">.</span></span>
+    </a><span class="pager-cell pager-cell--next pager-cell--empty"><span class="label">latest entry.</span></span></nav>
+</article><section class="section section--last" aria-labelledby="more-title">
+  <div class="rail section-head">
+    <span class="label">Keep reading</span>
+    <h2 id="more-title" class="h-section">more entries.</h2>
+  </div>
+  <div class="rail">
+    <ul class="cards"><li class="card"><a href="/journal/en/articles/brands-that-stick/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-25/10-landscape.webp" alt="Case study cover of the Quints Design Co. website: Design Challenge Day 25, Brand and web studio, Jersey, a desktop with illustrated stickers around a 3D terracotta star beside the headline Your brand shouldn't be holding you back, and a phone with the terracotta menu open." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>No. 029</span>
+</div>
+<span class="label">100 Days · 14.12.26</span><span class="card-title">brands that stick<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/en/articles/we-build-your-vision/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-24/10-landscape.webp" alt="Case study cover of the Sart Obra website: Design Challenge Day 24, Builders in Xàbia, a desktop in dark mode with a line-drawn villa in terracotta beside the headline We build your vision, and a phone with the open menu, the language switch and the theme toggle." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>No. 027</span>
+</div>
+<span class="label">100 Days · 13.12.26</span><span class="card-title">we build your vision<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/en/articles/workshops-that-keep-turning/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-23/10-landscape.webp" alt="Case study cover of the Davies Automotive Equipment website: Design Challenge Day 23, Hoists, stackers and fitouts, a desktop with a 3D two-post hoist and a car on a dark red workshop floor under the headline Workshops that keep turning, beside a phone with the full-screen menu." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>No. 026</span>
+</div>
+<span class="label">100 Days · 12.12.26</span><span class="card-title">workshops that keep turning<span class="dot">.</span></span></a></li></ul>
+  </div>
+</section>
+  </main>
+
+  <footer class="foot"><div class="foot-banner">
+    <img src="/images/footer-city.webp" alt="" loading="lazy" decoding="async">
+    <p class="label">Independent by design · Written in public</p>
+  </div><nav class="foot-nav" aria-label="Footer"><a href="/journal/en/" class="rollable"><span class="roll"><span>journal</span><span aria-hidden="true">journal</span></span>
+    </a><a href="/journal/en/archive/" class="rollable"><span class="roll"><span>archive</span><span aria-hidden="true">archive</span></span>
+    </a><a href="/journal/en/about/" class="rollable"><span class="roll"><span>about</span><span aria-hidden="true">about</span></span>
+    </a><a href="https://wellyington.github.io/" target="_blank" rel="noopener" class="rollable"><span class="roll"><span>main site</span><span aria-hidden="true">main site</span></span>
+    </a></nav>
+
+  <div class="rail rail--light">
+    <div class="foot-cols">
+      <div class="foot-col">
+        <p class="label">elsewhere</p>
+        <ul class="foot-social"><li><a href="https://x.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>X</span><span aria-hidden="true">X</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://instagram.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>Instagram</span><span aria-hidden="true">Instagram</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://www.linkedin.com/in/wellyington/" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="/journal/en/feed.xml" class="rollable"><span class="roll"><span>RSS</span><span aria-hidden="true">RSS</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-col--right">
+        <p class="label">write back</p>
+        <a class="foot-mail" href="mailto:welly.almeida@gmail.com">welly.almeida@gmail.com</a>
+        <p class="foot-small">Replies are read. Every one.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="wordmark-xl" aria-hidden="true">Wellyington</p><nav class="foot-legal" aria-label="Legal">
+    <a href="/privacy/">Privacy</a>
+    <a href="/cookies/">Cookies</a>
+    <a href="/legal/">Legal notice</a>
+    <a href="#" data-cookie-settings>Cookie settings</a>
+  </nav>
+
+  <div class="foot-colophon">
+    <span>© 2026 Wellyington</span>
+    <span>Set in Space Grotesk · Built with Jekyll</span>
+    <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
+  </div>
+</footer>
+
+
+  <div class="hover-peek" aria-hidden="true" data-peek><img alt=""></div>
+  <script src="/journal/assets/js/journal.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="google-site-verification" content="ptOX4Nblk0HEPAUqhB0MfkWI-QZh4OxOJSxmOHCPCws">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17484d">
+<script>
+  /* Set the theme before first paint — no flash. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("journal-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/journal/assets/css/journal.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="describedby" type="text/markdown" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Wellyington — Журнал" href="/journal/ru/feed.xml">
+<link rel="alternate" hreflang="en" href="https://wellyington.github.io/journal/en/articles/one-dark-room/">
+<link rel="alternate" hreflang="x-default" href="https://wellyington.github.io/journal/en/articles/one-dark-room/">
+<link rel="alternate" hreflang="es" href="https://wellyington.github.io/journal/es/articles/una-sala-oscura/">
+<link rel="alternate" hreflang="pt-BR" href="https://wellyington.github.io/journal/pt/articles/uma-sala-escura/">
+<link rel="alternate" hreflang="ru" href="https://wellyington.github.io/journal/ru/articles/odna-tyomnaya-komnata/">
+<link rel="alternate" hreflang="de" href="https://wellyington.github.io/journal/de/articles/ein-dunkler-raum/">
+<script src="/js/consent.js" data-ga="G-4XBY16BPLY" data-bg="rgb(var(--fg))" data-fg="rgb(var(--bg))" defer></script>
+<title>Сайт для ночного клуба в Малаге: THECLUB, площадь Сан-Франсиско · Wellyington</title>
+<meta name="description" content="Написанный с нуля сайт без прокрутки для THECLUB, андеграундного клуба и концертной комнаты в историческом центре Малаги: WebGL-комната с красным неоном и ла...">
+<meta name="keywords" content="сайт для ночного клуба в Испании, веб-дизайн для андеграундного клуба, сайт клуба без прокрутки, сайт на Three.js для клуба или концертной площадки, 3D-галерея фотографий, которую можно тянуть и листать, сайт для площадки живой музыки, афиша клубных вечеринок со списком гостей, сайт для заведения, у которого есть только Instagram, веб-дизайнер для клубов и баров в Испании, челлендж 100 дней 100 сайтов">
+<meta name="author" content="Wellyington">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://wellyington.github.io/journal/ru/articles/odna-tyomnaya-komnata/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wellyington — Журнал">
+<meta property="og:title" content="Сайт для ночного клуба в Малаге: THECLUB, площадь Сан-Франсиско">
+<meta property="og:description" content="Написанный с нуля сайт без прокрутки для THECLUB, андеграундного клуба и концертной комнаты в историческом центре Малаги: WebGL-комната с красным неоном и ла...">
+<meta property="og:url" content="https://wellyington.github.io/journal/ru/articles/odna-tyomnaya-komnata/">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:image" content="https://wellyington.github.io/images/journal/100-days-day-26/10-landscape.webp">
+<meta property="og:image:alt" content="Обложка кейса THECLUB: Design Challenge Day 26, Music room, Málaga, компьютер с красными неоновыми трубками, двумя сложенными 3D-блоками со светящимися красными гранями и гигантским словом THECLUB поверх тёмной фотографии толпы, и телефон с открытым чёрным меню.">
+<meta property="article:published_time" content="2026-12-15T15:00:00+01:00">
+<meta property="article:modified_time" content="2026-12-15T15:00:00+01:00">
+<meta property="article:author" content="https://wellyington.github.io/">
+<meta property="article:section" content="100 дней">
+<meta property="article:tag" content="сайт для ночного клуба в Испании">
+<meta property="article:tag" content="веб-дизайн для андеграундного клуба">
+<meta property="article:tag" content="сайт клуба без прокрутки">
+<meta property="article:tag" content="сайт на Three.js для клуба или концертной площадки">
+<meta property="article:tag" content="3D-галерея фотографий, которую можно тянуть и листать">
+<meta property="article:tag" content="сайт для площадки живой музыки">
+<meta property="article:tag" content="афиша клубных вечеринок со списком гостей">
+<meta property="article:tag" content="сайт для заведения, у которого есть только Instagram">
+<meta property="article:tag" content="веб-дизайнер для клубов и баров в Испании">
+<meta property="article:tag" content="челлендж 100 дней 100 сайтов">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Сайт для ночного клуба в Малаге: THECLUB, площадь Сан-Франсиско">
+<meta name="twitter:description" content="Написанный с нуля сайт без прокрутки для THECLUB, андеграундного клуба и концертной комнаты в историческом центре Малаги: WebGL-комната с красным неоном и ла...">
+<meta name="twitter:image" content="https://wellyington.github.io/images/journal/100-days-day-26/10-landscape.webp">
+<meta name="twitter:image:alt" content="Обложка кейса THECLUB: Design Challenge Day 26, Music room, Málaga, компьютер с красными неоновыми трубками, двумя сложенными 3D-блоками со светящимися красными гранями и гигантским словом THECLUB поверх тёмной фотографии толпы, и телефон с открытым чёрным меню.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://wellyington.github.io/journal/ru/articles/odna-tyomnaya-komnata/#article",
+      "url": "https://wellyington.github.io/journal/ru/articles/odna-tyomnaya-komnata/",
+      "mainEntityOfPage": "https://wellyington.github.io/journal/ru/articles/odna-tyomnaya-komnata/",
+      "headline": "Сайт для ночного клуба в Малаге: THECLUB, площадь Сан-Франсиско",
+      "alternativeHeadline": "одна тёмная комната",
+      "description": "Написанный с нуля сайт без прокрутки для THECLUB, андеграундного клуба и концертной комнаты в историческом центре Малаги: WebGL-комната с красным неоном и ла...",
+      "inLanguage": "ru",
+      "datePublished": "2026-12-15T15:00:00+01:00",
+      "dateModified": "2026-12-15T15:00:00+01:00",
+      "articleSection": "100 дней",
+      "keywords": "сайт для ночного клуба в Испании, веб-дизайн для андеграундного клуба, сайт клуба без прокрутки, сайт на Three.js для клуба или концертной площадки, 3D-галерея фотографий, которую можно тянуть и листать, сайт для площадки живой музыки, афиша клубных вечеринок со списком гостей, сайт для заведения, у которого есть только Instagram, веб-дизайнер для клубов и баров в Испании, челлендж 100 дней 100 сайтов",
+      "image": { "@type": "ImageObject", "url": "https://wellyington.github.io/images/journal/100-days-day-26/10-landscape.webp", "caption": "Обложка кейса THECLUB: Design Challenge Day 26, Music room, Málaga, компьютер с красными неоновыми трубками, двумя сложенными 3D-блоками со светящимися красными гранями и гигантским словом THECLUB поверх тёмной фотографии толпы, и телефон с открытым чёрным меню." },
+      "about": {
+        "@type": "NightClub",
+        "name": "THECLUB", "url": "https://www.instagram.com/theclubmlg/", "address": { "@type": "PostalAddress", "addressLocality": "Málaga", "addressCountry": "ES" }
+      },
+      "isPartOf": { "@type": "CreativeWorkSeries", "name": "100 дней", "url": "https://wellyington.github.io/journal/ru/" },
+      "author": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" },
+      "publisher": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Журнал", "item": "https://wellyington.github.io/journal/ru/" },
+        { "@type": "ListItem", "position": 2, "name": "одна тёмная комната", "item": "https://wellyington.github.io/journal/ru/articles/odna-tyomnaya-komnata/" }
+      ]
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body class="layout-article">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <div class="grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="bar" data-header>
+  <a href="/journal/ru/" class="bar-cell bar-brand" aria-label="Wellyington Журнал">
+    <span class="wordmark">Wellyington</span>
+    <span class="wordmark-dot" aria-hidden="true"></span>
+    <span class="bar-kicker">/ журнал</span>
+  </a>
+
+  <div class="bar-cell bar-ticker">
+    <p class="sr-only">Местное время и над чем я сейчас работаю.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" data-marquee><span class="tick tick--home">
+          <span>Estepona</span>
+          <span class="mono" data-clock="Europe/Madrid">--:--:--</span>
+          <span class="dim">CET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>London</span>
+          <span class="mono" data-clock="Europe/London">--:--:--</span>
+          <span class="dim">GMT</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>New York</span>
+          <span class="mono" data-clock="America/New_York">--:--:--</span>
+          <span class="dim">ET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>Dubai</span>
+          <span class="mono" data-clock="Asia/Dubai">--:--:--</span>
+          <span class="dim">GST</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Пишу</span><span>заметки о маленьких запусках</span></span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Слушаю</span><span>Wellyington — студийные черновики</span></span>
+        <span class="tick-sep">/</span></div>
+    </div>
+  </div>
+
+  <nav class="bar-cell lang-switch" aria-label="Язык">
+    <a href="/journal/en/articles/one-dark-room/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/una-sala-oscura/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/uma-sala-escura/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/odna-tyomnaya-komnata/" hreflang="ru" lang="ru" data-set-lang="ru" aria-current="true" title="Русский">RU</a><a href="/journal/de/articles/ein-dunkler-raum/" hreflang="de" lang="de" data-set-lang="de" title="Deutsch">DE</a>
+  </nav>
+
+  <button type="button" class="bar-cell theme-toggle" data-theme-toggle aria-pressed="false"
+          aria-label="Включить тёмную тему" data-label-dark="Включить тёмную тему" data-label-light="Включить светлую тему">
+    <span class="roll label"><span class="theme-word" data-light="Светлая" data-dark="Тёмная"></span><span class="theme-word" data-light="Светлая" data-dark="Тёмная" aria-hidden="true"></span></span>
+    <span class="theme-square" aria-hidden="true"><span></span></span>
+  </button><span class="progress" aria-hidden="true"><span data-progress></span></span></header>
+
+<button type="button" class="menu-btn" data-menu-btn aria-label="Открыть меню" data-label-open="Открыть меню" data-label-close="Закрыть меню" aria-expanded="false" aria-controls="menu">
+  <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+</button>
+
+  <div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Навигация" aria-hidden="true" inert data-menu>
+  <div class="menu-grid">
+    <nav aria-label="Навигация">
+      <p class="label">Навигация</p>
+      <ul class="menu-links"><li>
+          <a href="/journal/ru/" class="rollable">
+            <span class="roll"><span>журнал.</span><span aria-hidden="true">журнал.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/archive/" class="rollable">
+            <span class="roll"><span>архив.</span><span aria-hidden="true">архив.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/about/" class="rollable">
+            <span class="roll"><span>обо мне.</span><span aria-hidden="true">обо мне.</span></span>
+          </a>
+        </li><li>
+          <a href="https://wellyington.github.io/ru/" target="_blank" rel="noopener" class="rollable">
+            <span class="roll"><span>основной сайт.</span><span aria-hidden="true">основной сайт.</span></span>
+          </a>
+        </li></ul>
+    </nav>
+
+    <div class="menu-latest">
+      <p class="label">Последние записи</p><ol><li>
+          <a href="/journal/ru/articles/odna-tyomnaya-komnata/" class="menu-entry">
+            <span class="mono dim">№ 030</span>
+            <span>одна тёмная комната<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/articles/brendy-kotorye-zapominayutsya/" class="menu-entry">
+            <span class="mono dim">№ 029</span>
+            <span>бренды, которые запоминаются<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/articles/server-v-poryadke/" class="menu-entry">
+            <span class="mono dim">№ 028</span>
+            <span>с сервером всё в порядке<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/articles/stroim-vash-zamysel/" class="menu-entry">
+            <span class="mono dim">№ 027</span>
+            <span>строим ваш замысел<span class="dot">.</span></span>
+          </a>
+        </li></ol></div>
+  </div>
+
+  <div class="menu-foot">
+    <nav class="lang-switch lang-switch--menu" aria-label="Язык"><a href="/journal/en/articles/one-dark-room/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/una-sala-oscura/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/uma-sala-escura/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/odna-tyomnaya-komnata/" hreflang="ru" lang="ru" data-set-lang="ru" aria-current="true" title="Русский">RU</a><a href="/journal/de/articles/ein-dunkler-raum/" hreflang="de" lang="de" data-set-lang="de" title="Deutsch">DE</a></nav>
+    <a class="label rollable" href="/journal/ru/feed.xml"><span class="roll"><span>RSS-лента →</span><span aria-hidden="true">RSS-лента →</span></span></a>
+  </div>
+</div>
+
+
+  <main id="main" tabindex="-1">
+    <article class="entry">
+
+  <div class="rail entry-bar">
+    <a href="/journal/ru/" class="entry-cell entry-back rollable"><span class="roll"><span>← журнал</span><span aria-hidden="true">← журнал</span></span></a>
+    <span class="entry-cell mono">№ 030</span>
+    <span class="entry-cell label">100 дней</span>
+    <time class="entry-cell" datetime="2026-12-15T15:00:00+01:00">15 декабря 2026</time>
+    <span class="entry-cell">10 мин чтения</span>
+  </div>
+
+  <header class="rail entry-head">
+    <h1 class="entry-title">одна тёмная комната<span class="dot">.</span></h1><p class="entry-lede">День двадцать шестой из ста: сайт для THECLUB — андеграундного клуба и концертной комнаты на площади Сан-Франсиско в старом городе Малаги. Он построен как одна тёмная комната на экране: красный неон, зеркальный шар, один лазер, логотип, парящий как 3D-объект, и следующая ночь, которую невозможно пропустить.</p></header>
+
+  <div class="rail entry-cover">
+    <div class="cover cover--lg"><img src="https://wellyington.github.io/images/journal/100-days-day-26/10-landscape.webp" alt="Обложка кейса THECLUB: Design Challenge Day 26, Music room, Málaga, компьютер с красными неоновыми трубками, двумя сложенными 3D-блоками со светящимися красными гранями и гигантским словом THECLUB поверх тёмной фотографии толпы, и телефон с открытым чёрным меню." fetchpriority="high" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 030</span>
+</div>
+<p class="caption label">День двадцать шестой. Сайт для THECLUB.</p></div>
+
+  <div class="rail entry-grid">
+    <aside class="entry-aside" aria-label="на этой странице.">
+      <div class="entry-aside-inner">
+        <nav class="toc" data-toc hidden>
+          <p class="label">на этой странице.</p>
+          <ol data-toc-list></ol>
+        </nav>
+        <div class="share">
+          <p class="label">поделиться.</p>
+          <button type="button" class="share-btn rollable" data-copy-link data-copied="скопировано."><span class="roll"><span>скопировать ссылку</span><span aria-hidden="true">скопировать ссылку</span></span></button>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://x.com/intent/post?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fru%2Farticles%2Fodna-tyomnaya-komnata%2F&text=%D0%BE%D0%B4%D0%BD%D0%B0+%D1%82%D1%91%D0%BC%D0%BD%D0%B0%D1%8F+%D0%BA%D0%BE%D0%BC%D0%BD%D0%B0%D1%82%D0%B0"><span class="roll"><span>опубликовать в X</span><span aria-hidden="true">опубликовать в X</span></span></a>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fru%2Farticles%2Fodna-tyomnaya-komnata%2F"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="prose" data-prose>
+      <p>15 декабря я опубликовал двадцать шестую заметку этой серии — челленджа, который придумал Рамайя Траск: сто дней, сто бизнесов, сто сайтов. День первый — семейная строительная компания с Марина-Альты. <a href="https://wellyington.github.io/journal/ru/articles/sait-do-slova-da/">Эта страница здесь.</a> День второй — театр в Малаге. <a href="https://wellyington.github.io/journal/ru/articles/mesto-dlya-tselogo-sezona/">Она здесь.</a> День третий — семейный ресторан в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/mesto-za-dlinnym-stolom/">Она здесь.</a> День четвёртый — частная консалтинговая компания по недвижимости в Малаге. <a href="https://wellyington.github.io/journal/ru/articles/suzhdenie-vazhnee-obema/">Она здесь.</a> День пятый — ресторан дегустационных меню в Мотриле. <a href="https://wellyington.github.io/journal/ru/articles/tak-zhe-tshchatelno-kak-na-kukhne/">Она здесь.</a> День шестой — заведение с курицей-гриль в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/ot-prilavka-do-cheka/">Она здесь.</a> День седьмой — семейный отель в Кавосе на Корфу. <a href="https://wellyington.github.io/journal/ru/articles/tot-zhe-bassein-nochyu/">Она здесь.</a> День восьмой — три дома в историческом центре Малаги. <a href="https://wellyington.github.io/journal/ru/articles/tri-doma-odna-dver/">Она здесь.</a> День девятый — модельное агентство из Марбельи и Лондона. <a href="https://wellyington.github.io/journal/ru/articles/pust-govoryat-fotografii/">Она здесь.</a> День десятый — студия пилатеса в Марбелье. <a href="https://wellyington.github.io/journal/ru/articles/kachestvo-vazhnee-mody/">Она здесь.</a> День одиннадцатый — виртуальный ассистент из Лидса. <a href="https://wellyington.github.io/journal/ru/articles/vsyo-na-svoikh-mestakh/">Она здесь.</a> День двенадцатый — бич-клуб в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/tselyi-den-u-morya/">Она здесь.</a> День тринадцатый — креативное агентство из Эр-Рияда и Фуджейры. <a href="https://wellyington.github.io/journal/ru/articles/brend-v-dvizhenii/">Она здесь.</a> День четырнадцатый — установщик кондиционеров в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/proektirovat-vozdukh/">Она здесь.</a> День пятнадцатый — диджей из Малаги. <a href="https://wellyington.github.io/journal/ru/articles/poryadok-v-mikse/">Она здесь.</a> День шестнадцатый — бутик бельгийского шоколада в Марбелье. <a href="https://wellyington.github.io/journal/ru/articles/na-ves-vruchnuyu/">Она здесь.</a> День семнадцатый — агентство недвижимости из Сан-Жозе-дус-Пиньяйса в Бразилии. <a href="https://wellyington.github.io/journal/ru/articles/pravilnyi-adres/">Она здесь.</a> День восемнадцатый — служба личного водителя в Марбелье. <a href="https://wellyington.github.io/journal/ru/articles/priekhat-ne-spesha/">Она здесь.</a> День девятнадцатый — маленький магазин одежды в стиле вестерн на заказ. <a href="https://wellyington.github.io/journal/ru/articles/mnogo-dikosti/">Она здесь.</a> День двадцатый — команда хозяев, которая присматривает за девятью домами для отпуска между Марбельей и Эстепоной. <a href="https://wellyington.github.io/journal/ru/articles/kak-doma/">Она здесь.</a> День двадцать первый — компания, которая моет высотные здания дронами. <a href="https://wellyington.github.io/journal/ru/articles/bez-lesov/">Она здесь.</a> День двадцать второй — установщик солнечных панелей из Фуэнхиролы, у которого не было сайта. <a href="https://wellyington.github.io/journal/ru/articles/solntse-po-proektu/">Она здесь.</a> День двадцать третий — поставщик автоподъёмников и оборудования для мастерских из Данденонга, Австралия. <a href="https://wellyington.github.io/journal/ru/articles/masterskie-bez-prostoya/">Она здесь.</a> День двадцать четвёртый — семейная строительная компания из Хавеи на Марина-Альте. <a href="https://wellyington.github.io/journal/ru/articles/stroim-vash-zamysel/">Она здесь.</a> День двадцать пятый — студия бренда и сайтов из Сент-Хелиера на Джерси. <a href="https://wellyington.github.io/journal/ru/articles/brendy-kotorye-zapominayutsya/">Она здесь.</a></p>
+
+<p>Сегодняшний бизнес открывается, когда остальные закрываются. THECLUB — андеграундный клуб и концертная комната на площади Сан-Франсиско, 8, в историческом центре Малаги. Маленький танцпол, громкий звук, красный свет, никакого VIP. Живые выступления вечером, клубные ночи после полуночи, и до диджейского пульта всегда всего несколько шагов. До сих пор у клуба не было сайта — только Instagram, <a href="https://www.instagram.com/theclubmlg/">@theclubmlg</a>.</p>
+
+<p>Сайт здесь: <a href="https://wellyington.github.io/challenge/day26/">THECLUB, день двадцать шестой</a>.</p>
+
+<h2 id="клубу-не-нужен-корпоративный-сайт">клубу не нужен корпоративный сайт</h2>
+
+<p>Почти все сайты площадок, которые я видел, попадают в одну из двух ловушек. Первая — корпоративная: белая страница, стоковое фото толпы с поднятыми руками, абзац про «незабываемые впечатления» и афиша, которую в последний раз обновляли весной. Вторая — противоположная: столько атмосферы, что невозможно понять, что сегодня вечером, и где вообще дверь.</p>
+
+<p>Маленькому клубу не нужно ни то, ни другое. Ему нужно быть похожим на свой зал и отвечать на три вопроса быстрее, чем история в Instagram: что в следующую ночь, кто играет и как попасть внутрь. Всё на этом сайте служит одному из двух — ощущению или ответам.</p>
+
+<p>Задача делала всё сложнее, и это хорошо. Никакой прокрутки. Всё происходит внутри одного экрана, как в приложении или на флаере, — на телефоне и на компьютере. Логотип самого клуба, в двух вариантах. Их собственные фотографии публики и диджеев на фоне, но так, чтобы они никогда не мешали контенту и навигации. И андеграундный, творческий характер без потери хоть грамма удобства.</p>
+
+<p><img src="/images/journal/100-days-day-26/01-cover.webp" alt="Design Challenge Day 26: THECLUB, music room, mlg. Компьютер с красными неоновыми трубками, двумя сложенными 3D-блоками со светящимися красными гранями и словом THECLUB гигантскими буквами, и телефон с той же комнатой, блоками над названием и карточкой следующей ночи внизу." />
+<em>День двадцать шестой: андеграундный клуб в Малаге и тёмная комната на экране.</em></p>
+
+<h2 id="комната">комната</h2>
+
+<p>Весь сайт живёт внутри одной 3D-сцены. Позади всего — фотографии самого клуба: публика, танцующие, диджеи. Они обработаны почти до чёрного и красного, с лёгким зерном, чтобы читаться как воспоминания о прошлой субботе, а не как картины на стене. Они стоят достаточно глубоко, чтобы белый текст поверх всегда легко читался.</p>
+
+<p>Перед ними висит стена из тонких красных неоновых трубок, как световые полосы в самом клубе. Одна из них время от времени мигает — как всегда мигает какая-нибудь одна. Единственный красный лазер медленно проходит по комнате из угла. Сквозь свет поднимается дымка мельчайших частиц.</p>
+
+<p>А в центре всего парит логотип. Знак клуба — два сложенных друг на друга блока в изометрии, поэтому я построил его как настоящий объект: два тёмных блока, один на другом, со светящимися красными гранями. Он медленно вращается, слегка покачивается и на компьютере наклоняется вслед за мышью. Камера тоже следует за мышью, на несколько сантиметров в каждую сторону, чтобы у комнаты была глубина, а не ощущение плоского плаката.</p>
+
+<p>Вот деталь, которая мне нравится больше всего. Комната держит ритм. Всё, что светится, — грани логотипа, неоновая стена и лазер — мягко пульсирует в 124 удара в минуту, обычный темп хауса. Вы ничего не слышите, но чувствуете — так же, как чувствуешь бас сквозь дверь, ещё не войдя. Подвал говорит это прямо: текущее время в Малаге и 124 BPM.</p>
+
+<p>В начале этого месяца я написал длинную шутку о Three.js — <a href="https://wellyington.github.io/journal/ru/articles/kazhdyi-sait-nachinaetsya-s-kuba/">каждый сайт начинается с куба</a>, — где говорил, что 3D заслуживает места на странице, только если у него есть работа. Здесь работа — атмосфера, а для клуба атмосфера — не украшение. Это и есть продукт.</p>
+
+<h2 id="один-экран-шесть-видов">один экран, шесть видов</h2>
+
+<p>На этом сайте нет прокрутки. Ни на главной, ни где-либо ещё. Сайт — это шесть видов внутри одного экрана: главная, зал, события, фото, артисты и контакты. Вы переходите между ними через меню, и комната при этом перестраивается. Логотип переплывает в новое место и под новым углом, фоновая фотография меняется с коротким глитчем, будто экран на мгновение теряет сигнал, а новый текст появляется с заголовком, который перемешивается на месте: буквы проскакивают через символы, прежде чем встать.</p>
+
+<p>У каждого вида свой адрес, так что можно поделиться прямой ссылкой на события, а кнопка «назад» на телефоне или в браузере возвращает к тому виду, где вы были, как и ожидается. Это важнее, чем кажется. Кто-то отправляет другу ссылку на ближайшие ночи — и друг должен попасть на ближайшие ночи, а не на главную, в которой ещё надо разобраться.</p>
+
+<p>На главной название клуба занимает низ экрана огромными буквами: THE контуром и CLUB сплошным белым, с перемешиванием букв при открытии страницы. Под ним одна строка: андеграундный клуб и концертная комната в старом городе Малаги; маленький танцпол, громкий звук, красный свет, никакого VIP. Каждые семь секунд фоновая фотография медленно меняется на другой снимок публики.</p>
+
+<p>А в углу — маленькая карточка со следующей ночью. День, дата, название, музыка и вход: четверг, 17-е, Fontango, живой хардвер, электро и эйсид, бесплатный список до часу ночи. Эта карточка — самое важное на сайте. Это ответ на первый вопрос, который любой задаёт о клубе, и он стоит на первом экране, со стрелкой к полному списку.</p>
+
+<h2 id="меню">меню</h2>
+
+<p>На компьютере шапка маленькая: логотип, пять ссылок и белая кнопка Guestlist со срезанным углом, как корешок билета. На телефоне меню открывает полноэкранную чёрную панель с пятью огромными жирными ссылками — The Venue, Events, Photos, Artists и Contact, — у каждой справа маленькая подпись машинописным шрифтом: room, nights, ring, booth, door. Внизу — адрес и Instagram.</p>
+
+<p><img src="/images/journal/100-days-day-26/02-menu.webp" alt="Меню, открытое на телефоне: полноэкранная чёрная панель с The Venue, Events, Photos, Artists и Contact крупными жирными буквами, у каждой маленькая подпись справа — room, nights, ring, booth и door, — внизу адрес и Instagram." />
+<em>Пять ссылок, пять маленьких слов и адрес.</em></p>
+
+<h2 id="одна-тёмная-комната-один-пульт">одна тёмная комната, один пульт</h2>
+
+<p>Вид зала объясняет, что это за место, одним абзацем: музыкальная комната на площади Сан-Франсиско, в историческом центре Малаги, живые выступления вечером, клубные ночи после полуночи, на компактном танцполе, где до пульта всегда несколько шагов.</p>
+
+<p>Затем четыре коротких факта, каждый под маленькой красной меткой. Пульт: сетап Pioneer DJ с местом для живого хардвера и модульных систем. Свет: красный неон, зеркальный шар и один лазер — вот и всё шоу. Вход: бесплатный список до часу ночи в отдельные ночи, через Fourvenue. Правила: уважайте танцпол и всех, кто на нём; нулевая терпимость к домогательствам.</p>
+
+<p>Последнему пункту место на сайте площадки — тем же размером, что и всё остальное, а не мелким шрифтом. Люди отчасти выбирают, где провести ночь, по тому, будут ли они там в безопасности. Сказать это на странице — часть приветствия.</p>
+
+<p>В этом виде логотип встаёт на торец, как стек колонок.</p>
+
+<p><img src="/images/journal/100-days-day-26/03-venue.webp" alt="Вид зала на телефоне и двух экранах компьютера: One dark room. One booth. — абзац о клубе и четыре факта о пульте, свете, входе и правилах, рядом логотип 3D, стоящий на торце." />
+<em>Один абзац и четыре факта: пульт, свет, вход, правила.</em></p>
+
+<h2 id="ближайшие-ночи">ближайшие ночи</h2>
+
+<p>Вид событий — список из пяти ближайших ночей, по строке на каждую: день и дата жирным, название ночи, короткая строка о музыке, маленькая белая метка, если есть что-то особенное, и кнопка List. Fontango — живой хардвер, электро и эйсид. Music Room — хаус, минимал и грув. Rojo — техно всю ночь. Prisma — квир-вечеринка от попа до хард-дэнса, с меткой «рады всем». Nochevieja — новогодняя ночь, с половины первого до закрытия.</p>
+
+<p>Список следит за собой сам. Сайт читает даты, прячет любую уже прошедшую ночь и всегда показывает пять следующих, так что у клуба никогда не окажется сайта, анонсирующего вечеринку прошлого месяца. Карточка следующей ночи на главной берётся из того же списка.</p>
+
+<p><img src="/images/journal/100-days-day-26/04-events.webp" alt="Вид событий на телефоне и двух экранах компьютера: Next nights — список из пяти ближайших ночей с датами, названиями, музыкой и кнопкой List в каждой строке, рядом лежащий 3D-логотип; ниже вид контактов." />
+<em>Пять ночей, по строке на каждую, и ничего из прошлого месяца.</em></p>
+
+<h2 id="ночи-в-кольце">ночи в кольце</h2>
+
+<p>Вид фотографий — тот, с которым люди будут играть. Семнадцать фотографий клуба стоят кольцом посреди комнаты, как флаеры, расклеенные вокруг колонны. Кольцо можно тянуть мышью, листать пальцем, крутить колёсиком мыши или проходить стрелками на клавиатуре. Счётчик в углу показывает, какая фотография впереди: 01 из 17. Нажмите на переднюю или на кнопку Open photo — и она откроется на весь экран, где можно листать дальше стрелками, свайпом или клавиатурой, а закрыть крестиком или клавишей Escape.</p>
+
+<p>На телефоне кольцо показывает по одной фотографии во всю ширину экрана, со счётчиком, двумя стрелками и красной кнопкой Open photo внизу. Ночи листаются, как флаеры на стене.</p>
+
+<p><img src="/images/journal/100-days-day-26/05-photos.webp" alt="Вид фотографий на телефоне и двух экранах компьютера: 3D-кольцо фотографий клуба, впереди толпа под зеркальным шаром и красным лазером, счётчик, стрелки и кнопка Open photo; на телефоне — одна фотография, открытая на весь экран, со счётчиком сверху." />
+<em>Семнадцать фотографий в кольце: тяните, листайте, используйте клавиши или откройте одну.</em></p>
+
+<p><img src="/images/journal/100-days-day-26/07-mobile-photos.webp" alt="Вид фотографий на телефоне и двух экранах компьютера: на телефоне — по одной фотографии со счётчиком 01 из 17, двумя стрелками и красной кнопкой Open photo; на компьютере — кольцо фотографий и вид зала." />
+<em>На телефоне кольцо превращается в одну фотографию за раз.</em></p>
+
+<h2 id="резиденты-и-гости">резиденты и гости</h2>
+
+<p>Вид артистов — короткий список имён, у каждого рядом мелким шрифтом стиль: Rosa Croma — хаус и диско; Kilómetro 0 — брейкс и электро; Nox &amp; Ámbar — техно бэк-ту-бэк; Hardware Club — живой модуляр; Ultravioleta — хард-грув; и Room Residents — до самого утра.</p>
+
+<p>Выберите имя — и комната отвечает. Фотография этого диджея появляется в наклонной рамке с красной кромкой, парящей в комнате, а фон за всем меняется на ту же фотографию, с тем же коротким глитчем. Под списком полезная строка: следующий сет артиста и его дата, взятые из списка событий, так что это всегда следующий сет, а не старый.</p>
+
+<p><img src="/images/journal/100-days-day-26/06-artists.webp" alt="Вид артистов на телефоне и двух экранах компьютера: Residents and guests — список из шести имён со стилями, фотография диджея в наклонной красной рамке, парящей в комнате, и строка Next set: Fontango, четверг 17.12 под списком." />
+<em>Выберите имя — и фотография вплывает в комнату.</em></p>
+
+<p><img src="/images/journal/100-days-day-26/08-mobile-artists.webp" alt="Вид артистов на телефоне и компьютере: на телефоне — список под парящей фотографией диджея со строкой Next set: Music Room, пятница 18.12; на компьютере — список событий." />
+<em>Следующий сет для каждого имени, взятый из календаря.</em></p>
+
+<h2 id="найдите-дверь">найдите дверь</h2>
+
+<p>Вид контактов — адрес жирным: Plaza de San Francisco, 8, 29008 Málaga. Строка под ним предупреждает, что время открытия и сетов меняется от ночи к ночи, так что стоит смотреть каждое событие. Затем четыре плитки: маршрут, который открывает адрес в Картах; Instagram, @theclubmlg; кнопка звонка с номером телефона; и букинг, где сказано просто: пришлите свой микс в директ. Последняя плитка — для диджеев и музыкантов, которые хотят там играть, и она говорит им ровно, что делать.</p>
+
+<p>Подвал идёт по низу каждого вида: адрес слева, время в Малаге и темп посередине, справа Instagram и маленькая строка о том, что сайт сделал я.</p>
+
+<p><img src="/images/journal/100-days-day-26/09-contact.webp" alt="Вид контактов на телефоне и двух экранах компьютера: Find the door. — адрес на площади Сан-Франсиско, примечание о том, что вход и время сетов меняются каждую ночь, и четыре плитки: маршрут, Instagram, звонок и букинг." />
+<em>Адрес и четыре способа добраться до двери.</em></p>
+
+<h2 id="детали">детали</h2>
+
+<p>Шрифт — Inter Tight, тяжёлый и плотно собранный, для всего, что должно бить: название, заголовки, названия ночей. Мелкие подписи, счётчик, часы и метки набраны JetBrains Mono — машинописным шрифтом, похожим на надписи на микшере или время сета, напечатанное на браслете.</p>
+
+<p>Цвет — почти сплошной чёрный и один красный, красный неона. Фоновые фотографии обработаны в тон ему, так что снимки самого клуба выглядят так, будто все сделаны под одним светом.</p>
+
+<p>Страница открывается коротким чёрным экраном загрузки с надписью opening the room и процентами, пока грузятся фотографии и 3D-сцена. Если что-то пойдёт не так, он никого не задержит дольше двенадцати секунд.</p>
+
+<p>Если вы попросили устройство уменьшить движение, глитчи и перемешивание букв отключаются, логотип перестаёт покачиваться, лазер замирает, а фото на главной перестаёт меняться само. Если телефон или компьютер вообще не умеет рисовать 3D, все виды продолжают работать: текст, меню, события, артисты, контактные плитки и счётчик фотографий со стрелками и полноэкранным просмотром. Комната перестаёт рисоваться, когда вы переключаетесь на другую вкладку, так что не сажает батарею в фоне.</p>
+
+<h2 id="что-это-за-сайт-и-что-дальше">что это за сайт и что дальше</h2>
+
+<p>Материалы самого клуба есть на странице: адрес, телефон, Instagram, правила входа и поведения, логотип и все фотографии, публика и диджеи. Всё, о чём просила задача, на месте: никакой прокрутки, логотип, фотографии позади контента и меню, которое работает одним пальцем.</p>
+
+<p>Новое — сама комната: их фотографии, их красный, их логотип, ставший объектом, и афиша, которая следит за собой сама.</p>
+
+<p>У меня нет цифр по посещениям или записям в список, и я не буду их придумывать. Чтобы довести сайт до конца, дальше нужно: связать кнопку List каждой ночи напрямую с её списком на Fourvenue — сейчас она ведёт в Instagram клуба; простой способ, чтобы клуб сам добавлял ночи следующей недели, не трогая код; и собственный домен, чтобы у клуба наконец появился адрес в интернете, а не только на площади Сан-Франсиско.</p>
+
+<h2 id="двадцать-шесть-готово">двадцать шесть готово</h2>
+
+<p>Клубу, который жил только в Instagram, не нужно превращаться в компанию с сайтом. Ему нужна дверь в интернете, похожая на настоящую: тёмная, громкая, немного красного света и ясный ответ на то, что сегодня и как войти.</p>
+
+<p>Этот сайт — одна тёмная комната, которая держит ритм в 124 BPM, ставит следующую ночь на первый экран и позволяет листать ночи, как флаеры на стене.</p>
+
+<p>Я веб-дизайнер из Эстепоны на Коста-дель-Соль, проектирую и делаю сайты для бизнеса в Испании и других странах — от Сент-Хелиера до площади Сан-Франсиско. Если это похоже на ваш бизнес, напишите мне через <a href="https://wellyington.github.io/ru/">основной сайт</a>. Расскажите, чем вы занимаетесь и где, и я отвечу понятным языком. Сайт <a href="https://wellyington.github.io/challenge/day26/">здесь</a>, а клуб в Instagram — <a href="https://www.instagram.com/theclubmlg/">здесь</a>. Двадцать шесть готово, осталось семьдесят четыре.</p>
+
+      <p class="fin" aria-label="Конец записи">конец.</p>
+    </div>
+  </div><div class="rail entry-tags">
+    <span class="label">рубрики</span>
+    <ul class="chips"><li>100 дней</li><li>кейс</li><li>ночной клуб</li><li>three.js</li><li>веб-дизайн</li></ul>
+  </div><nav class="rail pager" aria-label="ещё записи."><a class="pager-cell rollable" href="/journal/ru/articles/brendy-kotorye-zapominayutsya/">
+      <span class="label">← предыдущая</span>
+      <span class="pager-title">бренды, которые запоминаются<span class="dot">.</span></span>
+    </a><span class="pager-cell pager-cell--next pager-cell--empty"><span class="label">последняя запись.</span></span></nav>
+</article><section class="section section--last" aria-labelledby="more-title">
+  <div class="rail section-head">
+    <span class="label">Читайте дальше</span>
+    <h2 id="more-title" class="h-section">ещё записи.</h2>
+  </div>
+  <div class="rail">
+    <ul class="cards"><li class="card"><a href="/journal/ru/articles/brendy-kotorye-zapominayutsya/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-25/10-landscape.webp" alt="Обложка кейса Quints Design Co.: Design Challenge Day 25, Brand and web studio, Jersey, компьютер с иллюстрированными наклейками вокруг терракотовой 3D-звезды рядом с заголовком Your brand shouldn't be holding you back и телефон с открытым терракотовым меню." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 029</span>
+</div>
+<span class="label">100 дней · 14.12.26</span><span class="card-title">бренды, которые запоминаются<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/ru/articles/stroim-vash-zamysel/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-24/10-landscape.webp" alt="Обложка кейса Sart Obra: Design Challenge Day 24, Builders in Xàbia, компьютер в тёмной теме с виллой, нарисованной терракотовыми линиями, рядом с заголовком We build your vision, и телефон с открытым меню, переключателем языка и кнопкой темы." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 027</span>
+</div>
+<span class="label">100 дней · 13.12.26</span><span class="card-title">строим ваш замысел<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/ru/articles/masterskie-bez-prostoya/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-23/10-landscape.webp" alt="Обложка кейса Davies Automotive Equipment: Design Challenge Day 23, Hoists, stackers and fitouts, компьютер с 3D-подъёмником с двумя стойками и машиной на тёмно-красном полу мастерской под заголовком Workshops that keep turning, рядом телефон с полноэкранным меню." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 026</span>
+</div>
+<span class="label">100 дней · 12.12.26</span><span class="card-title">мастерские без простоя<span class="dot">.</span></span></a></li></ul>
+  </div>
+</section>
+  </main>
+
+  <footer class="foot"><div class="foot-banner">
+    <img src="/images/footer-city.webp" alt="" loading="lazy" decoding="async">
+    <p class="label">Независимый дизайн · Пишу открыто</p>
+  </div><nav class="foot-nav" aria-label="Footer"><a href="/journal/ru/" class="rollable"><span class="roll"><span>журнал</span><span aria-hidden="true">журнал</span></span>
+    </a><a href="/journal/ru/archive/" class="rollable"><span class="roll"><span>архив</span><span aria-hidden="true">архив</span></span>
+    </a><a href="/journal/ru/about/" class="rollable"><span class="roll"><span>обо мне</span><span aria-hidden="true">обо мне</span></span>
+    </a><a href="https://wellyington.github.io/ru/" target="_blank" rel="noopener" class="rollable"><span class="roll"><span>основной сайт</span><span aria-hidden="true">основной сайт</span></span>
+    </a></nav>
+
+  <div class="rail rail--light">
+    <div class="foot-cols">
+      <div class="foot-col">
+        <p class="label">в других местах</p>
+        <ul class="foot-social"><li><a href="https://x.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>X</span><span aria-hidden="true">X</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://instagram.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>Instagram</span><span aria-hidden="true">Instagram</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://www.linkedin.com/in/wellyington/" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="/journal/ru/feed.xml" class="rollable"><span class="roll"><span>RSS</span><span aria-hidden="true">RSS</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-col--right">
+        <p class="label">напишите мне</p>
+        <a class="foot-mail" href="mailto:welly.almeida@gmail.com">welly.almeida@gmail.com</a>
+        <p class="foot-small">Я читаю все ответы. Каждый.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="wordmark-xl" aria-hidden="true">Wellyington</p><nav class="foot-legal" aria-label="Правовая информация">
+    <a href="/ru/privacy/">Конфиденциальность</a>
+    <a href="/ru/cookies/">Cookies</a>
+    <a href="/ru/terms/">Правовая информация</a>
+    <a href="#" data-cookie-settings>Настройки cookies</a>
+  </nav>
+
+  <div class="foot-colophon">
+    <span>© 2026 Wellyington</span>
+    <span>Набрано Space Grotesk · Собрано на Jekyll</span>
+    <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
+  </div>
+</footer>
+
+
+  <div class="hover-peek" aria-hidden="true" data-peek><img alt=""></div>
+  <script src="/journal/assets/js/journal.js" defer></script>
+</body>
+</html>
