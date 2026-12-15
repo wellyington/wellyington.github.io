@@ -639,7 +639,7 @@ try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'hig
 if(renderer){
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const small=Math.min(innerWidth,innerHeight)<700;
-const N=small?150:260, M=small?140:180, V=N*M;
+const N=small?210:340, M=small?140:180, V=N*M;
 
 /* ---------- ONE LINE ----------
    The whole page is drawn by a single continuous pen line, like the logo signature:
@@ -724,7 +724,8 @@ function layout(){
     const sc=portrait?Math.min(1,visW*st.mob/L.width):c[3];
     const ox=portrait?0:c[0]*(rtl?-1:1),oy=portrait?c[2]:c[1];
     if(k===3)frieze=L.width*sc;
-    const W=L.strokes.map(p=>p.map(q=>{const x=ox+q[0]*sc,y=oy+q[1]*sc;const z=st.kind==='ill'?st.depth*(.6*Math.sin(q[0]*.85+.6)+.4*Math.cos(q[1]*1.25-.3)):0;return[x,y,z,q[2]*sc]}));
+    const ILLW=portrait?.024:.032; // stroke weight for the illustrations, close to the logo's thin wave
+    const W=L.strokes.map(p=>p.map(q=>{const x=ox+q[0]*sc,y=oy+q[1]*sc;const z=st.kind==='ill'?st.depth*(.6*Math.sin(q[0]*.85+.6)+.4*Math.cos(q[1]*1.25-.3)):0;return[x,y,z,st.kind==='ill'?ILLW:q[2]*sc]}));
     // order strokes as one pen would: always continue with the nearest stroke end
     const left=W.map((p,i)=>i),ord=[];let cp=cur;
     if(st.kind==='wave'){left.sort((a,b)=>Math.min(...W[a].map(q=>q[0]))-Math.min(...W[b].map(q=>q[0])));for(const i of left){let p=W[i];if(Math.hypot(p[p.length-1][0]-cp[0],p[p.length-1][1]-cp[1])<Math.hypot(p[0][0]-cp[0],p[0][1]-cp[1]))p=p.slice().reverse();ord.push(p);cp=p[p.length-1]}}
@@ -737,7 +738,7 @@ function layout(){
     SS[k]=run;
     for(const p of ord){const l=len(p);
       if(st.kind==='wave'){for(let ln=0;ln<st.lanes;ln++)items.push({p,D0:run,Dl:l,stg:k,kind:0,lane:(ln-(st.lanes-1)/2)/(st.lanes-1)*.92})}
-      else items.push({p,D0:run,Dl:l,stg:k,kind:1,lane:0});
+      else{const IL=small?3:4;for(let ln=0;ln<IL;ln++)items.push({p,D0:run,Dl:l,stg:k,kind:1,lane:(ln-(IL-1)/2)/(IL-1)*.92})}
       run+=l; // one pen: the next stroke starts where this one ends
     }
     SE[k]=run;cur=ord[ord.length-1][ord[ord.length-1].length-1];
