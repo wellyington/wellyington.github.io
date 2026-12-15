@@ -731,6 +731,18 @@ function bridge(a,b){ // the pen travelling between drawings, with a cursive cur
   const mx=a[0]+dx*.5+px*r,my=a[1]+dy*.5+py*r,lp=th=>[mx+r*(ux*Math.sin(th)-px*Math.cos(th)),my+r*(uy*Math.sin(th)-py*Math.cos(th)),.35];
   return spline([[a[0],a[1],a[2]||0],at(.2,L*.14),lp(0),lp(Math.PI*.5),lp(Math.PI),lp(Math.PI*1.5),lp(Math.PI*2.05),at(.8,-L*.1),[b[0],b[1],b[2]||0]],14);
 }
+function brush(p,base,seed){ // painted feel: touch-down/lift-off taper, calligraphic nib, slow pressure swell
+  const n=p.length;if(n<2)return p;
+  const cs=[0];for(let i=1;i<n;i++)cs.push(cs[i-1]+Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]));
+  const T=cs[n-1];if(T<1e-4)return p;
+  const NIB=.62,raw=p.map((q,i)=>{const a=p[Math.max(0,i-1)],b=p[Math.min(n-1,i+1)];return Math.abs(Math.sin(Math.atan2(b[1]-a[1],b[0]-a[0])-NIB))});
+  const R=Math.max(2,Math.round(n*.04)),nib=raw.map((_,i)=>{let s=0,c=0;for(let k=Math.max(0,i-R);k<=Math.min(n-1,i+R);k++){s+=raw[k];c++}return s/c});
+  const tp=Math.min(.22,T*.3),ph=seed*1.7;
+  return p.map((q,i)=>{const d=cs[i],e=Math.min(d,T-d);
+    const taper=.3+.7*sm(clamp(e/tp));
+    const swell=1+.2*Math.sin(d*2.6+ph)+.08*Math.sin(d*7.3+ph*2.1);
+    return[q[0],q[1],q[2],base*1.12*taper*(.42+.9*nib[i])*swell]});
+}
 function len(p){let l=0;for(let k=1;k<p.length;k++)l+=Math.hypot(p[k][0]-p[k-1][0],p[k][1]-p[k-1][1]);return l}
 
 function layout(){
@@ -743,7 +755,7 @@ function layout(){
     const ox=portrait?0:c[0],oy=portrait?c[2]:c[1];
     if(k===3)frieze=L.width*sc;
     const ILLW=portrait?.02:.024; // crisp illustration stroke, a touch lighter than the logo's thin wave
-    const W=L.strokes.map(p=>p.map(q=>{const x=ox+q[0]*sc,y=oy+q[1]*sc;const z=st.kind==='ill'?st.depth*(.6*Math.sin(q[0]*.85+.6)+.4*Math.cos(q[1]*1.25-.3)):0;return[x,y,z,st.kind==='ill'?ILLW:q[2]*sc]}));
+    const W=L.strokes.map((p,si)=>{const o=p.map(q=>{const x=ox+q[0]*sc,y=oy+q[1]*sc;const z=st.kind==='ill'?st.depth*(.6*Math.sin(q[0]*.85+.6)+.4*Math.cos(q[1]*1.25-.3)):0;return[x,y,z,st.kind==='ill'?ILLW:q[2]*sc]});return st.kind==='ill'?brush(o,ILLW,si):o});
     // order strokes as one pen would: always continue with the nearest stroke end
     const left=W.map((p,i)=>i),ord=[];let cp=cur;
     if(st.kind==='wave'){left.sort((a,b)=>Math.min(...W[a].map(q=>q[0]))-Math.min(...W[b].map(q=>q[0])));for(const i of left){let p=W[i];if(Math.hypot(p[p.length-1][0]-cp[0],p[p.length-1][1]-cp[1])<Math.hypot(p[0][0]-cp[0],p[0][1]-cp[1]))p=p.slice().reverse();ord.push(p);cp=p[p.length-1]}}
