@@ -21,7 +21,7 @@
 /*
 VOICE   — confident, quiet, expensive. A Riyadh studio that lets the work move and the type stay still.
 IDEA    — the brand as matter in perpetual transformation: one object of red lines that morphs as you read.
-PICTURE — a full-bleed Three.js line sculpture: Ribbon → Field → Prism → Dune → Star, scroll-driven.
+PICTURE — Three.js lines drawn from the brand: the logo waves, then the four illustrations, morphing on scroll.
 COLOUR & TYPE — oxblood night, signal red, bone white; one full-red field. Archivo wide/thin + IBM Plex Sans Arabic.
 LAYOUT  — fixed canvas under transparent bands; sharp hairlines, zero radius, stage index on the edge.
 */
@@ -306,7 +306,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
     <a href="#why" data-t="navWhy">Why Morph</a><a href="#disciplines" data-t="navDisc">Disciplines</a><a href="#work" data-t="navWork">Work</a><a href="#contact" data-t="navContact">Contact</a>
   </nav>
   <button class="lang" type="button" lang="ar">عربي</button>
-  <span class="stage-m" id="stageM" aria-hidden="true">Ribbon</span>
+  <span class="stage-m" id="stageM" aria-hidden="true">Waves</span>
   <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
 </header>
 
@@ -321,7 +321,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 </div>
 
 <ul class="hud" id="hud" aria-hidden="true">
-  <li class="on"><b>Ribbon</b></li><li><b>Field</b></li><li><b>Prism</b></li><li><b>Dune</b></li><li><b>Star</b></li>
+  <li class="on"><b>Waves</b></li><li><b>Voices</b></li><li><b>Faces</b></li><li><b>Studio</b></li><li><b>People</b></li>
 </ul>
 
 <main>
@@ -409,6 +409,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
 </footer>
 
+<script src="shapes.js"></script>
 <script type="importmap">{"imports":{"three":"/challenge/day13/vendor/three.module.min.js"}}</script>
 <script src="projects.js"></script>
 <script>
@@ -547,49 +548,93 @@ document.addEventListener('pointerover',e=>cur.classList.toggle('big',!!e.target
 <script type="module">
 let THREE;
 try{THREE=await import('three')}catch(e){document.documentElement.classList.add('no-gl')}
-if(THREE){
+const ART=window.DAMORPH_SHAPES;
+if(THREE&&ART){
 const canvas=document.getElementById('gl');
 let renderer;
 try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'})}catch(e){document.documentElement.classList.add('no-gl')}
 if(renderer){
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const small=Math.min(innerWidth,innerHeight)<700;
-const N=small?84:140, M=small?110:170, V=N*M, TAU=Math.PI*2;
+const N=small?96:160, M=small?140:180, V=N*M;
 
-/* ---------- five shapes, each N lines of M points ---------- */
-const SHAPES=[
-  // Ribbon — a Möbius strip: transformation without end
-  (u,v)=>{const s=v*TAU,w=(u-.5)*1.25,R=1.45,c=Math.cos(s/2);return[(R+w*c)*Math.cos(s),(R+w*c)*Math.sin(s)*.92,w*Math.sin(s/2)]},
-  // Field — loose matter, fabric in wind
-  (u,v,i)=>{const x=(v-.5)*7.5,y=(u-.5)*4.6;return[x,y+.32*Math.sin(v*7+u*17)+.12*Math.sin(v*23-i),.9*Math.sin(v*4.2+u*8.5)+.4*Math.cos(u*13-v*3)]},
-  // Prism — square rings stacked: structure, sharp corners
-  (u,v)=>{const y=(u-.5)*2.7,h=1.08,p=(v*4)%4,k=Math.floor(p),f=p-k;const C=[[h,h],[-h,h],[-h,-h],[h,-h],[h,h]];const a=C[k],b=C[k+1];return[a[0]+(b[0]-a[0])*f,y,a[1]+(b[1]-a[1])*f]},
-  // Dune — the desert at AlUla, lines as ridges
-  (u,v)=>{const x=(v-.5)*8,z=(u-.5)*6;const y=-1.05+.55*Math.sin(x*1.1+z*.8)+.28*Math.sin(x*2.6-z*1.7)+.18*Math.cos(z*3.1+x*.4)-z*.12;return[x,y,z]},
-  // Star — the eight-point star as a faceted crystal
-  (u,v)=>{const y=(u-.5)*2.9,q=Math.abs(y)/1.45,sc=1.3*(1-Math.pow(q,1.35)*.94);const p=(v*16)%16,k=Math.floor(p),f=p-k;
-    const pt=j=>{const a=j*TAU/16,r=(j%2?.62:1)*sc;return[Math.cos(a)*r,Math.sin(a)*r]};const a=pt(k),b=pt(k+1);return[a[0]+(b[0]-a[0])*f,y,a[1]+(b[1]-a[1])*f]}
+/* ---------- the brand's own forms, traced from the logo and illustrations ----------
+   Every scene is drawn by the same N strands of M points, so the lines can fly from one form into the next.
+   kind 'wave': the logo's waves (no letters), as bundles of parallel lines with swells travelling through them.
+   kind 'ill' : an illustration, its strokes floating in layered depth. */
+const STAGES=[
+  {name:'Waves',  art:'waves',  kind:'wave', h:1.95, mob:1.45, copies:small?5:7, spread:.026},
+  {name:'Voices', art:'crowd',  kind:'ill',  h:3.9,  mob:.95,  depth:.7},
+  {name:'Faces',  art:'trio',   kind:'ill',  h:3.9,  mob:.95,  depth:.6},
+  {name:'Studio', art:'studio', kind:'ill',  h:1.7,  mob:2.1,  depth:.5},
+  {name:'People', art:'crowd2', kind:'ill',  h:3.6,  mob:.95,  depth:.7}
 ];
-const NAMES=['Ribbon','Field','Prism','Dune','Star'];
-//          spin tilt noise offX(d) offY(d) offY(m) scale opacity(d) opacity(m)
-const CFG=[[.10,.95,.025,.9,0,1.05,1,.92,.95],[0,0,.06,0,0,0,1,.7,.5],[.16,.42,.015,1.85,0,.3,1,.92,.32],[0,0,.03,0,0,-.2,1,.9,.75],[.14,.32,.015,2.05,.75,.6,.72,.92,.45]];
-const PAL=[['#200000','#ff0000','#4a0606'],['#950101','#ff3b52','#3d0000'],['#3d0000','#ff0000','#950101'],['#e6e7e2','#f63f5a','#efb3bc'],['#200000','#f63f5a','#4a0606']].map(p=>p.map(c=>new THREE.Color(c)));
+//          sway tilt offX(d) offY(d) offY(m) scale(d) opacity(d) opacity(m)
+const CFG=[[.24,.14, 0,  .95, 1.05, 1,  .96,.95],
+           [.2, 0,  2.5, -.05, .15, .9, .9, .42],
+           [.22,0,  2.25,-.15,.2,  1,  .92,.38],
+           [.12,.08, 0, -1.7,-1.55, 1,  .9, .7 ],
+           [.2, 0,  2.55, 1.05, .45, .78, .62, .4 ]];
+//          background, near line, far line, light pulse
+const PAL=[['#200000','#ff5c74','#8c1a2c','#ffd6dd'],
+           ['#950101','#ffffff','#ff97a4','#ffffff'],
+           ['#3d0000','#ff5c74','#a31f34','#ffd6dd'],
+           ['#e6e7e2','#ef3f59','#f3a6b2','#a0102a'],
+           ['#200000','#ff5c74','#7a1424','#ffd6dd']].map(p=>p.map(c=>new THREE.Color(c)));
+const NAMES=STAGES.map(s=>s.name);
 
-const base=SHAPES.map(fn=>{const a=new Float32Array(V*3);for(let i=0;i<N;i++)for(let j=0;j<M;j++){const r=fn(i/(N-1),j/(M-1),i),o=(i*M+j)*3;a[o]=r[0];a[o+1]=r[1];a[o+2]=r[2]}return a});
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+function resample(pts,n){ // even spacing along the polyline
+  const L=[0];for(let k=1;k<pts.length;k++)L.push(L[k-1]+Math.hypot(pts[k][0]-pts[k-1][0],pts[k][1]-pts[k-1][1]));
+  const T=L[L.length-1]||1e-6,out=[];let s=0;
+  for(let q=0;q<n;q++){const d=T*q/(n-1);while(s<pts.length-2&&L[s+1]<d)s++;const f=(d-L[s])/((L[s+1]-L[s])||1e-6);
+    out.push([pts[s][0]+(pts[s+1][0]-pts[s][0])*f,pts[s][1]+(pts[s+1][1]-pts[s][1])*f,d])}
+  return out;
+}
+function build(st){
+  const src=ART[st.art],H=st.h,P=new Float32Array(V*3),AL=new Float32Array(V),NX=new Float32Array(V),NY=new Float32Array(V),S=new Float32Array(V),O=new Float32Array(V),PH=new Float32Array(V);
+  let items=[];
+  const base=src.paths.map(a=>{const p=[];for(let k=0;k<a.length;k+=2)p.push([a[k]/1000*H,a[k+1]/1000*H]);return p});
+  const copies=st.kind==='wave'?st.copies:1;
+  for(let c=0;c<copies;c++)base.forEach((p,k)=>{
+    let len=0;for(let q=1;q<p.length;q++)len+=Math.hypot(p[q][0]-p[q-1][0],p[q][1]-p[q-1][1]);
+    items.push({p,len,off:copies>1?(c-(copies-1)/2)*st.spread:0,z:st.kind==='ill'?(rnd()-.5)*st.depth:0,ph:rnd()*6.283,k})});
+  let avail=V-items.length*2-N;
+  while(avail<items.length*3&&items.length>1){items.sort((x,y)=>y.len-x.len);items.pop();avail=V-items.length*2-N}
+  const tot=items.reduce((a,b)=>a+b.len,0),dens=avail/tot;
+  let s=0,j=0,v=0,last=null,run=0;
+  const put=(x,y,z,a,nx,ny,ss,o,ph)=>{if(s>=N)return false;v=s*M+j;P[v*3]=x;P[v*3+1]=y;P[v*3+2]=z;AL[v]=a;NX[v]=nx;NY[v]=ny;S[v]=ss;O[v]=o;PH[v]=ph;last=[x,y,z,nx,ny,ss,o,ph];j++;if(j===M){s++;j=0}return true};
+  for(const it of items){
+    if(s>=N)break;
+    const n=Math.max(2,Math.floor(it.len*dens)),R=resample(it.p,n);
+    const nrm=q=>{const a=R[Math.max(0,q-1)],b=R[Math.min(n-1,q+1)];const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;return[-dy/l,dx/l]};
+    if(j>0){if(j+2>=M){const cur=s;while(s===cur)put(last[0],last[1],last[2],0,last[3],last[4],last[5],last[6],last[7])}else{put(last[0],last[1],last[2],0,last[3],last[4],last[5],last[6],last[7]);const n0=nrm(0);put(R[0][0],R[0][1],it.z,0,n0[0],n0[1],run,it.off,it.ph)}}
+    for(let q=0;q<n;q++){
+      if(j===0&&q>0&&last){if(!put(last[0],last[1],last[2],1,last[3],last[4],last[5],last[6],last[7]))break}
+      const nn=nrm(q);if(!put(R[q][0],R[q][1],it.z,1,nn[0],nn[1],run+R[q][2],it.off,it.ph))break;
+    }
+    run+=it.len;
+  }
+  if(last)while(s<N)put(last[0],last[1],last[2],0,last[3],last[4],last[5],last[6],last[7]);
+  let w=0;for(const p of base)for(const q of p)w=Math.max(w,Math.abs(q[0]));
+  return{P,AL,NX,NY,S,O,PH,kind:st.kind,width:w*2};
+}
+const shapes=STAGES.map(build);
 
 const geo=new THREE.BufferGeometry();
-const pos=new Float32Array(V*3),col=new Float32Array(V*3);
+const pos=new Float32Array(V*3),col=new Float32Array(V*4);
 geo.setAttribute('position',new THREE.BufferAttribute(pos,3).setUsage(THREE.DynamicDrawUsage));
-geo.setAttribute('color',new THREE.BufferAttribute(col,3).setUsage(THREE.DynamicDrawUsage));
+geo.setAttribute('color',new THREE.BufferAttribute(col,4).setUsage(THREE.DynamicDrawUsage));
 const idx=new Uint16Array(N*(M-1)*2);let q=0;
 for(let i=0;i<N;i++)for(let j=0;j<M-1;j++){idx[q++]=i*M+j;idx[q++]=i*M+j+1}
 geo.setIndex(new THREE.BufferAttribute(idx,1));
-geo.boundingSphere=new THREE.Sphere(new THREE.Vector3(),10);
-const mat=new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:.92});
-const lines=new THREE.LineSegments(geo,mat);
-const scene=new THREE.Scene();scene.add(lines);
+geo.boundingSphere=new THREE.Sphere(new THREE.Vector3(),12);
+const mat=new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:.95,depthWrite:false});
+const group=new THREE.Group();
+const lines=new THREE.LineSegments(geo,mat),lines2=new THREE.LineSegments(geo,mat); // second pass gives the strokes weight
+lines2.position.set(.0055,-.0045,0);group.add(lines,lines2);
+const scene=new THREE.Scene();scene.add(group);
 const cam=new THREE.PerspectiveCamera(40,1,.1,100);cam.position.set(0,0,7.2);
-
 function size(){const w=innerWidth,h=innerHeight;renderer.setPixelRatio(Math.min(devicePixelRatio,small?1.75:2));renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
 size();addEventListener('resize',size);
 
@@ -604,74 +649,82 @@ let lastY=scrollY;
 const secs=[...document.querySelectorAll('main .sec')];
 const hud=[...document.querySelectorAll('#hud li')],stageM=document.getElementById('stageM');
 function target(){let p=0;const vh=innerHeight;for(let i=1;i<secs.length;i++){const t=(vh*.92-secs[i].getBoundingClientRect().top)/(vh*.65);p+=Math.max(0,Math.min(1,t))}return p}
-let P=target(),act=-1,twist=0;
+let P=target(),act=-1,rip=0;
 const clamp=x=>x<0?0:x>1?1:x,sm=x=>x*x*(3-2*x);
-const cA=new THREE.Color(),cN=new THREE.Color(),cF=new THREE.Color(),cBg=new THREE.Color();
-
+const cN=new THREE.Color(),cF=new THREE.Color(),cH=new THREE.Color(),cBg=new THREE.Color();
+const A3=[0,0,0],B3=[0,0,0];
+function place(sh,v,time,cy,sy,cx,sx,out){ // shape vertex with its own motion, then its own rotation
+  let x=sh.P[v*3],y=sh.P[v*3+1],z=sh.P[v*3+2];
+  if(sh.kind==='wave'){
+    const ph=sh.S[v]*2.6-time*2.2,sw=Math.sin(ph),o=sh.O[v]*(1+.7*sw);
+    x+=sh.NX[v]*o;y+=sh.NY[v]*o;z+=sh.O[v]*1.3*Math.cos(ph)+.2*Math.sin(sh.S[v]*.9-time*.8);
+  }else{
+    const ph=sh.PH[v];y+=.025*Math.sin(time*.9+ph);z+=.16*Math.sin(time*.55+ph*1.7);
+  }
+  const x1=x*cy+z*sy,z1=-x*sy+z*cy;
+  out[0]=x1;out[1]=y*cx-z1*sx;out[2]=y*sx+z1*cx;
+}
 const t0=performance.now();
 function frame(now){
   if(document.documentElement.classList.contains('menu-open')&&now-(window.__mo||0)>800){requestAnimationFrame(frame);return}
   const time=(now-t0)/1000*(reduce?.25:1);
-  const intro=reduce?1:clamp((now-t0)/2200);
-  // scroll energy
-  energy=Math.min(1.4,energy+Math.abs(scrollY-lastY)*.0016);lastY=scrollY;
-  energy*=.94;
+  const intro=reduce?1:clamp((now-t0)/2600);
+  energy=Math.min(1.4,energy+Math.abs(scrollY-lastY)*.0016);lastY=scrollY;energy*=.94;
   P+=(target()-P)*(reduce?1:.075);
   const a=Math.min(3,Math.floor(P)),t=clamp(P-a),b=a+1,G=sm(t);
-  const A=base[a],B=base[b],ca=CFG[a],cb=CFG[b];
+  const SA=shapes[a],SB=shapes[b],ca=CFG[a],cb=CFG[b];
   const r=Math.round(P);
   if(r!==act){act=r;hud.forEach((h,i)=>h.classList.toggle('on',i===r));stageM.textContent=NAMES[r];document.body.classList.toggle('field',r===1);document.body.classList.toggle('deep',r===2);document.body.classList.toggle('light',r===3)}
-  // palette
   cBg.copy(PAL[a][0]).lerp(PAL[b][0],G);renderer.setClearColor(cBg);
-  cN.copy(PAL[a][1]).lerp(PAL[b][1],G);cF.copy(PAL[a][2]).lerp(PAL[b][2],G);
-  // per-shape rotation
-  const ay=time*ca[0]+a*.6,by=time*cb[0]+b*.6;
-  const sya=Math.sin(ay),cya=Math.cos(ay),sxa=Math.sin(ca[1]),cxa=Math.cos(ca[1]);
-  const syb=Math.sin(by),cyb=Math.cos(by),sxb=Math.sin(cb[1]),cxb=Math.cos(cb[1]);
-  // discipline twist on the prism
+  cN.copy(PAL[a][1]).lerp(PAL[b][1],G);cF.copy(PAL[a][2]).lerp(PAL[b][2],G);cH.copy(PAL[a][3]).lerp(PAL[b][3],G);
+  const ya=Math.sin(time*.23)*ca[0],yb=Math.sin(time*.23+1)*cb[0];
+  const cya=Math.cos(ya),sya=Math.sin(ya),cxa=Math.cos(ca[1]),sxa=Math.sin(ca[1]);
+  const cyb=Math.cos(yb),syb=Math.sin(yb),cxb=Math.cos(cb[1]),sxb=Math.sin(cb[1]);
   const w2=Math.max(0,1-Math.abs(P-2)),d=window.__disc;
-  twist+=(((d>=0?.35+d*.22:0)+(Math.sin(time*.5)*.12))*w2-twist)*.05;
-  const amp=ca[2]+(cb[2]-ca[2])*G+energy*.07;
+  rip+=((d>=0?.14:0)*w2-rip)*.05;
+  const amp=energy*.012;
   for(let i=0;i<N;i++){
     const u=i/(N-1);
     const lt=sm(clamp(t*1.6-u*.6));
-    const bulge=1+Math.sin(lt*Math.PI)*.32;
-    const ii=sm(clamp(intro*1.7-u*.7));
-    const sc=(.15+.85*ii)*bulge;
+    const bulge=1+Math.sin(lt*Math.PI)*.22;
+    const swirl=Math.sin(lt*Math.PI)*.9;
+    const doA=lt<1,doB=lt>0;
     for(let j=0;j<M;j++){
-      const o=(i*M+j)*3;
-      // A
-      let x=A[o],y=A[o+1],z=A[o+2];
-      let x1=x*cya+z*sya,z1=-x*sya+z*cya;
-      const ya=y*cxa-z1*sxa,za=y*sxa+z1*cxa,xa=x1;
-      // B
-      x=B[o];y=B[o+1];z=B[o+2];
-      x1=x*cyb+z*syb;z1=-x*syb+z*cyb;
-      const yb=y*cxb-z1*sxb,zb=y*sxb+z1*cxb,xb=x1;
-      let X=xa+(xb-xa)*lt,Y=ya+(yb-ya)*lt,Z=za+(zb-za)*lt;
-      // twist
-      if(twist>.001){const tw=twist*Y,s=Math.sin(tw),c=Math.cos(tw);const nx=X*c+Z*s;Z=-X*s+Z*c;X=nx}
-      // living noise
-      X+=amp*Math.cos(j*.07-time*1.1+i*.31);
-      Y+=amp*Math.sin(j*.09+time*1.3+i*.73);
-      X*=sc;Y*=sc;Z*=sc;
-      pos[o]=X;pos[o+1]=Y;pos[o+2]=Z;
-      const k=clamp(.5+Z*.28);
-      col[o]=cF.r+(cN.r-cF.r)*k;col[o+1]=cF.g+(cN.g-cF.g)*k;col[o+2]=cF.b+(cN.b-cF.b)*k;
+      const v=i*M+j,o=v*3,o4=v*4;
+      if(doA)place(SA,v,time,cya,sya,cxa,sxa,A3);
+      if(doB)place(SB,v,time,cyb,syb,cxb,sxb,B3);
+      let X,Y,Z,al;
+      if(!doB){X=A3[0];Y=A3[1];Z=A3[2];al=SA.AL[v]}
+      else if(!doA){X=B3[0];Y=B3[1];Z=B3[2];al=SB.AL[v]}
+      else{X=A3[0]+(B3[0]-A3[0])*lt;Y=A3[1]+(B3[1]-A3[1])*lt;Z=A3[2]+(B3[2]-A3[2])*lt+swirl*Math.sin(j*.05+i);al=SA.AL[v]+(SB.AL[v]-SA.AL[v])*lt}
+      if(rip>.002)Z+=rip*Math.sin(Y*3.2-time*3);
+      if(amp>.001){X+=amp*Math.cos(j*.07-time*1.1+i*.31);Y+=amp*Math.sin(j*.09+time*1.3+i*.73)}
+      pos[o]=X*bulge;pos[o+1]=Y*bulge;pos[o+2]=Z*bulge;
+      // light travelling along the strokes
+      let pl=Math.sin(j*.075-time*2.1+i*.57);pl=pl>0?pl*pl*pl*pl*pl*pl:0;
+      const k=clamp(.55+Z*.45);
+      col[o4]=cF.r+(cN.r-cF.r)*k+(cH.r-cN.r)*pl*.8;
+      col[o4+1]=cF.g+(cN.g-cF.g)*k+(cH.g-cN.g)*pl*.8;
+      col[o4+2]=cF.b+(cN.b-cF.b)*k+(cH.b-cN.b)*pl*.8;
+      // draw-on at load
+      const dr=intro>=1?1:clamp((intro*1.5-(j/M)*.7-u*.3)*5);
+      col[o4+3]=al*dr;
     }
   }
   geo.attributes.position.needsUpdate=true;geo.attributes.color.needsUpdate=true;
-  // object placement, responsive
+  // placement: desktop beside the text, phones centred and sized to the screen
   const portrait=innerWidth<900;
-  const L=(n)=>ca[n]+(cb[n]-ca[n])*G;
-  const ox=portrait?0:L(3)*(document.documentElement.dir==='rtl'?-1:1);
-  const oy=portrait?L(5):L(4);
-  mat.opacity=portrait?L(8):L(7);
-  const asp=cam.aspect,fit=portrait?Math.min(1,asp*1.25+.12):1;
-  lines.position.x+=(ox-lines.position.x)*.08;lines.position.y+=(oy-lines.position.y)*.08;
-  lines.scale.setScalar(fit*L(6));
-  ex+=(px*.22-ex)*.05;ey+=(py*.16-ey)*.05;
-  lines.rotation.y=ex;lines.rotation.x=ey;
+  const L=n=>ca[n]+(cb[n]-ca[n])*G;
+  const visW=2*Math.tan(20*Math.PI/180)*7.2*cam.aspect;
+  const fitS=sh=>Math.min(1,visW*STAGES[shapes.indexOf(sh)].mob/sh.width);
+  const scl=portrait?fitS(SA)+(fitS(SB)-fitS(SA))*G:L(5);
+  const ox=portrait?0:L(2)*(document.documentElement.dir==='rtl'?-1:1);
+  const oy=portrait?L(4):L(3);
+  mat.opacity=portrait?L(7):L(6);
+  group.position.x+=(ox-group.position.x)*.08;group.position.y+=(oy-group.position.y)*.08;
+  group.scale.setScalar(scl);
+  ex+=(px*.2-ex)*.05;ey+=(py*.14-ey)*.05;
+  group.rotation.y=ex;group.rotation.x=ey;
   renderer.render(scene,cam);
   requestAnimationFrame(frame);
 }
