@@ -202,8 +202,9 @@ body.light .wc{background:rgba(236,237,232,.92)}
 .work.h .pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding:84px 0 32px}
 .work.h .work-head{padding:0 var(--pad);width:100%}
 .work.h .track{padding:0 var(--pad);will-change:transform}
-.work.h .wc{width:min(36vw,calc((100svh - 330px) * 1.6))}
-.work.h .wc:nth-child(even){margin-top:7vh}
+.work.h .wc{width:min(34vw,calc((100svh - 440px) * 1.6))}
+.work.h .wc:nth-child(even){margin-top:4vh}
+.work.h .pin{justify-content:flex-start;padding-top:max(84px,11vh)}
 .work.h .wend{width:min(24vw,340px)}
 body.pinned .hud{opacity:0}
 .hud{transition:opacity .4s}
@@ -270,6 +271,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   .menu,.menu-open .menu,.menu nav a,.menu-open .menu nav a,.m-foot,.burger span,.menu-open .burger span{transition-duration:.01s!important;transition-delay:0s!important}
 }
 
+#disciplines{min-height:100vh;min-height:100svh}
 /* language switch + right-to-left */
 @font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-display:swap;font-weight:700;src:url(/challenge/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
 .lang{min-height:40px;padding:0 14px;border:1px solid var(--hair);background:transparent;color:var(--ink);font:500 13px "IBM Plex Sans Arabic","Montserrat",sans-serif;cursor:pointer;transition:border-color .3s,color .3s;margin-left:8px}
@@ -471,7 +473,7 @@ function tick(){
   if(H){
     const r=sec.getBoundingClientRect(),span=sec.offsetHeight-innerHeight;
     const p=span>0?Math.min(1,Math.max(0,-r.top/span)):0;
-    tgt=p*maxX;cur+=(tgt-cur)*(reduce?1:.12);
+    tgt=p*maxX;cur+=(tgt-cur)*(reduce?1:.12);window.__wp=p;
     track.style.transform=`translate3d(${-cur.toFixed(2)}px,0,0)`;
     document.body.classList.toggle('pinned',r.top<=0&&r.bottom>=innerHeight);
     if(!reduce)cards.forEach(c=>{const m=c.querySelector('.wm>img,.wm>video');if(!m)return;const b=c.getBoundingClientRect();if(b.right<0||b.left>innerWidth)return;const d=(b.left+b.width/2-innerWidth/2)/innerWidth;c.querySelectorAll('.wm>img,.wm>video').forEach(e=>e.style.transform=`translate3d(${(d*-5).toFixed(2)}%,0,0)`)});
@@ -487,7 +489,7 @@ cards.forEach(c=>{c.addEventListener('mouseenter',()=>H&&vplay(c,true));c.addEve
 let idle=0;const touched=()=>{idle=performance.now()};
 ['pointerdown','touchstart','wheel','keydown'].forEach(ev=>wrap.addEventListener(ev,touched,{passive:true}));
 let visible=false;new IntersectionObserver(es=>{visible=es[0].isIntersecting},{threshold:.4}).observe(wrap);
-wrap.addEventListener('scroll',()=>{if(H)return;const x=wrap.scrollLeft,w=cards[0].offsetWidth+parseFloat(getComputedStyle(track).columnGap||0);setAct(Math.round(x/w))},{passive:true});
+wrap.addEventListener('scroll',()=>{if(H)return;window.__wp=wrap.scrollLeft/Math.max(1,wrap.scrollWidth-wrap.clientWidth);const x=wrap.scrollLeft,w=cards[0].offsetWidth+parseFloat(getComputedStyle(track).columnGap||0);setAct(Math.round(x/w))},{passive:true});
 function go(i){
   i=Math.max(0,Math.min(N,i));
   if(H){const c=cards[i],span=sec.offsetHeight-innerHeight;const x=Math.min(maxX,Math.max(0,c.offsetLeft-(innerWidth-c.offsetWidth)/2));scrollTo({top:sec.offsetTop+(maxX?x/maxX*span:0),behavior:'smooth'})}
@@ -564,23 +566,23 @@ const N=small?96:160, M=small?140:180, V=N*M;
    kind 'ill' : an illustration, its strokes floating in layered depth. */
 const STAGES=[
   {name:'Waves',  art:'waves',  kind:'wave', h:1.95, mob:1.45, copies:small?5:7, spread:.026},
-  {name:'Voices', art:'crowd',  kind:'ill',  h:3.9,  mob:.95,  depth:.7},
-  {name:'Faces',  art:'trio',   kind:'ill',  h:3.9,  mob:.95,  depth:.6},
-  {name:'Studio', art:'studio', kind:'ill',  h:1.7,  mob:2.1,  depth:.5},
-  {name:'People', art:'crowd2', kind:'ill',  h:3.6,  mob:.95,  depth:.7}
+  {name:'Voices', art:'crowd',  kind:'ill',  h:3.9,  mob:.95,  depth:.55},
+  {name:'Faces',  art:'trio',   kind:'ill',  h:3.9,  mob:.95,  depth:.5},
+  {name:'Studio', art:'studio', kind:'ill',  h:2.05, mob:2.6,  depth:.45},
+  {name:'People', art:'crowd2', kind:'ill',  h:3.6,  mob:.95,  depth:.55}
 ];
 //          sway tilt offX(d) offY(d) offY(m) scale(d) opacity(d) opacity(m)
 const CFG=[[.24,.14, 0,  .95, 1.05, 1,  .96,.95],
            [.2, 0,  2.5, -.05, .15, .9, .9, .42],
            [.22,0,  2.25,-.15,.2,  1,  .92,.38],
-           [.12,.08, 0, -1.7,-1.55, 1,  .9, .7 ],
+           [.1, .1,  0, -1.72,-1.7, 1,  .95,.8 ],
            [.2, 0,  2.55, 1.05, .45, .78, .62, .4 ]];
 //          background, near line, far line, light pulse
 const PAL=[['#200000','#ff5c74','#8c1a2c','#ffd6dd'],
-           ['#950101','#ffffff','#ff97a4','#ffffff'],
-           ['#3d0000','#ff5c74','#a31f34','#ffd6dd'],
-           ['#e6e7e2','#ef3f59','#f3a6b2','#a0102a'],
-           ['#200000','#ff5c74','#7a1424','#ffd6dd']].map(p=>p.map(c=>new THREE.Color(c)));
+           ['#950101','#ff3b52','#3d0000','#ff9aa6'],
+           ['#3d0000','#ff0000','#950101','#ff7a7a'],
+           ['#e6e7e2','#f63f5a','#efb3bc','#950101'],
+           ['#200000','#f63f5a','#4a0606','#ff9aa6']].map(p=>p.map(c=>new THREE.Color(c)));
 const NAMES=STAGES.map(s=>s.name);
 
 let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
@@ -608,10 +610,13 @@ function build(st){
     if(s>=N)break;
     const n=Math.max(2,Math.floor(it.len*dens)),R=resample(it.p,n);
     const nrm=q=>{const a=R[Math.max(0,q-1)],b=R[Math.min(n-1,q+1)];const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;return[-dy/l,dx/l]};
-    if(j>0){if(j+2>=M){const cur=s;while(s===cur)put(last[0],last[1],last[2],0,last[3],last[4],last[5],last[6],last[7])}else{put(last[0],last[1],last[2],0,last[3],last[4],last[5],last[6],last[7]);const n0=nrm(0);put(R[0][0],R[0][1],it.z,0,n0[0],n0[1],run,it.off,it.ph)}}
+    const z0=st.kind==='ill'?st.depth*(.6*Math.sin(R[0][0]*.85+.6)+.4*Math.cos(R[0][1]*1.25-.3)):it.z,p0=st.kind==='ill'?R[0][0]*.8+R[0][1]*.55:it.ph;
+    if(j>0){if(j+2>=M){const cur=s;while(s===cur)put(last[0],last[1],last[2],0,last[3],last[4],last[5],last[6],last[7])}else{put(last[0],last[1],last[2],0,last[3],last[4],last[5],last[6],last[7]);const n0=nrm(0);put(R[0][0],R[0][1],z0,0,n0[0],n0[1],run,it.off,p0)}}
     for(let q=0;q<n;q++){
       if(j===0&&q>0&&last){if(!put(last[0],last[1],last[2],1,last[3],last[4],last[5],last[6],last[7]))break}
-      const nn=nrm(q);if(!put(R[q][0],R[q][1],it.z,1,nn[0],nn[1],run+R[q][2],it.off,it.ph))break;
+      const nn=nrm(q),X=R[q][0],Y=R[q][1];
+      const zz=st.kind==='ill'?st.depth*(.6*Math.sin(X*.85+.6)+.4*Math.cos(Y*1.25-.3)):it.z, ph=st.kind==='ill'?X*.8+Y*.55:it.ph;
+      if(!put(X,Y,zz,1,nn[0],nn[1],run+R[q][2],it.off,ph))break;
     }
     run+=it.len;
   }
@@ -659,7 +664,7 @@ function place(sh,v,time,cy,sy,cx,sx,out){ // shape vertex with its own motion, 
     const ph=sh.S[v]*2.6-time*2.2,sw=Math.sin(ph),o=sh.O[v]*(1+.7*sw);
     x+=sh.NX[v]*o;y+=sh.NY[v]*o;z+=sh.O[v]*1.3*Math.cos(ph)+.2*Math.sin(sh.S[v]*.9-time*.8);
   }else{
-    const ph=sh.PH[v];y+=.025*Math.sin(time*.9+ph);z+=.16*Math.sin(time*.55+ph*1.7);
+    const ph=sh.PH[v];y+=.02*Math.sin(time*.8+ph*1.3);z+=.14*Math.sin(time*.6-ph);
   }
   const x1=x*cy+z*sy,z1=-x*sy+z*cy;
   out[0]=x1;out[1]=y*cx-z1*sx;out[2]=y*sx+z1*cx;
@@ -675,7 +680,7 @@ function frame(now){
   const SA=shapes[a],SB=shapes[b],ca=CFG[a],cb=CFG[b];
   const r=Math.round(P);
   if(r!==act){act=r;hud.forEach((h,i)=>h.classList.toggle('on',i===r));stageM.textContent=NAMES[r];document.body.classList.toggle('field',r===1);document.body.classList.toggle('deep',r===2);document.body.classList.toggle('light',r===3)}
-  cBg.copy(PAL[a][0]).lerp(PAL[b][0],G);renderer.setClearColor(cBg);
+  const GB=sm(clamp((t-.35)/.4));cBg.copy(PAL[a][0]).lerp(PAL[b][0],GB);renderer.setClearColor(cBg);
   cN.copy(PAL[a][1]).lerp(PAL[b][1],G);cF.copy(PAL[a][2]).lerp(PAL[b][2],G);cH.copy(PAL[a][3]).lerp(PAL[b][3],G);
   const ya=Math.sin(time*.23)*ca[0],yb=Math.sin(time*.23+1)*cb[0];
   const cya=Math.cos(ya),sya=Math.sin(ya),cxa=Math.cos(ca[1]),sxa=Math.sin(ca[1]);
@@ -702,7 +707,7 @@ function frame(now){
       pos[o]=X*bulge;pos[o+1]=Y*bulge;pos[o+2]=Z*bulge;
       // light travelling along the strokes
       let pl=Math.sin(j*.075-time*2.1+i*.57);pl=pl>0?pl*pl*pl*pl*pl*pl:0;
-      const k=clamp(.55+Z*.45);
+      const k=clamp(.7+Z*.4);
       col[o4]=cF.r+(cN.r-cF.r)*k+(cH.r-cN.r)*pl*.8;
       col[o4+1]=cF.g+(cN.g-cF.g)*k+(cH.g-cN.g)*pl*.8;
       col[o4+2]=cF.b+(cN.b-cF.b)*k+(cH.b-cN.b)*pl*.8;
@@ -721,7 +726,9 @@ function frame(now){
   const ox=portrait?0:L(2)*(document.documentElement.dir==='rtl'?-1:1);
   const oy=portrait?L(4):L(3);
   mat.opacity=portrait?L(7):L(6);
-  group.position.x+=(ox-group.position.x)*.08;group.position.y+=(oy-group.position.y)*.08;
+  const w3=Math.max(0,1-Math.abs(P-3)),wp=window.__wp||0;
+  const fx=w3*(.5-wp)*Math.max(0,shapes[3].width*scl-visW*.9);
+  group.position.x+=(ox+fx-group.position.x)*.08;group.position.y+=(oy-group.position.y)*.08;
   group.scale.setScalar(scl);
   ex+=(px*.2-ex)*.05;ey+=(py*.14-ey)*.05;
   group.rotation.y=ex;group.rotation.x=ey;
