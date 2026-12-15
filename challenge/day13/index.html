@@ -6,7 +6,7 @@
 <title>Damorph — Creative Agency</title>
 <meta name="description" content="Damorph is a creative agency in Riyadh and Fujairah: branding, communication, content, digital and traditional media, and AI. We transform your brand to the next best version.">
 <meta name="theme-color" content="#200000">
-<script src="i18n.js?v=1ba48aa0"></script>
+<script src="i18n.js?v=57cc4557"></script>
 <link rel="canonical" href="https://wellyington.github.io/challenge/day13/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
@@ -475,9 +475,9 @@ a.cl:hover .cgo{width:36px;opacity:1}
   <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
 </footer>
 
-<script src="shapes.js?v=1ba48aa0"></script>
+<script src="shapes.js?v=57cc4557"></script>
 <script type="importmap">{"imports":{"three":"/challenge/day13/vendor/three.module.min.js"}}</script>
-<script src="projects.js?v=1ba48aa0"></script>
+<script src="projects.js?v=57cc4557"></script>
 <script>
 {
 /* ---------- content ---------- */
@@ -639,7 +639,7 @@ try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'hig
 if(renderer){
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const small=Math.min(innerWidth,innerHeight)<700;
-const N=small?210:340, M=small?140:180, V=N*M;
+const V=small?26000:52000;
 
 /* ---------- ONE LINE ----------
    The whole page is drawn by a single continuous pen line, like the logo signature:
@@ -682,17 +682,35 @@ const LOCAL=STAGES.map(st=>{
   return{strokes,width:wd*2};
 });
 
-/* ---------- geometry ---------- */
-const pos=new Float32Array(V*3),col=new Float32Array(V*4);
-const geo=new THREE.BufferGeometry();
-geo.setAttribute('position',new THREE.BufferAttribute(pos,3).setUsage(THREE.DynamicDrawUsage));
-geo.setAttribute('color',new THREE.BufferAttribute(col,4).setUsage(THREE.DynamicDrawUsage));
-const idx=new Uint32Array(N*(M-1)*2);let q=0;
-for(let i=0;i<N;i++)for(let j=0;j<M-1;j++){idx[q++]=i*M+j;idx[q++]=i*M+j+1}
-geo.setIndex(new THREE.BufferAttribute(idx,1));geo.boundingSphere=new THREE.Sphere(new THREE.Vector3(),30);
-const mat=new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:1,depthWrite:false});
-const group=new THREE.Group();
-const l1=new THREE.LineSegments(geo,mat),l2=new THREE.LineSegments(geo,mat);l2.position.set(.0055,-.0045,0);group.add(l1,l2);
+/* ---------- geometry: every point joins the next as a crisp, anti-aliased stroke with round ends ---------- */
+const pos=new Float32Array(V*3),col=new Float32Array(V*4),wid=new Float32Array(V);
+const quad=new THREE.InstancedBufferGeometry();
+quad.setAttribute('position',new THREE.Float32BufferAttribute([0,-1,0, 0,1,0, 1,-1,0, 1,1,0],3));
+quad.setIndex([0,2,1,2,3,1]);
+const IP=new THREE.InstancedInterleavedBuffer(pos,3,1).setUsage(THREE.DynamicDrawUsage);
+const IC=new THREE.InstancedInterleavedBuffer(col,4,1).setUsage(THREE.DynamicDrawUsage);
+const IW=new THREE.InstancedInterleavedBuffer(wid,1,1);
+quad.setAttribute('iA',new THREE.InterleavedBufferAttribute(IP,3,0));quad.setAttribute('iB',new THREE.InterleavedBufferAttribute(IP,3,3));
+quad.setAttribute('cA',new THREE.InterleavedBufferAttribute(IC,4,0));quad.setAttribute('cB',new THREE.InterleavedBufferAttribute(IC,4,4));
+quad.setAttribute('wA',new THREE.InterleavedBufferAttribute(IW,1,0));quad.setAttribute('wB',new THREE.InterleavedBufferAttribute(IW,1,1));
+quad.instanceCount=V-1;quad.boundingSphere=new THREE.Sphere(new THREE.Vector3(),40);
+const mat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,depthTest:false,
+  uniforms:{res:{value:new THREE.Vector2(1,1)},op:{value:1}},
+  vertexShader:`attribute vec3 iA,iB;attribute vec4 cA,cB;attribute float wA,wB;uniform vec2 res;
+  varying vec4 vC;varying vec2 vP,vS,vE;varying float vH;
+  void main(){vec4 a=projectionMatrix*modelViewMatrix*vec4(iA,1.),b=projectionMatrix*modelViewMatrix*vec4(iB,1.);
+    vec2 sa=(a.xy/a.w*.5+.5)*res,sb=(b.xy/b.w*.5+.5)*res;float k=projectionMatrix[1][1]*res.y*.5;
+    float ha=max(wA*k/a.w*.5,.55),hb=max(wB*k/b.w*.5,.55),h=max(ha,hb)+1.5;
+    vec2 d=sb-sa;float L=length(d);vec2 u=L>1e-4?d/L:vec2(1.,0.),n=vec2(-u.y,u.x);
+    bool e=position.x>.5;vec2 p=(e?sb:sa)+u*(e?h:-h)+n*position.y*h;vec4 c=e?b:a;
+    gl_Position=vec4((p/res*2.-1.)*c.w,c.z,c.w);vC=e?cB:cA;vP=p;vS=sa;vE=sb;vH=e?hb:ha;}`,
+  fragmentShader:`uniform float op;varying vec4 vC;varying vec2 vP,vS,vE;varying float vH;
+  void main(){vec2 ab=vE-vS;float t=clamp(dot(vP-vS,ab)/max(dot(ab,ab),1e-4),0.,1.);float d=length(vP-(vS+ab*t));
+    float a=clamp(vH-d+.5,0.,1.)*vC.a*op;if(a<.004)discard;gl_FragColor=vec4(vC.rgb,a);
+    #include <colorspace_fragment>
+  }`});
+const strokes=new THREE.Mesh(quad,mat);strokes.frustumCulled=false;
+const group=new THREE.Group();group.add(strokes);
 const scene=new THREE.Scene();scene.add(group);
 const cam=new THREE.PerspectiveCamera(40,1,.1,100);cam.position.set(0,0,7.2);
 const TAN=Math.tan(20*Math.PI/180)*7.2*2;
@@ -724,7 +742,7 @@ function layout(){
     const sc=portrait?Math.min(1,visW*st.mob/L.width):c[3];
     const ox=portrait?0:c[0]*(rtl?-1:1),oy=portrait?c[2]:c[1];
     if(k===3)frieze=L.width*sc;
-    const ILLW=portrait?.024:.032; // stroke weight for the illustrations, close to the logo's thin wave
+    const ILLW=portrait?.02:.024; // crisp illustration stroke, a touch lighter than the logo's thin wave
     const W=L.strokes.map(p=>p.map(q=>{const x=ox+q[0]*sc,y=oy+q[1]*sc;const z=st.kind==='ill'?st.depth*(.6*Math.sin(q[0]*.85+.6)+.4*Math.cos(q[1]*1.25-.3)):0;return[x,y,z,st.kind==='ill'?ILLW:q[2]*sc]}));
     // order strokes as one pen would: always continue with the nearest stroke end
     const left=W.map((p,i)=>i),ord=[];let cp=cur;
@@ -737,40 +755,32 @@ function layout(){
     items.push({p:br_.map(q=>[q[0],q[1],q[2],0]),D0:run,Dl:bl,stg:k-.5,kind:2,lane:0});run+=bl;
     SS[k]=run;
     for(const p of ord){const l=len(p);
-      if(st.kind==='wave'){for(let ln=0;ln<st.lanes;ln++)items.push({p,D0:run,Dl:l,stg:k,kind:0,lane:(ln-(st.lanes-1)/2)/(st.lanes-1)*.92})}
-      else{const IL=small?3:4;for(let ln=0;ln<IL;ln++)items.push({p,D0:run,Dl:l,stg:k,kind:1,lane:(ln-(IL-1)/2)/(IL-1)*.92})}
+      items.push({p,D0:run,Dl:l,stg:k,kind:st.kind==='wave'?0:1,lane:0});
       run+=l; // one pen: the next stroke starts where this one ends
     }
     SE[k]=run;cur=ord[ord.length-1][ord[ord.length-1].length-1];
   });
   TOTAL=run;
-  // pack every piece of the one line into N strands of M points, joined by invisible pen lifts
+  // pack every piece of the one line into one strip of V points; pieces are joined by invisible pen lifts
   let tot=0;for(const it of items)tot+=len(it.p);
-  const avail=V-items.length*2-N,dens=avail/tot;
-  let s=0,j=0,last=-1;
-  const put=(x,y,z,a,d,stg,ph,kd)=>{if(s>=N)return false;const v=s*M+j;BP[v*3]=x;BP[v*3+1]=y;BP[v*3+2]=z;AL[v]=a;DG[v]=d;STG[v]=stg;PH[v]=ph;KD[v]=kd;last=v;j++;if(j===M){s++;j=0}return true};
-  const again=a=>{const v=last;return put(BP[v*3],BP[v*3+1],BP[v*3+2],a,DG[v],STG[v],PH[v],KD[v])};
+  const dens=(V-items.length*2-2)/tot;
+  let v=0;
+  const put=(x,y,z,a,d,stg,ph,kd,w)=>{if(v>=V)return false;BP[v*3]=x;BP[v*3+1]=y;BP[v*3+2]=z;AL[v]=a;DG[v]=d;STG[v]=stg;PH[v]=ph;KD[v]=kd;wid[v]=w;v++;return true};
   for(const it of items){
-    if(s>=N)break;
+    if(v>=V-3)break;
     const L=len(it.p),n=Math.max(2,Math.floor(L*dens));
-    // resample evenly, with normals for the logo's stroke lanes
     const P=it.p,cum=[0];for(let k=1;k<P.length;k++)cum.push(cum[k-1]+Math.hypot(P[k][0]-P[k-1][0],P[k][1]-P[k-1][1]));
     const R=[];let g=0;for(let k=0;k<n;k++){const d=L*k/(n-1);while(g<P.length-2&&cum[g+1]<d)g++;const f=(d-cum[g])/((cum[g+1]-cum[g])||1e-6),A=P[g],B=P[g+1]||A;R.push([A[0]+(B[0]-A[0])*f,A[1]+(B[1]-A[1])*f,A[2]+(B[2]-A[2])*f,A[3]+(B[3]-A[3])*f,d])}
-    const pt=k=>{let[x,y,z,w]=R[k];if(it.lane){const a=R[Math.max(0,k-1)],b=R[Math.min(n-1,k+1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;x+=-dy/l*w*it.lane;y+=dx/l*w*it.lane}return[x,y,z]};
-    const D=k=>it.D0+R[k][4]/(L||1)*it.Dl;
-    const ph0=it.kind===1?R[0][0]*.8+R[0][1]*.55:R[0][4];
-    if(j>0){if(j+2>=M){const c=s;while(s===c)again(0)}else{again(0);const p0=pt(0);put(p0[0],p0[1],p0[2],0,D(0),it.stg,ph0,it.kind)}}
-    for(let k=0;k<n;k++){
-      if(j===0&&k>0){if(!again(1))break}
-      const p=pt(k),ph=it.kind===1?R[k][0]*.8+R[k][1]*.55:R[k][4];
-      if(!put(p[0],p[1],p[2],1,D(k),it.stg,ph,it.kind))break;
-    }
+    const D=k=>it.D0+R[k][4]/(L||1)*it.Dl,ph=k=>it.kind===1?R[k][0]*.8+R[k][1]*.55:R[k][4];
+    const wOf=k=>it.kind===2?(portrait?.02:.024):Math.max(R[k][3],.012);
+    if(v>0){const q=v-1;put(BP[q*3],BP[q*3+1],BP[q*3+2],0,DG[q],STG[q],PH[q],KD[q],wid[q]);put(R[0][0],R[0][1],R[0][2],0,D(0),it.stg,ph(0),it.kind,wOf(0))}
+    for(let k=0;k<n;k++)if(!put(R[k][0],R[k][1],R[k][2],1,D(k),it.stg,ph(k),it.kind,wOf(k)))break;
   }
-  if(last>=0)while(s<N)again(0);
+  const q=Math.max(0,v-1);while(v<V)put(BP[q*3],BP[q*3+1],BP[q*3+2],0,DG[q],STG[q],PH[q],KD[q],wid[q]);
   for(let v=0;v<V;v++){pos[v*3]=BP[v*3];pos[v*3+1]=BP[v*3+1];pos[v*3+2]=BP[v*3+2]}
-  geo.attributes.position.needsUpdate=true;
+  IP.needsUpdate=true;IW.needsUpdate=true;
 }
-function size(){const w=innerWidth,h=innerHeight;renderer.setPixelRatio(Math.min(devicePixelRatio,small?1.75:2));renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+function size(){const w=innerWidth,h=innerHeight;renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();renderer.getDrawingBufferSize(mat.uniforms.res.value)}
 size();layout();
 let rz=0;addEventListener('resize',()=>{size();clearTimeout(rz);rz=setTimeout(layout,180)});
 addEventListener('dm:lang',()=>setTimeout(layout,0));
@@ -828,7 +838,7 @@ function frame(now){
     col[o4+2]=cF.b+(cN.b-cF.b)*k+(cH.b-cN.b)*pl*.8;
     col[o4+3]=al;
   }
-  geo.attributes.position.needsUpdate=true;geo.attributes.color.needsUpdate=true;
+  IP.needsUpdate=true;IC.needsUpdate=true;
   ex+=(px*.16+Math.sin(time*.2)*.04-ex)*.05;ey+=(py*.1-ey)*.05;
   group.rotation.y=ex;group.rotation.x=ey;
   renderer.render(scene,cam);
