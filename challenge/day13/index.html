@@ -6,7 +6,7 @@
 <title>Damorph — Creative Agency</title>
 <meta name="description" content="Damorph is a creative agency in Riyadh and Fujairah: branding, communication, content, digital and traditional media, and AI. We transform your brand to the next best version.">
 <meta name="theme-color" content="#200000">
-<script src="i18n.js?v=52ced947"></script>
+<script src="i18n.js?v=1ba48aa0"></script>
 <link rel="canonical" href="https://wellyington.github.io/challenge/day13/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
@@ -466,9 +466,9 @@ a.cl:hover .cgo{width:36px;opacity:1}
   <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
 </footer>
 
-<script src="shapes.js?v=52ced947"></script>
+<script src="shapes.js?v=1ba48aa0"></script>
 <script type="importmap">{"imports":{"three":"/challenge/day13/vendor/three.module.min.js"}}</script>
-<script src="projects.js?v=52ced947"></script>
+<script src="projects.js?v=1ba48aa0"></script>
 <script>
 {
 /* ---------- content ---------- */
@@ -636,30 +636,30 @@ const N=small?96:160, M=small?140:180, V=N*M;
    kind 'wave': the logo's waves (no letters), as bundles of parallel lines with swells travelling through them.
    kind 'ill' : an illustration, its strokes floating in layered depth. */
 const STAGES=[
-  {name:'Waves',  art:'waves',  kind:'wave', h:1.95, mob:1.45, copies:small?5:7, spread:.026},
+  {name:'Waves',  art:'waves',  kind:'wave', h:1.95, mob:.94, copies:small?6:9},
   {name:'Voices', art:'crowd',  kind:'ill',  h:3.9,  mob:.95,  depth:.55},
   {name:'Faces',  art:'trio',   kind:'ill',  h:3.9,  mob:.95,  depth:.5},
   {name:'Studio', art:'studio', kind:'ill',  h:2.05, mob:2.6,  depth:.45},
   {name:'Kit',    art:'kit',    kind:'ill',  h:1.6,  mob:1.05, depth:.45},
   {name:'People', art:'crowd2', kind:'ill',  h:3.6,  mob:.95,  depth:.55},
-  {name:'Echo',   art:'waves',  kind:'wave', h:1.05, mob:1.2,  copies:small?5:7, spread:.02}
+  {name:'Echo',   art:'waves',  kind:'wave', h:1.05, mob:.9,  copies:small?5:7}
 ];
 //          sway tilt offX(d) offY(d) offY(m) scale(d) opacity(d) opacity(m)
-const CFG=[[.24,.14, 0,  .95, 1.05, 1,  .96,.95],
+const CFG=[[.1, .05, 0,  .95, 1.05, 1,  .98,.98],
            [.2, 0,  2.5, -.05, .15, .9, .9, .42],
            [.22,0,  2.25,-.15,.2,  1,  .92,.38],
            [.1, .1,  0, -1.72,-1.7, 1,  .95,.8 ],
            [.16,.1, 1.75, 1.1, 1.15, .95, .92, .55],
            [.2, 0,  2.6,  .2,  .35, .85, .5, .3 ],
-           [.22,.12, 1.75, 1.72, 1.35, 1, .72, .5]];
+           [.1, .05, 1.75, 1.72, 1.35, 1, .8, .55]];
 //          background, near line, far line, light pulse
-const PAL=[['#200000','#ff5c74','#8c1a2c','#ffd6dd'],
+const PAL=[['#200000','#f5455d','#e1344d','#ffc4cd'],
            ['#950101','#ff3b52','#3d0000','#ff9aa6'],
            ['#3d0000','#ff0000','#950101','#ff7a7a'],
            ['#e6e7e2','#f63f5a','#efb3bc','#950101'],
            ['#200000','#f63f5a','#4a0606','#ff9aa6'],
            ['#3d0000','#ff0000','#950101','#ff7a7a'],
-           ['#200000','#ff5c74','#8c1a2c','#ffd6dd']].map(p=>p.map(c=>new THREE.Color(c)));
+           ['#200000','#f5455d','#e1344d','#ffc4cd']].map(p=>p.map(c=>new THREE.Color(c)));
 const NAMES=STAGES.map(s=>s.name);
 
 let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
@@ -667,17 +667,17 @@ function resample(pts,n){ // even spacing along the polyline
   const L=[0];for(let k=1;k<pts.length;k++)L.push(L[k-1]+Math.hypot(pts[k][0]-pts[k-1][0],pts[k][1]-pts[k-1][1]));
   const T=L[L.length-1]||1e-6,out=[];let s=0;
   for(let q=0;q<n;q++){const d=T*q/(n-1);while(s<pts.length-2&&L[s+1]<d)s++;const f=(d-L[s])/((L[s+1]-L[s])||1e-6);
-    out.push([pts[s][0]+(pts[s+1][0]-pts[s][0])*f,pts[s][1]+(pts[s+1][1]-pts[s][1])*f,d])}
+    out.push([pts[s][0]+(pts[s+1][0]-pts[s][0])*f,pts[s][1]+(pts[s+1][1]-pts[s][1])*f,d,(pts[s][2]||0)+((pts[s+1][2]||0)-(pts[s][2]||0))*f])}
   return out;
 }
 function build(st){
   const src=ART[st.art],H=st.h,P=new Float32Array(V*3),AL=new Float32Array(V),NX=new Float32Array(V),NY=new Float32Array(V),S=new Float32Array(V),O=new Float32Array(V),PH=new Float32Array(V);
   let items=[];
-  const base=src.paths.map(a=>{const p=[];for(let k=0;k<a.length;k+=2)p.push([a[k]/1000*H,a[k+1]/1000*H]);return p});
+  const base=src.paths.map((a,pi)=>{const p=[],w=src.w&&src.w[pi];for(let k=0;k<a.length;k+=2)p.push([a[k]/1000*H,a[k+1]/1000*H,w?w[k/2]/1000*H:(st.spread||0)*((st.copies||1)-1)]);return p});
   const copies=st.kind==='wave'?st.copies:1;
   for(let c=0;c<copies;c++)base.forEach((p,k)=>{
     let len=0;for(let q=1;q<p.length;q++)len+=Math.hypot(p[q][0]-p[q-1][0],p[q][1]-p[q-1][1]);
-    items.push({p,len,off:copies>1?(c-(copies-1)/2)*st.spread:0,z:st.kind==='ill'?(rnd()-.5)*st.depth:0,ph:rnd()*6.283,k})});
+    items.push({p,len,off:copies>1?(c-(copies-1)/2)/(copies-1)*.92:0,z:st.kind==='ill'?(rnd()-.5)*st.depth:0,ph:rnd()*6.283,k})});
   let avail=V-items.length*2-N;
   while(avail<items.length*3&&items.length>1){items.sort((x,y)=>y.len-x.len);items.pop();avail=V-items.length*2-N}
   const tot=items.reduce((a,b)=>a+b.len,0),dens=avail/tot;
@@ -688,12 +688,12 @@ function build(st){
     const n=Math.max(2,Math.floor(it.len*dens)),R=resample(it.p,n);
     const nrm=q=>{const a=R[Math.max(0,q-1)],b=R[Math.min(n-1,q+1)];const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;return[-dy/l,dx/l]};
     const z0=st.kind==='ill'?st.depth*(.6*Math.sin(R[0][0]*.85+.6)+.4*Math.cos(R[0][1]*1.25-.3)):it.z,p0=st.kind==='ill'?R[0][0]*.8+R[0][1]*.55:it.ph;
-    if(j>0){if(j+2>=M){const cur=s;while(s===cur)put(last[0],last[1],last[2],0,last[3],last[4],last[5],last[6],last[7])}else{put(last[0],last[1],last[2],0,last[3],last[4],last[5],last[6],last[7]);const n0=nrm(0);put(R[0][0],R[0][1],z0,0,n0[0],n0[1],run,it.off,p0)}}
+    if(j>0){if(j+2>=M){const cur=s;while(s===cur)put(last[0],last[1],last[2],0,last[3],last[4],last[5],last[6],last[7])}else{put(last[0],last[1],last[2],0,last[3],last[4],last[5],last[6],last[7]);const n0=nrm(0);put(R[0][0],R[0][1],z0,0,n0[0],n0[1],run,it.off*R[0][3],p0)}}
     for(let q=0;q<n;q++){
       if(j===0&&q>0&&last){if(!put(last[0],last[1],last[2],1,last[3],last[4],last[5],last[6],last[7]))break}
       const nn=nrm(q),X=R[q][0],Y=R[q][1];
       const zz=st.kind==='ill'?st.depth*(.6*Math.sin(X*.85+.6)+.4*Math.cos(Y*1.25-.3)):it.z, ph=st.kind==='ill'?X*.8+Y*.55:it.ph;
-      if(!put(X,Y,zz,1,nn[0],nn[1],run+R[q][2],it.off,ph))break;
+      if(!put(X,Y,zz,1,nn[0],nn[1],run+R[q][2],it.off*R[q][3],ph))break;
     }
     run+=it.len;
   }
@@ -701,7 +701,7 @@ function build(st){
   let w=0;for(const p of base)for(const q of p)w=Math.max(w,Math.abs(q[0]));
   return{P,AL,NX,NY,S,O,PH,kind:st.kind,width:w*2};
 }
-STAGES.forEach(st=>{if(!ART[st.art]){st.art='waves';st.kind='wave';st.copies=st.copies||5;st.spread=st.spread||.02;st.h=Math.min(st.h,1.6)}});
+STAGES.forEach(st=>{if(!ART[st.art]){st.art='waves';st.kind='wave';st.copies=st.copies||5;st.h=Math.min(st.h,1.6)}});
 const shapes=STAGES.map(build);
 
 const geo=new THREE.BufferGeometry();
@@ -739,8 +739,7 @@ const A3=[0,0,0],B3=[0,0,0];
 function place(sh,v,time,cy,sy,cx,sx,out){ // shape vertex with its own motion, then its own rotation
   let x=sh.P[v*3],y=sh.P[v*3+1],z=sh.P[v*3+2];
   if(sh.kind==='wave'){
-    const ph=sh.S[v]*2.6-time*2.2,sw=Math.sin(ph),o=sh.O[v]*(1+.7*sw);
-    x+=sh.NX[v]*o;y+=sh.NY[v]*o;z+=sh.O[v]*1.3*Math.cos(ph)+.2*Math.sin(sh.S[v]*.9-time*.8);
+    x+=sh.NX[v]*sh.O[v];y+=sh.NY[v]*sh.O[v];z+=.06*Math.sin(sh.S[v]*1.1-time*.7);
   }else{
     const ph=sh.PH[v];y+=.02*Math.sin(time*.8+ph*1.3);z+=.14*Math.sin(time*.6-ph);
   }
@@ -765,7 +764,7 @@ function frame(now){
   const cyb=Math.cos(yb),syb=Math.sin(yb),cxb=Math.cos(cb[1]),sxb=Math.sin(cb[1]);
   const w2=Math.max(0,1-Math.abs(P-2)),d=window.__disc;
   rip+=((d>=0?.14:0)*w2-rip)*.05;
-  const amp=energy*.012;
+  const amp=energy*.012,plK=(SA.kind==='wave'?.4:.8)*(1-G)+(SB.kind==='wave'?.4:.8)*G;
   for(let i=0;i<N;i++){
     const u=i/(N-1);
     const lt=sm(clamp(t*1.6-u*.6));
@@ -781,10 +780,10 @@ function frame(now){
       else if(!doA){X=B3[0];Y=B3[1];Z=B3[2];al=SB.AL[v]}
       else{X=A3[0]+(B3[0]-A3[0])*lt;Y=A3[1]+(B3[1]-A3[1])*lt;Z=A3[2]+(B3[2]-A3[2])*lt+swirl*Math.sin(j*.05+i);al=SA.AL[v]+(SB.AL[v]-SA.AL[v])*lt}
       if(rip>.002)Z+=rip*Math.sin(Y*3.2-time*3);
-      if(amp>.001){X+=amp*Math.cos(j*.07-time*1.1+i*.31);Y+=amp*Math.sin(j*.09+time*1.3+i*.73)}
+      if(amp>.001&&!(SA.kind==='wave'&&!doB)){X+=amp*Math.cos(j*.07-time*1.1+i*.31);Y+=amp*Math.sin(j*.09+time*1.3+i*.73)}
       pos[o]=X*bulge;pos[o+1]=Y*bulge;pos[o+2]=Z*bulge;
       // light travelling along the strokes
-      let pl=Math.sin(j*.075-time*2.1+i*.57);pl=pl>0?pl*pl*pl*pl*pl*pl:0;
+      let pl=Math.sin(j*.04-time*1.6);pl=pl>0?pl*pl*pl*pl*pl*pl*pl*pl*plK:0;
       const k=clamp(.7+Z*.4);
       col[o4]=cF.r+(cN.r-cF.r)*k+(cH.r-cN.r)*pl*.8;
       col[o4+1]=cF.g+(cN.g-cF.g)*k+(cH.g-cN.g)*pl*.8;
