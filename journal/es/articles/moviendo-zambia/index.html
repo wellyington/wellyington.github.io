@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="google-site-verification" content="ptOX4Nblk0HEPAUqhB0MfkWI-QZh4OxOJSxmOHCPCws">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17484d">
+<script>
+  /* Set the theme before first paint — no flash. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("journal-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/journal/assets/css/journal.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="describedby" type="text/markdown" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Wellyington — Diario" href="/journal/es/feed.xml">
+<link rel="alternate" hreflang="en" href="https://wellyington.github.io/journal/en/articles/driving-zambia/">
+<link rel="alternate" hreflang="x-default" href="https://wellyington.github.io/journal/en/articles/driving-zambia/">
+<link rel="alternate" hreflang="es" href="https://wellyington.github.io/journal/es/articles/moviendo-zambia/">
+<link rel="alternate" hreflang="pt-BR" href="https://wellyington.github.io/journal/pt/articles/movendo-a-zambia/">
+<link rel="alternate" hreflang="ru" href="https://wellyington.github.io/journal/ru/articles/za-rulyom-zambii/">
+<link rel="alternate" hreflang="de" href="https://wellyington.github.io/journal/de/articles/sambia-in-bewegung/">
+<script src="/js/consent.js" data-ga="G-4XBY16BPLY" data-bg="rgb(var(--fg))" data-fg="rgb(var(--bg))" defer></script>
+<title>Diseño web para un concesionario en Lusaka: Pilatus Engineering · Wellyington</title>
+<meta name="description" content="Una home de concepto programada a medida para Pilatus Engineering en Lusaka, Zambia: Mazda BT-50, BYD eléctricos, servicio BMW, Saurer y camiones SANY, 17 ve...">
+<meta name="keywords" content="diseño web para un concesionario de coches, web de concesionario en África, catálogo de vehículos con precios en la web de un concesionario, web para un concesionario de Mazda BYD y SANY, web de concesionario pensada para el móvil, animación de faros con Three.js en una web de coches, formulario de contacto que abre WhatsApp o el correo, web para un taller mecánico y de chapa y pintura, diseñador web para empresas en Zambia, reto 100 días 100 webs">
+<meta name="author" content="Wellyington">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://wellyington.github.io/journal/es/articles/moviendo-zambia/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wellyington — Diario">
+<meta property="og:title" content="Diseño web para un concesionario en Lusaka: Pilatus Engineering">
+<meta property="og:description" content="Una home de concepto programada a medida para Pilatus Engineering en Lusaka, Zambia: Mazda BT-50, BYD eléctricos, servicio BMW, Saurer y camiones SANY, 17 ve...">
+<meta property="og:url" content="https://wellyington.github.io/journal/es/articles/moviendo-zambia/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:image" content="https://wellyington.github.io/images/journal/100-days-day-27/10-landscape.webp">
+<meta property="og:image:alt" content="Portada del caso de Pilatus Engineering: Design Challenge Day 27, 45 years driving Zambia, un ordenador con una Mazda BT-50 plateada salpicando barro en un camino junto al titular 45 years driving Zambia sobre verde profundo, y un móvil con la misma portada.">
+<meta property="article:published_time" content="2026-12-16T18:30:00+01:00">
+<meta property="article:modified_time" content="2026-12-16T18:30:00+01:00">
+<meta property="article:author" content="https://wellyington.github.io/">
+<meta property="article:section" content="100 días">
+<meta property="article:tag" content="diseño web para un concesionario de coches">
+<meta property="article:tag" content="web de concesionario en África">
+<meta property="article:tag" content="catálogo de vehículos con precios en la web de un concesionario">
+<meta property="article:tag" content="web para un concesionario de Mazda BYD y SANY">
+<meta property="article:tag" content="web de concesionario pensada para el móvil">
+<meta property="article:tag" content="animación de faros con Three.js en una web de coches">
+<meta property="article:tag" content="formulario de contacto que abre WhatsApp o el correo">
+<meta property="article:tag" content="web para un taller mecánico y de chapa y pintura">
+<meta property="article:tag" content="diseñador web para empresas en Zambia">
+<meta property="article:tag" content="reto 100 días 100 webs">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Diseño web para un concesionario en Lusaka: Pilatus Engineering">
+<meta name="twitter:description" content="Una home de concepto programada a medida para Pilatus Engineering en Lusaka, Zambia: Mazda BT-50, BYD eléctricos, servicio BMW, Saurer y camiones SANY, 17 ve...">
+<meta name="twitter:image" content="https://wellyington.github.io/images/journal/100-days-day-27/10-landscape.webp">
+<meta name="twitter:image:alt" content="Portada del caso de Pilatus Engineering: Design Challenge Day 27, 45 years driving Zambia, un ordenador con una Mazda BT-50 plateada salpicando barro en un camino junto al titular 45 years driving Zambia sobre verde profundo, y un móvil con la misma portada.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://wellyington.github.io/journal/es/articles/moviendo-zambia/#article",
+      "url": "https://wellyington.github.io/journal/es/articles/moviendo-zambia/",
+      "mainEntityOfPage": "https://wellyington.github.io/journal/es/articles/moviendo-zambia/",
+      "headline": "Diseño web para un concesionario en Lusaka: Pilatus Engineering",
+      "alternativeHeadline": "45 años moviendo zambia",
+      "description": "Una home de concepto programada a medida para Pilatus Engineering en Lusaka, Zambia: Mazda BT-50, BYD eléctricos, servicio BMW, Saurer y camiones SANY, 17 ve...",
+      "inLanguage": "es",
+      "datePublished": "2026-12-16T18:30:00+01:00",
+      "dateModified": "2026-12-16T18:30:00+01:00",
+      "articleSection": "100 días",
+      "keywords": "diseño web para un concesionario de coches, web de concesionario en África, catálogo de vehículos con precios en la web de un concesionario, web para un concesionario de Mazda BYD y SANY, web de concesionario pensada para el móvil, animación de faros con Three.js en una web de coches, formulario de contacto que abre WhatsApp o el correo, web para un taller mecánico y de chapa y pintura, diseñador web para empresas en Zambia, reto 100 días 100 webs",
+      "image": { "@type": "ImageObject", "url": "https://wellyington.github.io/images/journal/100-days-day-27/10-landscape.webp", "caption": "Portada del caso de Pilatus Engineering: Design Challenge Day 27, 45 years driving Zambia, un ordenador con una Mazda BT-50 plateada salpicando barro en un camino junto al titular 45 years driving Zambia sobre verde profundo, y un móvil con la misma portada." },
+      "about": {
+        "@type": "AutoDealer",
+        "name": "Pilatus Engineering Company Limited", "url": "https://pilatus.co.zm/", "address": { "@type": "PostalAddress", "addressLocality": "Lusaka", "addressCountry": "ZM" }
+      },
+      "isPartOf": { "@type": "CreativeWorkSeries", "name": "100 días", "url": "https://wellyington.github.io/journal/es/" },
+      "author": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" },
+      "publisher": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Diario", "item": "https://wellyington.github.io/journal/es/" },
+        { "@type": "ListItem", "position": 2, "name": "45 años moviendo zambia", "item": "https://wellyington.github.io/journal/es/articles/moviendo-zambia/" }
+      ]
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body class="layout-article">
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <div class="grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="bar" data-header>
+  <a href="/journal/es/" class="bar-cell bar-brand" aria-label="Wellyington Diario">
+    <span class="wordmark">Wellyington</span>
+    <span class="wordmark-dot" aria-hidden="true"></span>
+    <span class="bar-kicker">/ diario</span>
+  </a>
+
+  <div class="bar-cell bar-ticker">
+    <p class="sr-only">Hora local y en qué estoy trabajando.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" data-marquee><span class="tick tick--home">
+          <span>Estepona</span>
+          <span class="mono" data-clock="Europe/Madrid">--:--:--</span>
+          <span class="dim">CET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>London</span>
+          <span class="mono" data-clock="Europe/London">--:--:--</span>
+          <span class="dim">GMT</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>New York</span>
+          <span class="mono" data-clock="America/New_York">--:--:--</span>
+          <span class="dim">ET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>Dubai</span>
+          <span class="mono" data-clock="Asia/Dubai">--:--:--</span>
+          <span class="dim">GST</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Escribiendo</span><span>notas sobre lanzar en pequeño</span></span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Escuchando</span><span>Wellyington — maquetas de estudio</span></span>
+        <span class="tick-sep">/</span></div>
+    </div>
+  </div>
+
+  <nav class="bar-cell lang-switch" aria-label="Idioma">
+    <a href="/journal/en/articles/driving-zambia/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/moviendo-zambia/" hreflang="es" lang="es" data-set-lang="es" aria-current="true" title="Español">ES</a><a href="/journal/pt/articles/movendo-a-zambia/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/za-rulyom-zambii/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/sambia-in-bewegung/" hreflang="de" lang="de" data-set-lang="de" title="Deutsch">DE</a>
+  </nav>
+
+  <button type="button" class="bar-cell theme-toggle" data-theme-toggle aria-pressed="false"
+          aria-label="Cambiar a tema oscuro" data-label-dark="Cambiar a tema oscuro" data-label-light="Cambiar a tema claro">
+    <span class="roll label"><span class="theme-word" data-light="Claro" data-dark="Oscuro"></span><span class="theme-word" data-light="Claro" data-dark="Oscuro" aria-hidden="true"></span></span>
+    <span class="theme-square" aria-hidden="true"><span></span></span>
+  </button><span class="progress" aria-hidden="true"><span data-progress></span></span></header>
+
+<button type="button" class="menu-btn" data-menu-btn aria-label="Abrir menú" data-label-open="Abrir menú" data-label-close="Cerrar menú" aria-expanded="false" aria-controls="menu">
+  <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+</button>
+
+  <div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Navegación" aria-hidden="true" inert data-menu>
+  <div class="menu-grid">
+    <nav aria-label="Navegación">
+      <p class="label">Navegación</p>
+      <ul class="menu-links"><li>
+          <a href="/journal/es/" class="rollable">
+            <span class="roll"><span>diario.</span><span aria-hidden="true">diario.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/es/archive/" class="rollable">
+            <span class="roll"><span>archivo.</span><span aria-hidden="true">archivo.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/es/about/" class="rollable">
+            <span class="roll"><span>sobre mí.</span><span aria-hidden="true">sobre mí.</span></span>
+          </a>
+        </li><li>
+          <a href="https://wellyington.github.io/es/" target="_blank" rel="noopener" class="rollable">
+            <span class="roll"><span>web principal.</span><span aria-hidden="true">web principal.</span></span>
+          </a>
+        </li></ul>
+    </nav>
+
+    <div class="menu-latest">
+      <p class="label">Últimas entradas</p><ol><li>
+          <a href="/journal/es/articles/moviendo-zambia/" class="menu-entry">
+            <span class="mono dim">N.º 031</span>
+            <span>45 años moviendo zambia<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/es/articles/una-sala-oscura/" class="menu-entry">
+            <span class="mono dim">N.º 030</span>
+            <span>una sala oscura<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/es/articles/marcas-que-se-quedan/" class="menu-entry">
+            <span class="mono dim">N.º 029</span>
+            <span>marcas que se quedan<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/es/articles/el-servidor-esta-bien/" class="menu-entry">
+            <span class="mono dim">N.º 028</span>
+            <span>el servidor está bien<span class="dot">.</span></span>
+          </a>
+        </li></ol></div>
+  </div>
+
+  <div class="menu-foot">
+    <nav class="lang-switch lang-switch--menu" aria-label="Idioma"><a href="/journal/en/articles/driving-zambia/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/moviendo-zambia/" hreflang="es" lang="es" data-set-lang="es" aria-current="true" title="Español">ES</a><a href="/journal/pt/articles/movendo-a-zambia/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/za-rulyom-zambii/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/sambia-in-bewegung/" hreflang="de" lang="de" data-set-lang="de" title="Deutsch">DE</a></nav>
+    <a class="label rollable" href="/journal/es/feed.xml"><span class="roll"><span>Feed RSS →</span><span aria-hidden="true">Feed RSS →</span></span></a>
+  </div>
+</div>
+
+
+  <main id="main" tabindex="-1">
+    <article class="entry">
+
+  <div class="rail entry-bar">
+    <a href="/journal/es/" class="entry-cell entry-back rollable"><span class="roll"><span>← diario</span><span aria-hidden="true">← diario</span></span></a>
+    <span class="entry-cell mono">N.º 031</span>
+    <span class="entry-cell label">100 días</span>
+    <time class="entry-cell" datetime="2026-12-16T18:30:00+01:00">16 de diciembre de 2026</time>
+    <span class="entry-cell">15 min de lectura</span>
+  </div>
+
+  <header class="rail entry-head">
+    <h1 class="entry-title">45 años moviendo zambia<span class="dot">.</span></h1><p class="entry-lede">Día veintisiete de cien: una home de concepto para Pilatus Engineering, una empresa de automoción de capital zambiano en Leopards Hill Road, Lusaka, desde 1981, con cinco marcas en un mismo patio, cada vehículo en stock con su precio, cada departamento a un toque y una pick-up que se dibuja sola y enciende los faros.</p></header>
+
+  <div class="rail entry-cover">
+    <div class="cover cover--lg"><img src="https://wellyington.github.io/images/journal/100-days-day-27/10-landscape.webp" alt="Portada del caso de Pilatus Engineering: Design Challenge Day 27, 45 years driving Zambia, un ordenador con una Mazda BT-50 plateada salpicando barro en un camino junto al titular 45 years driving Zambia sobre verde profundo, y un móvil con la misma portada." fetchpriority="high" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>N.º 031</span>
+</div>
+<p class="caption label">Día veintisiete. Una web para Pilatus Engineering.</p></div>
+
+  <div class="rail entry-grid">
+    <aside class="entry-aside" aria-label="en esta página.">
+      <div class="entry-aside-inner">
+        <nav class="toc" data-toc hidden>
+          <p class="label">en esta página.</p>
+          <ol data-toc-list></ol>
+        </nav>
+        <div class="share">
+          <p class="label">compartir.</p>
+          <button type="button" class="share-btn rollable" data-copy-link data-copied="copiado."><span class="roll"><span>copiar enlace</span><span aria-hidden="true">copiar enlace</span></span></button>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://x.com/intent/post?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fes%2Farticles%2Fmoviendo-zambia%2F&text=45+a%C3%B1os+moviendo+zambia"><span class="roll"><span>publicar en X</span><span aria-hidden="true">publicar en X</span></span></a>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fes%2Farticles%2Fmoviendo-zambia%2F"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="prose" data-prose>
+      <p>El 16 de diciembre publiqué la vigesimoséptima nota de esta serie, el reto que planteó Ramiah Trask: cien días, cien negocios, cien webs. El día uno fue un constructor familiar de la Marina Alta. <a href="https://wellyington.github.io/journal/es/articles/la-web-antes-del-si/">Esa página está aquí.</a> El día dos, un teatro de Málaga. <a href="https://wellyington.github.io/journal/es/articles/sitio-para-toda-la-temporada/">Esa está aquí.</a> El día tres, un restaurante familiar de Estepona. <a href="https://wellyington.github.io/journal/es/articles/un-sitio-en-la-mesa-larga/">Esa está aquí.</a> El día cuatro, una consultora inmobiliaria privada de Málaga. <a href="https://wellyington.github.io/journal/es/articles/criterio-antes-que-volumen/">Esa está aquí.</a> El día cinco, un restaurante de menús degustación en Motril. <a href="https://wellyington.github.io/journal/es/articles/tan-cuidada-como-la-cocina/">Esa está aquí.</a> El día seis, un asador de pollos de Estepona. <a href="https://wellyington.github.io/journal/es/articles/del-mostrador-a-la-comanda/">Esa está aquí.</a> El día siete, un hotel familiar en Kavos, Corfú. <a href="https://wellyington.github.io/journal/es/articles/la-misma-piscina-de-noche/">Esa está aquí.</a> El día ocho, tres casas en el centro histórico de Málaga. <a href="https://wellyington.github.io/journal/es/articles/tres-casas-una-sola-puerta/">Esa está aquí.</a> El día nueve, una agencia de modelos de Marbella y Londres. <a href="https://wellyington.github.io/journal/es/articles/que-hablen-las-fotografias/">Esa está aquí.</a> El día diez, un estudio de Pilates de Marbella. <a href="https://wellyington.github.io/journal/es/articles/calidad-antes-que-modas/">Esa está aquí.</a> El día once, una asistente virtual de Leeds. <a href="https://wellyington.github.io/journal/es/articles/cada-cosa-en-su-sitio/">Esa está aquí.</a> El día doce, un beach club de Estepona. <a href="https://wellyington.github.io/journal/es/articles/un-dia-entero-junto-al-mar/">Esa está aquí.</a> El día trece, una agencia creativa de Riad y Fujairah. <a href="https://wellyington.github.io/journal/es/articles/una-marca-en-movimiento/">Esa está aquí.</a> El día catorce, un instalador de aire acondicionado de Estepona. <a href="https://wellyington.github.io/journal/es/articles/disenar-el-aire/">Esa está aquí.</a> El día quince, un DJ de Málaga. <a href="https://wellyington.github.io/journal/es/articles/orden-en-la-mezcla/">Esa está aquí.</a> El día dieciséis, una boutique de chocolate belga en Marbella. <a href="https://wellyington.github.io/journal/es/articles/al-peso-a-mano/">Esa está aquí.</a> El día diecisiete, una inmobiliaria de São José dos Pinhais, en Brasil. <a href="https://wellyington.github.io/journal/es/articles/la-direccion-correcta/">Esa está aquí.</a> El día dieciocho, un servicio de chófer privado en Marbella. <a href="https://wellyington.github.io/journal/es/articles/llegar-sin-prisa/">Esa está aquí.</a> El día diecinueve, una pequeña tienda de ropa vaquera por encargo. <a href="https://wellyington.github.io/journal/es/articles/mucho-de-salvaje/">Esa está aquí.</a> El día veinte, un equipo de anfitriones que cuida nueve casas vacacionales entre Marbella y Estepona. <a href="https://wellyington.github.io/journal/es/articles/como-en-casa/">Esa está aquí.</a> El día veintiuno, una empresa que limpia edificios altos con drones. <a href="https://wellyington.github.io/journal/es/articles/sin-andamios/">Esa está aquí.</a> El día veintidós, un instalador solar de Fuengirola que no tenía web. <a href="https://wellyington.github.io/journal/es/articles/luz-solar-a-medida/">Esa está aquí.</a> El día veintitrés, un proveedor de elevadores y equipamiento de taller de Dandenong, en Australia. <a href="https://wellyington.github.io/journal/es/articles/talleres-que-no-paran/">Esa está aquí.</a> El día veinticuatro, una constructora familiar de Xàbia, en la Marina Alta. <a href="https://wellyington.github.io/journal/es/articles/construimos-tu-vision/">Esa está aquí.</a> El día veinticinco, un estudio de marca y web de St Helier, en Jersey. <a href="https://wellyington.github.io/journal/es/articles/marcas-que-se-quedan/">Esa está aquí.</a> El día veintiséis, un club underground en el casco antiguo de Málaga. <a href="https://wellyington.github.io/journal/es/articles/una-sala-oscura/">Esa está aquí.</a></p>
+
+<p>Hoy el reto llega más lejos que nunca: a Lusaka, en Zambia. Pilatus Engineering Company Limited está en la carretera desde 1981 y es de capital íntegramente zambiano. Empezó como taller mecánico, y lo sigue siendo, con unas cuantas marcas más en el patio. Hoy vende la Mazda BT-50, coches eléctricos BYD y camiones SANY, hace el mantenimiento de BMW, da soporte a los camiones Saurer 4x4 y 6x6, y lleva ventas, taller, recambios y chapa y pintura desde un único recinto en la parcela 2319M de Leopards Hill Road. Su web actual está en <a href="https://pilatus.co.zm/">pilatus.co.zm</a>, y en Instagram son <a href="https://www.instagram.com/pilatus_zambia">@pilatus_zambia</a>.</p>
+
+<p>Pidieron diseñadores web. Les contesté con una web.</p>
+
+<p>La web está aquí: <a href="https://wellyington.github.io/challenge/day27/">Pilatus Engineering, día veintisiete</a>.</p>
+
+<h2 id="cinco-marcas-un-patio">cinco marcas, un patio</h2>
+
+<p>La web de un concesionario tiene uno de los trabajos más difíciles de internet. Tiene que vender cosas que cuestan lo que una casa, a gente que casi siempre la mira en el móvil, a menudo con datos móviles y a veces en el arcén de una carretera. Y un concesionario como Pilatus no es un negocio sino cinco o seis a la vez: coches nuevos, coches eléctricos, camiones, coches de segunda mano, un taller, un mostrador de recambios y un taller de chapa, cada uno con sus clientes y sus preguntas.</p>
+
+<p>Así que me puse tres reglas para esta home. Cada vehículo en stock aparece con su precio. Cada departamento está a un toque, con su propio correo, no con un buzón general. Y todo tiene que ser lo bastante ligero y rápido para un móvil en una carretera de Zambia, con las partes vistosas cargándose solo cuando el móvil se lo puede permitir.</p>
+
+<p>El encargo añadía una regla más que me gusta mucho: solo datos reales. Ni precios inventados ni testimonios de mentira. Todo lo que hay en la página sale de Pilatus, de sus propios anuncios o de noticias de prensa a las que la página enlaza.</p>
+
+<p><img src="/images/journal/100-days-day-27/01-cover.webp" alt="Design Challenge Day 27: 45 years driving Zambia. Un ordenador con una Mazda BT-50 plateada salpicando barro en un camino junto al titular, y un móvil con la misma portada, con etiquetas de Lusaka, Zambia, desde 1981, cinco marcas y 17 vehículos." />
+<em>Día veintisiete: una empresa de automoción en Lusaka, y una pick-up en la primera pantalla.</em></p>
+
+<h2 id="una-pick-up-que-enciende-los-faros">una pick-up que enciende los faros</h2>
+
+<p>La primera pantalla es una foto: una Mazda BT-50 plateada, de frente, salpicando barro en un camino entre árboles verdes. Es justo la imagen que quiere ver quien compra una pick-up de doble cabina en Zambia. A la izquierda, en mayúsculas grandes y anchas, el titular: 45 años moviendo Zambia, con la última palabra en un verde salvia claro. Debajo, una línea con las cinco marcas y los cuatro servicios, y dos botones: reservar una prueba y reservar una revisión.</p>
+
+<p>Al abrirse la página, la foto empieza oscura. Cientos de puntitos de luz llegan volando desde todos lados y se juntan en un dibujo de líneas del frontal de la pick-up, trazado sobre la foto: el techo, el parabrisas, la parrilla, el logo, el parachoques, montándose de arriba abajo, como un plano técnico dibujándose en el aire. Cuando el dibujo está terminado, se encienden los faros, con un núcleo brillante y un destello horizontal largo en cada uno, como en los anuncios de coches de noche. La foto se ilumina y el dibujo se desvanece para que mande la pick-up de verdad. Si bajas, vuelve un eco tenue del dibujo y los faros brillan un poco más, como si el coche te siguiera página abajo.</p>
+
+<p>A principios de este mes escribí, en una broma larga sobre Three.js titulada <a href="https://wellyington.github.io/journal/es/articles/toda-web-empieza-con-un-cubo/">toda web empieza con un cubo</a>, que el 3D solo se gana un sitio en una página cuando cumple una función. Aquí la función es que la foto de una pick-up parezca un vehículo con el motor en marcha. Y hay una segunda función, que importa más en Lusaka que en Marbella: no estorbar.</p>
+
+<p>La librería 3D solo se carga cuando el resto de la página ya está listo, y solo si el móvil puede con ella. Si alguien tiene activado el ahorro de datos, está con una conexión 2G lenta, ha pedido al móvil que reduzca el movimiento o tiene un dispositivo que no puede dibujar 3D, el dibujo no se carga nunca y la foto se sostiene sola. Nadie se descarga un espectáculo de luces para saber cuánto cuesta una BT-50.</p>
+
+<h2 id="el-menú">el menú</h2>
+
+<p>Arriba, los logos de Pilatus y PEM, ocho enlaces y un botón claro de reservar revisión. La barra se vuelve sólida al hacer scroll, el enlace de la sección que estás leyendo aparece subrayado y una línea fina en lo más alto indica por dónde vas.</p>
+
+<p>En el móvil, el menú abre un panel a pantalla completa con ocho enlaces numerados en mayúsculas grandes: marcas, vehículos, desde 1981, departamentos, eléctricos, noticias, preguntas y contacto. Debajo, el botón de reservar revisión. Abajo del todo, el teléfono, la dirección y los enlaces a X, Instagram y Facebook. Todo lo que alguien puede necesitar antes de subirse al coche.</p>
+
+<p><img src="/images/journal/100-days-day-27/02-menu.webp" alt="El menú abierto en un móvil: un panel verde a pantalla completa con ocho enlaces numerados en mayúsculas grandes, de Brands a Contact, un botón de Book a service, y el teléfono, la dirección y las redes sociales abajo." />
+<em>Ocho enlaces, un botón y el número al que llamar.</em></p>
+
+<h2 id="cinco-marcas-una-dirección">cinco marcas, una dirección</h2>
+
+<p>La primera sección presenta la gama: de una pick-up de doble cabina a un camión 6x6 del ejército suizo, vendidos, mantenidos y en marcha desde el mismo patio de Leopards Hill Road.</p>
+
+<p>Cinco tarjetas, una por marca, cada una con una foto, una pequeña etiqueta de lo que Pilatus hace con ella, una línea y un enlace de consulta. Mazda BT-50: venta, taller y recambios; la BT-50 3.0L de 2026, nueva, mantenida en su taller y con recambios originales Mazda. BYD Electric: el ATTO 2 y el Dolphin, con posventa, revisiones de batería y almacenamiento de energía doméstico de BYD. BMW Service: mantenimiento, reparaciones y revisiones, con recambios originales BMW. Saurer: camiones 4x4 y 6x6 del ejército suizo, con soporte de recambios desde Lusaka. Y SANY Trucks, marcado como nuevo: seis modelos lanzados en Lusaka en noviembre de 2026, cabezas tractoras, volquetes y camiones eléctricos pesados y ligeros.</p>
+
+<p>Cada enlace de consulta lleva directo al formulario del final, con el tema ya elegido. Pulsas consultar sobre Saurer y el formulario ya dice consulta Saurer.</p>
+
+<p><img src="/images/journal/100-days-day-27/03-brands.webp" alt="La sección de marcas en un móvil y dos ordenadores: Five marques, one address, con tarjetas de la Mazda BT-50 y BYD Electric, cada una con una foto, una línea y un enlace de consulta." />
+<em>Cinco marcas, y la consulta adecuada para cada una.</em></p>
+
+<h2 id="en-el-patio-ahora-mismo">en el patio ahora mismo</h2>
+
+<p>Esta es la parte de la página que más trabaja. Diecisiete vehículos anunciados por Pilatus en Lusaka, nuevos y de segunda mano, cada uno en su tarjeta con foto, tipo, nombre y precio.</p>
+
+<p>Los precios van en dólares estadounidenses, como se anuncian los coches, con el importe aproximado en kwachas debajo, porque así es como piensa en dinero la mayoría de la gente en Zambia. La Mazda BT-50 3.0L de 2026 desde 50.240 dólares. El BYD ATTO 2 desde 31.600 y el Dolphin desde 37.100. Un camión SANY 6x4 diésel desde 59.240, un camión eléctrico ligero SANY y un volquete eléctrico SANY. Y luego los de segunda mano, el tipo de lista que solo encuentras en una empresa que lleva cuarenta y cinco años arreglando coches en Lusaka: un Land Rover Defender 110 X-Dynamic, un BMW M3 de 2012 con cambio manual, un Land Rover Sport Defender de 1998, una grúa Mercedes-Benz, un Defender de 1994, un Toyota Vellfire de 2008 y, al final, un BMW 318i de 2003 por 1.900 dólares.</p>
+
+<p>Una fila de botones arriba filtra la lista: todos, nuevos, eléctricos, camiones y segunda mano, cada uno con el número de coches que contiene. La página enseña doce al principio, con un botón para ver los diecisiete, para que el móvil no tenga que cargar todas las fotos antes de que hayas mirado la primera.</p>
+
+<p>Cada tarjeta tiene dos botones. Consultar te lleva al formulario con el nombre del vehículo ya escrito. Comprar online abre ese mismo vehículo en la tienda de Pilatus en Mwebantu, donde ya venden por internet. La web no sustituye a la tienda; le manda gente con la decisión tomada.</p>
+
+<p>Poner el precio en cada vehículo es lo más útil que puede hacer un concesionario. Puse el precio que falta en mi lista de <a href="https://wellyington.github.io/journal/es/articles/por-que-tu-web-no-consigue-clientes/">diez razones por las que tu web no consigue clientes</a>, y en un concesionario es donde más importa. Nadie cruza Lusaka para descubrir que un coche cuesta el triple de su presupuesto.</p>
+
+<p><img src="/images/journal/100-days-day-27/04-vehicles.webp" alt="La sección de vehículos en un móvil y dos ordenadores: On the forecourt right now, con botones de filtro para todos, nuevos, eléctricos, camiones y segunda mano, y tarjetas de la Mazda BT-50, el BYD ATTO 2, el BYD Dolphin y un camión SANY, cada una con su precio en dólares y kwachas." />
+<em>Diecisiete vehículos, todos con su precio.</em></p>
+
+<h2 id="desde-1981">desde 1981</h2>
+
+<p>Un número grande cuenta de cero a 45 al aparecer en pantalla, y al lado, una frase: de capital íntegramente zambiano; empezó como taller mecánico, y lo sigue siendo, con unas cuantas marcas más en el patio.</p>
+
+<p>Luego una cronología, con una línea que se va llenando al bajar. 1981: Pilatus Engineering Company Limited abre en Lusaka como taller mecánico. 1983: empieza la larga relación con BMW en Zambia. 1999: llega Mazda. 2024: la era eléctrica de BYD, con Pilatus Electric Mobility, PEM, y carga disponible desde el día del lanzamiento. Noviembre de 2026: seis modelos de camiones SANY eléctricos y diésel se presentan en Leopards Hill Road el día 3, en un acto presidido por el ministro de Infraestructuras y Desarrollo Urbano. Y 2027, claramente marcado como previsto: un taller completo de camiones SANY con laboratorio diésel en Lusaka, y un taller satélite en el Copperbelt.</p>
+
+<p>Cuarenta y cinco años es lo más fuerte que Pilatus tiene que decir. Responde a la pregunta que se hace cualquiera antes de firmar la compra de un coche o un camión: ¿seguirá esta gente aquí cuando haya que arreglarlo?</p>
+
+<p><img src="/images/journal/100-days-day-27/05-since.webp" alt="La sección desde 1981 en un móvil y dos ordenadores: un 45 grande junto a la palabra years, y una cronología de 1981 al taller SANY previsto para 2027." />
+<em>Cuarenta y cinco años, en una línea.</em></p>
+
+<h2 id="cuatro-departamentos-sin-vueltas">cuatro departamentos, sin vueltas</h2>
+
+<p>Cualquiera que haya llamado a un concesionario para preguntar por un recambio y le hayan pasado con tres personas entenderá esta sección. Cuatro tarjetas, cada una con una foto, un número, lo que hace el departamento y su propio correo.</p>
+
+<p>Ventas: Mazda, BYD y SANY nuevos, más una selección de coches y 4x4 de segunda mano, en salesone@pilatus.co.zm. Servicio y taller: diagnosis, reparaciones y mantenimiento programado, con citas a cada hora en punto de 08:00 a 15:00, en servicemanager@pilatus.co.zm. Recambios: originales BMW, BYD, Mazda y Saurer, con pedidos especiales para lo que no esté en la estantería, en stores@pilatus.co.zm. Y chapa y pintura: planchistería, pintura, enderezado de chasis y soldadura, con un enlace para pedir presupuesto.</p>
+
+<p><img src="/images/journal/100-days-day-27/06-departments.webp" alt="La sección de departamentos en un móvil y dos ordenadores: Four departments, no runaround, con tarjetas de ventas, servicio y taller, recambios y chapa y pintura, cada una con una foto y un correo." />
+<em>Cuatro departamentos, cuatro correos, sin centralita.</em></p>
+
+<h2 id="con-carga-en-lusaka">con carga en Lusaka</h2>
+
+<p>La sección eléctrica es donde más importaba la honestidad, porque los vehículos eléctricos en Zambia son en parte presente y en parte futuro, y es fácil mezclar los dos. Así que cada tarjeta dice cuál es, en versalitas arriba.</p>
+
+<p>Disponible ya: BYD y carga. El ATTO 2 y el Dolphin, revisiones de batería BYD y sistemas de energía doméstica Battery-Box. Su socio eCity Charging ya tiene estaciones en Lusaka, Kapiri Mposhi, Kitwe, Choma y Livingstone. Disponible ya: camiones eléctricos SANY, uno pesado, uno ligero y un volquete eléctrico, vendidos junto a la gama diésel. Y luego, marcado como plan, aún sin construir: una estación de combustible verde y carga, alimentada por energía solar, prevista para el recinto de Lusaka, con carga para turismos y camiones pesados. Una línea pequeña debajo dice que eCity también prevé estaciones en Solwezi, Pemba y Serenje, y que la carga para camiones pesados en la red aún está por llegar.</p>
+
+<p>Esa etiqueta, aún sin construir, vale más que cualquier cantidad de imágenes verdes. Quien está a punto de gastarse dinero en un camión eléctrico necesita saber exactamente qué existe hoy.</p>
+
+<p><img src="/images/journal/100-days-day-27/07-electric.webp" alt="La sección eléctrica en un móvil y dos ordenadores: Charged in Lusaka, built for the long haul, con tres tarjetas, BYD y carga y camiones eléctricos SANY marcados como disponibles ya, y una estación de combustible verde y carga marcada como plan, aún sin construir." />
+<em>Lo que existe hoy y lo que aún es un plan, dicho tal cual.</em></p>
+
+<h2 id="noticias-desde-leopards-hill-road">noticias desde Leopards Hill Road</h2>
+
+<p>La sección de noticias tiene tres hitos recientes, tal como los contó la prensa, cada uno con fecha, un resumen corto y un enlace al artículo original. El lanzamiento de SANY el 3 de noviembre de 2026, de Logistics Now. Los planes de un taller SANY en 2027 y una sede en el Copperbelt, de Logistics Business Africa. Y la llegada de BYD a Zambia el 5 de septiembre de 2024, con el Dolphin, el ATTO 3 y el Seal, y el primer cargador rápido de 60 kW de Zambia, del Zambian Observer.</p>
+
+<p>Enlazar a la fuente es un detalle pequeño, pero cambia cómo se lee una sección de noticias. No son cosas que el concesionario dice de sí mismo. Las escribió otra gente, y puedes comprobarlas.</p>
+
+<h2 id="buenas-preguntas">buenas preguntas</h2>
+
+<p>Las preguntas frecuentes son nueve, cada una se abre con un signo más: dónde estáis; qué marcas vendéis y mantenéis; cómo reservo una revisión; tenéis recambios originales; qué arregla el taller de chapa; dónde puedo cargar un BYD en Zambia; puedo comprar online; podéis mantener camiones SANY; y es Pilatus de capital zambiano. La respuesta sobre SANY es un buen ejemplo de la honestidad del encargo: los camiones ya están a la venta y el taller SANY completo está previsto para 2027. No finge otra cosa.</p>
+
+<p><img src="/images/journal/100-days-day-27/08-journal-faq.webp" alt="Las secciones de noticias y preguntas en un móvil y dos ordenadores: News from Leopards Hill Road, con una foto del recinto y la noticia del lanzamiento de SANY, y Good questions, una lista de nueve preguntas." />
+<em>Tres noticias con su fuente, y luego nueve respuestas claras.</em></p>
+
+<h2 id="ven-a-leopards-hill-road">ven a Leopards Hill Road</h2>
+
+<p>La última sección tiene una foto aérea del recinto, la dirección con un enlace para abrirla en Maps, el teléfono, los tres correos de departamento y las redes sociales.</p>
+
+<p>Al lado, un formulario corto, y esta es la pieza de la que estoy más contento. La web no tiene servidor, y mucha gente en Zambia prefiere un WhatsApp a un correo. Así que el formulario no envía nada. Eliges qué quieres hacer, de una prueba de conducción a un presupuesto de chapa o una consulta sobre un camión eléctrico SANY, añades tu nombre, tu teléfono, el vehículo y una fecha si quieres, y un mensaje. Luego pulsas abrir en el correo o abrir en WhatsApp, y el formulario te escribe el mensaje. El correo se abre dirigido al departamento adecuado: las revisiones, el servicio BMW y los presupuestos de chapa van al taller, las consultas de recambios a recambios, y todo lo demás a ventas. WhatsApp se abre con el mensaje listo para el número de Pilatus. En los dos casos, no se envía nada hasta que tú pulsas enviar, y el formulario lo dice claramente.</p>
+
+<p>Todos los botones de la página acaban aquí, y traen su contexto. Reservar una prueba elige prueba de conducción. Reservar una revisión elige revisión. Consultar en un coche escribe el coche.</p>
+
+<p><img src="/images/journal/100-days-day-27/09-contact.webp" alt="La sección de contacto en un móvil y dos ordenadores: Come down to Leopards Hill Road, con una foto aérea del recinto, la dirección, el teléfono y los correos de departamento, y un formulario con botones para abrir el mensaje en el correo o en WhatsApp." />
+<em>La dirección, el buzón adecuado y un formulario que escribe el mensaje.</em></p>
+
+<h2 id="los-detalles">los detalles</h2>
+
+<p>Los colores son verdes: un verde bosque profundo de fondo, oliva y salvia para los acentos y un blanco hueso cálido para el texto y los botones. Le sienta bien a un país con mucho verde, y a una empresa cuyo capítulo más nuevo es eléctrico.</p>
+
+<p>Los titulares van en Archivo, una tipografía que se puede ensanchar o estrechar, puesta ancha y pesada en mayúsculas para que parezca rotulación de camión. Las etiquetas pequeñas, los precios en kwachas, los correos y las fechas van en JetBrains Mono, una letra de máquina de escribir que se lee como una ficha técnica.</p>
+
+<p>En un ordenador con ratón, el scroll es suave. En el móvil, el scroll es el del propio móvil, así que nunca se nota lento. Algunas fotos se desplazan suavemente a distinta velocidad al bajar. Textos y fotos entran con suavidad al aparecer, y con el movimiento reducido activado, simplemente están ahí.</p>
+
+<h2 id="qué-es-la-web-y-qué-viene-después">qué es la web, y qué viene después</h2>
+
+<p>Esto es un concepto. Los datos de la página son de Pilatus: sus marcas, sus diecisiete vehículos anunciados y sus precios, sus departamentos y correos, sus horarios de cita, su historia, sus planes y las noticias, que van enlazadas a la prensa. Las fotos y los logos son suyos. No he añadido ni una cifra que no dieran ellos.</p>
+
+<p>Lo nuevo es cómo encaja todo: una home donde el precio nunca se esconde, el departamento nunca está a más de un toque y las partes pesadas solo se cargan en los móviles que pueden con ellas.</p>
+
+<p>No tengo cifras de visitas ni de consultas, y no voy a inventarlas. Para terminar la web, los siguientes pasos serían: conectar la lista de vehículos con la tienda de Mwebantu, para que un coche vendido allí desaparezca aquí solo; revisar los importes en kwachas con el cambio actual, o mostrarlos en directo; una página por marca; y llevar la web a pilatus.co.zm.</p>
+
+<h2 id="veintisiete-hechas">veintisiete hechas</h2>
+
+<p>Cuarenta y cinco años manteniendo Zambia en marcha merecen una home que también se mueva, pero no una que haga pagar el precio a un móvil con datos.</p>
+
+<p>Esta enciende los faros, pone precio a cada coche del patio, manda cada pregunta a la persona adecuada y dice la verdad sobre lo que existe y lo que aún es un plan.</p>
+
+<p>Soy diseñador web en Estepona, en la Costa del Sol, y diseño y construyo webs para negocios de España y otros países, de Málaga a Lusaka. Si esto se parece a tu negocio, escríbeme desde <a href="https://wellyington.github.io/es/">la web principal</a>. Cuéntame a qué te dedicas y dónde, y te contestaré en un lenguaje claro. La web está <a href="https://wellyington.github.io/challenge/day27/">aquí</a>, y la web actual de Pilatus <a href="https://pilatus.co.zm/">aquí</a>. Veintisiete hechas, quedan setenta y tres.</p>
+
+      <p class="fin" aria-label="Fin de la entrada">fin.</p>
+    </div>
+  </div><div class="rail entry-tags">
+    <span class="label">archivado en</span>
+    <ul class="chips"><li>100 días</li><li>caso real</li><li>concesionario</li><li>three.js</li><li>diseño web</li></ul>
+  </div><nav class="rail pager" aria-label="más entradas."><a class="pager-cell rollable" href="/journal/es/articles/una-sala-oscura/">
+      <span class="label">← anterior</span>
+      <span class="pager-title">una sala oscura<span class="dot">.</span></span>
+    </a><span class="pager-cell pager-cell--next pager-cell--empty"><span class="label">la última entrada.</span></span></nav>
+</article><section class="section section--last" aria-labelledby="more-title">
+  <div class="rail section-head">
+    <span class="label">Sigue leyendo</span>
+    <h2 id="more-title" class="h-section">más entradas.</h2>
+  </div>
+  <div class="rail">
+    <ul class="cards"><li class="card"><a href="/journal/es/articles/una-sala-oscura/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-26/10-landscape.webp" alt="Portada del caso de THECLUB: Design Challenge Day 26, Music room, Málaga, un ordenador con tubos de neón rojo, dos bloques 3D apilados con bordes rojos encendidos y la palabra THECLUB en letras gigantes sobre una foto oscura del público, y un móvil con el menú negro abierto." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>N.º 030</span>
+</div>
+<span class="label">100 días · 15.12.26</span><span class="card-title">una sala oscura<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/es/articles/marcas-que-se-quedan/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-25/10-landscape.webp" alt="Portada del caso de Quints Design Co.: Design Challenge Day 25, Brand and web studio, Jersey, un ordenador con pegatinas ilustradas alrededor de una estrella terracota en 3D junto al titular Your brand shouldn't be holding you back, y un móvil con el menú terracota abierto." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>N.º 029</span>
+</div>
+<span class="label">100 días · 14.12.26</span><span class="card-title">marcas que se quedan<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/es/articles/construimos-tu-vision/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-24/10-landscape.webp" alt="Portada del caso de Sart Obra: Design Challenge Day 24, Builders in Xàbia, un ordenador en modo oscuro con una villa dibujada a línea en terracota junto al titular We build your vision, y un móvil con el menú abierto, el selector de idioma y el botón de tema." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>N.º 027</span>
+</div>
+<span class="label">100 días · 13.12.26</span><span class="card-title">construimos tu visión<span class="dot">.</span></span></a></li></ul>
+  </div>
+</section>
+  </main>
+
+  <footer class="foot"><div class="foot-banner">
+    <img src="/images/footer-city.webp" alt="" loading="lazy" decoding="async">
+    <p class="label">Independiente por diseño · Escrito en público</p>
+  </div><nav class="foot-nav" aria-label="Footer"><a href="/journal/es/" class="rollable"><span class="roll"><span>diario</span><span aria-hidden="true">diario</span></span>
+    </a><a href="/journal/es/archive/" class="rollable"><span class="roll"><span>archivo</span><span aria-hidden="true">archivo</span></span>
+    </a><a href="/journal/es/about/" class="rollable"><span class="roll"><span>sobre mí</span><span aria-hidden="true">sobre mí</span></span>
+    </a><a href="https://wellyington.github.io/es/" target="_blank" rel="noopener" class="rollable"><span class="roll"><span>web principal</span><span aria-hidden="true">web principal</span></span>
+    </a></nav>
+
+  <div class="rail rail--light">
+    <div class="foot-cols">
+      <div class="foot-col">
+        <p class="label">en otros sitios</p>
+        <ul class="foot-social"><li><a href="https://x.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>X</span><span aria-hidden="true">X</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://instagram.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>Instagram</span><span aria-hidden="true">Instagram</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://www.linkedin.com/in/wellyington/" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="/journal/es/feed.xml" class="rollable"><span class="roll"><span>RSS</span><span aria-hidden="true">RSS</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-col--right">
+        <p class="label">escríbeme</p>
+        <a class="foot-mail" href="mailto:welly.almeida@gmail.com">welly.almeida@gmail.com</a>
+        <p class="foot-small">Leo todas las respuestas. Todas.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="wordmark-xl" aria-hidden="true">Wellyington</p><nav class="foot-legal" aria-label="Legal">
+    <a href="/es/privacidad/">Privacidad</a>
+    <a href="/es/cookies/">Cookies</a>
+    <a href="/es/aviso-legal/">Aviso legal</a>
+    <a href="#" data-cookie-settings>Configurar cookies</a>
+  </nav>
+
+  <div class="foot-colophon">
+    <span>© 2026 Wellyington</span>
+    <span>Compuesto en Space Grotesk · Hecho con Jekyll</span>
+    <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
+  </div>
+</footer>
+
+
+  <div class="hover-peek" aria-hidden="true" data-peek><img alt=""></div>
+  <script src="/journal/assets/js/journal.js" defer></script>
+</body>
+</html>
