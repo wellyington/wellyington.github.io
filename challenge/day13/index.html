@@ -6,7 +6,7 @@
 <title>Damorph — Creative Agency</title>
 <meta name="description" content="Damorph is a creative agency in Riyadh and Fujairah: branding, communication, content, digital and traditional media, and AI. We transform your brand to the next best version.">
 <meta name="theme-color" content="#202021">
-<script src="i18n.js?v=57cc4557"></script>
+<script src="i18n.js?v=4f3644da"></script>
 <link rel="canonical" href="https://wellyington.github.io/challenge/day13/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
@@ -320,6 +320,22 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 .craft h3{font-size:16px;font-weight:800;text-transform:uppercase;line-height:1.2}
 .craft p{color:var(--mute);font-size:14px;max-width:34ch}
 /* clients */
+.j-head{display:grid;gap:14px;align-content:start;max-width:560px;min-height:clamp(260px,36vh,330px);margin-bottom:clamp(32px,6vh,64px)}
+@media (max-width:900px){.j-head{min-height:0;margin-bottom:clamp(200px,52vw,240px)}}
+.j-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair)}
+.jc{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--panel);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.jc .jm{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--charcoal)}
+.jc .jm img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.jc .jm .pat{position:absolute;inset:0;color:var(--coral);opacity:.85}.jc .jm .pat svg{width:100%;height:100%;display:block}.jc .jm .pat *{vector-effect:non-scaling-stroke}
+.jc:hover .jm img{transform:scale(1.04)}
+.jc .jb{display:grid;gap:10px;align-content:start;flex:1;padding:clamp(16px,2vw,24px)}
+.jc .jx{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mute)}.jc .jx b{color:var(--accent);font-weight:600}
+.jc h3{margin:0;font-size:clamp(16px,1.35vw,19px);line-height:1.15;text-transform:uppercase;font-weight:800}
+.jc p{margin:0;font-size:14px;color:var(--mute)}
+.jc .more{margin-top:6px;display:inline-flex;align-items:center;gap:12px;font-size:13px;font-weight:500}
+.jc .more::after{content:"";width:14px;height:1px;background:currentColor;transition:width .35s}.jc:hover .more::after{width:26px}
+.jc:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+@media (max-width:900px){.j-grid{grid-template-columns:minmax(0,1fr)}}
 .cl-grid{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair)}
 .cl{position:relative;display:grid;align-content:end;gap:6px;min-height:150px;padding:20px;text-decoration:none;color:inherit;background:var(--panel);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);height:100%;transition:background .4s}
 .cn{font-size:clamp(16px,1.5vw,21px);font-weight:800;text-transform:uppercase;line-height:1.1;transition:color .3s}
@@ -354,7 +370,7 @@ a.cl:hover .cgo{width:36px;opacity:1}
 <header class="bar" id="bar">
   <a class="mark" href="#top" aria-label="Damorph, home"><svg class="logo" viewBox="70.0 29.2 369.0 119.0" role="img" aria-label="Damorph"><use class="li" href="#lg-ink"/><use class="ll" href="#lg-line"/></svg></a>
   <nav class="links" aria-label="Main">
-    <a href="#why" data-t="navWhy">Why Morph</a><a href="#disciplines" data-t="navDisc">Disciplines</a><a href="#work" data-t="navWork">Work</a><a href="#team" data-t="navTeam">Team</a><a href="#clients" data-t="navClients">Clients</a><a href="#contact" data-t="navContact">Contact</a>
+    <a href="#why" data-t="navWhy">Why Morph</a><a href="#disciplines" data-t="navDisc">Disciplines</a><a href="#work" data-t="navWork">Work</a><a href="#team" data-t="navTeam">Team</a><a href="#clients" data-t="navClients">Clients</a><a href="#journal" data-t="navJournal">Journal</a><a href="#contact" data-t="navContact">Contact</a>
   </nav>
   <button class="lang" type="button" lang="ar">عربي</button>
   <span class="stage-m" id="stageM" aria-hidden="true">Waves</span>
@@ -368,13 +384,14 @@ a.cl:hover .cgo{width:36px;opacity:1}
     <a href="#work"><span data-t="navWork">Work</span> <span class="alt alt-ar" lang="ar">أعمالنا</span><span class="alt alt-en" lang="en">Work</span></a>
     <a href="#team"><span data-t="navTeam">Team</span> <span class="alt alt-ar" lang="ar">الفريق</span><span class="alt alt-en" lang="en">Team</span></a>
     <a href="#clients"><span data-t="navClients">Clients</span> <span class="alt alt-ar" lang="ar">العملاء</span><span class="alt alt-en" lang="en">Clients</span></a>
+    <a href="#journal"><span data-t="navJournal">Journal</span> <span class="alt alt-ar" lang="ar">المجلة</span><span class="alt alt-en" lang="en">Journal</span></a>
     <a href="#contact"><span data-t="navContact">Contact</span> <span class="alt alt-ar" lang="ar">تواصل معنا</span><span class="alt alt-en" lang="en">Contact</span></a>
   </nav>
   <div class="m-foot"><a href="mailto:hello@damorph.com">hello@damorph.com</a><span>Riyadh · Fujairah</span></div>
 </div>
 
 <ul class="hud" id="hud" aria-hidden="true">
-  <li class="on"><b>Waves</b></li><li><b>Voices</b></li><li><b>Faces</b></li><li><b>Studio</b></li><li><b>Kit</b></li><li><b>People</b></li><li><b>Echo</b></li>
+  <li class="on"><b>Waves</b></li><li><b>Voices</b></li><li><b>Faces</b></li><li><b>Studio</b></li><li><b>Kit</b></li><li><b>People</b></li><li><b>Journal</b></li><li><b>Echo</b></li>
 </ul>
 
 <main>
@@ -437,6 +454,15 @@ a.cl:hover .cgo{width:36px;opacity:1}
     <ul class="cl-grid" id="clGrid"></ul>
   </section>
 
+  <section class="sec journal" id="journal">
+    <div class="j-head">
+      <p class="k rv"><span data-t="journalK">Journal</span></p>
+      <h2 class="rv" data-t="journalH">Notes from the morph.</h2>
+      <p class="lede rv" data-t="journalL">Ideas, process and stories from our studios.</p>
+    </div>
+    <div class="j-grid" id="jGrid" role="list"></div>
+  </section>
+
   <section class="sec contact" id="contact">
     <p class="k rv"><span data-t="contactK">Contact</span></p>
     <h2 class="rv" data-t="contactH">Let’s morph.</h2>
@@ -477,9 +503,10 @@ a.cl:hover .cgo{width:36px;opacity:1}
   <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
 </footer>
 
-<script src="shapes.js?v=57cc4557"></script>
+<script src="shapes.js?v=4f3644da"></script>
 <script type="importmap">{"imports":{"three":"/challenge/day13/vendor/three.module.min.js"}}</script>
-<script src="projects.js?v=57cc4557"></script>
+<script src="projects.js?v=4f3644da"></script>
+<script src="journal.js?v=4f3644da"></script>
 <script>
 {
 /* ---------- content ---------- */
@@ -497,6 +524,14 @@ const discEl=document.getElementById('disc');
 discEl.innerHTML=DISC.map(([n,caps],i)=>`<li data-i="${i}"><button class="row" type="button" aria-expanded="false" aria-controls="cap${i}"><h3 data-t="d_${esc(n)}">${esc(n)}</h3><span class="pm" aria-hidden="true"></span></button><div class="caps" id="cap${i}"><div><ul>${caps.map(c=>`<li dir="auto">${esc(c)}</li>`).join('')}</ul></div></div></li>`).join('');
 
 
+/* ---------- journal ---------- */
+{
+const J=(window.DAMORPH_JOURNAL||[]).slice(0,3),g=document.getElementById('jGrid');
+if(!J.length)g.closest('section').hidden=true;
+g.innerHTML=J.map(p=>{const c=p.cover||{};
+  const m=c.img?`<img src="${esc(c.img)}" width="${+c.w||1600}" height="${+c.h||900}" alt="${esc(c.alt||'')}" loading="lazy" decoding="async">`:`<div class="pat">${window.DAMORPH_PATTERN?window.DAMORPH_PATTERN(c.pattern):''}</div>`;
+  return `<a class="jc rv" role="listitem" href="journal.html#${esc(p.slug)}"><div class="jm">${m}</div><div class="jb"><div class="jx"><b data-t="jc_${esc(p.category)}">${esc(p.category)}</b><span>${esc(p.date)}</span><span>${esc(p.read)}</span></div><h3 dir="auto">${esc(p.title)}</h3><p dir="auto">${esc(p.excerpt)}</p><span class="more" data-t="readStory">Read story</span></div></a>`}).join('');
+}
 /* ---------- clients ---------- */
 {
 const CL=[["Royal Commission for AlUla","الهيئة الملكية لمحافظة العلا","Culture & tourism","the-echo-of-alula"],
@@ -654,6 +689,7 @@ const STAGES=[
   {name:'Studio', art:'studio', kind:'ill',  h:2.05, mob:2.6, depth:.45},
   {name:'Kit',    art:'kit',    kind:'ill',  h:1.6,  mob:1.05,depth:.45},
   {name:'People', art:'crowd2', kind:'ill',  h:3.6,  mob:.95, depth:.55},
+  {name:'Journal',art:'journal',kind:'ill',  h:1.6,  mob:.86, depth:.45},
   {name:'Echo',   art:'waves',  kind:'wave', h:1.05, mob:.9,  lanes:small?4:6}
 ];
 STAGES.forEach(st=>{if(!ART[st.art]){st.art='waves';st.kind='wave';st.lanes=st.lanes||5;st.h=Math.min(st.h,1.6)}});
@@ -664,6 +700,7 @@ const CFG=[[0,   .95, 1.05, 1,   .98,.98],
            [0,  -1.72,-1.7, 1,   .95,.8 ],
            [1.75, 1.1, 1.15,.95, .92,.55],
            [2.6,  .2,  .35, .85, .5, .3 ],
+           [1.6,  .2,  -.02,1,   .92,.8 ],
            [1.75,1.72, 1.35,1,   .8, .55]];
 //          background, near line, far line, light pulse
 const PAL=[['#202021','#ef3749','#c8303f','#f7a1aa'], // waves — charcoal night
@@ -672,6 +709,7 @@ const PAL=[['#202021','#ef3749','#c8303f','#f7a1aa'], // waves — charcoal nigh
            ['#dedfda','#ef3749','#b7b2b1','#413f42'], // work — bone
            ['#202021','#ef3749','#413f42','#f7a1aa'], // studio kit — charcoal
            ['#413f42','#ef3749','#b7b2b1','#f7a1aa'], // people — graphite
+           ['#dedfda','#ef3749','#b7b2b1','#413f42'], // journal — bone, like a page
            ['#202021','#ef3749','#c8303f','#f7a1aa']].map(p=>p.map(c=>new THREE.Color(c)));
 const NAMES=STAGES.map(s=>s.name),SN=STAGES.length;
 const clamp=x=>x<0?0:x>1?1:x,sm=x=>x*x*(3-2*x);
@@ -819,7 +857,7 @@ function frame(now){
   P+=(target()-P)*(reduce?1:.055);
   const a=Math.min(SN-2,Math.floor(P)),t=clamp(P-a),b=a+1,G=sm(t);
   const r=Math.round(P);
-  if(r!==act){act=r;hud.forEach((h,i)=>h.classList.toggle('on',i===r));stageM.textContent=NAMES[r];document.body.classList.toggle('field',r===1);document.body.classList.toggle('deep',r===2||r===5);document.body.classList.toggle('light',r===3)}
+  if(r!==act){act=r;hud.forEach((h,i)=>h.classList.toggle('on',i===r));stageM.textContent=NAMES[r];document.body.classList.toggle('field',r===1);document.body.classList.toggle('deep',r===2||r===5);document.body.classList.toggle('light',r===3||r===6)}
   const GB=sm(clamp((t-.35)/.4));cBg.copy(PAL[a][0]).lerp(PAL[b][0],GB);renderer.setClearColor(cBg);
   cN.copy(PAL[a][1]).lerp(PAL[b][1],G);cF.copy(PAL[a][2]).lerp(PAL[b][2],G);cH.copy(PAL[a][3]).lerp(PAL[b][3],G);
   // the visible stretch of the one line: head writes ahead, tail un-writes behind
