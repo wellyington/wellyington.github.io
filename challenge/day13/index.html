@@ -869,11 +869,14 @@ function frame(now){
   /* one drawing at a time: the line reels the drawing in (tail un-writes it, pulling what is left),
      then a short stretch of line leaves the scene and comes back to write the next drawing */
   const LSN=portrait?2.8:3.6;
-  const p1=sm(clamp(t/.36)),p2=sm(clamp((t-.36)/.3)),p3=sm(clamp((t-.6)/.4));
+  // un-write (p1) → travel (p2) → write (p3); writing gets the longest share so drawings form evenly
+  const fromBlank=STAGES[a].kind==='blank',toBlank=STAGES[b].kind==='blank';
+  const T0=fromBlank?0:.32; // coming back from off-screen there is nothing to un-write: travel straight away
+  const p1=fromBlank?1:sm(clamp(t/.32)),p2=sm(clamp((t-T0)/.24)),p3=sm(clamp((t-T0-.18)/(1-T0-.18)));
   let Hd=SE[a]+(SS[b]-SE[a])*p2+(SE[b]-SS[b])*p3;
   const T1=SS[a]+Math.max(0,SE[a]-LSN-SS[a])*p1;
-  let Tl=Math.min(Math.max(T1,t>=.36?Hd-LSN:-1e9),SS[b]);
-  if(STAGES[b].kind==='blank')Tl=Math.max(Tl,Hd-LSN*(1-p3)); // nothing to rest on: the whole line slips out of view
+  let Tl=Math.min(Math.max(T1,t>=T0?Hd-LSN:-1e9),SS[b]);
+  if(toBlank&&t>=T0)Tl=Math.max(Tl,Hd-LSN*(1-p3)); // nothing to rest on: the whole line slips out of view
   const reel=0;
   if(intro<1){Hd=Math.min(Hd,SE[0]*sm(intro));Tl=Math.min(Tl,SS[0]*sm(clamp(intro*1.25-.25)))}
   const S=.05,ST=.55,SH=.1;
