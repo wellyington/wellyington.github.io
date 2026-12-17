@@ -24,11 +24,13 @@
       if (!a || a.closest("#mobile-menu")) return;
       const id = a.getAttribute("href");
       if (id.length < 2) return;
-      const target = document.querySelector(id);
-      if (!target) return;
+      const toTop = id === "#top";
+      const target = toTop ? 0 : document.querySelector(id);
+      if (!toTop && !target) return;
       e.preventDefault();
-      lenis.scrollTo(target, { duration: 1.4 }); // html scroll-padding-top sets the landing offset
-      history.replaceState(null, "", id);
+      // "#top" is the sticky header, which moves with the page, so scroll to 0 instead
+      lenis.scrollTo(target, { duration: toTop ? 1.6 : 1.4 }); // html scroll-padding-top sets the landing offset
+      history.replaceState(null, "", toTop ? location.pathname + location.search : id);
     });
 
     // pause while the menu or a journal entry is open

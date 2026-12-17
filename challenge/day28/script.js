@@ -135,6 +135,16 @@
     addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
   }
 
+  /* ---------- Logo returns to the top (when smooth scroll is off) ---------- */
+  document.querySelectorAll('a.brand[href="#top"]').forEach((a) => {
+    a.addEventListener("click", (e) => {
+      if (window.__lenis) return; // motion.js handles it
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+      history.replaceState(null, "", location.pathname + location.search);
+    });
+  });
+
   /* ---------- Journal entries ---------- */
   document.querySelectorAll(".entry__open").forEach((btn) => {
     const dlg = document.getElementById(btn.dataset.entry);
