@@ -320,6 +320,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 .craft h3{font-size:16px;font-weight:800;text-transform:uppercase;line-height:1.2}
 .craft p{color:var(--mute);font-size:14px;max-width:34ch}
 /* clients */
+@media (min-width:900px){#disc{max-width:min(600px,46vw)}}
 .j-head{display:grid;gap:14px;align-content:start;max-width:560px;min-height:clamp(260px,36vh,330px);margin-bottom:clamp(32px,6vh,64px)}
 @media (max-width:900px){.j-head{min-height:0;margin-bottom:clamp(200px,52vw,240px)}}
 .j-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair)}
@@ -391,7 +392,7 @@ a.cl:hover .cgo{width:36px;opacity:1}
 </div>
 
 <ul class="hud" id="hud" aria-hidden="true">
-  <li class="on"><b>Waves</b></li><li><b>Voices</b></li><li><b>Faces</b></li><li><b>Studio</b></li><li><b>Kit</b></li><li><b>People</b></li><li><b>Journal</b></li><li><b>Echo</b></li>
+  <li class="on"><b>Waves</b></li><li><b>Voices</b></li><li><b>Studio</b></li><li><b>Work</b></li><li><b>Kit</b></li><li><b>People</b></li><li><b>Journal</b></li><li><b>Echo</b></li>
 </ul>
 
 <main>
@@ -685,19 +686,19 @@ const V=small?26000:52000;
 const STAGES=[
   {name:'Waves',  art:'waves',  kind:'wave', h:1.95, mob:.94, lanes:small?5:7},
   {name:'Voices', art:'crowd',  kind:'ill',  h:3.9,  mob:.95, depth:.55},
-  {name:'Faces',  art:'trio',   kind:'ill',  h:3.9,  mob:.95, depth:.5},
-  {name:'Studio', art:'studio', kind:'ill',  h:2.05, mob:2.6, depth:.45},
+  {name:'Studio', art:'studio', kind:'ill',  h:2.05, mob:1.7, depth:.45, fitW:.5}, // disciplines: the team at work, right half; pans slowly on phones
+  {name:'Work',   art:null,     kind:'blank'},                                       // selected work: the line slips off-screen, nothing drawn
   {name:'Kit',    art:'kit',    kind:'ill',  h:1.6,  mob:1.05,depth:.45},
   {name:'People', art:'crowd2', kind:'ill',  h:3.6,  mob:.95, depth:.55},
   {name:'Journal',art:'journal',kind:'ill',  h:1.6,  mob:.86, depth:.45},
   {name:'Echo',   art:'waves',  kind:'wave', h:1.05, mob:.9,  lanes:small?4:6}
 ];
-STAGES.forEach(st=>{if(!ART[st.art]){st.art='waves';st.kind='wave';st.lanes=st.lanes||5;st.h=Math.min(st.h,1.6)}});
+STAGES.forEach(st=>{if(st.kind!=='blank'&&!ART[st.art]){st.art='waves';st.kind='wave';st.lanes=st.lanes||5;st.h=Math.min(st.h,1.6)}});
 //          offX(d) offY(d) offY(m) scale(d) opacity(d) opacity(m)
 const CFG=[[0,   .95, 1.05, 1,   .98,.98],
            [2.5, -.05, .15, .9,  .9, .42],
-           [2.25,-.15, .2,  1,   .92,.38],
-           [0,  -1.72,-1.7, 1,   .95,.8 ],
+           [0,   -.62,-1.85,1,   .82,.72],
+           [0,    0,   0,   1,   .4, .4 ],
            [1.75, 1.1, 1.15,.95, .92,.55],
            [2.6,  .2,  .35, .85, .5, .3 ],
            [1.6,  .2,  -.02,1,   .92,.8 ],
@@ -705,8 +706,8 @@ const CFG=[[0,   .95, 1.05, 1,   .98,.98],
 //          background, near line, far line, light pulse
 const PAL=[['#202021','#ef3749','#c8303f','#f7a1aa'], // waves — charcoal night
            ['#ef3749','#202021','#413f42','#202021'], // voices — the one full red field, charcoal ink
-           ['#413f42','#ef3749','#b7b2b1','#f7a1aa'], // faces — graphite
-           ['#dedfda','#ef3749','#b7b2b1','#413f42'], // work — bone
+           ['#413f42','#ef3749','#b7b2b1','#f7a1aa'], // studio — graphite
+           ['#dedfda','#ef3749','#b7b2b1','#413f42'], // work — bone, no drawing
            ['#202021','#ef3749','#413f42','#f7a1aa'], // studio kit — charcoal
            ['#413f42','#ef3749','#b7b2b1','#f7a1aa'], // people — graphite
            ['#dedfda','#ef3749','#b7b2b1','#413f42'], // journal — bone, like a page
@@ -716,6 +717,7 @@ const clamp=x=>x<0?0:x>1?1:x,sm=x=>x*x*(3-2*x);
 
 /* local strokes of each drawing (units of the drawing's height) */
 const LOCAL=STAGES.map(st=>{
+  if(st.kind==='blank')return{strokes:[[[0,0,0],[.02,0,0]]],width:.02,blank:true};
   const src=ART[st.art],H=st.h;
   const strokes=src.paths.map((a,pi)=>{const w=src.w&&src.w[pi],p=[];for(let k=0;k<a.length;k+=2)p.push([a[k]/1000*H,a[k+1]/1000*H,w?w[k/2]/1000*H:0]);return p});
   let wd=0;for(const p of strokes)for(const q of p)wd=Math.max(wd,Math.abs(q[0]));
@@ -791,9 +793,12 @@ function layout(){
   // pen enters from the left edge with a curl
   STAGES.forEach((st,k)=>{
     const c=CFG[k],L=LOCAL[k];
-    const sc=portrait?Math.min(1,visW*st.mob/L.width):c[3];
-    const ox=portrait?0:c[0],oy=portrait?c[2]:c[1];
-    if(k===3)frieze=L.width*sc;
+    let sc=portrait?Math.min(1,visW*st.mob/L.width):c[3];
+    if(!portrait&&st.fitW)sc=Math.min(sc,visW*st.fitW/L.width);
+    let ox=portrait?0:c[0];const oy=portrait?c[2]:c[1];
+    if(!portrait&&st.fitW)ox=visW/2-.35-L.width*sc/2; // right-aligned band
+    if(L.blank){ox=visW/2+1.8;sc=1}                     // a point beyond the right edge (left in Arabic)
+    if(k===2)frieze=L.width*sc;
     const ILLW=portrait?.02:.024; // crisp illustration stroke, a touch lighter than the logo's thin wave
     const W=L.strokes.map((p,si)=>{const o=p.map(q=>{const x=ox+q[0]*sc,y=oy+q[1]*sc;const z=st.kind==='ill'?st.depth*(.6*Math.sin(q[0]*.85+.6)+.4*Math.cos(q[1]*1.25-.3)):0;return[x,y,z,st.kind==='ill'?ILLW:q[2]*sc]});return st.kind==='ill'?brush(o,ILLW,si):o});
     // order strokes as one pen would: always continue with the nearest stroke end
@@ -807,7 +812,7 @@ function layout(){
     items.push({p:br_.map(q=>[q[0],q[1],q[2],0]),D0:run,Dl:bl,stg:k-.5,kind:2,lane:0,oxA:prevOx,oxB:ox});run+=bl;prevOx=ox;
     SS[k]=run;
     for(const p of ord){const l=len(p);
-      items.push({p,D0:run,Dl:l,stg:k,kind:st.kind==='wave'?0:1,lane:0,oxA:ox,oxB:ox});
+      items.push({p,D0:run,Dl:l,stg:k,kind:st.kind==='wave'?0:1,lane:0,oxA:ox,oxB:ox,hide:!!L.blank});
       run+=l; // one pen: the next stroke starts where this one ends
     }
     SE[k]=run;cur=ord[ord.length-1][ord[ord.length-1].length-1];EXIT[k]=[cur[0],cur[1]];
@@ -827,7 +832,7 @@ function layout(){
     const D=k=>it.D0+R[k][4]/(L||1)*it.Dl,ph=k=>it.kind===1?R[k][0]*.8+R[k][1]*.55:R[k][4];
     const wOf=k=>it.kind===2?(portrait?.02:.024):Math.max(R[k][3],.012);
     if(v>0){const q=v-1;curOx=OXV[q];put(BP[q*3],BP[q*3+1],BP[q*3+2],0,DG[q],STG[q],PH[q],KD[q],wid[q]);put(R[0][0],R[0][1],R[0][2],0,D(0),it.stg,ph(0),it.kind,wOf(0));curOx=it.oxA}
-    for(let k=0;k<n;k++){curOx=it.oxA+(it.oxB-it.oxA)*(R[k][4]/(L||1));if(!put(R[k][0],R[k][1],R[k][2],1,D(k),it.stg,ph(k),it.kind,wOf(k)))break}
+    for(let k=0;k<n;k++){curOx=it.oxA+(it.oxB-it.oxA)*(R[k][4]/(L||1));if(!put(R[k][0],R[k][1],R[k][2],it.hide?0:1,D(k),it.stg,ph(k),it.kind,wOf(k)))break}
   }
   const q=Math.max(0,v-1);while(v<V)put(BP[q*3],BP[q*3+1],BP[q*3+2],0,DG[q],STG[q],PH[q],KD[q],wid[q]);
   for(let v=0;v<V;v++){pos[v*3]=BP[v*3];pos[v*3+1]=BP[v*3+1];pos[v*3+2]=BP[v*3+2]}
@@ -868,6 +873,7 @@ function frame(now){
   let Hd=SE[a]+(SS[b]-SE[a])*p2+(SE[b]-SS[b])*p3;
   const T1=SS[a]+Math.max(0,SE[a]-LSN-SS[a])*p1;
   let Tl=Math.min(Math.max(T1,t>=.36?Hd-LSN:-1e9),SS[b]);
+  if(STAGES[b].kind==='blank')Tl=Math.max(Tl,Hd-LSN*(1-p3)); // nothing to rest on: the whole line slips out of view
   const reel=0;
   if(intro<1){Hd=Math.min(Hd,SE[0]*sm(intro));Tl=Math.min(Tl,SS[0]*sm(clamp(intro*1.25-.25)))}
   const S=.05,ST=.55,SH=.1;
@@ -875,18 +881,18 @@ function frame(now){
   const mT=document.documentElement.dir==='rtl'?1:0,mPrev=mir;mir+=(mT-mir)*(reduce?1:.045);if(Math.abs(mT-mir)<.0008)mir=mT;
   const mMoving=mir!==mPrev,mirE=sm(mir),swing=Math.sin(Math.PI*mir)*.9;
   const w2=Math.max(0,1-Math.abs(P-2)),d=window.__disc;rip+=((d>=0?.14:0)*w2-rip)*.05;
-  const glide=(.5-(window.__wp||0))*Math.max(0,frieze-visW*.9);
+  const glide=Math.sin(time*.21)*Math.max(0,(frieze-visW*.9)/2);
   const op=k=>{const i=Math.max(0,Math.min(SN-1,Math.floor(k))),f=k-i,c0=CFG[i],c1=CFG[Math.min(SN-1,i+1)];const o0=portrait?c0[5]:c0[4],o1=portrait?c1[5]:c1[4];return o0+(o1-o0)*f};
   const plK=.55;
   for(let v=0;v<V;v++){
     const o4=v*4,o=v*3,dv=DG[v],sg=STG[v];
     const near=dv>=Tl-S-.6&&dv<=Hd+S+.6; // move the visible stretch and its neighbours, so joins never stretch
-    if(near||sg===3||mMoving){
+    if(near||mMoving||(glide!==0&&sg>1&&sg<3)){
       const kd=KD[v];let X=BP[o],Y=BP[o+1],Z=BP[o+2];
       if(kd===1){const ph=PH[v];Y+=.02*Math.sin(time*.8+ph*1.3);Z+=.12*Math.sin(time*.6-ph)}
       else if(kd===0)Z+=.05*Math.sin(PH[v]*1.1-time*.7);
       if(sg===2&&rip>.002)Z+=rip*Math.sin(Y*3.2-time*3);
-      if(sg>=2.5&&sg<=3.5)X+=glide*(sg===3?1:0);
+      if(glide!==0&&sg>1&&sg<3)X+=glide*(sg===2?1:sg<2?clamp((dv-SE[1])/((SS[2]-SE[1])||1)):clamp(1-(dv-SE[2])/((SS[3]-SE[2])||1)));
       if(mir>.0005){const ox=OXV[v];X-=2*ox*mirE;Z+=swing*Math.min(1,Math.abs(ox)/2)}
       pos[o]=X;pos[o+1]=Y;pos[o+2]=Z;
     }
