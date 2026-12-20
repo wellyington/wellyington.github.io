@@ -47,7 +47,7 @@ a{color:inherit}
 [lang=ar]{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:300}
 
 /* canvas */
-#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;pointer-events:none}
+#gl{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:0;display:block;pointer-events:none}
 .no-gl #gl{display:none}
 .no-gl body,.no-gl{background:radial-gradient(120% 80% at 70% 20%,#413f42,#202021 60%)}
 
@@ -934,20 +934,22 @@ function layout(){
   for(let v=0;v<V;v++){pos[v*3]=BP[v*3];pos[v*3+1]=BP[v*3+1];pos[v*3+2]=BP[v*3+2]}
   IP.needsUpdate=true;IW.needsUpdate=true;
 }
-function size(){const w=innerWidth,h=innerHeight;renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();renderer.getDrawingBufferSize(mat.uniforms.res.value)}
+let SW=0,SH=0;
+function stableH(){return Math.max(innerHeight,canvas.clientHeight||0)}
+function size(){const w=innerWidth,h=stableH();if(w===SW&&Math.abs(h-SH)<2)return false;SW=w;SH=h;renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();renderer.getDrawingBufferSize(mat.uniforms.res.value)}
 size();layout();
-let rz=0;addEventListener('resize',()=>{size();clearTimeout(rz);rz=setTimeout(layout,180)});
+let rz=0;addEventListener('resize',()=>{if(size()===false)return; // phone address bar sliding: nothing to refit
+  clearTimeout(rz);rz=setTimeout(layout,180)});
 let mir=document.documentElement.dir==='rtl'?1:0; // 0 = English layout, 1 = Arabic (mirrored offsets)
 
 /* ---------- input ---------- */
 let px=0,py=0,ex=0,ey=0;
-addEventListener('pointermove',e=>{px=e.clientX/innerWidth*2-1;py=e.clientY/innerHeight*2-1},{passive:true});
-addEventListener('touchmove',e=>{const t=e.touches[0];if(t){px=t.clientX/innerWidth*2-1;py=t.clientY/innerHeight*2-1}},{passive:true});
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;px=e.clientX/innerWidth*2-1;py=e.clientY/innerHeight*2-1},{passive:true});
 
 /* ---------- scroll → how far the pen has travelled ---------- */
 const secs=[...document.querySelectorAll('main .sec')];
 const hud=[...document.querySelectorAll('#hud li')],stageM=document.getElementById('stageM');
-function target(){let p=0;const vh=innerHeight;for(let i=1;i<secs.length;i++){const t=(vh*.95-secs[i].getBoundingClientRect().top)/(vh*.8);p+=Math.max(0,Math.min(1,t))}return Math.min(p,SN-1)}
+function target(){let p=0;const vh=SH||innerHeight;for(let i=1;i<secs.length;i++){const t=(vh*.95-secs[i].getBoundingClientRect().top)/(vh*.8);p+=Math.max(0,Math.min(1,t))}return Math.min(p,SN-1)}
 let P=target(),act=-1,rip=0;
 const cN=new THREE.Color(),cF=new THREE.Color(),cH=new THREE.Color(),cBg=new THREE.Color();
 const t0=performance.now();
