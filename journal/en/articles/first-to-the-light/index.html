@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="google-site-verification" content="ptOX4Nblk0HEPAUqhB0MfkWI-QZh4OxOJSxmOHCPCws">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17484d">
+<script>
+  /* Set the theme before first paint — no flash. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("journal-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/journal/assets/css/journal.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="describedby" type="text/markdown" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Wellyington — Journal" href="/journal/en/feed.xml">
+<link rel="alternate" hreflang="en" href="https://wellyington.github.io/journal/en/articles/first-to-the-light/">
+<link rel="alternate" hreflang="x-default" href="https://wellyington.github.io/journal/en/articles/first-to-the-light/">
+<link rel="alternate" hreflang="es" href="https://wellyington.github.io/journal/es/articles/los-primeros-en-ver-la-luz/">
+<link rel="alternate" hreflang="pt-BR" href="https://wellyington.github.io/journal/pt/articles/os-primeiros-a-ver-a-luz/">
+<link rel="alternate" hreflang="ru" href="https://wellyington.github.io/journal/ru/articles/pervymi-vstrechaem-rassvet/">
+<link rel="alternate" hreflang="de" href="https://wellyington.github.io/journal/de/articles/als-erste-im-licht/">
+<script src="/js/consent.js" data-ga="G-4XBY16BPLY" data-bg="rgb(var(--fg))" data-fg="rgb(var(--bg))" defer></script>
+<title>Town Council Website Design: Lowestoft, Britain's Most Easterly Town · Wellyington</title>
+<meta name="description" content="A custom-coded homepage for Lowestoft Town Council in Suffolk: a search that sends you to the right council, today&#39;s sunrise and sunset, services, who does w...">
+<meta name="keywords" content="town council website design, parish and town council website UK, local government website that doesn&#39;t look like one, council website with site search for residents, which council does what: town, district and county, website for a historic town hall restoration, sunrise and sunset times on a website, accessible civic website design, web designer for councils and public bodies in the UK, 100 days 100 websites challenge">
+<meta name="author" content="Wellyington">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://wellyington.github.io/journal/en/articles/first-to-the-light/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wellyington — Journal">
+<meta property="og:title" content="Town Council Website Design: Lowestoft, Britain&#39;s Most Easterly Town">
+<meta property="og:description" content="A custom-coded homepage for Lowestoft Town Council in Suffolk: a search that sends you to the right council, today&#39;s sunrise and sunset, services, who does w...">
+<meta property="og:url" content="https://wellyington.github.io/journal/en/articles/first-to-the-light/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:image" content="https://wellyington.github.io/images/journal/100-days-day-29/10-landscape.webp">
+<meta property="og:image:alt" content="Case study cover of the Lowestoft Town Council website: Design Challenge Day 29, Lowestoft Town Council, First to the light, a desktop with the headline Working for a brighter Lowestoft beside a photo of a boating lake and today&#39;s sunrise and sunset, and a phone with the deep green menu open.">
+<meta property="article:published_time" content="2026-12-19T18:30:00+01:00">
+<meta property="article:modified_time" content="2026-12-19T18:30:00+01:00">
+<meta property="article:author" content="https://wellyington.github.io/">
+<meta property="article:section" content="100 Days">
+<meta property="article:tag" content="town council website design">
+<meta property="article:tag" content="parish and town council website UK">
+<meta property="article:tag" content="local government website that doesn&#39;t look like one">
+<meta property="article:tag" content="council website with site search for residents">
+<meta property="article:tag" content="which council does what: town, district and county">
+<meta property="article:tag" content="website for a historic town hall restoration">
+<meta property="article:tag" content="sunrise and sunset times on a website">
+<meta property="article:tag" content="accessible civic website design">
+<meta property="article:tag" content="web designer for councils and public bodies in the UK">
+<meta property="article:tag" content="100 days 100 websites challenge">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Town Council Website Design: Lowestoft, Britain&#39;s Most Easterly Town">
+<meta name="twitter:description" content="A custom-coded homepage for Lowestoft Town Council in Suffolk: a search that sends you to the right council, today&#39;s sunrise and sunset, services, who does w...">
+<meta name="twitter:image" content="https://wellyington.github.io/images/journal/100-days-day-29/10-landscape.webp">
+<meta name="twitter:image:alt" content="Case study cover of the Lowestoft Town Council website: Design Challenge Day 29, Lowestoft Town Council, First to the light, a desktop with the headline Working for a brighter Lowestoft beside a photo of a boating lake and today&#39;s sunrise and sunset, and a phone with the deep green menu open.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://wellyington.github.io/journal/en/articles/first-to-the-light/#article",
+      "url": "https://wellyington.github.io/journal/en/articles/first-to-the-light/",
+      "mainEntityOfPage": "https://wellyington.github.io/journal/en/articles/first-to-the-light/",
+      "headline": "Town Council Website Design: Lowestoft, Britain's Most Easterly Town",
+      "alternativeHeadline": "first to the light",
+      "description": "A custom-coded homepage for Lowestoft Town Council in Suffolk: a search that sends you to the right council, today's sunrise and sunset, services, who does w...",
+      "inLanguage": "en",
+      "datePublished": "2026-12-19T18:30:00+01:00",
+      "dateModified": "2026-12-19T18:30:00+01:00",
+      "articleSection": "100 Days",
+      "keywords": "town council website design, parish and town council website UK, local government website that doesn't look like one, council website with site search for residents, which council does what: town, district and county, website for a historic town hall restoration, sunrise and sunset times on a website, accessible civic website design, web designer for councils and public bodies in the UK, 100 days 100 websites challenge",
+      "image": { "@type": "ImageObject", "url": "https://wellyington.github.io/images/journal/100-days-day-29/10-landscape.webp", "caption": "Case study cover of the Lowestoft Town Council website: Design Challenge Day 29, Lowestoft Town Council, First to the light, a desktop with the headline Working for a brighter Lowestoft beside a photo of a boating lake and today's sunrise and sunset, and a phone with the deep green menu open." },
+      "about": {
+        "@type": "GovernmentOrganization",
+        "name": "Lowestoft Town Council", "url": "https://www.lowestofttowncouncil.gov.uk/", "address": { "@type": "PostalAddress", "addressLocality": "Lowestoft, Suffolk", "addressCountry": "GB" }
+      },
+      "isPartOf": { "@type": "CreativeWorkSeries", "name": "100 Days", "url": "https://wellyington.github.io/journal/en/" },
+      "author": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" },
+      "publisher": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Journal", "item": "https://wellyington.github.io/journal/en/" },
+        { "@type": "ListItem", "position": 2, "name": "first to the light", "item": "https://wellyington.github.io/journal/en/articles/first-to-the-light/" }
+      ]
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body class="layout-article">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="bar" data-header>
+  <a href="/journal/en/" class="bar-cell bar-brand" aria-label="Wellyington Journal">
+    <span class="wordmark">Wellyington</span>
+    <span class="wordmark-dot" aria-hidden="true"></span>
+    <span class="bar-kicker">/ journal</span>
+  </a>
+
+  <div class="bar-cell bar-ticker">
+    <p class="sr-only">Local times and what I'm working on.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" data-marquee><span class="tick tick--home">
+          <span>Estepona</span>
+          <span class="mono" data-clock="Europe/Madrid">--:--:--</span>
+          <span class="dim">CET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>London</span>
+          <span class="mono" data-clock="Europe/London">--:--:--</span>
+          <span class="dim">GMT</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>New York</span>
+          <span class="mono" data-clock="America/New_York">--:--:--</span>
+          <span class="dim">ET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>Dubai</span>
+          <span class="mono" data-clock="Asia/Dubai">--:--:--</span>
+          <span class="dim">GST</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Now writing</span><span>notes on shipping small</span></span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Now listening</span><span>Wellyington — studio drafts</span></span>
+        <span class="tick-sep">/</span></div>
+    </div>
+  </div>
+
+  <nav class="bar-cell lang-switch" aria-label="Language">
+    <a href="/journal/en/articles/first-to-the-light/" hreflang="en" lang="en" data-set-lang="en" aria-current="true" title="English">EN</a><a href="/journal/es/articles/los-primeros-en-ver-la-luz/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/os-primeiros-a-ver-a-luz/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/pervymi-vstrechaem-rassvet/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/als-erste-im-licht/" hreflang="de" lang="de" data-set-lang="de" title="Deutsch">DE</a>
+  </nav>
+
+  <button type="button" class="bar-cell theme-toggle" data-theme-toggle aria-pressed="false"
+          aria-label="Switch to dark theme" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme">
+    <span class="roll label"><span class="theme-word" data-light="Light" data-dark="Dark"></span><span class="theme-word" data-light="Light" data-dark="Dark" aria-hidden="true"></span></span>
+    <span class="theme-square" aria-hidden="true"><span></span></span>
+  </button><span class="progress" aria-hidden="true"><span data-progress></span></span></header>
+
+<button type="button" class="menu-btn" data-menu-btn aria-label="Open menu" data-label-open="Open menu" data-label-close="Close menu" aria-expanded="false" aria-controls="menu">
+  <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+</button>
+
+  <div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Navigation" aria-hidden="true" inert data-menu>
+  <div class="menu-grid">
+    <nav aria-label="Navigation">
+      <p class="label">Navigation</p>
+      <ul class="menu-links"><li>
+          <a href="/journal/en/" class="rollable">
+            <span class="roll"><span>journal.</span><span aria-hidden="true">journal.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/en/archive/" class="rollable">
+            <span class="roll"><span>archive.</span><span aria-hidden="true">archive.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/en/about/" class="rollable">
+            <span class="roll"><span>about.</span><span aria-hidden="true">about.</span></span>
+          </a>
+        </li><li>
+          <a href="https://wellyington.github.io/" target="_blank" rel="noopener" class="rollable">
+            <span class="roll"><span>main site.</span><span aria-hidden="true">main site.</span></span>
+          </a>
+        </li></ul>
+    </nav>
+
+    <div class="menu-latest">
+      <p class="label">Latest entries</p><ol><li>
+          <a href="/journal/en/articles/first-to-the-light/" class="menu-entry">
+            <span class="mono dim">No. 033</span>
+            <span>first to the light<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/en/articles/built-for-opportunity/" class="menu-entry">
+            <span class="mono dim">No. 032</span>
+            <span>built for opportunity<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/en/articles/driving-zambia/" class="menu-entry">
+            <span class="mono dim">No. 031</span>
+            <span>45 years driving zambia<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/en/articles/one-dark-room/" class="menu-entry">
+            <span class="mono dim">No. 030</span>
+            <span>one dark room<span class="dot">.</span></span>
+          </a>
+        </li></ol></div>
+  </div>
+
+  <div class="menu-foot">
+    <nav class="lang-switch lang-switch--menu" aria-label="Language"><a href="/journal/en/articles/first-to-the-light/" hreflang="en" lang="en" data-set-lang="en" aria-current="true" title="English">EN</a><a href="/journal/es/articles/los-primeros-en-ver-la-luz/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/os-primeiros-a-ver-a-luz/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/pervymi-vstrechaem-rassvet/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/als-erste-im-licht/" hreflang="de" lang="de" data-set-lang="de" title="Deutsch">DE</a></nav>
+    <a class="label rollable" href="/journal/en/feed.xml"><span class="roll"><span>RSS feed →</span><span aria-hidden="true">RSS feed →</span></span></a>
+  </div>
+</div>
+
+
+  <main id="main" tabindex="-1">
+    <article class="entry">
+
+  <div class="rail entry-bar">
+    <a href="/journal/en/" class="entry-cell entry-back rollable"><span class="roll"><span>← journal</span><span aria-hidden="true">← journal</span></span></a>
+    <span class="entry-cell mono">No. 033</span>
+    <span class="entry-cell label">100 Days</span>
+    <time class="entry-cell" datetime="2026-12-19T18:30:00+01:00">19 December 2026</time>
+    <span class="entry-cell">18 min read</span>
+  </div>
+
+  <header class="rail entry-head">
+    <h1 class="entry-title">first to the light<span class="dot">.</span></h1><p class="entry-lede">Day twenty-nine of a hundred: a homepage for Lowestoft Town Council, in Britain's most easterly town, with a search box that tells you which of three councils to call, today's sunrise in the hero, and a Town Hall whose photo turns from black and white to colour as you scroll.</p></header>
+
+  <div class="rail entry-cover">
+    <div class="cover cover--lg"><img src="https://wellyington.github.io/images/journal/100-days-day-29/10-landscape.webp" alt="Case study cover of the Lowestoft Town Council website: Design Challenge Day 29, Lowestoft Town Council, First to the light, a desktop with the headline Working for a brighter Lowestoft beside a photo of a boating lake and today's sunrise and sunset, and a phone with the deep green menu open." fetchpriority="high" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>No. 033</span>
+</div>
+<p class="caption label">Day twenty-nine. A website for Lowestoft Town Council.</p></div>
+
+  <div class="rail entry-grid">
+    <aside class="entry-aside" aria-label="on this page.">
+      <div class="entry-aside-inner">
+        <nav class="toc" data-toc hidden>
+          <p class="label">on this page.</p>
+          <ol data-toc-list></ol>
+        </nav>
+        <div class="share">
+          <p class="label">share.</p>
+          <button type="button" class="share-btn rollable" data-copy-link data-copied="copied."><span class="roll"><span>copy link</span><span aria-hidden="true">copy link</span></span></button>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://x.com/intent/post?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fen%2Farticles%2Ffirst-to-the-light%2F&text=first+to+the+light"><span class="roll"><span>post on X</span><span aria-hidden="true">post on X</span></span></a>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fen%2Farticles%2Ffirst-to-the-light%2F"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="prose" data-prose>
+      <p>On 19 December I posted the twenty-ninth note of this run, the challenge Ramiah Trask set: a hundred days, a hundred businesses, a hundred websites. Day one was a family builder in the Marina Alta. <a href="https://wellyington.github.io/journal/en/articles/built-before-the-yes/">That page is here.</a> Day two was a theatre in Málaga. <a href="https://wellyington.github.io/journal/en/articles/room-for-a-whole-season/">That one is here.</a> Day three was a family restaurant in Estepona. <a href="https://wellyington.github.io/journal/en/articles/a-seat-at-the-long-table/">That one is here.</a> Day four was a private property practice in Málaga. <a href="https://wellyington.github.io/journal/en/articles/judgement-over-volume/">That one is here.</a> Day five was a tasting-menu restaurant in Motril. <a href="https://wellyington.github.io/journal/en/articles/as-careful-as-the-kitchen/">That one is here.</a> Day six was a rotisserie chicken house in Estepona. <a href="https://wellyington.github.io/journal/en/articles/from-the-counter-to-the-ticket/">That one is here.</a> Day seven was a family-run hotel in Kavos, Corfu. <a href="https://wellyington.github.io/journal/en/articles/the-same-pool-after-dark/">That one is here.</a> Day eight was three houses in Málaga’s old town. <a href="https://wellyington.github.io/journal/en/articles/three-houses-one-front-door/">That one is here.</a> Day nine was a model agency in Marbella and London. <a href="https://wellyington.github.io/journal/en/articles/let-the-photographs-talk/">That one is here.</a> Day ten was a Pilates studio in Marbella. <a href="https://wellyington.github.io/journal/en/articles/quality-over-trends/">That one is here.</a> Day eleven was a virtual assistant in Leeds. <a href="https://wellyington.github.io/journal/en/articles/everything-in-its-place/">That one is here.</a> Day twelve was a beach club in Estepona. <a href="https://wellyington.github.io/journal/en/articles/a-whole-day-by-the-sea/">That one is here.</a> Day thirteen was a creative agency in Riyadh and Fujairah. <a href="https://wellyington.github.io/journal/en/articles/a-brand-that-keeps-moving/">That one is here.</a> Day fourteen was an air-conditioning installer in Estepona. <a href="https://wellyington.github.io/journal/en/articles/designing-the-air/">That one is here.</a> Day fifteen was a DJ from Málaga. <a href="https://wellyington.github.io/journal/en/articles/order-in-the-mix/">That one is here.</a> Day sixteen was a Belgian chocolate boutique in Marbella. <a href="https://wellyington.github.io/journal/en/articles/by-weight-by-hand/">That one is here.</a> Day seventeen was a real estate agency in São José dos Pinhais, Brazil. <a href="https://wellyington.github.io/journal/en/articles/the-right-address/">That one is here.</a> Day eighteen was a private chauffeur service in Marbella. <a href="https://wellyington.github.io/journal/en/articles/arrive-unhurried/">That one is here.</a> Day nineteen was a small shop making western apparel to order. <a href="https://wellyington.github.io/journal/en/articles/a-lot-of-wild/">That one is here.</a> Day twenty was a hosting team that looks after nine holiday homes between Marbella and Estepona. <a href="https://wellyington.github.io/journal/en/articles/hosted-like-home/">That one is here.</a> Day twenty-one was a company that cleans tall buildings with drones. <a href="https://wellyington.github.io/journal/en/articles/no-scaffolding/">That one is here.</a> Day twenty-two was a solar installer in Fuengirola with no website at all. <a href="https://wellyington.github.io/journal/en/articles/sunlight-engineered/">That one is here.</a> Day twenty-three was a supplier of car hoists and workshop equipment in Dandenong, Australia. <a href="https://wellyington.github.io/journal/en/articles/workshops-that-keep-turning/">That one is here.</a> Day twenty-four was a family building firm in Xàbia, on the Marina Alta. <a href="https://wellyington.github.io/journal/en/articles/we-build-your-vision/">That one is here.</a> Day twenty-five was a brand and web studio in St Helier, Jersey. <a href="https://wellyington.github.io/journal/en/articles/brands-that-stick/">That one is here.</a> Day twenty-six was an underground club in Málaga’s old town. <a href="https://wellyington.github.io/journal/en/articles/one-dark-room/">That one is here.</a> Day twenty-seven was a motor company in Lusaka, Zambia. <a href="https://wellyington.github.io/journal/en/articles/driving-zambia/">That one is here.</a> Day twenty-eight was a public authority restoring a landmark building in Seattle’s Central District. <a href="https://wellyington.github.io/journal/en/articles/built-for-opportunity/">That one is here.</a></p>
+
+<p>Today the challenge goes to the far eastern edge of England. Lowestoft, on the Suffolk coast, is Britain’s most easterly town, and Ness Point, at its edge, is the most easterly point in the country: the first place in Britain to see the sun come up. Lowestoft Town Council is the council closest to the people who live there. It looks after parks, gardens and open spaces, public toilets, town events and commemorations, community grants, and one very large project: bringing the old Town Hall on the High Street back to life. Their current website is at <a href="https://www.lowestofttowncouncil.gov.uk/">lowestofttowncouncil.gov.uk</a>.</p>
+
+<p>The site is here: <a href="https://wellyington.github.io/challenge/day29/">Lowestoft Town Council, day twenty-nine</a>.</p>
+
+<h2 id="a-council-website-that-doesnt-look-like-one">a council website that doesn’t look like one</h2>
+
+<p>When I posted this one, I wrote that government websites don’t have to look like government websites, and that apparently someone had to prove it. I meant it as a joke, but only half.</p>
+
+<p>Most people never visit their council’s website for fun. They arrive with a question. Who empties my bins? Where do I report a pothole? When is the next meeting? Can my group get a grant? And too often they are met with a page that seems to have been built to hold documents, not to answer questions: a long list of links, PDFs inside folders inside menus, and a search box that returns forty results for “bins”, none of them the one you wanted.</p>
+
+<p>A council is a public service. Its website should feel like one: calm, clear, and quick to the point. But it is also the front door of a town, and a town has a character. Lowestoft has more than most. It has the sunrise. It has a seafront, gardens, a boating lake and a Victorian Town Hall under scaffolding. There is no reason the website can’t carry some of that.</p>
+
+<p>The brief asked for something modern and elegant, with impeccable usability and no rounded corners. I added one rule of my own: every part of the page has to help someone get something done.</p>
+
+<p><img src="/images/journal/100-days-day-29/01-cover.webp" alt="Design Challenge Day 29: First to the light. Working for a brighter Lowestoft. A desktop and a phone with the dark hero, the headline, a search box with four quick links, and a photo of the boating lake above today's sunrise, sunset and daylight, with tags for Lowestoft, Suffolk, Britain's most easterly, Town Council and Ness Point." />
+<em>Day twenty-nine: a town council, and the first sunrise in Britain.</em></p>
+
+<h2 id="first-to-the-light">first to the light</h2>
+
+<p>The hero is dark, a deep sea green that is almost black, like the North Sea just before dawn. The headline is set in a large, elegant serif: first to the light. Working for a brighter Lowestoft. The word brighter is in italic, in a pale sunlight yellow. Under it, one sentence: the parks, events, grants and decisions that shape our town are here. Find what you need, see what’s happening, and help shape our future.</p>
+
+<p>Then the most important thing on the page: a search box. Above it, a small question: how can we help you today? Inside it, a hint: try allotments, minutes or bins. And under it, four quick links for the things people ask about most: council meetings, community grants, parks and open spaces, and bins and council tax.</p>
+
+<p>On the right sits a photo of a boating lake in Lowestoft, trees reflected in still water and three yellow canoes along the edge, with the town’s coordinates at the top, 52.48° N and 1.76° E, and Ness Point in the corner. And under the photo, three small numbers: sunrise, sunset and the length of the day.</p>
+
+<p>Those numbers are real, and they change every day. The page works out the sun’s position for Lowestoft’s coordinates in your browser, in UK time, the moment you open it. In the screenshot the sun rose at 08:00 and set at 15:39, a December day of 7 hours and 40 minutes. Once the sun is up, the first number changes its label and shows tomorrow’s sunrise instead. Under them, one line: today in Lowestoft, our town greets the sun before anywhere else in Britain.</p>
+
+<p>It’s a small thing. It doesn’t help anyone pay their council tax. But it is the one fact everybody in Britain knows about Lowestoft, and it turns it into something live, something that’s different every time you visit. That is personality, and it costs the visitor nothing.</p>
+
+<h2 id="a-search-that-knows-who-does-what">a search that knows who does what</h2>
+
+<p>The search box deserves its own section, because it is where most of the thinking went.</p>
+
+<p>Start typing and the results appear immediately, under the box, up to six at a time. Each result has a title, one line of explanation and a small tag on the right that says who looks after it. Type “tennis” and you get tennis and pickleball, a council service. Type “minutes” and you get council meetings. Type “bins” and you get bins and recycling, with the tag East Suffolk, and the link goes straight to East Suffolk Council’s website, because the Town Council doesn’t empty bins. Type “pothole” and you get roads and potholes, tagged Suffolk, going straight to Suffolk County Council.</p>
+
+<p>That is the part I like most. A good council search doesn’t just find pages. It knows when the answer is somewhere else, and it says so, without making you call first. You can move through the results with the arrow keys and open one with Enter. And if nothing matches, the box doesn’t leave you with an empty list. It says nothing was found, and gives you the phone number: call us and we’ll point you the right way.</p>
+
+<p>The magnifying glass in the header does the same job from anywhere on the page: it glides you back to the top and puts the cursor in the box.</p>
+
+<h2 id="the-menu">the menu</h2>
+
+<p>The header carries the council’s logo, a pale sun with a red crescent and a blue wave, next to the name. Then six links: your council, services, Town Hall, what’s on, news and explore. Then the search icon, and a dark button: have your say.</p>
+
+<p>Above it, a thin bar with one line: Britain’s most easterly town, the first place in the country to see the sunrise. On the right, the links people look for on any public website: accessibility, meetings and minutes, FAQs and contact.</p>
+
+<p>The header hides when you scroll down to read and comes back the moment you scroll up, with a thin line that shows how far you are through the page. It stays put while you are typing in the search box, so the results never slide away from under you.</p>
+
+<p>On a phone, the burger opens a full-screen drawer in deep green: eight large serif links, each with a small arrow and a thin rule underneath, from your council to FAQs. At the bottom, the council’s phone number and email. Escape closes it, and the page behind it stops scrolling while it is open.</p>
+
+<p><img src="/images/journal/100-days-day-29/02-menu.webp" alt="The mobile menu: a full-screen deep green drawer with the Lowestoft Town Council wordmark, eight large serif links with arrows, from Your Council to FAQs, and the council's phone number and email at the bottom." />
+<em>Eight links, and a phone number at the bottom.</em></p>
+
+<h2 id="everything-we-do-one-step-away">everything we do, one step away</h2>
+
+<p>The page then turns to warm paper for services. The headline: everything we do, one step away. Under it, a promise that I think every council page should make: the services residents ask about most, in plain language, each one leading straight to the answer, the form or the person you need.</p>
+
+<p>First, three large photo cards. What we do for you, over a thatched cottage among the trees, for council services. A greener town, over a bed of bluebells, for the environment. Active Lowestoft, over people playing pickleball on a bright blue court, for health and wellbeing.</p>
+
+<p>Then a grid of eight numbered services, each with a one-line description and a small arrow. Meetings and minutes. Parks and open spaces: gardens, playing fields, tennis courts and the public toilets in the council’s care. Community grants. Events in town. Health and wellbeing. Environment. Your councillors. And transparency and FOI: budgets, policies, accounts and freedom of information requests.</p>
+
+<p>Eight is not every service. It is the eight that most people are looking for, written the way they would describe them. The rest can live one click deeper.</p>
+
+<p><img src="/images/journal/100-days-day-29/03-services.webp" alt="The services section on a phone and two desktops: Everything we do, one step away, three photo cards for council services, a greener town and Active Lowestoft, and a numbered grid of eight services from meetings and minutes to transparency and FOI." />
+<em>Three photos, eight services, plain language.</em></p>
+
+<h2 id="three-councils-one-clear-answer">three councils, one clear answer</h2>
+
+<p>Then the section I would put on every town council website in England, if I could.</p>
+
+<p>Lowestoft has three tiers of local government, and most residents, quite reasonably, have no idea which one does what. So the page explains it in three columns. Lowestoft Town Council, marked “that’s us”: the council closest to you, looking after parks, gardens and open spaces, the public toilets it manages, town events and commemorations, community grants and the Town Hall restoration. East Suffolk Council, the district: bins and recycling, council tax and benefits, planning applications, housing and environmental health. Suffolk County Council, the county: roads, potholes and street lights, schools and education, libraries, adult and children’s social care, and registering births, marriages and deaths.</p>
+
+<p>Each column ends with a link: contact us for the Town Council, and links out to East Suffolk and Suffolk for the other two. The line above the columns says why the section exists: find the right one first time, and save yourself a phone call.</p>
+
+<p>It isn’t glamorous. It may be the most useful part of the page. Every call the council doesn’t receive about a pothole is time its staff can spend on what it actually does.</p>
+
+<p><img src="/images/journal/100-days-day-29/04-councils.webp" alt="The who does what section on a phone and two desktops: Three councils. One clear answer. Three columns for Lowestoft Town Council, East Suffolk Council and Suffolk County Council, each with the services it runs, and the start of the Town Hall section." />
+<em>Town, district and county, side by side.</em></p>
+
+<h2 id="the-town-hall-in-colour">the Town Hall, in colour</h2>
+
+<p>The page goes back to deep sea green for the council’s biggest project: bringing our Town Hall back to life.</p>
+
+<p>The Town Hall is the most prominent building on Lowestoft’s historic High Street, a Grade II listed, late-Victorian landmark. It has stood empty since 2015. The council is restoring and extending it as a civic home for the town: a council chamber, a register office, a heritage gallery, a café and spaces for the whole community.</p>
+
+<p>On the left, a tall photo of the building today, its clock tower rising out of scaffolding. When the section first comes into view, the photo is in black and white and slightly enlarged. As you scroll down through the section, the colour slowly comes back and the photo settles to its natural size. And the small caption at its foot changes from “under restoration” to “restoration under way”. It is the restoration, told by the photo itself: grey and covered at first, alive by the time you have read the story.</p>
+
+<p>On the right, three figures, two of them counting up as they come into view: II, for Grade II listed; 1,900 square metres over two floors; and a £3.2m grant from the National Lottery Heritage Fund. Then a timeline, whose line fills as you scroll. 2015: the doors close, district council operations move out and the building falls vacant. 2017: ownership transfers to Lowestoft Town Council. 2023: the National Lottery Heritage Fund awards its delivery grant, shaped by public consultation. 2025 to now: works on site, with the lime plaster, mouldings and original sash windows conserved and new extensions built around a courtyard.</p>
+
+<p>At the foot, a link to follow the project, and the names of the partners who made it possible: the National Lottery Heritage Fund, the Towns Fund, East Suffolk Council, Historic England and the Architectural Heritage Fund.</p>
+
+<p>Two days ago I wrote about a building in Seattle that draws itself floor by floor. This one is a photo, not a drawing, and it doesn’t need anything more. Earlier this month, in a long joke called <a href="https://wellyington.github.io/journal/en/articles/every-website-starts-with-a-cube/">every website starts with a cube</a>, I wrote that an effect should always do a job. Here the job is to show a building coming back to life, and colour returning to a photo is the simplest way I know to do it.</p>
+
+<p><img src="/images/journal/100-days-day-29/05-town-hall.webp" alt="The Town Hall section on a phone and two desktops, on deep sea green: Bringing our Town Hall back to life, a photo of the Town Hall in scaffolding, three figures, II, 1,900 and £3.2m, and a timeline from 2015 to now; and the start of What's on." />
+<em>A listed building, its figures, and its timeline.</em></p>
+
+<h2 id="coming-up-in-town">coming up in town</h2>
+
+<p>Then back to paper for what’s on. Three events, each one a card with a big date, the month and the day of the week, an image and one sentence.</p>
+
+<p>Saturday 16 January 2027, a cyanotype workshop: a hands-on session in the century-old photographic print process, with sun, paper and a little chemistry. Wednesday 27 January, Holocaust Memorial Day: the town comes together to remember, reflect and stand against prejudice. Monday 8 March, International Women’s Day: celebrating the women who shape Lowestoft, past and present.</p>
+
+<p>A workshop, a commemoration and a celebration. That mix says more about what a town council does than any mission statement could.</p>
+
+<p><img src="/images/journal/100-days-day-29/06-whats-on.webp" alt="The What's on section on a phone and two desktops: Coming up in town, three event cards with big dates for the Cyanotype Workshop on 16 January, Holocaust Memorial Day on 27 January and International Women's Day on 8 March, and the start of the news." />
+<em>Big dates, one sentence each.</em></p>
+
+<h2 id="from-the-council">from the Council</h2>
+
+<p>News comes next, as three rows, each with a thumbnail, a category, a headline and a short line. Parks and facilities: refurbished public toilets reopen at Sparrow’s Nest Gardens and Normanston Park. Events: on your mark, get set, snow, a Santa Dash and Reindeer Delight at Denes Oval, a festive day out on the seafront. And the newsletter: Council Catch-Up for December 2026, the month’s decisions and updates in one read.</p>
+
+<p>I like that the first story is about toilets. Nobody designs a website hoping the lead story will be about public toilets. But reopened toilets in two parks is real news for the people who use them, and a council website that treats it as news is a council website that understands its town.</p>
+
+<p><img src="/images/journal/100-days-day-29/07-news.webp" alt="The news section on a phone and two desktops: From the Council, three news rows with thumbnails about refurbished public toilets at Sparrow's Nest Gardens and Normanston Park, the Santa Dash at Denes Oval, and the December 2026 Council Catch-Up; and the start of Your town, your say." />
+<em>Toilets, a Santa Dash and a newsletter. Real news.</em></p>
+
+<h2 id="your-town-your-say">your town, your say</h2>
+
+<p>The page goes dark again for local democracy. Your town. Your say. Local democracy works best when everyone takes part: watch it happen, have your say, or put yourself forward.</p>
+
+<p>Three panels, each with a thin line icon. Meetings and minutes: every agenda, every decision, and meetings are open to the public. Have your say: take part in open consultations and tell the council what matters to you. Become a councillor: stand up for your neighbourhood. No experience needed, just a love of Lowestoft.</p>
+
+<p>That last line is one of my favourites on the page. Becoming a town councillor sounds like something other people do. Written like that, it sounds like something you could do.</p>
+
+<p>Then the places the council looks after, as a simple numbered list: Sparrow’s Nest Gardens, in North Lowestoft; Normanston Park, with its tennis courts and toilets; Denes Oval, on the seafront, where the events happen; and Ness Point, Britain’s most easterly point. Gardens, playing fields and open spaces held in trust for everyone in Lowestoft, free to enjoy, all year round.</p>
+
+<p><img src="/images/journal/100-days-day-29/08-your-say.webp" alt="The Your say and Explore sections on a phone and two desktops: three dark panels for meetings and minutes, have your say and become a councillor, and Places we look after, with Sparrow's Nest Gardens, Normanston Park, Denes Oval and Ness Point, above the start of the FAQ." />
+<em>Three ways to take part, and four places to go.</em></p>
+
+<h2 id="questions-and-getting-in-touch">questions, and getting in touch</h2>
+
+<p>The FAQ has eight questions, each opening its answer below it. Many of them do the same work as the three councils section, from another angle. Who empties my bins and collects council tax? East Suffolk Council, with a link. Who do I report a pothole or a broken street light to? Suffolk County Council, with a link. Can I attend a Town Council meeting? Yes: agendas are published before each meeting and minutes after it. How do I contact my local councillor? How can my group apply for a community grant? When will the Town Hall reopen? How do I become a town councillor: elected every four years, with vacancies between elections filled by co-option. And where is the Town Council office?</p>
+
+<p>Next to the questions, a dark card for everyone the FAQ didn’t help: still need help? Our team will point you the right way, with the phone number.</p>
+
+<p>The questions are also written into the page’s code in the format search engines read for FAQs, so the answer to “who empties my bins in Lowestoft” has a better chance of showing up before anyone even opens the site.</p>
+
+<p>Under the FAQ, the newsletter: Council Catch-Up. Decisions, events and news, once a month, with an email field and a promise: no spam, unsubscribe in one click.</p>
+
+<p>The footer is dark, with the logo in full and a large “get in touch”: the phone number and email address set big enough to read across a room. Then three short columns: where to write to the Town Clerk, links about the council, from meetings and minutes to policies and the Town Hall Project, and links elsewhere, to East Suffolk, Suffolk and Facebook. At the very bottom, a line that matters: this is an independent concept, not the official council website.</p>
+
+<p><img src="/images/journal/100-days-day-29/09-contact.webp" alt="The FAQ and contact sections on a phone and two desktops: Frequently asked, eight questions with a Still need help card, the monthly Council Catch-Up sign-up, and a dark footer with the logo, Get in touch, the phone number, email and the address to write to." />
+<em>Eight answers, a newsletter, and a way to reach a person.</em></p>
+
+<h2 id="the-details">the details</h2>
+
+<p>Not a single rounded corner, as the brief asked. Every button, card, field and photo is square, held in place by thin rules, which gives the page the calm, orderly feel of a well-kept noticeboard.</p>
+
+<p>The colours come from the town and the logo: a deep sea green, a green so dark it is almost night, warm paper and pale stone for the reading sections, a pale sunlight yellow for the dark ones, and one accent, a sunrise red, used sparingly: the search button, the italic word in a headline.</p>
+
+<p>The headlines are set in Newsreader, a serif with some warmth and history in it. Everything else is in Public Sans, a typeface designed for the US government’s own websites, made to be plain, clear and easy to read. I liked the idea of using a typeface made for government to build a government website that doesn’t look like one.</p>
+
+<p>The motion is quiet. The first time you open the page in a visit, the logo appears for a second on a curtain that lifts away. Scrolling is smooth. Headlines rise word by word, groups of cards come in one after another, the photos drift very slightly as you scroll past, and anchor links glide to their sections. If you have asked your device to reduce motion, all of that is off: no curtain, normal scrolling, the numbers already in place. There is a skip-to-content link for keyboard and screen reader users, and the search and the menu both work from the keyboard.</p>
+
+<h2 id="what-the-site-is-and-what-comes-next">what the site is, and what comes next</h2>
+
+<p>The facts on the page are the council’s: the services, the three tiers, the Town Hall’s figures, history and partners, the events, the news, the places, the contact details. The sunrise and sunset are calculated, not typed. I did not add a figure they did not give.</p>
+
+<p>What is new is the order, and the help. The search comes first, because most people arrive with a question. The page explains who does what before anyone has to ask. And the things that make Lowestoft Lowestoft, the sunrise, the Town Hall, the seafront, are given room, not buried under the list of documents.</p>
+
+<p>I have no figures on visits, searches or calls saved, and I won’t make any up. This is a homepage. The search, the menu, the FAQ and the sunrise all work, but the newsletter sign-up shows a confirmation without being connected to a mailing list, and many links, such as the accessibility statement, the councillors page and the freedom of information page, don’t have pages behind them yet. To finish the site, the next steps would be: building those inner pages; linking meetings and minutes to the real agendas and documents; giving each event and news story its own page; connecting the newsletter to the council’s mailing list; and moving the site onto the council’s own domain. If you are wondering why your own website isn’t doing its job, I wrote <a href="https://wellyington.github.io/journal/en/articles/why-your-website-isnt-bringing-clients/">ten reasons</a> a while ago, and most of them apply to councils too.</p>
+
+<h2 id="twenty-nine-down">twenty-nine down</h2>
+
+<p>A town council doesn’t need to sell anything. It needs its residents to find the answer, the form or the person, and to feel that the council belongs to the town and not the other way round.</p>
+
+<p>This one sends you to the right council in one search, tells you which tier does what before you have to ask, and still finds room to tell you when the sun will rise over Ness Point tomorrow.</p>
+
+<p>I’m a web designer in Estepona, on the Costa del Sol, and I design and build websites for businesses and public bodies in Spain and beyond, from Seattle to Suffolk. If this sounds like your organisation, write to me through <a href="https://wellyington.github.io/">the main site</a>. Tell me what you do and where, and I’ll answer in plain language. The site is <a href="https://wellyington.github.io/challenge/day29/">here</a>, and Lowestoft Town Council’s current site is <a href="https://www.lowestofttowncouncil.gov.uk/">here</a>. Twenty-nine down, seventy-one to go.</p>
+
+      <p class="fin" aria-label="End of entry">fin.</p>
+    </div>
+  </div><div class="rail entry-tags">
+    <span class="label">filed under</span>
+    <ul class="chips"><li>100 days</li><li>case study</li><li>town council</li><li>local government</li><li>web design</li></ul>
+  </div><nav class="rail pager" aria-label="more entries."><a class="pager-cell rollable" href="/journal/en/articles/built-for-opportunity/">
+      <span class="label">← previous</span>
+      <span class="pager-title">built for opportunity<span class="dot">.</span></span>
+    </a><span class="pager-cell pager-cell--next pager-cell--empty"><span class="label">latest entry.</span></span></nav>
+</article><section class="section section--last" aria-labelledby="more-title">
+  <div class="rail section-head">
+    <span class="label">Keep reading</span>
+    <h2 id="more-title" class="h-section">more entries.</h2>
+  </div>
+  <div class="rail">
+    <ul class="cards"><li class="card"><a href="/journal/en/articles/built-for-opportunity/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-28/10-landscape.webp" alt="Case study cover of the CDCPDA website: Design Challenge Day 28, CDCPDA, Restored for the Central District, a desktop with an illustrated green and silver façade of the six-storey McKinney Center under the headline Built for opportunity in 1974, and a phone with the menu open and a brass Donate button." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>No. 032</span>
+</div>
+<span class="label">100 Days · 17.12.26</span><span class="card-title">built for opportunity<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/en/articles/driving-zambia/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-27/10-landscape.webp" alt="Case study cover of the Pilatus Engineering website: Design Challenge Day 27, 45 years driving Zambia, a desktop with a silver Mazda BT-50 splashing through a muddy track beside the headline 45 years driving Zambia on deep green, and a phone with the same hero." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>No. 031</span>
+</div>
+<span class="label">100 Days · 16.12.26</span><span class="card-title">45 years driving zambia<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/en/articles/one-dark-room/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-26/10-landscape.webp" alt="Case study cover of the THECLUB website: Design Challenge Day 26, Music room, Málaga, a desktop with red neon tubes, two stacked 3D slabs with glowing red edges and the giant word THECLUB over a dark crowd photo, and a phone with the black menu open." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>No. 030</span>
+</div>
+<span class="label">100 Days · 15.12.26</span><span class="card-title">one dark room<span class="dot">.</span></span></a></li></ul>
+  </div>
+</section>
+  </main>
+
+  <footer class="foot"><div class="foot-banner">
+    <img src="/images/footer-city.webp" alt="" loading="lazy" decoding="async">
+    <p class="label">Independent by design · Written in public</p>
+  </div><nav class="foot-nav" aria-label="Footer"><a href="/journal/en/" class="rollable"><span class="roll"><span>journal</span><span aria-hidden="true">journal</span></span>
+    </a><a href="/journal/en/archive/" class="rollable"><span class="roll"><span>archive</span><span aria-hidden="true">archive</span></span>
+    </a><a href="/journal/en/about/" class="rollable"><span class="roll"><span>about</span><span aria-hidden="true">about</span></span>
+    </a><a href="https://wellyington.github.io/" target="_blank" rel="noopener" class="rollable"><span class="roll"><span>main site</span><span aria-hidden="true">main site</span></span>
+    </a></nav>
+
+  <div class="rail rail--light">
+    <div class="foot-cols">
+      <div class="foot-col">
+        <p class="label">elsewhere</p>
+        <ul class="foot-social"><li><a href="https://x.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>X</span><span aria-hidden="true">X</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://instagram.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>Instagram</span><span aria-hidden="true">Instagram</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://www.linkedin.com/in/wellyington/" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="/journal/en/feed.xml" class="rollable"><span class="roll"><span>RSS</span><span aria-hidden="true">RSS</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-col--right">
+        <p class="label">write back</p>
+        <a class="foot-mail" href="mailto:welly.almeida@gmail.com">welly.almeida@gmail.com</a>
+        <p class="foot-small">Replies are read. Every one.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="wordmark-xl" aria-hidden="true">Wellyington</p><nav class="foot-legal" aria-label="Legal">
+    <a href="/privacy/">Privacy</a>
+    <a href="/cookies/">Cookies</a>
+    <a href="/legal/">Legal notice</a>
+    <a href="#" data-cookie-settings>Cookie settings</a>
+  </nav>
+
+  <div class="foot-colophon">
+    <span>© 2026 Wellyington</span>
+    <span>Set in Space Grotesk · Built with Jekyll</span>
+    <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
+  </div>
+</footer>
+
+
+  <div class="hover-peek" aria-hidden="true" data-peek><img alt=""></div>
+  <script src="/journal/assets/js/journal.js" defer></script>
+</body>
+</html>
