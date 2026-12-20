@@ -6,7 +6,7 @@
 <title>Damorph — Creative Agency</title>
 <meta name="description" content="Damorph is a creative agency in Riyadh and Fujairah: branding, communication, content, digital and traditional media, and AI. We transform your brand to the next best version.">
 <meta name="theme-color" content="#202021">
-<script src="i18n.js?v=4f3644da"></script>
+<script src="i18n.js?v=31e97a1c"></script>
 <link rel="canonical" href="https://wellyington.github.io/challenge/day13/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
@@ -321,6 +321,31 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 .craft p{color:var(--mute);font-size:14px;max-width:34ch}
 /* clients */
 @media (min-width:900px){#disc{max-width:min(600px,46vw)}}
+.reel-head{display:grid;gap:14px;max-width:640px;margin-bottom:clamp(24px,4vh,44px)}
+.reel{position:relative;width:100%;aspect-ratio:16/9;max-height:76svh;overflow:hidden;background:var(--charcoal) center/cover no-repeat;border:1px solid var(--hair)}
+.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s cubic-bezier(.4,0,.2,1)}
+.reel video.on{opacity:1}
+.r-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(32,32,33,.72),rgba(32,32,33,0) 42%)}
+.r-cap{position:absolute;left:clamp(16px,2.4vw,32px);right:140px;bottom:clamp(16px,2.4vw,30px);display:flex;align-items:baseline;gap:14px;color:#dedfda}
+.r-no{font-size:12px;letter-spacing:.12em;color:var(--coral);font-weight:600}
+.r-name{color:inherit;text-decoration:none;font-weight:800;text-transform:uppercase;font-size:clamp(15px,1.6vw,22px);line-height:1.1;display:inline-flex;align-items:center;gap:12px}
+.r-name::after{content:"";width:16px;height:1px;background:currentColor;transition:width .35s}.r-name:hover::after{width:28px}
+.r-ctl{position:absolute;right:clamp(12px,2vw,26px);bottom:clamp(12px,2vw,24px);display:flex;gap:8px}
+.rb{width:44px;height:44px;display:grid;place-items:center;border:1px solid rgba(222,223,218,.42);background:rgba(32,32,33,.42);color:#dedfda;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background .3s,border-color .3s}
+.rb:hover{background:var(--coral);border-color:var(--coral)}.rb:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+.rb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:square}
+.rb .i-play{fill:currentColor;stroke:none}.rb .i-play{display:none}.reel.paused .rb .i-play{display:block}.reel.paused .rb .i-pause{display:none}
+.rb .i-on{display:none}.reel.sound .rb .i-on{display:block}.reel.sound .rb .i-off{display:none}
+.reel.idle .r-big{display:grid}
+.r-big{display:none;position:absolute;inset:0;margin:auto;width:84px;height:84px;place-items:center;border:1px solid rgba(222,223,218,.6);background:rgba(32,32,33,.4);color:#dedfda;cursor:pointer}.r-big svg{width:26px;height:26px;fill:currentColor}
+.chap{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:clamp(10px,1.6vw,24px);margin-top:18px}
+.chap button{display:grid;gap:10px;padding:0 0 4px;border:0;background:none;color:var(--mute);font:inherit;font-size:13px;text-align:start;cursor:pointer;transition:color .3s}
+.chap button:hover,.chap button[aria-selected=true]{color:var(--ink)}
+.chap .cbar{display:block;height:2px;background:var(--hair);position:relative;overflow:hidden}
+.chap .cbar i{position:absolute;inset:0;background:var(--coral);transform:scaleX(0);transform-origin:left}
+[dir=rtl] .chap .cbar i{transform-origin:right}
+.chap button:focus-visible{outline:2px solid var(--coral);outline-offset:4px}
+@media (max-width:700px){.chap{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}.r-cap{right:112px}.rb{width:40px;height:40px}}
 .j-head{display:grid;gap:14px;align-content:start;max-width:560px;min-height:clamp(260px,36vh,330px);margin-bottom:clamp(32px,6vh,64px)}
 @media (max-width:900px){.j-head{min-height:0;margin-bottom:clamp(200px,52vw,240px)}}
 .j-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair)}
@@ -371,7 +396,7 @@ a.cl:hover .cgo{width:36px;opacity:1}
 <header class="bar" id="bar">
   <a class="mark" href="#top" aria-label="Damorph, home"><svg class="logo" viewBox="70.0 29.2 369.0 119.0" role="img" aria-label="Damorph"><use class="li" href="#lg-ink"/><use class="ll" href="#lg-line"/></svg></a>
   <nav class="links" aria-label="Main">
-    <a href="#why" data-t="navWhy">Why Morph</a><a href="#disciplines" data-t="navDisc">Disciplines</a><a href="#work" data-t="navWork">Work</a><a href="#team" data-t="navTeam">Team</a><a href="#clients" data-t="navClients">Clients</a><a href="#journal" data-t="navJournal">Journal</a><a href="#contact" data-t="navContact">Contact</a>
+    <a href="#why" data-t="navWhy">Why Morph</a><a href="#disciplines" data-t="navDisc">Disciplines</a><a href="#reel" data-t="navReel">Reel</a><a href="#work" data-t="navWork">Work</a><a href="#team" data-t="navTeam">Team</a><a href="#clients" data-t="navClients">Clients</a><a href="#journal" data-t="navJournal">Journal</a><a href="#contact" data-t="navContact">Contact</a>
   </nav>
   <button class="lang" type="button" lang="ar">عربي</button>
   <span class="stage-m" id="stageM" aria-hidden="true">Waves</span>
@@ -382,6 +407,7 @@ a.cl:hover .cgo{width:36px;opacity:1}
   <nav aria-label="Mobile">
     <a href="#why"><span data-t="navWhy">Why Morph</span> <span class="alt alt-ar" lang="ar">لماذا دامورف</span><span class="alt alt-en" lang="en">Why Morph</span></a>
     <a href="#disciplines"><span data-t="navDisc">Disciplines</span> <span class="alt alt-ar" lang="ar">خدماتنا</span><span class="alt alt-en" lang="en">Disciplines</span></a>
+    <a href="#reel"><span data-t="navReel">Showreel</span> <span class="alt alt-ar" lang="ar">عرض الأعمال</span><span class="alt alt-en" lang="en">Showreel</span></a>
     <a href="#work"><span data-t="navWork">Work</span> <span class="alt alt-ar" lang="ar">أعمالنا</span><span class="alt alt-en" lang="en">Work</span></a>
     <a href="#team"><span data-t="navTeam">Team</span> <span class="alt alt-ar" lang="ar">الفريق</span><span class="alt alt-en" lang="en">Team</span></a>
     <a href="#clients"><span data-t="navClients">Clients</span> <span class="alt alt-ar" lang="ar">العملاء</span><span class="alt alt-en" lang="en">Clients</span></a>
@@ -392,7 +418,7 @@ a.cl:hover .cgo{width:36px;opacity:1}
 </div>
 
 <ul class="hud" id="hud" aria-hidden="true">
-  <li class="on"><b>Waves</b></li><li><b>Voices</b></li><li><b>Studio</b></li><li><b>Work</b></li><li><b>Kit</b></li><li><b>People</b></li><li><b>Journal</b></li><li><b>Echo</b></li>
+  <li class="on"><b>Waves</b></li><li><b>Voices</b></li><li><b>Studio</b></li><li><b>Reel</b></li><li><b>Work</b></li><li><b>Kit</b></li><li><b>People</b></li><li><b>Journal</b></li><li><b>Echo</b></li>
 </ul>
 
 <main>
@@ -423,6 +449,24 @@ a.cl:hover .cgo{width:36px;opacity:1}
       <h2 class="rv" data-t="discH">Six disciplines. One shape-shifting team.</h2>
     </div>
     <ul class="disc" id="disc"></ul>
+  </section>
+
+  <section class="sec reel-sec" id="reel">
+    <div class="reel-head">
+      <p class="k rv"><span data-t="reelK">Showreel</span></p>
+      <h2 class="rv" data-t="reelH">Watch the morph.</h2>
+    </div>
+    <div class="reel rv" id="reelBox">
+      <video muted playsinline preload="none" aria-hidden="true"></video>
+      <video muted playsinline preload="none" aria-hidden="true"></video>
+      <div class="r-shade"></div>
+      <div class="r-cap"><span class="r-no" id="reelNo">01</span><a class="r-name" id="reelName" href="#"></a></div>
+      <div class="r-ctl">
+        <button class="rb" id="reelPlay" type="button" aria-label="Pause showreel"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14"/><path class="i-play" d="M7 4.5v15l12-7.5z"/></svg></button>
+        <button class="rb" id="reelSnd" type="button" aria-label="Turn sound on" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h4l5-4v13l-5-4H4z"/><path class="i-on" d="M16.5 9a4.5 4.5 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="i-off" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg></button>
+      </div>
+    </div>
+    <div class="chap" id="reelChap" role="tablist" aria-label="Showreel chapters"></div>
   </section>
 
   <section class="sec work" id="work">
@@ -504,10 +548,10 @@ a.cl:hover .cgo{width:36px;opacity:1}
   <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
 </footer>
 
-<script src="shapes.js?v=4f3644da"></script>
+<script src="shapes.js?v=31e97a1c"></script>
 <script type="importmap">{"imports":{"three":"/challenge/day13/vendor/three.module.min.js"}}</script>
-<script src="projects.js?v=4f3644da"></script>
-<script src="journal.js?v=4f3644da"></script>
+<script src="projects.js?v=31e97a1c"></script>
+<script src="journal.js?v=31e97a1c"></script>
 <script>
 {
 /* ---------- content ---------- */
@@ -525,6 +569,55 @@ const discEl=document.getElementById('disc');
 discEl.innerHTML=DISC.map(([n,caps],i)=>`<li data-i="${i}"><button class="row" type="button" aria-expanded="false" aria-controls="cap${i}"><h3 data-t="d_${esc(n)}">${esc(n)}</h3><span class="pm" aria-hidden="true"></span></button><div class="caps" id="cap${i}"><div><ul>${caps.map(c=>`<li dir="auto">${esc(c)}</li>`).join('')}</ul></div></div></li>`).join('');
 
 
+/* ---------- showreel ---------- */
+{
+const R=window.DAMORPH_REEL||{clips:[]},box=document.getElementById('reelBox'),sec=box.closest('section');
+const film=R.film?[{label:'Showreel',src:R.film,poster:R.poster}]:(R.clips||[]);
+if(!film.length)sec.hidden=true;else{
+const V=[...box.querySelectorAll('video')],chap=document.getElementById('reelChap'),nm=document.getElementById('reelName'),no=document.getElementById('reelNo');
+const bP=document.getElementById('reelPlay'),bS=document.getElementById('reelSnd'),CUT=(R.cut||7)*1000,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+box.style.backgroundImage=`url("${film[0].poster||R.poster||''}")`;
+chap.style.setProperty('--n',film.length);
+if(R.film)chap.hidden=true;
+chap.innerHTML=film.map((c,i)=>`<button type="button" role="tab" aria-selected="false" data-i="${i}"><span class="cbar"><i></i></span><span dir="auto">${esc(c.label)}</span></button>`).join('');
+const btns=[...chap.children],bars=btns.map(b=>b.querySelector('i'));
+const big=document.createElement('button');big.className='r-big';big.type='button';big.setAttribute('aria-label','Play showreel');big.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>';box.appendChild(big);
+let cur=-1,front=0,t0=0,elapsed=0,playing=false,inView=false,user=false,raf=0;
+function label(i){const c=film[i];no.textContent=String(i+1).padStart(2,'0');nm.textContent=c.label;if(c.slug){nm.href='work.html#'+c.slug;nm.removeAttribute('aria-disabled')}else{nm.removeAttribute('href')}
+  btns.forEach((b,k)=>{b.setAttribute('aria-selected',k===i);bars[k].style.transform=`scaleX(${k<i?1:0})`})}
+function go(i){
+  i=(i+film.length)%film.length;const c=film[i],v=V[1-front],old=V[front];
+  cur=i;elapsed=0;t0=performance.now();
+  v.muted=!box.classList.contains('sound');v.poster=c.poster||'';
+  if(v.dataset.src!==c.src){v.src=c.src;v.dataset.src=c.src}
+  try{v.currentTime=0}catch(e){}
+  v.onerror=()=>{if(cur===i&&film.length>1)setTimeout(()=>{if(cur===i)go(i+1)},1200)};
+  const show=()=>{if(cur!==i)return;label(i);v.classList.add('on');old.classList.remove('on');setTimeout(()=>{if(!old.classList.contains('on'))old.pause()},900)};
+  if(playing){const p=v.play();p&&p.then?p.then(show,show):show()}else show();
+  front=1-front;
+  // warm up the next clip once the crossfade has finished
+  const nx=film[(i+1)%film.length],w=V[1-front];
+  setTimeout(()=>{if(cur===i&&film.length>1&&!w.classList.contains('on')&&w.dataset.src!==nx.src){w.pause();w.preload='metadata';w.src=nx.src;w.dataset.src=nx.src}},1000);
+}
+function tick(now){raf=requestAnimationFrame(tick);if(!playing)return;
+  const e=elapsed+(now-t0),v=V[front];
+  const lim=R.film?Infinity:Math.min(CUT,(v.duration&&isFinite(v.duration)?v.duration*1000-300:CUT));
+  if(bars[cur])bars[cur].style.transform=`scaleX(${Math.min(1,e/lim)})`;
+  if(e>=lim)go(cur+1)}
+function play(){if(playing)return;playing=true;box.classList.remove('paused','idle');bP.setAttribute('aria-label','Pause showreel');t0=performance.now();
+  const v=V[front];v.loop=!!R.film;const p=v.play();p&&p.catch&&p.catch(()=>{});if(!raf)raf=requestAnimationFrame(tick)}
+function pause(){if(!playing)return;elapsed+=performance.now()-t0;playing=false;box.classList.add('paused');bP.setAttribute('aria-label','Play showreel');V.forEach(v=>v.pause())}
+V.forEach(v=>v.preload='metadata');
+go(0);box.classList.add('paused');
+if(still)box.classList.add('idle');
+big.onclick=()=>{user=true;play()};
+bP.onclick=()=>{user=true;playing?pause():play()};
+bS.onclick=()=>{const on=!box.classList.contains('sound');box.classList.toggle('sound',on);bS.setAttribute('aria-pressed',on);bS.setAttribute('aria-label',on?'Turn sound off':'Turn sound on');V.forEach(v=>v.muted=!on);if(on&&!playing){user=true;play()}};
+btns.forEach((b,i)=>b.onclick=()=>{user=true;go(i);play()});
+new IntersectionObserver(es=>es.forEach(e=>{inView=e.isIntersecting;if(inView){if(!still||user)play()}else pause()}),{threshold:.35}).observe(box);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();else if(inView&&(!still||user))play()});
+}
+}
 /* ---------- journal ---------- */
 {
 const J=(window.DAMORPH_JOURNAL||[]).slice(0,3),g=document.getElementById('jGrid');
@@ -687,6 +780,7 @@ const STAGES=[
   {name:'Waves',  art:'waves',  kind:'wave', h:1.95, mob:.94, lanes:small?5:7},
   {name:'Voices', art:'crowd',  kind:'ill',  h:3.9,  mob:.95, depth:.55},
   {name:'Studio', art:'studio', kind:'ill',  h:2.05, mob:1.7, depth:.45, fitW:.5}, // disciplines: the team at work, right half; pans slowly on phones
+  {name:'Reel',   art:null,     kind:'blank'},                                       // showreel: the film has the stage
   {name:'Work',   art:null,     kind:'blank'},                                       // selected work: the line slips off-screen, nothing drawn
   {name:'Kit',    art:'kit',    kind:'ill',  h:1.6,  mob:1.05,depth:.45},
   {name:'People', art:'crowd2', kind:'ill',  h:3.6,  mob:.95, depth:.55},
@@ -699,6 +793,7 @@ const CFG=[[0,   .95, 1.05, 1,   .98,.98],
            [2.5, -.05, .15, .9,  .9, .42],
            [0,   -.62,-1.85,1,   .82,.72],
            [0,    0,   0,   1,   .4, .4 ],
+           [0,    0,   0,   1,   .4, .4 ],
            [1.75, 1.1, 1.15,.95, .92,.55],
            [2.6,  .2,  .35, .85, .5, .3 ],
            [1.6,  .2,  -.02,1,   .92,.8 ],
@@ -707,6 +802,7 @@ const CFG=[[0,   .95, 1.05, 1,   .98,.98],
 const PAL=[['#202021','#ef3749','#c8303f','#f7a1aa'], // waves — charcoal night
            ['#ef3749','#202021','#413f42','#202021'], // voices — the one full red field, charcoal ink
            ['#413f42','#ef3749','#b7b2b1','#f7a1aa'], // studio — graphite
+           ['#202021','#ef3749','#413f42','#f7a1aa'], // reel — charcoal cinema
            ['#dedfda','#ef3749','#b7b2b1','#413f42'], // work — bone, no drawing
            ['#202021','#ef3749','#413f42','#f7a1aa'], // studio kit — charcoal
            ['#413f42','#ef3749','#b7b2b1','#f7a1aa'], // people — graphite
@@ -862,7 +958,7 @@ function frame(now){
   P+=(target()-P)*(reduce?1:.055);
   const a=Math.min(SN-2,Math.floor(P)),t=clamp(P-a),b=a+1,G=sm(t);
   const r=Math.round(P);
-  if(r!==act){act=r;hud.forEach((h,i)=>h.classList.toggle('on',i===r));stageM.textContent=NAMES[r];document.body.classList.toggle('field',r===1);document.body.classList.toggle('deep',r===2||r===5);document.body.classList.toggle('light',r===3||r===6)}
+  if(r!==act){act=r;hud.forEach((h,i)=>h.classList.toggle('on',i===r));stageM.textContent=NAMES[r];document.body.classList.toggle('field',r===1);document.body.classList.toggle('deep',r===2||r===6);document.body.classList.toggle('light',r===4||r===7)}
   const GB=sm(clamp((t-.35)/.4));cBg.copy(PAL[a][0]).lerp(PAL[b][0],GB);renderer.setClearColor(cBg);
   cN.copy(PAL[a][1]).lerp(PAL[b][1],G);cF.copy(PAL[a][2]).lerp(PAL[b][2],G);cH.copy(PAL[a][3]).lerp(PAL[b][3],G);
   // the visible stretch of the one line: head writes ahead, tail un-writes behind

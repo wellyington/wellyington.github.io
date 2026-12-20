@@ -219,3 +219,25 @@ window.DAMORPH_PATTERN = function (kind) {
   if (kind === "horizon") for (k = 0; k < 30; k++) { var yy = 500 + Math.pow(k / 29, 1.8) * 500 * (k % 2 ? 1 : -1) * 0.9; g += '<line x1="0" y1="' + yy.toFixed(0) + '" x2="' + W + '" y2="' + yy.toFixed(0) + '"/>'; }
   return '<svg viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2" vector-effect="non-scaling-stroke">' + g + "</g></svg>";
 };
+
+/*
+  SHOWREEL
+  ---------------------------------------------------------------
+  film   a dedicated showreel (e.g. "video/showreel.mp4"). When set, it plays
+         on its own, looping. Until then the reel cuts between the clips below.
+  cut    seconds each clip plays before the next one takes over.
+  clips  in order: { slug (case study it links to), label, src (MP4), poster }
+  The clips are the films already on damorph.com (Webflow). Download them into
+  video/ and point src there before that site is closed.
+*/
+window.DAMORPH_REEL = {
+  film: null,
+  poster: "img/echo-of-alula.webp",
+  cut: 7,
+  clips: [
+    { slug: "the-echo-of-alula", label: "The Echo of AlUla", src: "https://cdn.prod.website-files.com/67dbc0848b961bdee802f854%2F67e95fcce2ee3679ea2d7ee5_Project-header-transcode.mp4", poster: "img/echo-of-alula.webp" },
+    { slug: "al-tanfeethi", label: "Al Tanfeethi", src: "https://cdn.prod.website-files.com/67dbc0848b961bdee802f854%2F67f630a0bf2b02f4ebb82132_Al_Tanfeethi_1080_HighRes-transcode.mp4", poster: "img/al-tanfeethi.webp" },
+    { slug: "golden-chicken-frozen", label: "Golden Chicken Frozen", src: "https://cdn.prod.website-files.com/67dbc0848b961bdee802f854%2F686fd0b2a922396b06a9ad04__0000004-0140-transcode.mp4", poster: "img/golden-chicken-frozen.webp" },
+    { slug: "golden-chicken-back-to-school", label: "Golden Chicken Back to School", src: "https://cdn.prod.website-files.com/67dbc0848b961bdee802f854%2F686f9bfba545005c9dd60d69_Competition%20Layouts-transcode.mp4", poster: "img/golden-chicken-box.webp" }
+  ]
+};
