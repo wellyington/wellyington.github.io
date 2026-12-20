@@ -256,7 +256,6 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 
 /* cursor */
 .cur{position:fixed;left:0;top:0;transition:opacity .3s,width .3s,height .3s,background .3s;width:12px;height:12px;border:1px solid var(--red);z-index:50;pointer-events:none;transform:translate(-50%,-50%) rotate(45deg);display:none}
-.cur.big{width:44px;height:44px;background:rgba(239,55,73,.12)}
 @media (hover:hover) and (pointer:fine){.cur{display:block}}
 
 @media (min-width:901px){.sec{padding-right:calc(var(--pad) + 96px)}}
@@ -754,7 +753,6 @@ addEventListener('scroll',()=>{if(!navT)navT=requestAnimationFrame(navOn)},{pass
 /* ---------- cursor ---------- */
 const cur=document.getElementById('cur');let cx=-99,cy=-99,tx=-99,ty=-99;cur.style.opacity=0;document.addEventListener('pointerleave',()=>cur.style.opacity=0);document.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')cur.style.opacity=1});addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&cur.style.opacity!=='1'){cur.style.opacity=1;if(cx<0){cx=e.clientX;cy=e.clientY}}},{passive:true});
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){tx=e.clientX;ty=e.clientY}},{passive:true});
-document.addEventListener('pointerover',e=>cur.classList.toggle('big',!!e.target.closest('a,button,input,textarea')));
 (function loop(){cx+=(tx-cx)*.22;cy+=(ty-cy)*.22;cur.style.transform=`translate(${cx}px,${cy}px) translate(-50%,-50%) rotate(45deg)`;requestAnimationFrame(loop)})();
 }
 </script>
