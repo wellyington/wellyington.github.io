@@ -638,11 +638,13 @@ function sitemapEntry(loc, lastmod, changefreq, priority) {
 
 function writeSitemap() {
   const locales = localesCached();
+  const challengeIndex = require("./build-challenge").build();
   const entries = []
     .concat(codes.map(function (code) {
       return sitemapEntry(pageUrl(locales[code]), newestEntry(code) || "2026-11-08", "weekly", code === "en" ? "1.0" : "0.9");
     }))
     .concat([sitemapEntry(origin + "/cv/", "2026-11-11", "monthly", "0.8")])
+    .concat(challengeIndex ? [sitemapEntry(challengeIndex.url, challengeIndex.lastmod || newestEntry("en"), "weekly", "0.8")] : [])
     .concat(challengeUrls().map(function (item) {
       return sitemapEntry(item.url, item.lastmod, "monthly", "0.6");
     }))
