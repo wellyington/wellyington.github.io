@@ -38,7 +38,7 @@ LAYOUT  — fixed canvas under transparent bands; sharp hairlines, zero radius, 
 html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.7 "Montserrat",system-ui,sans-serif;overflow-x:clip;transition:color .6s ease}
 body{transition:color .6s ease,background-color .6s}
-body.field{--bg:var(--red);--ink:var(--charcoal);--accent:var(--charcoal);--mute:rgba(32,32,33,.78);--hair:rgba(32,32,33,.26);--logo-line:var(--charcoal);--panel:rgba(239,55,73,.7)}
+body.field{--bg:var(--red);--ink:#fff;--accent:#fff;--mute:rgba(255,255,255,.9);--hair:rgba(255,255,255,.34);--logo-line:#fff;--panel:rgba(239,55,73,.7)}
 body.deep{--bg:var(--blood)}
 html:not([lang=ar]) .hk{display:none}
 body.light{--bg:var(--grey);--ink:var(--charcoal);--mute:rgba(32,32,33,.7);--hair:rgba(32,32,33,.2);--accent:var(--red);--panel:rgba(222,223,218,.74);--logo-line:var(--coral)}
@@ -788,7 +788,7 @@ const STAGES=[
 STAGES.forEach(st=>{if(st.kind!=='blank'&&!ART[st.art]){st.art='waves';st.kind='wave';st.lanes=st.lanes||5;st.h=Math.min(st.h,1.6)}});
 //          offX(d) offY(d) offY(m) scale(d) opacity(d) opacity(m)
 const CFG=[[0,   .95, 1.05, 1,   .98,.98],
-           [2.5, -.05, .15, .9,  .9, .3 ],
+           [2.5, -.05, .15, .9,  .62,.26],
            [0,   -.15,-1.92,1,   .92,.55],
            [0,    0,   0,   1,   .4, .4 ],
            [0,    0,   0,   1,   .4, .4 ],
@@ -798,7 +798,7 @@ const CFG=[[0,   .95, 1.05, 1,   .98,.98],
            [1.75,1.72, 1.35,1,   .8, .55]];
 //          background, near line, far line, light pulse
 const PAL=[['#202021','#ef3749','#c8303f','#f7a1aa'], // waves — charcoal night
-           ['#ef3749','#f8b4bc','#f47a87','#fde0e3'], // voices — the red field: pale rose line art, so the charcoal text reads clearly over it
+           ['#ef3749','#202021','#6b1d26','#202021'], // voices — the red field: soft charcoal line art under white text
            ['#413f42','#ef3749','#b7b2b1','#f7a1aa'], // studio — graphite
            ['#202021','#ef3749','#413f42','#f7a1aa'], // reel — charcoal cinema
            ['#dedfda','#ef3749','#b7b2b1','#413f42'], // work — bone, no drawing
