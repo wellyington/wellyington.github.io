@@ -21,6 +21,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/js/consent.js" data-ga="G-4XBY16BPLY" data-bg="var(--fg)" data-fg="var(--bg)" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"100 Days, 100 Websites","url":"https://wellyington.github.io/challenge/","description":"One business a day, one website each, built by hand. 30 of 100 so far: every prototype from Day 1 to Day 30, by Wellyington, web designer in Estepona.","author":{"@type":"Person","name":"Wellington Almeida","alternateName":"Wellyington","url":"https://wellyington.github.io/"},"mainEntity":{"@type":"ItemList","numberOfItems":30,"itemListOrder":"https://schema.org/ItemListOrderDescending","itemListElement":[{"@type":"ListItem","position":1,"name":"Day 30: Umami22","url":"https://wellyington.github.io/challenge/day30/"},{"@type":"ListItem","position":2,"name":"Day 29: Lowestoft Town Council","url":"https://wellyington.github.io/challenge/day29/"},{"@type":"ListItem","position":3,"name":"Day 28: CDCPDA","url":"https://wellyington.github.io/challenge/day28/"},{"@type":"ListItem","position":4,"name":"Day 27: Pilatus Engineering","url":"https://wellyington.github.io/challenge/day27/"},{"@type":"ListItem","position":5,"name":"Day 26: THECLUB","url":"https://wellyington.github.io/challenge/day26/"},{"@type":"ListItem","position":6,"name":"Day 25: Quints Design Co.","url":"https://wellyington.github.io/challenge/day25/"},{"@type":"ListItem","position":7,"name":"Day 24: Sart Obra","url":"https://wellyington.github.io/challenge/day24/"},{"@type":"ListItem","position":8,"name":"Day 23: Davies Automotive","url":"https://wellyington.github.io/challenge/day23/"},{"@type":"ListItem","position":9,"name":"Day 22: SureTech","url":"https://wellyington.github.io/challenge/day22/"},{"@type":"ListItem","position":10,"name":"Day 21: Skypro 360","url":"https://wellyington.github.io/challenge/day21/"},{"@type":"ListItem","position":11,"name":"Day 20: Marbella Superhost","url":"https://wellyington.github.io/challenge/day20/"},{"@type":"ListItem","position":12,"name":"Day 19: Wild Doll Co.","url":"https://wellyington.github.io/challenge/day19/"},{"@type":"ListItem","position":13,"name":"Day 18: Marbella VIP Ride","url":"https://wellyington.github.io/challenge/day18/"},{"@type":"ListItem","position":14,"name":"Day 17: Marcco Imóveis","url":"https://wellyington.github.io/challenge/day17/"},{"@type":"ListItem","position":15,"name":"Day 16: Leonidas Ritual","url":"https://wellyington.github.io/challenge/day16/"},{"@type":"ListItem","position":16,"name":"Day 15: DISC.ORDER","url":"https://wellyington.github.io/challenge/day15/"},{"@type":"ListItem","position":17,"name":"Day 14: Coolclima","url":"https://wellyington.github.io/challenge/day14/"},{"@type":"ListItem","position":18,"name":"Day 13: Damorph","url":"https://wellyington.github.io/challenge/day13/"},{"@type":"ListItem","position":19,"name":"Day 12: Nube Estepona","url":"https://wellyington.github.io/challenge/day12/"},{"@type":"ListItem","position":20,"name":"Day 11: Elevate Admin Studio","url":"https://wellyington.github.io/challenge/day11/"},{"@type":"ListItem","position":21,"name":"Day 10: Nordic Balance Studios","url":"https://wellyington.github.io/challenge/day10/"},{"@type":"ListItem","position":22,"name":"Day 9: Target Models","url":"https://wellyington.github.io/challenge/day9/"},{"@type":"ListItem","position":23,"name":"Day 8: The Lights Málaga","url":"https://wellyington.github.io/challenge/day8/"},{"@type":"ListItem","position":24,"name":"Day 7: Morfeas Hotel","url":"https://wellyington.github.io/challenge/day7/"},{"@type":"ListItem","position":25,"name":"Day 6: El Dorado","url":"https://wellyington.github.io/challenge/day6/"},{"@type":"ListItem","position":26,"name":"Day 5: Espacio IME","url":"https://wellyington.github.io/challenge/day5/"},{"@type":"ListItem","position":27,"name":"Day 4: Nina Estate","url":"https://wellyington.github.io/challenge/day4/"},{"@type":"ListItem","position":28,"name":"Day 3: Los Arcos","url":"https://wellyington.github.io/challenge/day3/"},{"@type":"ListItem","position":29,"name":"Day 2: Teatro Soho CaixaBank","url":"https://wellyington.github.io/challenge/day2/"},{"@type":"ListItem","position":30,"name":"Day 1: Pedro Sánchez Construcción","url":"https://wellyington.github.io/challenge/day1/"}]}}</script>
 <style>
 @font-face{font-family:"Space Grotesk";font-weight:300 700;font-display:swap;src:url(/fonts/space-grotesk-latin.woff2) format("woff2")}
@@ -505,6 +506,7 @@ footer a{border-bottom:1px solid var(--line)}
 
   <footer>
     <p>© 2026 <a href="/">Wellyington</a> · <a href="https://instagram.com/wellyington" rel="noopener">@wellyington</a></p>
+    <p><a href="/cookies/">Cookie policy</a> · <a href="#" data-cookie-settings>Cookie settings</a></p>
   </footer>
 </div>
 <div class="toast" id="toast" role="status"></div>
@@ -528,10 +530,25 @@ footer a{border-bottom:1px solid var(--line)}
   });
   // a tap on the progress grid clears the search, so the day is always there
   document.querySelector(".grid").addEventListener("click",function(e){if(e.target.closest("a")&&q.value){q.value="";filter()}});
+  // Google Analytics events (only sent if the visitor accepted analytics:
+  // consent.js defines window.gtag after "Accept", never before)
+  function track(name,params){if(typeof window.gtag==="function")window.gtag("event",name,params)}
+  document.addEventListener("click",function(e){
+    var a=e.target.closest("a");if(!a)return;
+    var card=a.closest(".card"),day=card&&card.getAttribute("data-day");
+    if(a.classList.contains("card__main"))track("select_content",{content_type:"prototype",item_id:"day"+day});
+    else if(a.classList.contains("card__story"))track("select_content",{content_type:"journal_story",item_id:"day"+day});
+    else if(a.closest(".links,.cta"))track("select_content",{content_type:"link",item_id:a.getAttribute("href")});
+    else if(a.classList.contains("cell"))track("select_content",{content_type:"progress_cell",item_id:a.getAttribute("href").slice(1)});
+  });
+  var searchTimer;
+  q.addEventListener("input",function(){clearTimeout(searchTimer);var v=q.value.trim();if(v.length>1)searchTimer=setTimeout(function(){track("search",{search_term:v})},1200)});
+  sort.addEventListener("click",function(){track("select_content",{content_type:"sort",item_id:newest?"newest":"oldest"})});
   var toast=document.getElementById("toast");
   function say(t){toast.textContent=t;toast.classList.add("on");setTimeout(function(){toast.classList.remove("on")},1800)}
   document.getElementById("share").addEventListener("click",function(){
     var url=location.origin+"/challenge/";
+    track("share",{method:navigator.share?"native":"copy_link",content_type:"page",item_id:"challenge"});
     if(navigator.share){navigator.share({title:document.title,url:url}).catch(function(){})}
     else if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){say("Link copied")},function(){say(url)})}
     else say(url);
