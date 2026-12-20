@@ -6,7 +6,7 @@
 <title>Damorph — Creative Agency</title>
 <meta name="description" content="Damorph is a creative agency in Riyadh and Fujairah: branding, communication, content, digital and traditional media, and AI. We transform your brand to the next best version.">
 <meta name="theme-color" content="#202021">
-<script src="i18n.js?v=342b4576"></script>
+<script src="i18n.js?v=33785c26"></script>
 <link rel="canonical" href="https://wellyington.github.io/challenge/day13/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
@@ -320,7 +320,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 .craft h3{font-size:16px;font-weight:800;text-transform:uppercase;line-height:1.2}
 .craft p{color:var(--mute);font-size:14px;max-width:34ch}
 /* clients */
-@media (min-width:900px){#disc{max-width:min(600px,46vw)}}
+@media (min-width:900px){#disc{max-width:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,5vw,80px);align-items:start}}
 .reel-head{display:grid;gap:14px;max-width:640px;margin-bottom:clamp(24px,4vh,44px)}
 .reel{position:relative;width:100%;aspect-ratio:16/9;max-height:76svh;overflow:hidden;background:var(--charcoal) center/cover no-repeat;border:1px solid var(--hair)}
 .reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s cubic-bezier(.4,0,.2,1)}
@@ -548,10 +548,10 @@ a.cl:hover .cgo{width:36px;opacity:1}
   <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
 </footer>
 
-<script src="shapes.js?v=342b4576"></script>
+<script src="shapes.js?v=33785c26"></script>
 <script type="importmap">{"imports":{"three":"/challenge/day13/vendor/three.module.min.js"}}</script>
-<script src="projects.js?v=342b4576"></script>
-<script src="journal.js?v=342b4576"></script>
+<script src="projects.js?v=33785c26"></script>
+<script src="journal.js?v=33785c26"></script>
 <script>
 {
 /* ---------- content ---------- */
@@ -779,7 +779,7 @@ const V=small?26000:52000;
 const STAGES=[
   {name:'Waves',  art:'waves',  kind:'wave', h:1.95, mob:.94, lanes:small?5:7},
   {name:'Voices', art:'crowd',  kind:'ill',  h:3.9,  mob:.95, depth:.55},
-  {name:'Studio', art:'team',   kind:'ill',  h:2.3,  mob:.72, depth:.45, fitW:.45, pinBottom:true}, // disciplines: the team at work, right half; pans slowly on phones
+  {name:'Studio', art:'studio', kind:'ill',  h:2.05, mob:1.7, depth:.45, band:true}, // disciplines: the whole studio scene as a wide band along the bottom; pans slowly on phones
   {name:'Reel',   art:null,     kind:'blank'},                                       // showreel: the film has the stage
   {name:'Work',   art:null,     kind:'blank'},                                       // selected work: the line slips off-screen, nothing drawn
   {name:'Kit',    art:'kit',    kind:'ill',  h:1.6,  mob:1.05,depth:.45},
@@ -891,8 +891,9 @@ function layout(){
     const c=CFG[k],L=LOCAL[k];
     let sc=portrait?Math.min(1,visW*st.mob/L.width):c[3];
     if(!portrait&&st.fitW)sc=Math.min(sc,visW*st.fitW/L.width);
+    if(!portrait&&st.band)sc=visW*.9/L.width;              // full-width band
     let ox=portrait?0:c[0];let oy=portrait?c[2]:c[1];
-    if(portrait&&st.pinBottom)oy=-TAN/2+st.h*sc/2+.16; // sits on the bottom edge of the phone screen, under the list
+    if(st.band)oy=-TAN/2+st.h*sc/2+(portrait?.18:.26);   // rests along the bottom of the screen, under the list
     if(!portrait&&st.fitW)ox=visW/2-.35-L.width*sc/2; // right-aligned band
     if(L.blank){ox=visW/2+1.8;sc=1}                     // a point beyond the right edge (left in Arabic)
     if(k===2)frieze=L.width*sc;
