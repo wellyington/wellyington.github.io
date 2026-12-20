@@ -66,6 +66,8 @@ function build() {
     .sort((a, b) => b.day - a.day);
   if (!days.length) return;
   const st = stories();
+  // the GA4 id the main site uses, so both always report to the same property
+  const ga = (fs.readFileSync(path.join(root, "index.html"), "utf8").match(/consent\.js"[^>]*data-ga="(G-[A-Z0-9]+)"/) || [])[1];
   const done = days.length;
   const last = days[0];
   const doneSet = new Set(days.map((d) => d.day));
@@ -120,7 +122,8 @@ function build() {
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
+${ga ? `<script src="/js/consent.js" data-ga="${ga}" data-bg="var(--fg)" data-fg="var(--bg)" defer></script>
+` : ""}<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
 <style>
 @font-face{font-family:"Space Grotesk";font-weight:300 700;font-display:swap;src:url(/fonts/space-grotesk-latin.woff2) format("woff2")}
 :root{--bg:#0f2f33;--bg2:#17484d;--fg:#e3fdfd;--mut:rgba(227,253,253,.68);--acc:#71c9ce;--acc2:#a6e3e9;--card:rgba(227,253,253,.045);--line:rgba(227,253,253,.12);--cell:rgba(227,253,253,.1);--shadow:0 18px 40px -24px rgba(0,0,0,.6);color-scheme:dark}
@@ -244,6 +247,7 @@ footer a{border-bottom:1px solid var(--line)}
 
   <footer>
     <p>© ${new Date().getFullYear()} <a href="/">Wellyington</a> · <a href="https://instagram.com/wellyington" rel="noopener">@wellyington</a></p>
+    <p><a href="/cookies/">Cookie policy</a> · <a href="#" data-cookie-settings>Cookie settings</a></p>
   </footer>
 </div>
 <div class="toast" id="toast" role="status"></div>
@@ -267,10 +271,25 @@ footer a{border-bottom:1px solid var(--line)}
   });
   // a tap on the progress grid clears the search, so the day is always there
   document.querySelector(".grid").addEventListener("click",function(e){if(e.target.closest("a")&&q.value){q.value="";filter()}});
+  // Google Analytics events (only sent if the visitor accepted analytics:
+  // consent.js defines window.gtag after "Accept", never before)
+  function track(name,params){if(typeof window.gtag==="function")window.gtag("event",name,params)}
+  document.addEventListener("click",function(e){
+    var a=e.target.closest("a");if(!a)return;
+    var card=a.closest(".card"),day=card&&card.getAttribute("data-day");
+    if(a.classList.contains("card__main"))track("select_content",{content_type:"prototype",item_id:"day"+day});
+    else if(a.classList.contains("card__story"))track("select_content",{content_type:"journal_story",item_id:"day"+day});
+    else if(a.closest(".links,.cta"))track("select_content",{content_type:"link",item_id:a.getAttribute("href")});
+    else if(a.classList.contains("cell"))track("select_content",{content_type:"progress_cell",item_id:a.getAttribute("href").slice(1)});
+  });
+  var searchTimer;
+  q.addEventListener("input",function(){clearTimeout(searchTimer);var v=q.value.trim();if(v.length>1)searchTimer=setTimeout(function(){track("search",{search_term:v})},1200)});
+  sort.addEventListener("click",function(){track("select_content",{content_type:"sort",item_id:newest?"newest":"oldest"})});
   var toast=document.getElementById("toast");
   function say(t){toast.textContent=t;toast.classList.add("on");setTimeout(function(){toast.classList.remove("on")},1800)}
   document.getElementById("share").addEventListener("click",function(){
     var url=location.origin+"/challenge/";
+    track("share",{method:navigator.share?"native":"copy_link",content_type:"page",item_id:"challenge"});
     if(navigator.share){navigator.share({title:document.title,url:url}).catch(function(){})}
     else if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){say("Link copied")},function(){say(url)})}
     else say(url);
