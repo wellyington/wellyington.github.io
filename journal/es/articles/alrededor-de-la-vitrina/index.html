@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="google-site-verification" content="ptOX4Nblk0HEPAUqhB0MfkWI-QZh4OxOJSxmOHCPCws">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17484d">
+<script>
+  /* Set the theme before first paint — no flash. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("journal-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/journal/assets/css/journal.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="describedby" type="text/markdown" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Wellyington — Diario" href="/journal/es/feed.xml">
+<link rel="alternate" hreflang="en" href="https://wellyington.github.io/journal/en/articles/around-the-vitrina/">
+<link rel="alternate" hreflang="x-default" href="https://wellyington.github.io/journal/en/articles/around-the-vitrina/">
+<link rel="alternate" hreflang="es" href="https://wellyington.github.io/journal/es/articles/alrededor-de-la-vitrina/">
+<link rel="alternate" hreflang="pt-BR" href="https://wellyington.github.io/journal/pt/articles/em-volta-da-vitrine/">
+<link rel="alternate" hreflang="ru" href="https://wellyington.github.io/journal/ru/articles/vokrug-vitriny/">
+<link rel="alternate" hreflang="de" href="https://wellyington.github.io/journal/de/articles/rund-um-die-vitrine/">
+<script src="/js/consent.js" data-ga="G-4XBY16BPLY" data-bg="rgb(var(--fg))" data-fg="rgb(var(--bg))" defer></script>
+<title>Diseño web para una cafetería en Estepona: Umami22, café, brunch y pastelería · Wellyington</title>
+<meta name="description" content="Una página de inicio en Three.js programada a medida para Umami22, una cafetería del puerto de Estepona conocida por su tarta de queso casera: una vitrina 3D...">
+<meta name="keywords" content="diseño web para cafetería en Estepona, web para una cafetería de brunch, web en Three.js para una cafetería, carrusel 3D interactivo de productos en una web, web de una sola pantalla sin scroll, web bilingüe para cafetería en inglés y español, carta online que la cafetería puede editar, horario de apertura en directo en una web, diseñador web para cafeterías y restaurantes en la Costa del Sol, reto 100 días 100 webs">
+<meta name="author" content="Wellyington">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://wellyington.github.io/journal/es/articles/alrededor-de-la-vitrina/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wellyington — Diario">
+<meta property="og:title" content="Diseño web para una cafetería en Estepona: Umami22, café, brunch y pastelería">
+<meta property="og:description" content="Una página de inicio en Three.js programada a medida para Umami22, una cafetería del puerto de Estepona conocida por su tarta de queso casera: una vitrina 3D...">
+<meta property="og:url" content="https://wellyington.github.io/journal/es/articles/alrededor-de-la-vitrina/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:image" content="https://wellyington.github.io/images/journal/100-days-day-30/10-landscape.webp">
+<meta property="og:image:alt" content="Portada del caso de estudio de la web de Umami22: Design Challenge Day 30, Umami22, Coffee, brunch and pastry, un escritorio con una tarta de queso casera dentro de un halo ámbar sobre verde profundo y un móvil con la carta abierta en los precios del café.">
+<meta property="article:published_time" content="2026-12-20T12:30:00+01:00">
+<meta property="article:modified_time" content="2026-12-20T12:30:00+01:00">
+<meta property="article:author" content="https://wellyington.github.io/">
+<meta property="article:section" content="100 días">
+<meta property="article:tag" content="diseño web para cafetería en Estepona">
+<meta property="article:tag" content="web para una cafetería de brunch">
+<meta property="article:tag" content="web en Three.js para una cafetería">
+<meta property="article:tag" content="carrusel 3D interactivo de productos en una web">
+<meta property="article:tag" content="web de una sola pantalla sin scroll">
+<meta property="article:tag" content="web bilingüe para cafetería en inglés y español">
+<meta property="article:tag" content="carta online que la cafetería puede editar">
+<meta property="article:tag" content="horario de apertura en directo en una web">
+<meta property="article:tag" content="diseñador web para cafeterías y restaurantes en la Costa del Sol">
+<meta property="article:tag" content="reto 100 días 100 webs">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Diseño web para una cafetería en Estepona: Umami22, café, brunch y pastelería">
+<meta name="twitter:description" content="Una página de inicio en Three.js programada a medida para Umami22, una cafetería del puerto de Estepona conocida por su tarta de queso casera: una vitrina 3D...">
+<meta name="twitter:image" content="https://wellyington.github.io/images/journal/100-days-day-30/10-landscape.webp">
+<meta name="twitter:image:alt" content="Portada del caso de estudio de la web de Umami22: Design Challenge Day 30, Umami22, Coffee, brunch and pastry, un escritorio con una tarta de queso casera dentro de un halo ámbar sobre verde profundo y un móvil con la carta abierta en los precios del café.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://wellyington.github.io/journal/es/articles/alrededor-de-la-vitrina/#article",
+      "url": "https://wellyington.github.io/journal/es/articles/alrededor-de-la-vitrina/",
+      "mainEntityOfPage": "https://wellyington.github.io/journal/es/articles/alrededor-de-la-vitrina/",
+      "headline": "Diseño web para una cafetería en Estepona: Umami22, café, brunch y pastelería",
+      "alternativeHeadline": "alrededor de la vitrina",
+      "description": "Una página de inicio en Three.js programada a medida para Umami22, una cafetería del puerto de Estepona conocida por su tarta de queso casera: una vitrina 3D...",
+      "inLanguage": "es",
+      "datePublished": "2026-12-20T12:30:00+01:00",
+      "dateModified": "2026-12-20T12:30:00+01:00",
+      "articleSection": "100 días",
+      "keywords": "diseño web para cafetería en Estepona, web para una cafetería de brunch, web en Three.js para una cafetería, carrusel 3D interactivo de productos en una web, web de una sola pantalla sin scroll, web bilingüe para cafetería en inglés y español, carta online que la cafetería puede editar, horario de apertura en directo en una web, diseñador web para cafeterías y restaurantes en la Costa del Sol, reto 100 días 100 webs",
+      "image": { "@type": "ImageObject", "url": "https://wellyington.github.io/images/journal/100-days-day-30/10-landscape.webp", "caption": "Portada del caso de estudio de la web de Umami22: Design Challenge Day 30, Umami22, Coffee, brunch and pastry, un escritorio con una tarta de queso casera dentro de un halo ámbar sobre verde profundo y un móvil con la carta abierta en los precios del café." },
+      "about": {
+        "@type": "CafeOrCoffeeShop",
+        "name": "Umami22", "url": "https://www.instagram.com/umami22.estepona/", "address": { "@type": "PostalAddress", "addressLocality": "Estepona", "addressCountry": "ES" }
+      },
+      "isPartOf": { "@type": "CreativeWorkSeries", "name": "100 días", "url": "https://wellyington.github.io/journal/es/" },
+      "author": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" },
+      "publisher": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Diario", "item": "https://wellyington.github.io/journal/es/" },
+        { "@type": "ListItem", "position": 2, "name": "alrededor de la vitrina", "item": "https://wellyington.github.io/journal/es/articles/alrededor-de-la-vitrina/" }
+      ]
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body class="layout-article">
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <div class="grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="bar" data-header>
+  <a href="/journal/es/" class="bar-cell bar-brand" aria-label="Wellyington Diario">
+    <span class="wordmark">Wellyington</span>
+    <span class="wordmark-dot" aria-hidden="true"></span>
+    <span class="bar-kicker">/ diario</span>
+  </a>
+
+  <div class="bar-cell bar-ticker">
+    <p class="sr-only">Hora local y en qué estoy trabajando.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" data-marquee><span class="tick tick--home">
+          <span>Estepona</span>
+          <span class="mono" data-clock="Europe/Madrid">--:--:--</span>
+          <span class="dim">CET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>London</span>
+          <span class="mono" data-clock="Europe/London">--:--:--</span>
+          <span class="dim">GMT</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>New York</span>
+          <span class="mono" data-clock="America/New_York">--:--:--</span>
+          <span class="dim">ET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>Dubai</span>
+          <span class="mono" data-clock="Asia/Dubai">--:--:--</span>
+          <span class="dim">GST</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Escribiendo</span><span>notas sobre lanzar en pequeño</span></span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Escuchando</span><span>Wellyington — maquetas de estudio</span></span>
+        <span class="tick-sep">/</span></div>
+    </div>
+  </div>
+
+  <nav class="bar-cell lang-switch" aria-label="Idioma">
+    <a href="/journal/en/articles/around-the-vitrina/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/alrededor-de-la-vitrina/" hreflang="es" lang="es" data-set-lang="es" aria-current="true" title="Español">ES</a><a href="/journal/pt/articles/em-volta-da-vitrine/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/vokrug-vitriny/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/rund-um-die-vitrine/" hreflang="de" lang="de" data-set-lang="de" title="Deutsch">DE</a>
+  </nav>
+
+  <button type="button" class="bar-cell theme-toggle" data-theme-toggle aria-pressed="false"
+          aria-label="Cambiar a tema oscuro" data-label-dark="Cambiar a tema oscuro" data-label-light="Cambiar a tema claro">
+    <span class="roll label"><span class="theme-word" data-light="Claro" data-dark="Oscuro"></span><span class="theme-word" data-light="Claro" data-dark="Oscuro" aria-hidden="true"></span></span>
+    <span class="theme-square" aria-hidden="true"><span></span></span>
+  </button><span class="progress" aria-hidden="true"><span data-progress></span></span></header>
+
+<button type="button" class="menu-btn" data-menu-btn aria-label="Abrir menú" data-label-open="Abrir menú" data-label-close="Cerrar menú" aria-expanded="false" aria-controls="menu">
+  <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+</button>
+
+  <div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Navegación" aria-hidden="true" inert data-menu>
+  <div class="menu-grid">
+    <nav aria-label="Navegación">
+      <p class="label">Navegación</p>
+      <ul class="menu-links"><li>
+          <a href="/journal/es/" class="rollable">
+            <span class="roll"><span>diario.</span><span aria-hidden="true">diario.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/es/archive/" class="rollable">
+            <span class="roll"><span>archivo.</span><span aria-hidden="true">archivo.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/es/about/" class="rollable">
+            <span class="roll"><span>sobre mí.</span><span aria-hidden="true">sobre mí.</span></span>
+          </a>
+        </li><li>
+          <a href="https://wellyington.github.io/es/" target="_blank" rel="noopener" class="rollable">
+            <span class="roll"><span>web principal.</span><span aria-hidden="true">web principal.</span></span>
+          </a>
+        </li></ul>
+    </nav>
+
+    <div class="menu-latest">
+      <p class="label">Últimas entradas</p><ol><li>
+          <a href="/journal/es/articles/alrededor-de-la-vitrina/" class="menu-entry">
+            <span class="mono dim">N.º 034</span>
+            <span>alrededor de la vitrina<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/es/articles/los-primeros-en-ver-la-luz/" class="menu-entry">
+            <span class="mono dim">N.º 033</span>
+            <span>los primeros en ver la luz<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/es/articles/construido-para-la-oportunidad/" class="menu-entry">
+            <span class="mono dim">N.º 032</span>
+            <span>construido para la oportunidad<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/es/articles/moviendo-zambia/" class="menu-entry">
+            <span class="mono dim">N.º 031</span>
+            <span>45 años moviendo zambia<span class="dot">.</span></span>
+          </a>
+        </li></ol></div>
+  </div>
+
+  <div class="menu-foot">
+    <nav class="lang-switch lang-switch--menu" aria-label="Idioma"><a href="/journal/en/articles/around-the-vitrina/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/alrededor-de-la-vitrina/" hreflang="es" lang="es" data-set-lang="es" aria-current="true" title="Español">ES</a><a href="/journal/pt/articles/em-volta-da-vitrine/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/vokrug-vitriny/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/rund-um-die-vitrine/" hreflang="de" lang="de" data-set-lang="de" title="Deutsch">DE</a></nav>
+    <a class="label rollable" href="/journal/es/feed.xml"><span class="roll"><span>Feed RSS →</span><span aria-hidden="true">Feed RSS →</span></span></a>
+  </div>
+</div>
+
+
+  <main id="main" tabindex="-1">
+    <article class="entry">
+
+  <div class="rail entry-bar">
+    <a href="/journal/es/" class="entry-cell entry-back rollable"><span class="roll"><span>← diario</span><span aria-hidden="true">← diario</span></span></a>
+    <span class="entry-cell mono">N.º 034</span>
+    <span class="entry-cell label">100 días</span>
+    <time class="entry-cell" datetime="2026-12-20T12:30:00+01:00">20 de diciembre de 2026</time>
+    <span class="entry-cell">15 min de lectura</span>
+  </div>
+
+  <header class="rail entry-head">
+    <h1 class="entry-title">alrededor de la vitrina<span class="dot">.</span></h1><p class="entry-lede">Día treinta de cien: una página de inicio para Umami22, una cafetería de café, brunch y pastelería en el puerto de Estepona, construida alrededor de la vitrina: un halo 3D que brilla y se desliza, una carta que se abre como una tarjeta y un letrero que se enciende para enseñarte el camino.</p></header>
+
+  <div class="rail entry-cover">
+    <div class="cover cover--lg"><img src="https://wellyington.github.io/images/journal/100-days-day-30/10-landscape.webp" alt="Portada del caso de estudio de la web de Umami22: Design Challenge Day 30, Umami22, Coffee, brunch and pastry, un escritorio con una tarta de queso casera dentro de un halo ámbar sobre verde profundo y un móvil con la carta abierta en los precios del café." fetchpriority="high" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>N.º 034</span>
+</div>
+<p class="caption label">Día treinta. Una web para Umami22.</p></div>
+
+  <div class="rail entry-grid">
+    <aside class="entry-aside" aria-label="en esta página.">
+      <div class="entry-aside-inner">
+        <nav class="toc" data-toc hidden>
+          <p class="label">en esta página.</p>
+          <ol data-toc-list></ol>
+        </nav>
+        <div class="share">
+          <p class="label">compartir.</p>
+          <button type="button" class="share-btn rollable" data-copy-link data-copied="copiado."><span class="roll"><span>copiar enlace</span><span aria-hidden="true">copiar enlace</span></span></button>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://x.com/intent/post?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fes%2Farticles%2Falrededor-de-la-vitrina%2F&text=alrededor+de+la+vitrina"><span class="roll"><span>publicar en X</span><span aria-hidden="true">publicar en X</span></span></a>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fes%2Farticles%2Falrededor-de-la-vitrina%2F"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="prose" data-prose>
+      <p>El 20 de diciembre publiqué la trigésima nota de esta serie, el reto que planteó Ramiah Trask: cien días, cien negocios, cien webs. El día uno fue un constructor familiar de la Marina Alta. <a href="https://wellyington.github.io/journal/es/articles/la-web-antes-del-si/">Esa página está aquí.</a> El día dos, un teatro de Málaga. <a href="https://wellyington.github.io/journal/es/articles/sitio-para-toda-la-temporada/">Esa está aquí.</a> El día tres, un restaurante familiar de Estepona. <a href="https://wellyington.github.io/journal/es/articles/un-sitio-en-la-mesa-larga/">Esa está aquí.</a> El día cuatro, una consultora inmobiliaria privada de Málaga. <a href="https://wellyington.github.io/journal/es/articles/criterio-antes-que-volumen/">Esa está aquí.</a> El día cinco, un restaurante de menús degustación en Motril. <a href="https://wellyington.github.io/journal/es/articles/tan-cuidada-como-la-cocina/">Esa está aquí.</a> El día seis, un asador de pollos de Estepona. <a href="https://wellyington.github.io/journal/es/articles/del-mostrador-a-la-comanda/">Esa está aquí.</a> El día siete, un hotel familiar en Kavos, Corfú. <a href="https://wellyington.github.io/journal/es/articles/la-misma-piscina-de-noche/">Esa está aquí.</a> El día ocho, tres casas en el centro histórico de Málaga. <a href="https://wellyington.github.io/journal/es/articles/tres-casas-una-sola-puerta/">Esa está aquí.</a> El día nueve, una agencia de modelos de Marbella y Londres. <a href="https://wellyington.github.io/journal/es/articles/que-hablen-las-fotografias/">Esa está aquí.</a> El día diez, un estudio de Pilates de Marbella. <a href="https://wellyington.github.io/journal/es/articles/calidad-antes-que-modas/">Esa está aquí.</a> El día once, una asistente virtual de Leeds. <a href="https://wellyington.github.io/journal/es/articles/cada-cosa-en-su-sitio/">Esa está aquí.</a> El día doce, un beach club de Estepona. <a href="https://wellyington.github.io/journal/es/articles/un-dia-entero-junto-al-mar/">Esa está aquí.</a> El día trece, una agencia creativa de Riad y Fujairah. <a href="https://wellyington.github.io/journal/es/articles/una-marca-en-movimiento/">Esa está aquí.</a> El día catorce, un instalador de aire acondicionado de Estepona. <a href="https://wellyington.github.io/journal/es/articles/disenar-el-aire/">Esa está aquí.</a> El día quince, un DJ de Málaga. <a href="https://wellyington.github.io/journal/es/articles/orden-en-la-mezcla/">Esa está aquí.</a> El día dieciséis, una boutique de chocolate belga en Marbella. <a href="https://wellyington.github.io/journal/es/articles/al-peso-a-mano/">Esa está aquí.</a> El día diecisiete, una inmobiliaria de São José dos Pinhais, en Brasil. <a href="https://wellyington.github.io/journal/es/articles/la-direccion-correcta/">Esa está aquí.</a> El día dieciocho, un servicio de chófer privado en Marbella. <a href="https://wellyington.github.io/journal/es/articles/llegar-sin-prisa/">Esa está aquí.</a> El día diecinueve, una pequeña tienda de ropa vaquera por encargo. <a href="https://wellyington.github.io/journal/es/articles/mucho-de-salvaje/">Esa está aquí.</a> El día veinte, un equipo de anfitriones que cuida nueve casas vacacionales entre Marbella y Estepona. <a href="https://wellyington.github.io/journal/es/articles/como-en-casa/">Esa está aquí.</a> El día veintiuno, una empresa que limpia edificios altos con drones. <a href="https://wellyington.github.io/journal/es/articles/sin-andamios/">Esa está aquí.</a> El día veintidós, un instalador solar de Fuengirola que no tenía web. <a href="https://wellyington.github.io/journal/es/articles/luz-solar-a-medida/">Esa está aquí.</a> El día veintitrés, un proveedor de elevadores y equipamiento de taller de Dandenong, en Australia. <a href="https://wellyington.github.io/journal/es/articles/talleres-que-no-paran/">Esa está aquí.</a> El día veinticuatro, una constructora familiar de Xàbia, en la Marina Alta. <a href="https://wellyington.github.io/journal/es/articles/construimos-tu-vision/">Esa está aquí.</a> El día veinticinco, un estudio de marca y web de St Helier, en Jersey. <a href="https://wellyington.github.io/journal/es/articles/marcas-que-se-quedan/">Esa está aquí.</a> El día veintiséis, un club underground en el casco antiguo de Málaga. <a href="https://wellyington.github.io/journal/es/articles/una-sala-oscura/">Esa está aquí.</a> El día veintisiete, una empresa de automoción de Lusaka, en Zambia. <a href="https://wellyington.github.io/journal/es/articles/moviendo-zambia/">Esa está aquí.</a> El día veintiocho, una autoridad pública que restaura un edificio emblemático en el Central District de Seattle. <a href="https://wellyington.github.io/journal/es/articles/construido-para-la-oportunidad/">Esa está aquí.</a> El día veintinueve, el ayuntamiento de la ciudad más oriental de Gran Bretaña. <a href="https://wellyington.github.io/journal/es/articles/los-primeros-en-ver-la-luz/">Esa está aquí.</a></p>
+
+<p>Hoy el reto vuelve a casa, a Estepona, y baja hasta el puerto. Umami22 es una cafetería de la avenida Luis Braille, en el Puerto de Estepona: café, brunch y pastelería, todo hecho en casa. Es conocida sobre todo por una cosa, y esa cosa se llama tarta de queso casera. No tienen web. Lo que tienen es una cuenta de Instagram, <a href="https://www.instagram.com/umami22.estepona/">@umami22.estepona</a>, una vitrina llena de tartas y un letrero redondo en la pared que brilla en ámbar por detrás.</p>
+
+<p>La web está aquí: <a href="https://wellyington.github.io/challenge/day30/">Umami22, día treinta</a>.</p>
+
+<h2 id="una-web-hecha-a-mano-para-una-tarta-hecha-en-casa">una web hecha a mano para una tarta hecha en casa</h2>
+
+<p>Cuando publiqué esta, escribí que una tarta de queso casera merecía una web hecha a mano. En el fondo, esa es toda la idea.</p>
+
+<p>Una cafetería así no necesita una web que la explique. Todo el mundo sabe lo que es una cafetería. Necesita una web que haga tres cosas rápido: enseñarte lo que hay en la vitrina, contarte qué más hay y cuánto cuesta, y llevarte hasta la puerta. La mayoría de webs de cafeterías que veo hacen lo contrario. Abren con un scroll larguísimo de fotos de banco de imágenes, un párrafo sobre la pasión, una carta en PDF que tienes que descargar y ampliar, y el horario escondido en el pie.</p>
+
+<p>El encargo era corto y muy claro. Three.js. Sin scroll: todo tiene que caber en la pantalla. Su logo, en dos versiones. Sus propias fotos. Y una usabilidad perfecta en el móvil y en el ordenador.</p>
+
+<p>Sin scroll es una regla dura, y me gustó. Significa que la página no puede esconder nada abajo. Y obliga a organizarla como la propia cafetería: unos pocos sitios entre los que te mueves, no un pasillo larguísimo. Así que la web tiene cuatro estancias: inicio, la vitrina, la carta y la visita. En el ordenador están en la cabecera. En el móvil van en una barra de pestañas abajo, donde ya está tu pulgar, cada una con un icono de línea fina: un pequeño círculo para el inicio, una porción de tarta para la vitrina, una taza para la carta y un marcador para la visita. Te mueves entre ellas y la pantalla cambia, pero nunca hace scroll.</p>
+
+<p><img src="/images/journal/100-days-day-30/01-cover.webp" alt="Design Challenge Day 30: Homemade cheesecake, and everything around it. Un escritorio y un móvil con la pantalla de inicio de la web de Umami22: una tarta de queso casera dentro de un halo ámbar sobre verde profundo, el titular, la etiqueta de abierto ahora y dos botones, con etiquetas de Estepona marina, coffee and brunch, homemade pastry y 3D WebGL." />
+<em>Día treinta: una cafetería en el puerto, y la tarta de queso primero.</em></p>
+
+<h2 id="el-halo">el halo</h2>
+
+<p>Todo en la web pasa dentro de una sola forma: un círculo con un resplandor ámbar cálido detrás.</p>
+
+<p>Esa forma sale de la cafetería. Su letrero es un disco oscuro y redondo en la pared, iluminado por detrás, de modo que la luz se escapa por el borde en forma de anillo. Construí lo mismo en Three.js: un disco oscuro, un borde fino y claro, y detrás un anillo suave de luz ámbar que respira muy despacio, un poco más brillante, un poco más tenue. Las fotos van dentro del disco, redondas, un poco más oscuras hacia el borde, para que parezcan estar dentro del letrero y no pegadas encima.</p>
+
+<p>Alrededor del halo, vapor. Cuatro volutas suaves, dibujadas con código y no con una imagen, que suben, se desvían y se retuercen, como el vapor de una taza recién servida. Mueve el ratón y todo el halo se inclina un poco hacia ti, y el vapor se inclina con él. Es de esos detalles que quizá no notes de forma consciente. Pero la página se siente cálida, y es por eso.</p>
+
+<p>En la pantalla de inicio, el halo enseña la tarta de queso casera: una tarta redonda en un plato de cerámica, sostenida con las dos manos, terminada con frutos rojos y un toque crujiente. Cada cinco segundos más o menos pasa a lo siguiente de la vitrina, un dónut, una cookie, una pavlova, como si alguien te fuera paseando a lo largo del mostrador. Toca la foto y vas directo a ese producto en la vitrina.</p>
+
+<p>Junto al halo, el titular, en una serif suave y algo redondeada: tarta de queso casera, y todo lo que la rodea. La palabra casera va en cursiva, en ámbar. Debajo, una línea: café, brunch y pastelería, hechos en casa junto al puerto de Estepona. Dos botones: abrir la vitrina y cómo llegar.</p>
+
+<p>Y encima del titular, una línea pequeña con un punto que creo que trabaja más que nada en la página: abierto ahora, hasta las 17:00. No está escrita a mano. La página mira la hora en España cada minuto y te dice la verdad. Antes de las nueve: abre hoy a las 9:00. Después de las cinco: cerrado, abre mañana a las 9:00. Un lunes, o un domingo por la tarde: cerrado hoy, volvemos el martes a las 9:00. Cuando está abierto, el punto es verde.</p>
+
+<h2 id="la-vitrina">la vitrina</h2>
+
+<p>La vitrina es el corazón de la web, y la razón por la que existe.</p>
+
+<p>Siete cosas del mostrador, cada una una foto redonda en el halo. La tarta de queso casera, la que hace cruzar el puerto: cremosa, horneada sin prisa y rematada con frutos rojos y un toque crujiente. Un dónut de chocolate crujiente, con cobertura brillante de chocolate con leche y crocante de fruto seco caramelizado. Una cookie de pistacho y frambuesa, gruesa, tierna por dentro, con crema de pistacho y frambuesa liofilizada. Una pavlova de frutos rojos: merengue crujiente, nubes de nata y una corona de frutos rojos con lima. Una esfera de chocolate negro con coulis de mango, frambuesa y grosellas. Un ube latte con hielo, morado y cremoso, tan bonito de ver como de beber. Y una fresa granizada, fruta roja triturada con hielo, en vaso para pasear por el puerto.</p>
+
+<p>Las descripciones son cortas a propósito. Nadie lee un párrafo sobre un dónut. Una frase basta para que te apetezca.</p>
+
+<p>Las fotos están en fila en el espacio 3D. La de delante es grande y luminosa. Las de los lados se giran un poco, se alejan y se apagan, para que veas la siguiente tarta esperando en el borde del halo. Puedes recorrer la fila casi como quieras. Desliza en el móvil. Arrastra con el ratón. Haz un gesto rápido y siempre avanza al menos una. Usa las flechas del teclado. Gira la rueda o desliza en el trackpad. Pulsa los botones redondos de flecha. O toca una de las siete miniaturas redondas de abajo, que saltan directas a ese producto por el camino más corto. El contador dice dónde estás, 01 de 07, y la fila da la vuelta, así que después de la fresa granizada vuelve la tarta de queso.</p>
+
+<p>Parecen muchos controles. En realidad no. Es un solo control, hecho para que funcione con lo que tus manos ya quieran hacer. Los clientes de una cafetería no tienen todos veinticinco años ni van todos con el móvil. Algunos miran desde el portátil del hotel, otros usan el teclado, otros solo pulsan botones. La vitrina funciona para todos.</p>
+
+<p><img src="/images/journal/100-days-day-30/03-vitrina.webp" alt="La vitrina en un móvil y dos escritorios: la tarta de queso casera en el halo con su descripción, el contador en 01 de 07, botones redondos de flecha y siete miniaturas; y la cookie de pistacho y frambuesa, con el siguiente producto esperando en el borde." />
+<em>Siete cosas del mostrador. Desliza, arrastra o usa las flechas.</em></p>
+
+<p><img src="/images/journal/100-days-day-30/04-signatures.webp" alt="La vitrina en la pavlova de frutos rojos en un móvil y un escritorio, y en el ube latte con hielo en un segundo escritorio, cada uno con su nombre y su nota de cata junto al halo." />
+<em>La pavlova y el latte morado, a un giro de distancia.</em></p>
+
+<h2 id="café-cocina-y-pastelería">café, cocina y pastelería</h2>
+
+<p>La estancia de la carta empieza pequeña: café, cocina y pastelería, tres pestañas, una línea sobre cada una y una foto en el halo que cambia con la pestaña.</p>
+
+<p>Café, con el ube latte en el halo: del espresso corto a los lattes con hielo y especiales de temporada llenos de color, y fruta granizada cuando aprieta el sol. Cocina, con un plato de tosta de aguacate: del desayuno al almuerzo, bowls, ensaladas frescas, hamburguesas y wraps, con pan hecho en casa, y muchas opciones vegetarianas. Pastelería, con el dónut de chocolate crujiente: todo lo que hay en la vitrina se hace aquí, empezando por la tarta de queso que los puso en el mapa.</p>
+
+<p>Un detalle que me importa: las tres descripciones tienen longitudes distintas, pero el bloque que las contiene siempre mide lo que la más larga, así que al cambiar de pestaña no salta nada de lo que hay debajo. En una pantalla sin scroll, un botón que se mueve justo cuando vas a pulsarlo es lo más molesto del mundo.</p>
+
+<p>Debajo de las pestañas, un botón ámbar: carta completa y precios.</p>
+
+<p><img src="/images/journal/100-days-day-30/05-menu-tabs.webp" alt="La estancia de la carta en un móvil y dos escritorios: Coffee, food and pastry, tres pestañas, el ube latte en el halo para el café y un plato de tosta de aguacate para la cocina, y el botón ámbar Full menu and prices." />
+<em>Tres pestañas, una línea cada una y un botón para todo lo demás.</em></p>
+
+<h2 id="la-carta-abierta">la carta, abierta</h2>
+
+<p>Carta completa y precios abre la carta. En el móvil sube desde abajo como una hoja, y puedes deslizarla hacia abajo para cerrarla, como se cierran las cosas en un móvil. En el ordenador se abre en el centro de la pantalla, a dos columnas, con el halo atenuado detrás.</p>
+
+<p>Se abre en la categoría correcta. Si estabas en la pestaña de cocina, se abre en brunch. Si estabas en pastelería, en pastelería. Cinco categorías en una fila de pestañas: café, bebidas frías, brunch, bowls y burgers, y pastelería. Cada producto tiene su nombre, una línea de puntos y su precio, y, cuando ayuda, una línea de descripción: el flat white es doble shot con leche sedosa; los huevos Benedict llevan jamón, holandesa y brioche casero; el Royale es el Benedict con salmón ahumado. Unas etiquetas pequeñas marcan lo vegetariano, lo vegano y lo sin gluten, y el pie de la hoja explica qué significan, más una línea: ¿alergias? Pregunta a nuestro equipo.</p>
+
+<p><img src="/images/journal/100-days-day-30/02-menu.webp" alt="La carta abierta en un móvil: The menu, precios en euros con IVA incluido, cinco pestañas de categoría y la lista de cafés del espresso al chai latte con líneas de puntos, etiquetas V, la leyenda de vegetariano, vegano y sin gluten, y una nota que dice que es una carta de ejemplo con precios por confirmar." />
+<em>La carta en el móvil, como una hoja que se aparta con el dedo.</em></p>
+
+<p>La hoja se comporta como debe comportarse un diálogo. Mientras está abierta, no se puede tocar por accidente el resto de la página. El teclado se queda dentro. Escape la cierra, y al cerrarse vuelves exactamente a donde estabas.</p>
+
+<p><img src="/images/journal/100-days-day-30/06-drinks.webp" alt="La carta abierta en bebidas frías en un móvil, y en café y bebidas frías en dos escritorios, a dos columnas sobre el halo atenuado." />
+<em>Café y bebidas frías: una columna en el móvil, dos en el ordenador.</em></p>
+
+<p><img src="/images/journal/100-days-day-30/07-kitchen.webp" alt="La carta abierta en brunch en un móvil y dos escritorios, con tosta de aguacate, huevos Benedict, Royale, tortitas con frutos rojos, bowl de granola y tostada con tomate, y la lista de bowls y burgers." />
+<em>Brunch, y después bowls y burgers.</em></p>
+
+<p><img src="/images/journal/100-days-day-30/08-pastry.webp" alt="La carta abierta en pastelería en un móvil y un escritorio, con tarta de queso casera, dónut de chocolate crujiente, cookie de pistacho y frambuesa, pavlova de frutos rojos y esfera de chocolate, y la pestaña de pastelería con el dónut en el halo." />
+<em>Pastelería, directa del mostrador.</em></p>
+
+<p>Ahora, la parte honesta. Los precios de esta carta no son los precios de Umami22. No tenía su carta, así que la he llenado con una carta de ejemplo construida a partir de lo que se ve en su mostrador, y el pie de cada categoría lo dice, en ámbar: carta de ejemplo, precios por confirmar. Los platos son reales en el sentido de que la mayoría se ven en sus fotos. Los números son provisionales, y aquí tampoco voy a fingir lo contrario.</p>
+
+<p>Lo que lo hace fácil de arreglar es cómo está construida la carta. No vive dentro de la página. Vive en un archivo pequeño y aparte, escrito para que alguien que nunca ha tocado código pueda abrirlo y cambiarlo: un producto, su nombre en inglés y en español, un precio como un número normal, una línea de descripción opcional y las etiquetas. La web da formato al precio en cada idioma, 2,90 € en español y €2.90 en inglés. Cuando esté la carta real, una sola palabra en ese archivo apaga la nota de ejemplo. La carta de una cafetería cambia cada temporada. Quien la cambia no debería necesitarme para hacerlo.</p>
+
+<h2 id="sigue-la-luz">sigue la luz</h2>
+
+<p>La última estancia es la visita, y es mi momento favorito de la web.</p>
+
+<p>Las fotos salen del halo y el disco se oscurece. Entonces el logo de Umami22 se enciende dentro, como el letrero de la pared, con un brillo dorado pálido y una bruma cálida alrededor de las letras, y el anillo ámbar de detrás se aviva un poco. Una pequeña foto redonda del interior de la cafetería asoma en el borde del halo, como una ventana.</p>
+
+<p>Al lado: sigue la luz hasta el puerto. Dónde: Av. Luis Braille 22, Puerto de Estepona, 29680 Estepona. Horario: de martes a domingo, de 9:00 a 17:00, lunes cerrado. Dos botones: cómo llegar, que abre el mapa con la cafetería ya buscada, y su Instagram.</p>
+
+<p>Esa es toda la idea de la visita. En el puerto, entre los barcos y las demás cafeterías, buscas un letrero redondo que brilla. La web te enseña ese letrero, encendido, justo antes de salir.</p>
+
+<p><img src="/images/journal/100-days-day-30/09-visit.webp" alt="La visita en un móvil y un escritorio: el logo de Umami22 brillando en el disco oscuro con una pequeña foto redonda del interior en el borde, Follow the glow to the marina, la dirección, el horario, el botón Directions y el enlace a Instagram; y la pantalla de inicio en un segundo escritorio." />
+<em>El letrero se enciende, y el camino hasta la puerta.</em></p>
+
+<h2 id="los-detalles">los detalles</h2>
+
+<p>Los colores son los de la cafetería: un verde bosque profundo, un crema cálido para el texto y ámbar, el color de la luz detrás de su letrero, para todo lo que se puede pulsar. El fondo tiene un grano fino, como de papel, para que el verde nunca se vea plano.</p>
+
+<p>Los titulares van en Fraunces, una serif de bordes suaves y algo redondeados, con su ajuste más blando al máximo, para que parezca un poco glaseado. Todo lo demás va en Jost, una sans geométrica limpia que se lee bien incluso en tamaños pequeños.</p>
+
+<p>Toda la web está en inglés y en español. El botón ES de la esquina cambia cada palabra, también las descripciones de la vitrina, la carta y el estado de apertura, y la web recuerda tu elección. La primera vez que entras, elige el idioma en el que está configurado tu móvil o tu ordenador.</p>
+
+<p>Como nada hace scroll, el diseño hace el trabajo que normalmente hace el scroll. La web mide la pantalla y el texto, y decide cuánto puede crecer el halo. En un móvil alto, el halo ocupa la mitad de arriba y el texto va debajo. En una pantalla ancha, el texto va a la izquierda y el halo a la derecha. En una pantalla baja, o con el móvil girado, el halo cede espacio primero, pero solo hasta un tamaño razonable; a partir de ahí es el texto el que se compacta, para que la tarta de queso nunca acabe del tamaño de una moneda.</p>
+
+<p>Las partes discretas también importan. Si un dispositivo no puede mostrar 3D, la web no se rompe: enseña la misma foto como imagen normal en el mismo sitio. Si has pedido a tu dispositivo que reduzca el movimiento, el vapor se detiene, el halo deja de respirar y todo aparece directamente en su sitio. La animación se pausa cuando la pestaña está oculta, para no gastar batería en el bolsillo. Y las fotos cargan detrás de una pantalla de carga breve que nunca dura más de dos segundos y medio.</p>
+
+<p>A principios de mes, en una broma larga titulada <a href="https://wellyington.github.io/journal/es/articles/toda-web-empieza-con-un-cubo/">toda web empieza con un cubo</a>, escribí que el 3D en una web siempre tiene que cumplir una función. Este cumple una muy clara. Es el letrero de la cafetería, su mostrador y su forma de presumir de tartas, en una sola pantalla.</p>
+
+<h2 id="qué-es-la-web-y-qué-viene-después">qué es la web, y qué viene después</h2>
+
+<p>Las fotos son suyas. El logo es suyo. La dirección, el horario, el Instagram y lo que hay en el mostrador son suyos. Las descripciones de los siete productos de la vitrina están escritas a partir de sus fotos, y los precios son de ejemplo, claramente marcados como tales.</p>
+
+<p>No tengo cifras de visitas, toques ni pedidos, y no voy a inventarlas. Umami22 no tiene web hoy, así que no hay nada con qué compararla. Para terminar la web, los siguientes pasos serían: sustituir la carta de ejemplo por su carta y sus precios reales, y apagar la nota; revisar cada descripción de la vitrina con quienes hacen esas tartas; añadir la información de alérgenos si la quieren en la página; y ponerla en su propio dominio, para que el enlace de la bio de Instagram pueda llevar a ella. Si te preguntas qué hace que la web de una cafetería atraiga gente de verdad, hace un tiempo escribí <a href="https://wellyington.github.io/journal/es/articles/por-que-tu-web-no-consigue-clientes/">diez razones</a>, y las primeras valen para cualquier cafetería de esta costa.</p>
+
+<h2 id="treinta-hechas">treinta hechas</h2>
+
+<p>Treinta días, un tercio del camino. Una cafetería que hornea su propia tarta de queso no necesita una web que grite. Necesita una que ponga la tarta en el escaparate, te diga la verdad sobre si está abierta y te ilumine el camino hasta la puerta.</p>
+
+<p>Soy diseñador web en Estepona, en la Costa del Sol, y diseño y construyo webs para negocios de España y otros países, de Suffolk a este mismo puerto. Si esto se parece a tu negocio, escríbeme desde <a href="https://wellyington.github.io/es/">la web principal</a>. Cuéntame a qué te dedicas y dónde, y te contestaré en un lenguaje claro. La web está <a href="https://wellyington.github.io/challenge/day30/">aquí</a>, y Umami22 está en Instagram <a href="https://www.instagram.com/umami22.estepona/">aquí</a>. Treinta hechas, quedan setenta.</p>
+
+      <p class="fin" aria-label="Fin de la entrada">fin.</p>
+    </div>
+  </div><div class="rail entry-tags">
+    <span class="label">archivado en</span>
+    <ul class="chips"><li>100 días</li><li>caso de estudio</li><li>cafetería</li><li>Three.js</li><li>diseño web</li></ul>
+  </div><nav class="rail pager" aria-label="más entradas."><a class="pager-cell rollable" href="/journal/es/articles/los-primeros-en-ver-la-luz/">
+      <span class="label">← anterior</span>
+      <span class="pager-title">los primeros en ver la luz<span class="dot">.</span></span>
+    </a><span class="pager-cell pager-cell--next pager-cell--empty"><span class="label">la última entrada.</span></span></nav>
+</article><section class="section section--last" aria-labelledby="more-title">
+  <div class="rail section-head">
+    <span class="label">Sigue leyendo</span>
+    <h2 id="more-title" class="h-section">más entradas.</h2>
+  </div>
+  <div class="rail">
+    <ul class="cards"><li class="card"><a href="/journal/es/articles/los-primeros-en-ver-la-luz/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-29/10-landscape.webp" alt="Portada del caso de estudio de la web de Lowestoft Town Council: Design Challenge Day 29, Lowestoft Town Council, First to the light, un escritorio con el titular Working for a brighter Lowestoft junto a la foto de un lago de barcas y el amanecer y el atardecer de hoy, y un móvil con el menú verde oscuro abierto." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>N.º 033</span>
+</div>
+<span class="label">100 días · 19.12.26</span><span class="card-title">los primeros en ver la luz<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/es/articles/construido-para-la-oportunidad/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-28/10-landscape.webp" alt="Portada del caso de CDCPDA: Design Challenge Day 28, CDCPDA, Restored for the Central District, un ordenador con la fachada ilustrada en verde y plata del McKinney Center, de seis plantas, bajo el titular Built for opportunity in 1974, y un móvil con el menú abierto y un botón Donate en latón." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>N.º 032</span>
+</div>
+<span class="label">100 días · 17.12.26</span><span class="card-title">construido para la oportunidad<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/es/articles/moviendo-zambia/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-27/10-landscape.webp" alt="Portada del caso de Pilatus Engineering: Design Challenge Day 27, 45 years driving Zambia, un ordenador con una Mazda BT-50 plateada salpicando barro en un camino junto al titular 45 years driving Zambia sobre verde profundo, y un móvil con la misma portada." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>N.º 031</span>
+</div>
+<span class="label">100 días · 16.12.26</span><span class="card-title">45 años moviendo zambia<span class="dot">.</span></span></a></li></ul>
+  </div>
+</section>
+  </main>
+
+  <footer class="foot"><div class="foot-banner">
+    <img src="/images/footer-city.webp" alt="" loading="lazy" decoding="async">
+    <p class="label">Independiente por diseño · Escrito en público</p>
+  </div><nav class="foot-nav" aria-label="Footer"><a href="/journal/es/" class="rollable"><span class="roll"><span>diario</span><span aria-hidden="true">diario</span></span>
+    </a><a href="/journal/es/archive/" class="rollable"><span class="roll"><span>archivo</span><span aria-hidden="true">archivo</span></span>
+    </a><a href="/journal/es/about/" class="rollable"><span class="roll"><span>sobre mí</span><span aria-hidden="true">sobre mí</span></span>
+    </a><a href="https://wellyington.github.io/es/" target="_blank" rel="noopener" class="rollable"><span class="roll"><span>web principal</span><span aria-hidden="true">web principal</span></span>
+    </a></nav>
+
+  <div class="rail rail--light">
+    <div class="foot-cols">
+      <div class="foot-col">
+        <p class="label">en otros sitios</p>
+        <ul class="foot-social"><li><a href="https://x.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>X</span><span aria-hidden="true">X</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://instagram.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>Instagram</span><span aria-hidden="true">Instagram</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://www.linkedin.com/in/wellyington/" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="/journal/es/feed.xml" class="rollable"><span class="roll"><span>RSS</span><span aria-hidden="true">RSS</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-col--right">
+        <p class="label">escríbeme</p>
+        <a class="foot-mail" href="mailto:welly.almeida@gmail.com">welly.almeida@gmail.com</a>
+        <p class="foot-small">Leo todas las respuestas. Todas.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="wordmark-xl" aria-hidden="true">Wellyington</p><nav class="foot-legal" aria-label="Legal">
+    <a href="/es/privacidad/">Privacidad</a>
+    <a href="/es/cookies/">Cookies</a>
+    <a href="/es/aviso-legal/">Aviso legal</a>
+    <a href="#" data-cookie-settings>Configurar cookies</a>
+  </nav>
+
+  <div class="foot-colophon">
+    <span>© 2026 Wellyington</span>
+    <span>Compuesto en Space Grotesk · Hecho con Jekyll</span>
+    <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
+  </div>
+</footer>
+
+
+  <div class="hover-peek" aria-hidden="true" data-peek><img alt=""></div>
+  <script src="/journal/assets/js/journal.js" defer></script>
+</body>
+</html>

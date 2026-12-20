@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="google-site-verification" content="ptOX4Nblk0HEPAUqhB0MfkWI-QZh4OxOJSxmOHCPCws">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17484d">
+<script>
+  /* Set the theme before first paint — no flash. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("journal-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/journal/assets/css/journal.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="describedby" type="text/markdown" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Wellyington — Журнал" href="/journal/ru/feed.xml">
+<link rel="alternate" hreflang="en" href="https://wellyington.github.io/journal/en/articles/around-the-vitrina/">
+<link rel="alternate" hreflang="x-default" href="https://wellyington.github.io/journal/en/articles/around-the-vitrina/">
+<link rel="alternate" hreflang="es" href="https://wellyington.github.io/journal/es/articles/alrededor-de-la-vitrina/">
+<link rel="alternate" hreflang="pt-BR" href="https://wellyington.github.io/journal/pt/articles/em-volta-da-vitrine/">
+<link rel="alternate" hreflang="ru" href="https://wellyington.github.io/journal/ru/articles/vokrug-vitriny/">
+<link rel="alternate" hreflang="de" href="https://wellyington.github.io/journal/de/articles/rund-um-die-vitrine/">
+<script src="/js/consent.js" data-ga="G-4XBY16BPLY" data-bg="rgb(var(--fg))" data-fg="rgb(var(--bg))" defer></script>
+<title>Сайт для кафе в Эстепоне: Umami22, кофе, бранч и выпечка · Wellyington</title>
+<meta name="description" content="Главная страница на Three.js, написанная с нуля для Umami22, кафе у марины Эстепоны, известного домашним чизкейком: 3D-витрина, которую можно листать, вкладк...">
+<meta name="keywords" content="сайт для кафе в Эстепоне, сайт для кофейни с бранчами, сайт на Three.js для кафе, интерактивная 3D-карусель товаров на сайте, сайт на один экран без прокрутки, двуязычный сайт кафе на английском и испанском, онлайн-меню, которое кафе может редактировать само, часы работы в реальном времени на сайте, веб-дизайнер для кафе и ресторанов на Коста-дель-Соль, челлендж 100 дней 100 сайтов">
+<meta name="author" content="Wellyington">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://wellyington.github.io/journal/ru/articles/vokrug-vitriny/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wellyington — Журнал">
+<meta property="og:title" content="Сайт для кафе в Эстепоне: Umami22, кофе, бранч и выпечка">
+<meta property="og:description" content="Главная страница на Three.js, написанная с нуля для Umami22, кафе у марины Эстепоны, известного домашним чизкейком: 3D-витрина, которую можно листать, вкладк...">
+<meta property="og:url" content="https://wellyington.github.io/journal/ru/articles/vokrug-vitriny/">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:image" content="https://wellyington.github.io/images/journal/100-days-day-30/10-landscape.webp">
+<meta property="og:image:alt" content="Обложка кейса сайта Umami22: Design Challenge Day 30, Umami22, Coffee, brunch and pastry, компьютер с домашним чизкейком внутри янтарного ореола на глубоком зелёном фоне и телефон с открытым меню на ценах на кофе.">
+<meta property="article:published_time" content="2026-12-20T12:30:00+01:00">
+<meta property="article:modified_time" content="2026-12-20T12:30:00+01:00">
+<meta property="article:author" content="https://wellyington.github.io/">
+<meta property="article:section" content="100 дней">
+<meta property="article:tag" content="сайт для кафе в Эстепоне">
+<meta property="article:tag" content="сайт для кофейни с бранчами">
+<meta property="article:tag" content="сайт на Three.js для кафе">
+<meta property="article:tag" content="интерактивная 3D-карусель товаров на сайте">
+<meta property="article:tag" content="сайт на один экран без прокрутки">
+<meta property="article:tag" content="двуязычный сайт кафе на английском и испанском">
+<meta property="article:tag" content="онлайн-меню, которое кафе может редактировать само">
+<meta property="article:tag" content="часы работы в реальном времени на сайте">
+<meta property="article:tag" content="веб-дизайнер для кафе и ресторанов на Коста-дель-Соль">
+<meta property="article:tag" content="челлендж 100 дней 100 сайтов">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Сайт для кафе в Эстепоне: Umami22, кофе, бранч и выпечка">
+<meta name="twitter:description" content="Главная страница на Three.js, написанная с нуля для Umami22, кафе у марины Эстепоны, известного домашним чизкейком: 3D-витрина, которую можно листать, вкладк...">
+<meta name="twitter:image" content="https://wellyington.github.io/images/journal/100-days-day-30/10-landscape.webp">
+<meta name="twitter:image:alt" content="Обложка кейса сайта Umami22: Design Challenge Day 30, Umami22, Coffee, brunch and pastry, компьютер с домашним чизкейком внутри янтарного ореола на глубоком зелёном фоне и телефон с открытым меню на ценах на кофе.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://wellyington.github.io/journal/ru/articles/vokrug-vitriny/#article",
+      "url": "https://wellyington.github.io/journal/ru/articles/vokrug-vitriny/",
+      "mainEntityOfPage": "https://wellyington.github.io/journal/ru/articles/vokrug-vitriny/",
+      "headline": "Сайт для кафе в Эстепоне: Umami22, кофе, бранч и выпечка",
+      "alternativeHeadline": "вокруг витрины",
+      "description": "Главная страница на Three.js, написанная с нуля для Umami22, кафе у марины Эстепоны, известного домашним чизкейком: 3D-витрина, которую можно листать, вкладк...",
+      "inLanguage": "ru",
+      "datePublished": "2026-12-20T12:30:00+01:00",
+      "dateModified": "2026-12-20T12:30:00+01:00",
+      "articleSection": "100 дней",
+      "keywords": "сайт для кафе в Эстепоне, сайт для кофейни с бранчами, сайт на Three.js для кафе, интерактивная 3D-карусель товаров на сайте, сайт на один экран без прокрутки, двуязычный сайт кафе на английском и испанском, онлайн-меню, которое кафе может редактировать само, часы работы в реальном времени на сайте, веб-дизайнер для кафе и ресторанов на Коста-дель-Соль, челлендж 100 дней 100 сайтов",
+      "image": { "@type": "ImageObject", "url": "https://wellyington.github.io/images/journal/100-days-day-30/10-landscape.webp", "caption": "Обложка кейса сайта Umami22: Design Challenge Day 30, Umami22, Coffee, brunch and pastry, компьютер с домашним чизкейком внутри янтарного ореола на глубоком зелёном фоне и телефон с открытым меню на ценах на кофе." },
+      "about": {
+        "@type": "CafeOrCoffeeShop",
+        "name": "Umami22", "url": "https://www.instagram.com/umami22.estepona/", "address": { "@type": "PostalAddress", "addressLocality": "Estepona", "addressCountry": "ES" }
+      },
+      "isPartOf": { "@type": "CreativeWorkSeries", "name": "100 дней", "url": "https://wellyington.github.io/journal/ru/" },
+      "author": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" },
+      "publisher": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Журнал", "item": "https://wellyington.github.io/journal/ru/" },
+        { "@type": "ListItem", "position": 2, "name": "вокруг витрины", "item": "https://wellyington.github.io/journal/ru/articles/vokrug-vitriny/" }
+      ]
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body class="layout-article">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <div class="grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="bar" data-header>
+  <a href="/journal/ru/" class="bar-cell bar-brand" aria-label="Wellyington Журнал">
+    <span class="wordmark">Wellyington</span>
+    <span class="wordmark-dot" aria-hidden="true"></span>
+    <span class="bar-kicker">/ журнал</span>
+  </a>
+
+  <div class="bar-cell bar-ticker">
+    <p class="sr-only">Местное время и над чем я сейчас работаю.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" data-marquee><span class="tick tick--home">
+          <span>Estepona</span>
+          <span class="mono" data-clock="Europe/Madrid">--:--:--</span>
+          <span class="dim">CET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>London</span>
+          <span class="mono" data-clock="Europe/London">--:--:--</span>
+          <span class="dim">GMT</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>New York</span>
+          <span class="mono" data-clock="America/New_York">--:--:--</span>
+          <span class="dim">ET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>Dubai</span>
+          <span class="mono" data-clock="Asia/Dubai">--:--:--</span>
+          <span class="dim">GST</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Пишу</span><span>заметки о маленьких запусках</span></span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Слушаю</span><span>Wellyington — студийные черновики</span></span>
+        <span class="tick-sep">/</span></div>
+    </div>
+  </div>
+
+  <nav class="bar-cell lang-switch" aria-label="Язык">
+    <a href="/journal/en/articles/around-the-vitrina/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/alrededor-de-la-vitrina/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/em-volta-da-vitrine/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/vokrug-vitriny/" hreflang="ru" lang="ru" data-set-lang="ru" aria-current="true" title="Русский">RU</a><a href="/journal/de/articles/rund-um-die-vitrine/" hreflang="de" lang="de" data-set-lang="de" title="Deutsch">DE</a>
+  </nav>
+
+  <button type="button" class="bar-cell theme-toggle" data-theme-toggle aria-pressed="false"
+          aria-label="Включить тёмную тему" data-label-dark="Включить тёмную тему" data-label-light="Включить светлую тему">
+    <span class="roll label"><span class="theme-word" data-light="Светлая" data-dark="Тёмная"></span><span class="theme-word" data-light="Светлая" data-dark="Тёмная" aria-hidden="true"></span></span>
+    <span class="theme-square" aria-hidden="true"><span></span></span>
+  </button><span class="progress" aria-hidden="true"><span data-progress></span></span></header>
+
+<button type="button" class="menu-btn" data-menu-btn aria-label="Открыть меню" data-label-open="Открыть меню" data-label-close="Закрыть меню" aria-expanded="false" aria-controls="menu">
+  <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+</button>
+
+  <div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Навигация" aria-hidden="true" inert data-menu>
+  <div class="menu-grid">
+    <nav aria-label="Навигация">
+      <p class="label">Навигация</p>
+      <ul class="menu-links"><li>
+          <a href="/journal/ru/" class="rollable">
+            <span class="roll"><span>журнал.</span><span aria-hidden="true">журнал.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/archive/" class="rollable">
+            <span class="roll"><span>архив.</span><span aria-hidden="true">архив.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/about/" class="rollable">
+            <span class="roll"><span>обо мне.</span><span aria-hidden="true">обо мне.</span></span>
+          </a>
+        </li><li>
+          <a href="https://wellyington.github.io/ru/" target="_blank" rel="noopener" class="rollable">
+            <span class="roll"><span>основной сайт.</span><span aria-hidden="true">основной сайт.</span></span>
+          </a>
+        </li></ul>
+    </nav>
+
+    <div class="menu-latest">
+      <p class="label">Последние записи</p><ol><li>
+          <a href="/journal/ru/articles/vokrug-vitriny/" class="menu-entry">
+            <span class="mono dim">№ 034</span>
+            <span>вокруг витрины<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/articles/pervymi-vstrechaem-rassvet/" class="menu-entry">
+            <span class="mono dim">№ 033</span>
+            <span>первыми встречаем рассвет<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/articles/postroeno-dlya-vozmozhnostey/" class="menu-entry">
+            <span class="mono dim">№ 032</span>
+            <span>построено для возможностей<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/articles/za-rulyom-zambii/" class="menu-entry">
+            <span class="mono dim">№ 031</span>
+            <span>45 лет за рулём замбии<span class="dot">.</span></span>
+          </a>
+        </li></ol></div>
+  </div>
+
+  <div class="menu-foot">
+    <nav class="lang-switch lang-switch--menu" aria-label="Язык"><a href="/journal/en/articles/around-the-vitrina/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/alrededor-de-la-vitrina/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/em-volta-da-vitrine/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/vokrug-vitriny/" hreflang="ru" lang="ru" data-set-lang="ru" aria-current="true" title="Русский">RU</a><a href="/journal/de/articles/rund-um-die-vitrine/" hreflang="de" lang="de" data-set-lang="de" title="Deutsch">DE</a></nav>
+    <a class="label rollable" href="/journal/ru/feed.xml"><span class="roll"><span>RSS-лента →</span><span aria-hidden="true">RSS-лента →</span></span></a>
+  </div>
+</div>
+
+
+  <main id="main" tabindex="-1">
+    <article class="entry">
+
+  <div class="rail entry-bar">
+    <a href="/journal/ru/" class="entry-cell entry-back rollable"><span class="roll"><span>← журнал</span><span aria-hidden="true">← журнал</span></span></a>
+    <span class="entry-cell mono">№ 034</span>
+    <span class="entry-cell label">100 дней</span>
+    <time class="entry-cell" datetime="2026-12-20T12:30:00+01:00">20 декабря 2026</time>
+    <span class="entry-cell">12 мин чтения</span>
+  </div>
+
+  <header class="rail entry-head">
+    <h1 class="entry-title">вокруг витрины<span class="dot">.</span></h1><p class="entry-lede">День тридцатый из ста: главная страница для Umami22, кафе с кофе, бранчами и выпечкой у марины Эстепоны, построенная вокруг витрины: светящийся 3D-ореол, который можно листать, меню, которое открывается как карточка, и вывеска, которая загорается, чтобы показать дорогу.</p></header>
+
+  <div class="rail entry-cover">
+    <div class="cover cover--lg"><img src="https://wellyington.github.io/images/journal/100-days-day-30/10-landscape.webp" alt="Обложка кейса сайта Umami22: Design Challenge Day 30, Umami22, Coffee, brunch and pastry, компьютер с домашним чизкейком внутри янтарного ореола на глубоком зелёном фоне и телефон с открытым меню на ценах на кофе." fetchpriority="high" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 034</span>
+</div>
+<p class="caption label">День тридцатый. Сайт для Umami22.</p></div>
+
+  <div class="rail entry-grid">
+    <aside class="entry-aside" aria-label="на этой странице.">
+      <div class="entry-aside-inner">
+        <nav class="toc" data-toc hidden>
+          <p class="label">на этой странице.</p>
+          <ol data-toc-list></ol>
+        </nav>
+        <div class="share">
+          <p class="label">поделиться.</p>
+          <button type="button" class="share-btn rollable" data-copy-link data-copied="скопировано."><span class="roll"><span>скопировать ссылку</span><span aria-hidden="true">скопировать ссылку</span></span></button>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://x.com/intent/post?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fru%2Farticles%2Fvokrug-vitriny%2F&text=%D0%B2%D0%BE%D0%BA%D1%80%D1%83%D0%B3+%D0%B2%D0%B8%D1%82%D1%80%D0%B8%D0%BD%D1%8B"><span class="roll"><span>опубликовать в X</span><span aria-hidden="true">опубликовать в X</span></span></a>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fru%2Farticles%2Fvokrug-vitriny%2F"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="prose" data-prose>
+      <p>20 декабря я опубликовал тридцатую заметку этой серии — челленджа, который придумал Рамайя Траск: сто дней, сто бизнесов, сто сайтов. День первый — семейная строительная компания с Марина-Альты. <a href="https://wellyington.github.io/journal/ru/articles/sait-do-slova-da/">Эта страница здесь.</a> День второй — театр в Малаге. <a href="https://wellyington.github.io/journal/ru/articles/mesto-dlya-tselogo-sezona/">Она здесь.</a> День третий — семейный ресторан в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/mesto-za-dlinnym-stolom/">Она здесь.</a> День четвёртый — частная консалтинговая компания по недвижимости в Малаге. <a href="https://wellyington.github.io/journal/ru/articles/suzhdenie-vazhnee-obema/">Она здесь.</a> День пятый — ресторан дегустационных меню в Мотриле. <a href="https://wellyington.github.io/journal/ru/articles/tak-zhe-tshchatelno-kak-na-kukhne/">Она здесь.</a> День шестой — заведение с курицей-гриль в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/ot-prilavka-do-cheka/">Она здесь.</a> День седьмой — семейный отель в Кавосе на Корфу. <a href="https://wellyington.github.io/journal/ru/articles/tot-zhe-bassein-nochyu/">Она здесь.</a> День восьмой — три дома в историческом центре Малаги. <a href="https://wellyington.github.io/journal/ru/articles/tri-doma-odna-dver/">Она здесь.</a> День девятый — модельное агентство из Марбельи и Лондона. <a href="https://wellyington.github.io/journal/ru/articles/pust-govoryat-fotografii/">Она здесь.</a> День десятый — студия пилатеса в Марбелье. <a href="https://wellyington.github.io/journal/ru/articles/kachestvo-vazhnee-mody/">Она здесь.</a> День одиннадцатый — виртуальный ассистент из Лидса. <a href="https://wellyington.github.io/journal/ru/articles/vsyo-na-svoikh-mestakh/">Она здесь.</a> День двенадцатый — бич-клуб в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/tselyi-den-u-morya/">Она здесь.</a> День тринадцатый — креативное агентство из Эр-Рияда и Фуджейры. <a href="https://wellyington.github.io/journal/ru/articles/brend-v-dvizhenii/">Она здесь.</a> День четырнадцатый — установщик кондиционеров в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/proektirovat-vozdukh/">Она здесь.</a> День пятнадцатый — диджей из Малаги. <a href="https://wellyington.github.io/journal/ru/articles/poryadok-v-mikse/">Она здесь.</a> День шестнадцатый — бутик бельгийского шоколада в Марбелье. <a href="https://wellyington.github.io/journal/ru/articles/na-ves-vruchnuyu/">Она здесь.</a> День семнадцатый — агентство недвижимости из Сан-Жозе-дус-Пиньяйса в Бразилии. <a href="https://wellyington.github.io/journal/ru/articles/pravilnyi-adres/">Она здесь.</a> День восемнадцатый — служба личного водителя в Марбелье. <a href="https://wellyington.github.io/journal/ru/articles/priekhat-ne-spesha/">Она здесь.</a> День девятнадцатый — маленький магазин одежды в стиле вестерн на заказ. <a href="https://wellyington.github.io/journal/ru/articles/mnogo-dikosti/">Она здесь.</a> День двадцатый — команда хозяев, которая присматривает за девятью домами для отпуска между Марбельей и Эстепоной. <a href="https://wellyington.github.io/journal/ru/articles/kak-doma/">Она здесь.</a> День двадцать первый — компания, которая моет высотные здания дронами. <a href="https://wellyington.github.io/journal/ru/articles/bez-lesov/">Она здесь.</a> День двадцать второй — установщик солнечных панелей из Фуэнхиролы, у которого не было сайта. <a href="https://wellyington.github.io/journal/ru/articles/solntse-po-proektu/">Она здесь.</a> День двадцать третий — поставщик автоподъёмников и оборудования для мастерских из Данденонга, Австралия. <a href="https://wellyington.github.io/journal/ru/articles/masterskie-bez-prostoya/">Она здесь.</a> День двадцать четвёртый — семейная строительная компания из Хавеи на Марина-Альте. <a href="https://wellyington.github.io/journal/ru/articles/stroim-vash-zamysel/">Она здесь.</a> День двадцать пятый — студия бренда и сайтов из Сент-Хелиера на Джерси. <a href="https://wellyington.github.io/journal/ru/articles/brendy-kotorye-zapominayutsya/">Она здесь.</a> День двадцать шестой — андеграундный клуб в старом городе Малаги. <a href="https://wellyington.github.io/journal/ru/articles/odna-tyomnaya-komnata/">Она здесь.</a> День двадцать седьмой — автомобильная компания из Лусаки, Замбия. <a href="https://wellyington.github.io/journal/ru/articles/za-rulyom-zambii/">Она здесь.</a> День двадцать восьмой — публичная организация, которая реставрирует историческое здание в Сентрал-Дистрикте Сиэтла. <a href="https://wellyington.github.io/journal/ru/articles/postroeno-dlya-vozmozhnostey/">Она здесь.</a> День двадцать девятый — городской совет самого восточного города Великобритании. <a href="https://wellyington.github.io/journal/ru/articles/pervymi-vstrechaem-rassvet/">Она здесь.</a></p>
+
+<p>Сегодня челлендж возвращается домой, в Эстепону, и спускается к марине. Umami22 — кафе на авениде Луис Брайль в порту Эстепоны: кофе, бранчи и выпечка, всё своего приготовления. Больше всего его знают за одно, и это одно называется домашний чизкейк. Сайта у них нет. Есть аккаунт в Instagram, <a href="https://www.instagram.com/umami22.estepona/">@umami22.estepona</a>, витрина, полная пирожных, и круглая вывеска на стене, которая светится янтарным светом сзади.</p>
+
+<p>Сайт здесь: <a href="https://wellyington.github.io/challenge/day30/">Umami22, день тридцатый</a>.</p>
+
+<h2 id="сайт-ручной-работы-для-домашнего-торта">сайт ручной работы для домашнего торта</h2>
+
+<p>Когда я публиковал этот проект, я написал, что домашний чизкейк заслуживает сайта ручной работы. В этом, по сути, вся идея.</p>
+
+<p>Такому кафе не нужен сайт, который будет его объяснять. Все знают, что такое кафе. Нужен сайт, который быстро делает три вещи: показывает, что лежит на витрине, рассказывает, что ещё есть и сколько стоит, и доводит вас до двери. Большинство сайтов кафе, которые я вижу, делают обратное. Они начинаются с длинной ленты стоковых фотографий, абзаца о страсти к своему делу, меню в PDF, которое надо скачать и увеличить, и часов работы, спрятанных в подвале.</p>
+
+<p>Задание было коротким и очень ясным. Three.js. Без прокрутки: всё должно помещаться на экране. Их логотип, в двух версиях. Их собственные фотографии. И безупречное удобство на телефоне и на компьютере.</p>
+
+<p>Без прокрутки — жёсткое правило, и оно мне понравилось. Страница не может ничего спрятать внизу. И её приходится устроить как само кафе: несколько мест, между которыми вы переходите, а не один длинный коридор. Поэтому у сайта четыре комнаты: главная, витрина, меню и визит. На компьютере они в шапке. На телефоне — в панели вкладок внизу, где уже лежит ваш большой палец, у каждой тонкий линейный значок: маленький круг для главной, кусок торта для витрины, чашка для меню и метка для визита. Вы переходите между ними, экран меняется, но никогда не прокручивается.</p>
+
+<p><img src="/images/journal/100-days-day-30/01-cover.webp" alt="Design Challenge Day 30: Homemade cheesecake, and everything around it. Компьютер и телефон с главным экраном сайта Umami22: домашний чизкейк внутри янтарного ореола на глубоком зелёном фоне, заголовок, отметка «открыто сейчас» и две кнопки, с метками Estepona marina, coffee and brunch, homemade pastry и 3D WebGL." />
+<em>День тридцатый: кафе у марины, и чизкейк — первым.</em></p>
+
+<h2 id="ореол">ореол</h2>
+
+<p>Всё на сайте происходит внутри одной формы: круга с тёплым янтарным свечением позади.</p>
+
+<p>Эта форма взята у кафе. Их вывеска — тёмный круглый диск на стене, подсвеченный сзади, так что свет выходит из-за края кольцом. Я построил то же самое в Three.js: тёмный диск, тонкий светлый ободок, а позади мягкое кольцо янтарного света, которое очень медленно дышит — чуть ярче, чуть тусклее. Фотографии лежат внутри диска, круглые, слегка затемнённые к краю, чтобы казалось, что они внутри вывески, а не наклеены сверху.</p>
+
+<p>Вокруг ореола — пар. Четыре мягких завитка, нарисованных кодом, а не картинкой: они поднимаются, отклоняются и закручиваются, как пар над только что поставленной чашкой. Двиньте мышью — и весь ореол чуть наклонится к вам, а пар наклонится вместе с ним. Такую деталь можно и не заметить сознательно. Но страница ощущается тёплой, и дело именно в ней.</p>
+
+<p>На главном экране в ореоле — домашний чизкейк: круглый торт на керамической тарелке в двух руках, украшенный ягодами и хрустящей крошкой. Примерно каждые пять секунд он сменяется следующим с витрины — пончиком, печеньем, павловой, — как будто кто-то ведёт вас вдоль прилавка. Нажмите на фото — и попадёте прямо к этому десерту на витрине.</p>
+
+<p>Рядом с ореолом заголовок, мягкой, слегка скруглённой антиквой: homemade cheesecake — домашний чизкейк, и всё, что вокруг него. Слово cheesecake набрано курсивом, янтарным. Под ним одна строка: кофе, бранчи и выпечка собственного приготовления у марины Эстепоны. Две кнопки: открыть витрину и как нас найти.</p>
+
+<p>А над заголовком маленькая строка с точкой, которая, по-моему, работает больше всего остального на странице: открыто сейчас, до 17:00. Она не вписана вручную. Страница каждую минуту проверяет время в Испании и говорит правду. До девяти: откроется сегодня в 9:00. После пяти: сейчас закрыто, откроется завтра в 9:00. В понедельник или в воскресенье вечером: сегодня закрыто, ждём во вторник в 9:00. Когда открыто, точка зелёная.</p>
+
+<h2 id="витрина">витрина</h2>
+
+<p>Витрина — сердце сайта и причина, по которой он существует.</p>
+
+<p>Семь вещей с прилавка, каждая — круглая фотография в ореоле. Домашний чизкейк, ради которого люди пересекают марину: кремовый, медленно запечённый, с ягодами и хрустящей крошкой. Шоколадный пончик с хрустящей посыпкой: глянцевая глазурь из молочного шоколада под россыпью карамелизованных орехов. Печенье с фисташкой и малиной: толстое, мягкое внутри, с фисташковым кремом и сублимированной малиной. Павлова с красными ягодами: хрустящее безе, облака сливок и корона из ягод с цедрой лайма. Шоколадная сфера из тёмного шоколада с манговым кули, малиной и красной смородиной. Ледяной латте с убе — фиолетовый, кремовый, со льдом, на него так же приятно смотреть, как его пить. И клубничная гранита: протёртые красные ягоды со льдом, в стакане, чтобы взять с собой к лодкам.</p>
+
+<p>Описания короткие намеренно. Никто не читает абзац о пончике. Одной фразы достаточно, чтобы захотеть.</p>
+
+<p>Фотографии стоят в ряд в 3D-пространстве. Передняя — большая и яркая. Соседние слегка поворачиваются, отступают назад и тускнеют, чтобы был виден следующий десерт, ждущий у края ореола. Листать ряд можно почти как угодно. Свайпом на телефоне. Перетаскиванием мышью. Быстрым взмахом — и ряд всегда сдвинется хотя бы на один. Стрелками на клавиатуре. Колесом мыши или жестом на тачпаде. Круглыми кнопками со стрелками. Или нажатием на одну из семи маленьких круглых миниатюр внизу — они ведут прямо к нужному десерту кратчайшим путём. Счётчик показывает, где вы, 01 из 07, а ряд замкнут в кольцо, так что после клубничной граниты снова идёт чизкейк.</p>
+
+<p>Звучит как множество кнопок. На самом деле нет. Это одно управление, сделанное так, чтобы срабатывало то, что ваши руки и так хотят сделать. Гости кафе не все двадцатипятилетние и не все с телефоном. Кто-то смотрит с ноутбука в отеле, кто-то пользуется клавиатурой, кто-то нажимает только кнопки. Витрина работает для всех.</p>
+
+<p><img src="/images/journal/100-days-day-30/03-vitrina.webp" alt="Витрина на телефоне и двух компьютерах: домашний чизкейк в ореоле с описанием, счётчик на 01 из 07, круглые кнопки со стрелками и семь миниатюр; и печенье с фисташкой и малиной, а у края ждёт следующий десерт." />
+<em>Семь вещей с прилавка. Свайп, перетаскивание или стрелки.</em></p>
+
+<p><img src="/images/journal/100-days-day-30/04-signatures.webp" alt="Витрина на павлове с красными ягодами на телефоне и компьютере и на ледяном латте с убе на втором компьютере, у каждого название и вкусовая заметка рядом с ореолом." />
+<em>Павлова и фиолетовый латте — в одном повороте друг от друга.</em></p>
+
+<h2 id="кофе-кухня-и-выпечка">кофе, кухня и выпечка</h2>
+
+<p>Комната меню начинается с малого: кофе, кухня и выпечка, три вкладки, по строке о каждой и фотография в ореоле, которая меняется вместе с вкладкой.</p>
+
+<p>Кофе — с латте с убе в ореоле: от короткого эспрессо до высоких ледяных латте и ярких сезонных напитков, плюс фруктовая гранита, когда светит солнце. Кухня — с тарелкой тостов с авокадо: от завтрака до обеда, боулы, свежие салаты, бургеры и роллы, с хлебом собственной выпечки и большим выбором для вегетарианцев. Выпечка — с шоколадным пончиком: всё на витрине делается здесь, и первым — чизкейк, благодаря которому о них узнали.</p>
+
+<p>Мелочь, которая для меня важна: три описания разной длины, но блок, в котором они стоят, всегда высотой с самое длинное, так что при смене вкладки ничего ниже не прыгает. На экране без прокрутки кнопка, которая сдвигается в момент, когда вы в неё целитесь, — самое раздражающее, что может быть.</p>
+
+<p>Под вкладками одна янтарная кнопка: полное меню и цены.</p>
+
+<p><img src="/images/journal/100-days-day-30/05-menu-tabs.webp" alt="Комната меню на телефоне и двух компьютерах: Coffee, food and pastry, три вкладки, латте с убе в ореоле для кофе и тарелка тостов с авокадо для кухни, и янтарная кнопка Full menu and prices." />
+<em>Три вкладки, по строке на каждую, и кнопка для всего остального.</em></p>
+
+<h2 id="меню-открытое">меню, открытое</h2>
+
+<p>Кнопка «полное меню и цены» открывает меню. На телефоне оно выезжает снизу листом, и его можно смахнуть вниз, чтобы закрыть, как закрывают всё на телефоне. На компьютере оно открывается посередине экрана, в две колонки, а ореол позади приглушается.</p>
+
+<p>Меню открывается на нужной категории. Если вы смотрели вкладку кухни, оно откроется на бранчах. Если выпечку — на выпечке. Пять категорий в ряду вкладок: кофе, холодные напитки, бранч, боулы и бургеры, выпечка. У каждой позиции название, пунктирная линия и цена, а где это помогает — строка описания: флэт уайт — двойной шот с шелковистым молоком; яйца Бенедикт — с ветчиной, голландским соусом и домашней бриошью; «Рояль» — это Бенедикт с копчёным лососем. Маленькие значки отмечают вегетарианское, веганское и безглютеновое, внизу листа объяснено, что они значат, и ещё одна строка: аллергия? Спросите нашу команду.</p>
+
+<p><img src="/images/journal/100-days-day-30/02-menu.webp" alt="Открытое меню на телефоне: The menu, цены в евро с НДС, пять вкладок категорий и список кофе от эспрессо до чай-латте с пунктирными линиями цен, значками V, расшифровкой «вегетарианское, веганское, без глютена» и пометкой, что это пример меню с ценами, которые ещё нужно подтвердить." />
+<em>Меню на телефоне — лист, который смахивается пальцем.</em></p>
+
+<p>Лист ведёт себя так, как и должно вести себя диалоговое окно. Пока он открыт, остальную страницу случайно не задеть. Фокус клавиатуры остаётся внутри. Escape закрывает его, и после закрытия вы оказываетесь ровно там, где были.</p>
+
+<p><img src="/images/journal/100-days-day-30/06-drinks.webp" alt="Открытое меню на холодных напитках на телефоне и на кофе и холодных напитках на двух компьютерах, в две колонки поверх приглушённого ореола." />
+<em>Кофе и холодные напитки: одна колонка на телефоне, две на компьютере.</em></p>
+
+<p><img src="/images/journal/100-days-day-30/07-kitchen.webp" alt="Открытое меню на бранчах на телефоне и двух компьютерах: тост с авокадо, яйца Бенедикт, «Рояль», панкейки с ягодами, боул с гранолой и тост с томатом, а также список боулов и бургеров." />
+<em>Бранч, а потом боулы и бургеры.</em></p>
+
+<p><img src="/images/journal/100-days-day-30/08-pastry.webp" alt="Открытое меню на выпечке на телефоне и компьютере: домашний чизкейк, шоколадный пончик, печенье с фисташкой и малиной, павлова с красными ягодами и шоколадная сфера, и вкладка выпечки с пончиком в ореоле." />
+<em>Выпечка прямо с прилавка.</em></p>
+
+<p>Теперь честная часть. Цены в этом меню — не цены Umami22. Их меню у меня не было, поэтому я заполнил его примером, собранным из того, что видно на их прилавке, и внизу каждой категории янтарным написано: пример меню, цены будут уточнены. Блюда настоящие в том смысле, что большинство из них видно на их фотографиях. Цифры — временные, и здесь я тоже не буду делать вид, что это не так.</p>
+
+<p>Исправить это легко благодаря тому, как устроено меню. Оно живёт не внутри страницы, а в маленьком отдельном файле, написанном так, чтобы его мог открыть и изменить человек, ни разу не трогавший код: позиция, её название на английском и испанском, цена простым числом, необязательная строка описания и значки. Сайт сам форматирует цену для каждого языка: 2,90 € по-испански и €2.90 по-английски. Когда появится настоящее меню, одно слово в этом файле выключит пометку о примере. Меню кафе меняется каждый сезон. Тому, кто его меняет, не должен быть нужен я.</p>
+
+<h2 id="следуйте-за-светом">следуйте за светом</h2>
+
+<p>Последняя комната — визит, и это мой любимый момент на сайте.</p>
+
+<p>Фотографии уходят из ореола, и диск темнеет. Затем внутри загорается логотип Umami22 — так же, как их вывеска на стене: бледно-золотым светом с тёплой дымкой вокруг букв, а янтарное кольцо позади становится чуть ярче. У края ореола, как окошко, — маленькая круглая фотография из зала кафе.</p>
+
+<p>Рядом: следуйте за светом к марине. Где: Av. Luis Braille 22, Puerto de Estepona, 29680 Estepona. Часы: со вторника по воскресенье, с 9:00 до 17:00, в понедельник выходной. Две кнопки: маршрут, который открывает карту с уже найденным кафе, и их Instagram.</p>
+
+<p>В этом вся идея визита. В марине, среди лодок и других кафе, вы ищете круглую светящуюся вывеску. Сайт показывает вам эту вывеску, зажжённой, прямо перед выходом.</p>
+
+<p><img src="/images/journal/100-days-day-30/09-visit.webp" alt="Визит на телефоне и компьютере: логотип Umami22 светится в тёмном диске, у края маленькая круглая фотография из зала, Follow the glow to the marina, адрес, часы работы, кнопка Directions и ссылка на Instagram; и главный экран на втором компьютере." />
+<em>Вывеска загорается — и дорога до двери.</em></p>
+
+<h2 id="детали">детали</h2>
+
+<p>Цвета — цвета кафе: глубокий лесной зелёный, тёплый кремовый для текста и янтарный, цвет света за их вывеской, для всего, на что можно нажать. У фона тонкое зерно, как у бумаги, чтобы зелёный никогда не выглядел плоским.</p>
+
+<p>Заголовки набраны Fraunces — антиквой с мягкими, слегка скруглёнными краями, у которой самая мягкая настройка выкручена до максимума, так что буквы немного похожи на глазурь. Всё остальное — Jost, чистым геометрическим гротеском, который хорошо читается даже мелко.</p>
+
+<p>Весь сайт на английском и испанском. Кнопка ES в углу меняет каждое слово, включая описания на витрине, меню и строку о часах работы, и сайт запоминает ваш выбор. При первом визите он выбирает язык, на котором настроен ваш телефон или компьютер.</p>
+
+<p>Раз ничего не прокручивается, работу прокрутки делает раскладка. Сайт измеряет экран и текст и решает, насколько большим может быть ореол. На высоком телефоне ореол занимает верхнюю половину, а текст стоит под ним. На широком экране текст слева, ореол справа. На низком экране или на повёрнутом телефоне ореол первым уступает место, но только до разумного размера; дальше уже сжимается текст, чтобы чизкейк никогда не стал размером с монету.</p>
+
+<p>Тихие части тоже важны. Если устройство вообще не умеет показывать 3D, сайт не ломается: он показывает ту же фотографию обычной картинкой на том же месте. Если вы попросили устройство уменьшить движение, пар замирает, ореол перестаёт дышать, и всё просто появляется на своём месте. Анимация останавливается, когда вкладка скрыта, чтобы не тратить батарею в кармане. А фотографии загружаются за коротким экраном загрузки, который никогда не держится дольше двух с половиной секунд.</p>
+
+<p>В начале месяца в длинной шутке под названием <a href="https://wellyington.github.io/journal/ru/articles/kazhdyi-sait-nachinaetsya-s-kuba/">каждый сайт начинается с куба</a> я писал, что у 3D на сайте всегда должна быть работа. У этого работа очень понятная. Это вывеска кафе, его прилавок и его способ похвастаться десертами — на одном экране.</p>
+
+<h2 id="что-это-за-сайт-и-что-дальше">что это за сайт и что дальше</h2>
+
+<p>Фотографии — их. Логотип — их. Адрес, часы работы, Instagram и то, что на прилавке, — тоже их. Описания семи десертов с витрины написаны по их фотографиям, а цены — пример, и это ясно обозначено.</p>
+
+<p>У меня нет цифр о посещениях, нажатиях или заказах, и выдумывать их я не буду. Сайта у Umami22 сегодня нет, так что сравнивать не с чем. Чтобы закончить сайт, следующими шагами были бы: заменить пример меню их настоящим меню и ценами и выключить пометку; сверить каждое описание на витрине с теми, кто эти десерты печёт; добавить информацию об аллергенах, если они хотят видеть её на странице; и разместить сайт на собственном домене, чтобы ссылка в описании их Instagram вела на него. Если вам интересно, что заставляет сайт кафе по-настоящему приводить гостей, я когда-то написал <a href="https://wellyington.github.io/journal/ru/articles/pochemu-sait-ne-privodit-klientov/">десять причин</a>, и первые из них относятся к любому кафе на этом побережье.</p>
+
+<h2 id="тридцать-готово">тридцать готово</h2>
+
+<p>Тридцать дней — треть пути. Кафе, которое само печёт свой чизкейк, не нуждается в сайте, который кричит. Ему нужен сайт, который ставит торт в окно, говорит правду о том, открыто ли сейчас, и освещает дорогу до двери.</p>
+
+<p>Я веб-дизайнер в Эстепоне, на Коста-дель-Соль, проектирую и делаю сайты для бизнеса в Испании и других странах — от Суффолка до этой самой марины. Если это похоже на ваш бизнес, напишите мне через <a href="https://wellyington.github.io/ru/">основной сайт</a>. Расскажите, чем вы занимаетесь и где, и я отвечу понятным языком. Сайт <a href="https://wellyington.github.io/challenge/day30/">здесь</a>, а Umami22 в Instagram — <a href="https://www.instagram.com/umami22.estepona/">здесь</a>. Тридцать готово, осталось семьдесят.</p>
+
+      <p class="fin" aria-label="Конец записи">конец.</p>
+    </div>
+  </div><div class="rail entry-tags">
+    <span class="label">рубрики</span>
+    <ul class="chips"><li>100 дней</li><li>кейс</li><li>кафе</li><li>Three.js</li><li>веб-дизайн</li></ul>
+  </div><nav class="rail pager" aria-label="ещё записи."><a class="pager-cell rollable" href="/journal/ru/articles/pervymi-vstrechaem-rassvet/">
+      <span class="label">← предыдущая</span>
+      <span class="pager-title">первыми встречаем рассвет<span class="dot">.</span></span>
+    </a><span class="pager-cell pager-cell--next pager-cell--empty"><span class="label">последняя запись.</span></span></nav>
+</article><section class="section section--last" aria-labelledby="more-title">
+  <div class="rail section-head">
+    <span class="label">Читайте дальше</span>
+    <h2 id="more-title" class="h-section">ещё записи.</h2>
+  </div>
+  <div class="rail">
+    <ul class="cards"><li class="card"><a href="/journal/ru/articles/pervymi-vstrechaem-rassvet/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-29/10-landscape.webp" alt="Обложка кейса сайта Lowestoft Town Council: Design Challenge Day 29, Lowestoft Town Council, First to the light, компьютер с заголовком Working for a brighter Lowestoft рядом с фотографией лодочного озера и сегодняшними рассветом и закатом, и телефон с открытым тёмно-зелёным меню." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 033</span>
+</div>
+<span class="label">100 дней · 19.12.26</span><span class="card-title">первыми встречаем рассвет<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/ru/articles/postroeno-dlya-vozmozhnostey/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-28/10-landscape.webp" alt="Обложка кейса CDCPDA: Design Challenge Day 28, CDCPDA, Restored for the Central District, компьютер с иллюстрированным зелёно-серебристым фасадом шестиэтажного McKinney Center под заголовком Built for opportunity in 1974 и телефон с открытым меню и латунной кнопкой Donate." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 032</span>
+</div>
+<span class="label">100 дней · 17.12.26</span><span class="card-title">построено для возможностей<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/ru/articles/za-rulyom-zambii/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-27/10-landscape.webp" alt="Обложка кейса Pilatus Engineering: Design Challenge Day 27, 45 years driving Zambia, компьютер с серебристой Mazda BT-50, поднимающей брызги грязи на грунтовке, рядом с заголовком 45 years driving Zambia на глубоком зелёном фоне, и телефон с тем же первым экраном." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 031</span>
+</div>
+<span class="label">100 дней · 16.12.26</span><span class="card-title">45 лет за рулём замбии<span class="dot">.</span></span></a></li></ul>
+  </div>
+</section>
+  </main>
+
+  <footer class="foot"><div class="foot-banner">
+    <img src="/images/footer-city.webp" alt="" loading="lazy" decoding="async">
+    <p class="label">Независимый дизайн · Пишу открыто</p>
+  </div><nav class="foot-nav" aria-label="Footer"><a href="/journal/ru/" class="rollable"><span class="roll"><span>журнал</span><span aria-hidden="true">журнал</span></span>
+    </a><a href="/journal/ru/archive/" class="rollable"><span class="roll"><span>архив</span><span aria-hidden="true">архив</span></span>
+    </a><a href="/journal/ru/about/" class="rollable"><span class="roll"><span>обо мне</span><span aria-hidden="true">обо мне</span></span>
+    </a><a href="https://wellyington.github.io/ru/" target="_blank" rel="noopener" class="rollable"><span class="roll"><span>основной сайт</span><span aria-hidden="true">основной сайт</span></span>
+    </a></nav>
+
+  <div class="rail rail--light">
+    <div class="foot-cols">
+      <div class="foot-col">
+        <p class="label">в других местах</p>
+        <ul class="foot-social"><li><a href="https://x.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>X</span><span aria-hidden="true">X</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://instagram.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>Instagram</span><span aria-hidden="true">Instagram</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://www.linkedin.com/in/wellyington/" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="/journal/ru/feed.xml" class="rollable"><span class="roll"><span>RSS</span><span aria-hidden="true">RSS</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-col--right">
+        <p class="label">напишите мне</p>
+        <a class="foot-mail" href="mailto:welly.almeida@gmail.com">welly.almeida@gmail.com</a>
+        <p class="foot-small">Я читаю все ответы. Каждый.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="wordmark-xl" aria-hidden="true">Wellyington</p><nav class="foot-legal" aria-label="Правовая информация">
+    <a href="/ru/privacy/">Конфиденциальность</a>
+    <a href="/ru/cookies/">Cookies</a>
+    <a href="/ru/terms/">Правовая информация</a>
+    <a href="#" data-cookie-settings>Настройки cookies</a>
+  </nav>
+
+  <div class="foot-colophon">
+    <span>© 2026 Wellyington</span>
+    <span>Набрано Space Grotesk · Собрано на Jekyll</span>
+    <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
+  </div>
+</footer>
+
+
+  <div class="hover-peek" aria-hidden="true" data-peek><img alt=""></div>
+  <script src="/journal/assets/js/journal.js" defer></script>
+</body>
+</html>
