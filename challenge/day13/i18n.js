@@ -83,7 +83,7 @@
     }
     var btns = document.querySelectorAll(".lang");
     for (var b = 0; b < btns.length; b++) {
-      btns[b].textContent = lang === "ar" ? "English" : "عربي";
+      btns[b].innerHTML = lang === "ar" ? '<span class="l-long">English</span><span class="l-short">EN</span>' : "عربي";
       btns[b].setAttribute("lang", lang === "ar" ? "en" : "ar");
       btns[b].setAttribute("aria-label", lang === "ar" ? "Switch to English" : "التبديل إلى العربية");
     }
