@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="google-site-verification" content="ptOX4Nblk0HEPAUqhB0MfkWI-QZh4OxOJSxmOHCPCws">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17484d">
+<script>
+  /* Set the theme before first paint — no flash. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("journal-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/journal/assets/css/journal.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="describedby" type="text/markdown" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Wellyington — Diario" href="/journal/es/feed.xml">
+<link rel="alternate" hreflang="en" href="https://wellyington.github.io/journal/en/articles/quiet-confidence/">
+<link rel="alternate" hreflang="x-default" href="https://wellyington.github.io/journal/en/articles/quiet-confidence/">
+<link rel="alternate" hreflang="es" href="https://wellyington.github.io/journal/es/articles/confianza-serena/">
+<link rel="alternate" hreflang="pt-BR" href="https://wellyington.github.io/journal/pt/articles/confianca-serena/">
+<link rel="alternate" hreflang="ru" href="https://wellyington.github.io/journal/ru/articles/spokoynaya-uverennost/">
+<link rel="alternate" hreflang="de" href="https://wellyington.github.io/journal/de/articles/ruhige-zuversicht/">
+<script src="/js/consent.js" data-ga="G-4XBY16BPLY" data-bg="rgb(var(--fg))" data-fg="rgb(var(--bg))" defer></script>
+<title>Diseño web para una abogada de familia en Málaga: Julia Crespo Biehler · Wellyington</title>
+<meta name="description" content="Una página de inicio bilingüe programada a medida para Julia Crespo Biehler, abogada de familia en Málaga: áreas de práctica en lenguaje claro, cómo trabaja ...">
+<meta name="keywords" content="diseño web para abogados de familia, web para abogada en Málaga, web bilingüe para despacho de abogados español e inglés, abogada de familia para familias internacionales en España, web para una abogada que no tenía web, web de abogados sin mazos ni balanzas, formulario de contacto que abre WhatsApp, web accesible para un despacho, diseñador web para abogados en la Costa del Sol, reto 100 días 100 webs">
+<meta name="author" content="Wellyington">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://wellyington.github.io/journal/es/articles/confianza-serena/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wellyington — Diario">
+<meta property="og:title" content="Diseño web para una abogada de familia en Málaga: Julia Crespo Biehler">
+<meta property="og:description" content="Una página de inicio bilingüe programada a medida para Julia Crespo Biehler, abogada de familia en Málaga: áreas de práctica en lenguaje claro, cómo trabaja ...">
+<meta property="og:url" content="https://wellyington.github.io/journal/es/articles/confianza-serena/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:image" content="https://wellyington.github.io/images/journal/100-days-day-31/10-landscape.webp">
+<meta property="og:image:alt" content="Portada del caso de estudio de la web de Julia Crespo Biehler: Design Challenge Day 31, Julia Crespo Biehler, Family Lawyer in Málaga, un escritorio con su nombre en una serif grande sobre una línea enredada en verde azulado y menta, y un móvil con el menú blanco abierto.">
+<meta property="article:published_time" content="2026-12-22T22:30:00+01:00">
+<meta property="article:modified_time" content="2026-12-22T22:30:00+01:00">
+<meta property="article:author" content="https://wellyington.github.io/">
+<meta property="article:section" content="100 días">
+<meta property="article:tag" content="diseño web para abogados de familia">
+<meta property="article:tag" content="web para abogada en Málaga">
+<meta property="article:tag" content="web bilingüe para despacho de abogados español e inglés">
+<meta property="article:tag" content="abogada de familia para familias internacionales en España">
+<meta property="article:tag" content="web para una abogada que no tenía web">
+<meta property="article:tag" content="web de abogados sin mazos ni balanzas">
+<meta property="article:tag" content="formulario de contacto que abre WhatsApp">
+<meta property="article:tag" content="web accesible para un despacho">
+<meta property="article:tag" content="diseñador web para abogados en la Costa del Sol">
+<meta property="article:tag" content="reto 100 días 100 webs">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Diseño web para una abogada de familia en Málaga: Julia Crespo Biehler">
+<meta name="twitter:description" content="Una página de inicio bilingüe programada a medida para Julia Crespo Biehler, abogada de familia en Málaga: áreas de práctica en lenguaje claro, cómo trabaja ...">
+<meta name="twitter:image" content="https://wellyington.github.io/images/journal/100-days-day-31/10-landscape.webp">
+<meta name="twitter:image:alt" content="Portada del caso de estudio de la web de Julia Crespo Biehler: Design Challenge Day 31, Julia Crespo Biehler, Family Lawyer in Málaga, un escritorio con su nombre en una serif grande sobre una línea enredada en verde azulado y menta, y un móvil con el menú blanco abierto.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://wellyington.github.io/journal/es/articles/confianza-serena/#article",
+      "url": "https://wellyington.github.io/journal/es/articles/confianza-serena/",
+      "mainEntityOfPage": "https://wellyington.github.io/journal/es/articles/confianza-serena/",
+      "headline": "Diseño web para una abogada de familia en Málaga: Julia Crespo Biehler",
+      "alternativeHeadline": "confianza serena",
+      "description": "Una página de inicio bilingüe programada a medida para Julia Crespo Biehler, abogada de familia en Málaga: áreas de práctica en lenguaje claro, cómo trabaja ...",
+      "inLanguage": "es",
+      "datePublished": "2026-12-22T22:30:00+01:00",
+      "dateModified": "2026-12-22T22:30:00+01:00",
+      "articleSection": "100 días",
+      "keywords": "diseño web para abogados de familia, web para abogada en Málaga, web bilingüe para despacho de abogados español e inglés, abogada de familia para familias internacionales en España, web para una abogada que no tenía web, web de abogados sin mazos ni balanzas, formulario de contacto que abre WhatsApp, web accesible para un despacho, diseñador web para abogados en la Costa del Sol, reto 100 días 100 webs",
+      "image": { "@type": "ImageObject", "url": "https://wellyington.github.io/images/journal/100-days-day-31/10-landscape.webp", "caption": "Portada del caso de estudio de la web de Julia Crespo Biehler: Design Challenge Day 31, Julia Crespo Biehler, Family Lawyer in Málaga, un escritorio con su nombre en una serif grande sobre una línea enredada en verde azulado y menta, y un móvil con el menú blanco abierto." },
+      "about": {
+        "@type": "LegalService",
+        "name": "Julia Crespo Biehler", "url": "https://www.instagram.com/juliacrespobiehlerabogada/", "address": { "@type": "PostalAddress", "addressLocality": "Málaga", "addressCountry": "ES" }
+      },
+      "isPartOf": { "@type": "CreativeWorkSeries", "name": "100 días", "url": "https://wellyington.github.io/journal/es/" },
+      "author": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" },
+      "publisher": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Diario", "item": "https://wellyington.github.io/journal/es/" },
+        { "@type": "ListItem", "position": 2, "name": "confianza serena", "item": "https://wellyington.github.io/journal/es/articles/confianza-serena/" }
+      ]
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body class="layout-article">
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <div class="grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="bar" data-header>
+  <a href="/journal/es/" class="bar-cell bar-brand" aria-label="Wellyington Diario">
+    <span class="wordmark">Wellyington</span>
+    <span class="wordmark-dot" aria-hidden="true"></span>
+    <span class="bar-kicker">/ diario</span>
+  </a>
+
+  <div class="bar-cell bar-ticker">
+    <p class="sr-only">Hora local y en qué estoy trabajando.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" data-marquee><span class="tick tick--home">
+          <span>Estepona</span>
+          <span class="mono" data-clock="Europe/Madrid">--:--:--</span>
+          <span class="dim">CET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>London</span>
+          <span class="mono" data-clock="Europe/London">--:--:--</span>
+          <span class="dim">GMT</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>New York</span>
+          <span class="mono" data-clock="America/New_York">--:--:--</span>
+          <span class="dim">ET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>Dubai</span>
+          <span class="mono" data-clock="Asia/Dubai">--:--:--</span>
+          <span class="dim">GST</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Escribiendo</span><span>notas sobre lanzar en pequeño</span></span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Escuchando</span><span>Wellyington — maquetas de estudio</span></span>
+        <span class="tick-sep">/</span></div>
+    </div>
+  </div>
+
+  <nav class="bar-cell lang-switch" aria-label="Idioma">
+    <a href="/journal/en/articles/quiet-confidence/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/confianza-serena/" hreflang="es" lang="es" data-set-lang="es" aria-current="true" title="Español">ES</a><a href="/journal/pt/articles/confianca-serena/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/spokoynaya-uverennost/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/ruhige-zuversicht/" hreflang="de" lang="de" data-set-lang="de" title="Deutsch">DE</a>
+  </nav>
+
+  <button type="button" class="bar-cell theme-toggle" data-theme-toggle aria-pressed="false"
+          aria-label="Cambiar a tema oscuro" data-label-dark="Cambiar a tema oscuro" data-label-light="Cambiar a tema claro">
+    <span class="roll label"><span class="theme-word" data-light="Claro" data-dark="Oscuro"></span><span class="theme-word" data-light="Claro" data-dark="Oscuro" aria-hidden="true"></span></span>
+    <span class="theme-square" aria-hidden="true"><span></span></span>
+  </button><span class="progress" aria-hidden="true"><span data-progress></span></span></header>
+
+<button type="button" class="menu-btn" data-menu-btn aria-label="Abrir menú" data-label-open="Abrir menú" data-label-close="Cerrar menú" aria-expanded="false" aria-controls="menu">
+  <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+</button>
+
+  <div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Navegación" aria-hidden="true" inert data-menu>
+  <div class="menu-grid">
+    <nav aria-label="Navegación">
+      <p class="label">Navegación</p>
+      <ul class="menu-links"><li>
+          <a href="/journal/es/" class="rollable">
+            <span class="roll"><span>diario.</span><span aria-hidden="true">diario.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/es/archive/" class="rollable">
+            <span class="roll"><span>archivo.</span><span aria-hidden="true">archivo.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/es/about/" class="rollable">
+            <span class="roll"><span>sobre mí.</span><span aria-hidden="true">sobre mí.</span></span>
+          </a>
+        </li><li>
+          <a href="https://wellyington.github.io/es/" target="_blank" rel="noopener" class="rollable">
+            <span class="roll"><span>web principal.</span><span aria-hidden="true">web principal.</span></span>
+          </a>
+        </li></ul>
+    </nav>
+
+    <div class="menu-latest">
+      <p class="label">Últimas entradas</p><ol><li>
+          <a href="/journal/es/articles/confianza-serena/" class="menu-entry">
+            <span class="mono dim">N.º 035</span>
+            <span>confianza serena<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/es/articles/alrededor-de-la-vitrina/" class="menu-entry">
+            <span class="mono dim">N.º 034</span>
+            <span>alrededor de la vitrina<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/es/articles/los-primeros-en-ver-la-luz/" class="menu-entry">
+            <span class="mono dim">N.º 033</span>
+            <span>los primeros en ver la luz<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/es/articles/construido-para-la-oportunidad/" class="menu-entry">
+            <span class="mono dim">N.º 032</span>
+            <span>construido para la oportunidad<span class="dot">.</span></span>
+          </a>
+        </li></ol></div>
+  </div>
+
+  <div class="menu-foot">
+    <nav class="lang-switch lang-switch--menu" aria-label="Idioma"><a href="/journal/en/articles/quiet-confidence/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/confianza-serena/" hreflang="es" lang="es" data-set-lang="es" aria-current="true" title="Español">ES</a><a href="/journal/pt/articles/confianca-serena/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/spokoynaya-uverennost/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/ruhige-zuversicht/" hreflang="de" lang="de" data-set-lang="de" title="Deutsch">DE</a></nav>
+    <a class="label rollable" href="/journal/es/feed.xml"><span class="roll"><span>Feed RSS →</span><span aria-hidden="true">Feed RSS →</span></span></a>
+  </div>
+</div>
+
+
+  <main id="main" tabindex="-1">
+    <article class="entry">
+
+  <div class="rail entry-bar">
+    <a href="/journal/es/" class="entry-cell entry-back rollable"><span class="roll"><span>← diario</span><span aria-hidden="true">← diario</span></span></a>
+    <span class="entry-cell mono">N.º 035</span>
+    <span class="entry-cell label">100 días</span>
+    <time class="entry-cell" datetime="2026-12-22T22:30:00+01:00">22 de diciembre de 2026</time>
+    <span class="entry-cell">16 min de lectura</span>
+  </div>
+
+  <header class="rail entry-head">
+    <h1 class="entry-title">confianza serena<span class="dot">.</span></h1><p class="entry-lede">Día treinta y uno de cien: la primera web de Julia Crespo Biehler, abogada de familia en Málaga, en español y en inglés, con una línea enredada que se deshace poco a poco, tres pasos claros, las preguntas incómodas respondidas de entrada y un formulario que te escribe el WhatsApp.</p></header>
+
+  <div class="rail entry-cover">
+    <div class="cover cover--lg"><img src="https://wellyington.github.io/images/journal/100-days-day-31/10-landscape.webp" alt="Portada del caso de estudio de la web de Julia Crespo Biehler: Design Challenge Day 31, Julia Crespo Biehler, Family Lawyer in Málaga, un escritorio con su nombre en una serif grande sobre una línea enredada en verde azulado y menta, y un móvil con el menú blanco abierto." fetchpriority="high" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>N.º 035</span>
+</div>
+<p class="caption label">Día treinta y uno. Una web para Julia Crespo Biehler.</p></div>
+
+  <div class="rail entry-grid">
+    <aside class="entry-aside" aria-label="en esta página.">
+      <div class="entry-aside-inner">
+        <nav class="toc" data-toc hidden>
+          <p class="label">en esta página.</p>
+          <ol data-toc-list></ol>
+        </nav>
+        <div class="share">
+          <p class="label">compartir.</p>
+          <button type="button" class="share-btn rollable" data-copy-link data-copied="copiado."><span class="roll"><span>copiar enlace</span><span aria-hidden="true">copiar enlace</span></span></button>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://x.com/intent/post?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fes%2Farticles%2Fconfianza-serena%2F&text=confianza+serena"><span class="roll"><span>publicar en X</span><span aria-hidden="true">publicar en X</span></span></a>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fes%2Farticles%2Fconfianza-serena%2F"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="prose" data-prose>
+      <p>El 22 de diciembre publiqué la trigésima primera nota de esta serie, el reto que planteó Ramiah Trask: cien días, cien negocios, cien webs. El día uno fue un constructor familiar de la Marina Alta. <a href="https://wellyington.github.io/journal/es/articles/la-web-antes-del-si/">Esa página está aquí.</a> El día dos, un teatro de Málaga. <a href="https://wellyington.github.io/journal/es/articles/sitio-para-toda-la-temporada/">Esa está aquí.</a> El día tres, un restaurante familiar de Estepona. <a href="https://wellyington.github.io/journal/es/articles/un-sitio-en-la-mesa-larga/">Esa está aquí.</a> El día cuatro, una consultora inmobiliaria privada de Málaga. <a href="https://wellyington.github.io/journal/es/articles/criterio-antes-que-volumen/">Esa está aquí.</a> El día cinco, un restaurante de menús degustación en Motril. <a href="https://wellyington.github.io/journal/es/articles/tan-cuidada-como-la-cocina/">Esa está aquí.</a> El día seis, un asador de pollos de Estepona. <a href="https://wellyington.github.io/journal/es/articles/del-mostrador-a-la-comanda/">Esa está aquí.</a> El día siete, un hotel familiar en Kavos, Corfú. <a href="https://wellyington.github.io/journal/es/articles/la-misma-piscina-de-noche/">Esa está aquí.</a> El día ocho, tres casas en el centro histórico de Málaga. <a href="https://wellyington.github.io/journal/es/articles/tres-casas-una-sola-puerta/">Esa está aquí.</a> El día nueve, una agencia de modelos de Marbella y Londres. <a href="https://wellyington.github.io/journal/es/articles/que-hablen-las-fotografias/">Esa está aquí.</a> El día diez, un estudio de Pilates de Marbella. <a href="https://wellyington.github.io/journal/es/articles/calidad-antes-que-modas/">Esa está aquí.</a> El día once, una asistente virtual de Leeds. <a href="https://wellyington.github.io/journal/es/articles/cada-cosa-en-su-sitio/">Esa está aquí.</a> El día doce, un beach club de Estepona. <a href="https://wellyington.github.io/journal/es/articles/un-dia-entero-junto-al-mar/">Esa está aquí.</a> El día trece, una agencia creativa de Riad y Fujairah. <a href="https://wellyington.github.io/journal/es/articles/una-marca-en-movimiento/">Esa está aquí.</a> El día catorce, un instalador de aire acondicionado de Estepona. <a href="https://wellyington.github.io/journal/es/articles/disenar-el-aire/">Esa está aquí.</a> El día quince, un DJ de Málaga. <a href="https://wellyington.github.io/journal/es/articles/orden-en-la-mezcla/">Esa está aquí.</a> El día dieciséis, una boutique de chocolate belga en Marbella. <a href="https://wellyington.github.io/journal/es/articles/al-peso-a-mano/">Esa está aquí.</a> El día diecisiete, una inmobiliaria de São José dos Pinhais, en Brasil. <a href="https://wellyington.github.io/journal/es/articles/la-direccion-correcta/">Esa está aquí.</a> El día dieciocho, un servicio de chófer privado en Marbella. <a href="https://wellyington.github.io/journal/es/articles/llegar-sin-prisa/">Esa está aquí.</a> El día diecinueve, una pequeña tienda de ropa vaquera por encargo. <a href="https://wellyington.github.io/journal/es/articles/mucho-de-salvaje/">Esa está aquí.</a> El día veinte, un equipo de anfitriones que cuida nueve casas vacacionales entre Marbella y Estepona. <a href="https://wellyington.github.io/journal/es/articles/como-en-casa/">Esa está aquí.</a> El día veintiuno, una empresa que limpia edificios altos con drones. <a href="https://wellyington.github.io/journal/es/articles/sin-andamios/">Esa está aquí.</a> El día veintidós, un instalador solar de Fuengirola que no tenía web. <a href="https://wellyington.github.io/journal/es/articles/luz-solar-a-medida/">Esa está aquí.</a> El día veintitrés, un proveedor de elevadores y equipamiento de taller de Dandenong, en Australia. <a href="https://wellyington.github.io/journal/es/articles/talleres-que-no-paran/">Esa está aquí.</a> El día veinticuatro, una constructora familiar de Xàbia, en la Marina Alta. <a href="https://wellyington.github.io/journal/es/articles/construimos-tu-vision/">Esa está aquí.</a> El día veinticinco, un estudio de marca y web de St Helier, en Jersey. <a href="https://wellyington.github.io/journal/es/articles/marcas-que-se-quedan/">Esa está aquí.</a> El día veintiséis, un club underground en el casco antiguo de Málaga. <a href="https://wellyington.github.io/journal/es/articles/una-sala-oscura/">Esa está aquí.</a> El día veintisiete, una empresa de automoción de Lusaka, en Zambia. <a href="https://wellyington.github.io/journal/es/articles/moviendo-zambia/">Esa está aquí.</a> El día veintiocho, una autoridad pública que restaura un edificio emblemático en el Central District de Seattle. <a href="https://wellyington.github.io/journal/es/articles/construido-para-la-oportunidad/">Esa está aquí.</a> El día veintinueve, el ayuntamiento de la ciudad más oriental de Gran Bretaña. <a href="https://wellyington.github.io/journal/es/articles/los-primeros-en-ver-la-luz/">Esa está aquí.</a> El día treinta, una cafetería del puerto de Estepona conocida por su tarta de queso casera. <a href="https://wellyington.github.io/journal/es/articles/alrededor-de-la-vitrina/">Esa está aquí.</a></p>
+
+<p>Hoy el reto sigue la costa hasta Málaga, hasta una abogada. Julia Crespo Biehler es abogada de familia, con despacho en la avenida Manuel Agustín Heredia y colegiada en el Ilustre Colegio de Abogados de Málaga. Lleva divorcios, custodias, pensiones y esos casos en los que una misma familia vive repartida entre dos países, y trabaja en español y en inglés. No tenía web. Lo que tenía era una cuenta de Instagram, <a href="https://www.instagram.com/juliacrespobiehlerabogada/">@juliacrespobiehlerabogada</a>, con nueve publicaciones.</p>
+
+<p>La web está aquí: <a href="https://wellyington.github.io/challenge/day31/">Julia Crespo Biehler, día treinta y uno</a>.</p>
+
+<h2 id="nadie-llega-tranquilo">nadie llega tranquilo</h2>
+
+<p>Cuando publiqué esta, escribí que sus clientes no llegan tranquilos. Esa frase decidió casi todo en la página.</p>
+
+<p>Piensa en quién busca una abogada de familia. No alguien que pasea por internet un domingo por la tarde. Alguien cuyo matrimonio se acaba, o que lleva tres semanas sin ver a sus hijos, o cuya expareja se ha llevado a los niños a otro país. Muchas veces busca de noche. Muchas veces busca en un segundo idioma, porque vino aquí por amor o por trabajo y los papeles de una separación están en español. Tiene miedo, está cansado y está intentando entender palabras como «modificación de medidas».</p>
+
+<p>La mayoría de webs de abogados no están hechas para esa persona. Están hechas para parecer poderosas. Un mazo. Una fila de libros encuadernados en piel. Una balanza. Un titular sobre ganar. Frases como «defensa contundente» o «resultados probados». Puede que le vaya bien a un gran despacho mercantil. A una madre que intenta saber si puede llevarse a su hija al extranjero por Navidad le dice algo muy claro: esto va a ser una pelea, y va a salir caro.</p>
+
+<p>Así que me puse el encargo contrario. Nada de mazos. Nada de promesas de ganar. Confianza serena. Una página que baje la temperatura, explique las cosas como lo haría una persona y haga pequeño el primer paso.</p>
+
+<p>Su propio encargo ayudó. Tranquila, cuidada, humana. Su logo real, verde azulado y gris, con la barra entre los dos apellidos. Una paleta de negro, gris carbón, verde azulado, menta y un blanco cálido. Su retrato en la sección sobre ella, y otras imágenes relacionadas con su trabajo. Y una regla que aplico en cada web de este reto, pero que en una abogada importa todavía más: nada inventado. Ni años de experiencia que no me dio, ni precios, ni testimonios, ni porcentajes de éxito.</p>
+
+<p><img src="/images/journal/100-days-day-31/01-cover.webp" alt="Design Challenge Day 31: Julia Crespo Biehler, Family Lawyer in Málaga. Un escritorio y un móvil con la portada: su nombre en una serif grande, una línea enredada en verde azulado y menta que cruza la página, Abogada de Familia en Málaga y dos botones, con etiquetas de Málaga, derecho de familia, inglés y español, y el número de colegiada 5757." />
+<em>Día treinta y uno: una abogada de familia en Málaga, y una línea que se deshace.</em></p>
+
+<h2 id="una-línea-que-se-deshace">una línea que se deshace</h2>
+
+<p>La portada está casi vacía, a propósito. Blanco cálido. Su nombre, grande, en una serif con mucha historia: Julia, y debajo, Crespo Biehler. Debajo, más pequeño: abogada de familia en Málaga. Tres notas cortas: familia internacional, atención cercana y personalizada, English spoken. Y dos botones, uno oscuro y otro con borde: pedir una primera consulta, y áreas de práctica.</p>
+
+<p>Por el centro de la página corre una línea. En realidad, dos líneas, una verde azulada y otra menta, una junto a la otra. A la derecha están enredadas en un nudo: bucles sobre bucles, cruzándose una y otra vez, como se ve la vida de una familia cuando se está rompiendo. Al llegar, las líneas se dibujan solas en poco más de dos segundos. Después, en el ordenador, empiezan a moverse. Muy despacio, durante unos veinte segundos, el nudo se afloja. Los bucles se hacen más pequeños. Las dos líneas se separan, encuentran su propio camino y acaban corriendo tranquilas, una junto a la otra, de lado a lado de la página.</p>
+
+<p>Esa es toda la idea de la web en un solo dibujo. Dos personas que estaban enredadas, separadas sin desgarrarse, cada una con una línea clara por delante. Y es también lo que hace una buena abogada de familia. No corta el nudo. Lo desenreda.</p>
+
+<p>Hacer scroll hace lo mismo: cuando la portada sale de la pantalla, el nudo se afloja con ella, así que incluso quien baja enseguida ve cómo las líneas se calman.</p>
+
+<p>La versión en movimiento usa Three.js, con dos cintas finas y un filo del color de la página detrás de cada una, para que donde un hilo pasa sobre el otro quede un pequeño hueco, como en un hilo de verdad. Pero solo se carga donde compensa: en el ordenador, cuando la página ya ha terminado de cargar, y no si has pedido a tu dispositivo que reduzca el movimiento o tienes activado el ahorro de datos. En el móvil, el mismo nudo es un dibujo fijo que se traza una vez y se queda. Y en la esquina superior hay un pequeño botón de «pausar animación», porque a algunas personas les cuesta ver cosas en movimiento, y alguien que lo está pasando mal nunca debería tener que aguantar una animación que no ha pedido.</p>
+
+<h2 id="áreas-de-práctica-explicadas-como-una-persona">áreas de práctica, explicadas como una persona</h2>
+
+<p>La primera sección va sobre un fondo menta suave: áreas de práctica. Cada familia llega con una historia distinta. Estas son las materias en las que puedo ayudarte.</p>
+
+<p>Tres tarjetas, cada una con una foto, un título corto, una frase y una lista.</p>
+
+<p>Derecho de Familia, sobre una foto en blanco y negro de las manos de una familia, unas sobre otras, con la manita de un niño entre ellas. Cuando la convivencia cambia y hay que ordenar lo que viene después, sobre todo si hay hijos. Divorcios, custodia, régimen de visitas, pensiones, modificación de medidas.</p>
+
+<p>Familia Internacional, en una tarjeta gris carbón, sobre un pasaporte abierto con sellos de varios países. Cuando en una misma familia hay más de un país, más de un idioma o más de una ley. Divorcios internacionales, sustracción de menores, reconocimiento de sentencias extranjeras. Y al pie de la tarjeta, en verde azulado: en español y en inglés.</p>
+
+<p>Penal Familiar y Violencia de Género, sobre una foto en la que solo hay luz de ventana sobre una pared clara. Cuando lo primero es estar a salvo y entender, con calma, qué pasos existen. Protección, órdenes de alejamiento, acompañamiento integral.</p>
+
+<p>Esa tercera foto fue la decisión más difícil de la web. Todos los bancos de imágenes tienen fotos para este tema, y la mayoría son terribles: una mano levantada, una mujer en un rincón, un moratón. Nadie que lo esté viviendo necesita ver eso en la web de su abogada. Así que la tarjeta enseña luz entrando por una ventana. Dice: hay una salida de esta habitación, sin enseñar la habitación.</p>
+
+<p>Las frases importan tanto como las fotos. Ninguna usa lenguaje jurídico para sonar importante. «Cuando la convivencia cambia» en lugar de «procedimientos matrimoniales». «Cuando lo primero es estar a salvo» en lugar de «víctimas de violencia de género». Los términos jurídicos están, en las listas, porque la gente los busca. Pero lo primero que lees en cada tarjeta es tu situación, contada como la contarías tú.</p>
+
+<p><img src="/images/journal/100-days-day-31/03-practice-areas.webp" alt="Las áreas de práctica en un móvil y dos escritorios: Every family arrives with a different story, tres tarjetas para derecho de familia, familia internacional en gris carbón, y penal familiar y violencia de género, cada una con foto, una frase y una lista de materias." />
+<em>Tres tarjetas. Primero tu situación, debajo los términos jurídicos.</em></p>
+
+<p><img src="/images/journal/100-days-day-31/04-international.webp" alt="La tarjeta de familia internacional en un móvil, sobre la foto de un pasaporte abierto con sellos: más de un país, más de un idioma o más de una ley, con divorcios internacionales, sustracción de menores y reconocimiento de sentencias extranjeras, y En español y en inglés; y la sección Cómo trabajo en dos escritorios." />
+<em>Más de un país, más de un idioma.</em></p>
+
+<h2 id="cómo-trabajo-primero-escuchar">cómo trabajo: primero escuchar</h2>
+
+<p>Después, una sección blanca con una promesa arriba: desde el primer día sabrás en qué punto estás y qué viene después.</p>
+
+<p>Tres pasos, cada uno con un pequeño dibujo de las mismas dos líneas. Bajo el primero, las líneas forman un nudo apretado. Bajo el segundo, el nudo está más suelto. Bajo el tercero, las líneas van rectas y tranquilas. Puedes seguir el desenredo de izquierda a derecha, o de arriba abajo en el móvil, y los dibujos se trazan solos cuando llegas a ellos.</p>
+
+<p>Uno: primera consulta. Me cuentas lo que ocurre y yo escucho. Sin compromiso. Dos: estrategia clara. Recibes tus opciones y los costes por escrito, antes de decidir nada. Tres: acompañamiento. Hablas directamente conmigo, no con un call center.</p>
+
+<p>Cada una de esas frases responde a un miedo. ¿Me van a empujar a algo? Sin compromiso. ¿Cuánto me va a costar? Por escrito, antes de decidir. ¿Me van a pasar a un ayudante que no conoce mi caso? Hablas conmigo. La gente que tiene miedo a los abogados tiene miedo, sobre todo, a esas tres cosas, y la página lo dice en tres frases cortas.</p>
+
+<p><img src="/images/journal/100-days-day-31/05-how-i-work.webp" alt="Cómo trabajo en un móvil y dos escritorios: desde el primer día sabrás en qué punto estás y qué viene después, tres pasos con dibujos de dos líneas que van de enredadas a rectas, primera consulta, estrategia clara y acompañamiento, y la sección Sobre Julia." />
+<em>Tres pasos, y el nudo aflojándose bajo cada uno.</em></p>
+
+<h2 id="sobre-julia">sobre Julia</h2>
+
+<p>La sección sobre ella divide la pantalla. A un lado, su retrato: sonriendo, sentada a una mesa en una oficina luminosa, con la ciudad detrás de la ventana. Al otro, un panel menta con sus palabras.</p>
+
+<p>Soy abogada en Málaga y trabajo con familias, también con las que viven entre dos países. Ofrezco una atención cercana y personalizada: tratas conmigo de principio a fin, en español o en inglés, y te explico cada paso con palabras que se entienden.</p>
+
+<p>Y bajo una línea fina, el único dato que la gente debería poder comprobar: colegiada nº 5757 del Ilustre Colegio de Abogados de Málaga.</p>
+
+<p>Nada más. Ni lista de premios, ni «más de veinte años de experiencia», ni frases de clientes. No me los dio, y no los iba a inventar. En una abogada, el número de colegiada hace más que todo eso. Es lo que un cliente prudente, o su familia, va a buscar de verdad.</p>
+
+<p><img src="/images/journal/100-days-day-31/06-about.webp" alt="La sección Sobre Julia en un móvil y dos escritorios: su retrato junto a un panel menta, soy abogada en Málaga y trabajo con familias, también con las que viven entre dos países, y el número de colegiada 5757 del Colegio de Abogados de Málaga; y el principio de las preguntas frecuentes." />
+<em>Un retrato, dos párrafos y un número de colegiada.</em></p>
+
+<h2 id="las-preguntas-incómodas-primero">las preguntas incómodas, primero</h2>
+
+<p>Las preguntas frecuentes son cuatro, y son las que da vergüenza hacer por teléfono.</p>
+
+<p>¿La primera consulta tiene coste? La respuesta no inventa un precio. Dice: consúltame y te lo confirmo antes de reservar, para que lo sepas de antemano. ¿Atiendes en inglés? Sí: puedes escribirme y hablar conmigo en español o en inglés, como te resulte más cómodo. ¿Dónde está el despacho? En Málaga capital, avenida Manuel Agustín Heredia 2, con un enlace que abre el mapa. ¿Puedo hacer la primera reunión por videollamada? Indícamelo cuando me escribas, junto con el lugar desde el que te conectarías, y te confirmo cómo podemos hacerlo.</p>
+
+<p>Cada respuesta se abre bajo su pregunta y se vuelve a cerrar a su propia altura, con suavidad. Y por detrás, sus datos están escritos en la página en el formato que leen los buscadores para un servicio jurídico: nombre, dirección, teléfono, correo, los idiomas en los que trabaja y su número de colegiada.</p>
+
+<p><img src="/images/journal/100-days-day-31/07-faq.webp" alt="Las preguntas frecuentes en un móvil y dos escritorios: si la primera consulta tiene coste, si atiende en inglés, dónde está el despacho y si la primera reunión puede ser por videollamada, sobre la sección de contacto en gris carbón." />
+<em>Cuatro preguntas que cuesta hacer en voz alta.</em></p>
+
+<h2 id="unas-líneas-bastan-para-empezar">unas líneas bastan para empezar</h2>
+
+<p>La sección de contacto es gris carbón, la parte más oscura de la página, y la más tranquila. Contacto. Escríbeme cuando te venga bien. Unas líneas bastan para empezar.</p>
+
+<p>A la izquierda, todo lo que necesitas para llegar a ella, cada dato con una pequeña etiqueta menta: teléfono y WhatsApp, +34 646 731 421; su correo; la dirección del despacho; y su Instagram. Después, bajo una línea fina, una frase en texto normal, con el número subrayado y que se puede pulsar: si estás en peligro, llama al 112.</p>
+
+<p>Pensé mucho en esa línea. En la mayoría de webs sería extraña. En la web de una abogada que lleva casos de violencia de género, lo extraño sería no ponerla. No grita. No es roja. No lleva icono. Está donde la verá quien la necesite, y donde quien no la necesite pasará de largo. Eso es lo que significa discreta aquí.</p>
+
+<p>A la derecha, una tarjeta blanca con un formulario corto: cuéntame qué ocurre. Nombre. Correo electrónico o teléfono. Asunto, opcional. Mensaje. Y un botón oscuro: abrir en WhatsApp.</p>
+
+<p>El formulario no envía nada a ningún sitio. Al pulsar el botón, comprueba que el nombre, el contacto y el mensaje están rellenos y que el correo o el teléfono parecen reales. Después abre WhatsApp con tu mensaje ya escrito, dirigido a Julia, con tu nombre y cómo contactarte arriba. Nada se envía hasta que tú lo envíes desde WhatsApp. La línea bajo el botón lo dice exactamente así.</p>
+
+<p>Es una decisión deliberada. Mucha gente en la situación de sus clientes tiene cuidado con lo que envía y con dónde queda guardado. Un formulario que guarda su historia en un servidor sin decir nada es lo último que hay que darles. Este les deja el control: ven el mensaje entero, en una aplicación que ya usan, antes de que salga.</p>
+
+<p><img src="/images/journal/100-days-day-31/08-contact.webp" alt="El contacto en un móvil y dos escritorios: Contacto, escríbeme cuando te venga bien, teléfono y WhatsApp, correo, despacho, Instagram, la línea Si estás en peligro, llama al 112, y la tarjeta blanca del formulario Cuéntame qué ocurre." />
+<em>Todas las formas de llegar a ella, y una línea tranquila sobre el 112.</em></p>
+
+<p><img src="/images/journal/100-days-day-31/09-form.webp" alt="El formulario en un móvil y un escritorio: nombre, correo o teléfono, asunto, mensaje y el botón Abrir en WhatsApp, con la nota de que WhatsApp se abrirá con el mensaje ya escrito y nada se envía hasta que lo envíes desde allí." />
+<em>El formulario escribe el mensaje. Tú decides cuándo enviarlo.</em></p>
+
+<h2 id="primero-en-español-siempre-en-inglés">primero en español, siempre en inglés</h2>
+
+<p>La web se abre en español, porque es una abogada española en Málaga y la mayoría de sus clientes buscarán en español. Un pequeño selector ES / EN en la cabecera, y Español / English al pie del menú del móvil, cambia cada palabra de la página, también los mensajes de WhatsApp que escriben los botones. La web recuerda tu elección. Y un enlace con ?lang=en al final se abre directamente en inglés, así Julia puede mandárselo a un cliente que habla inglés y no verá ni una palabra que no entienda.</p>
+
+<p>En el móvil, el menú es un panel blanco a pantalla completa con cinco enlaces grandes en serif, áreas de práctica, cómo trabajo, sobre Julia, preguntas y contacto, el logo arriba y el idioma abajo. Mientras está abierto, la página de detrás no se puede tocar, y Escape lo cierra.</p>
+
+<p><img src="/images/journal/100-days-day-31/02-menu.webp" alt="El menú en el móvil: un panel blanco a pantalla completa con el logo de Crespo Biehler, un botón para cerrar, cinco enlaces grandes en serif de áreas de práctica a contacto, y Español e English abajo." />
+<em>Cinco enlaces, y el idioma al alcance del pulgar.</em></p>
+
+<h2 id="los-detalles">los detalles</h2>
+
+<p>Los colores son los suyos: un blanco cálido que casi es rosado, gris carbón, negro para los botones más fuertes, un verde azulado profundo sacado de su logo y un menta suave para las secciones que necesitan sentirse más ligeras. Los títulos van en Ibarra Real Nova, una serif recuperada de una tipografía española del siglo XVIII, con el peso de algo impreso. Todo lo demás va en Hanken Grotesk, una sans limpia que se lee bien en una pantalla pequeña.</p>
+
+<p>El movimiento es discreto. Los títulos suben a su sitio línea a línea. Las secciones aparecen suavemente al llegar a ellas. Los enlaces internos se deslizan hasta su sección y se detienen en cuanto tocas la pantalla o la rueda, así que la página nunca pelea contigo. La sección que estás leyendo se subraya en la cabecera. Si has pedido a tu dispositivo que reduzca el movimiento, todo se apaga y el nudo es un dibujo fijo. Hay un enlace para saltar al contenido, todos los botones funcionan con el teclado y el formulario te dice con claridad, en tu idioma, qué campo hay que corregir.</p>
+
+<p>A principios de mes, en una broma larga titulada <a href="https://wellyington.github.io/journal/es/articles/toda-web-empieza-con-un-cubo/">toda web empieza con un cubo</a>, escribí que el 3D en una web siempre tiene que cumplir una función. Esta es la función más discreta que le he dado en treinta y un días: dos líneas que se sueltan, muy despacio. Y en el móvil, se aparta del todo.</p>
+
+<h2 id="qué-es-la-web-y-qué-viene-después">qué es la web, y qué viene después</h2>
+
+<p>Todo lo que hay en la página es suyo: su nombre, su logo, su retrato, sus áreas de práctica, su número de colegiada, su dirección, su teléfono, su correo, su Instagram. Los textos están escritos a partir de lo que me contó y de cómo trabaja. No añadí ningún precio, ningún número de años, ningún testimonio ni ningún resultado. Donde un dato no estaba, como el coste de la primera consulta, la página lo dice y te explica cómo saberlo.</p>
+
+<p>No tengo cifras de visitas, mensajes ni consultas, y no voy a inventarlas. Julia no tiene web hoy, así que no hay nada con qué compararla. Para terminarla, los siguientes pasos serían: llevarla a su propio dominio, que su correo ya deja ver; añadir el aviso legal y la política de privacidad que necesita la web de un despacho en España; escribir una página más completa para cada área de práctica, en los dos idiomas, para que cada una pueda encontrarse por separado; y dar de alta su despacho en Google Maps con los mismos datos, para que el enlace del mapa y los resultados de búsqueda coincidan. Si eres profesional y te preguntas por qué tu propia web no te trae clientes, hace un tiempo escribí <a href="https://wellyington.github.io/journal/es/articles/por-que-tu-web-no-consigue-clientes/">diez razones</a>, y la primera habla de a quién le estás hablando de verdad.</p>
+
+<h2 id="treinta-y-una-hechas">treinta y una hechas</h2>
+
+<p>La web de una abogada de familia no debería parecer un juzgado. Debería parecer la primera conversación tranquila después de una semana mala: alguien que escucha, explica, te dice lo que va a costar y te da una forma de contactarla que controlas tú.</p>
+
+<p>Esta lo hace, en dos idiomas, con un nudo que se deshace mientras lees.</p>
+
+<p>Soy diseñador web en Estepona, en la Costa del Sol, y diseño y construyo webs para negocios y profesionales de España y otros países. Si esto se parece a tu despacho, escríbeme desde <a href="https://wellyington.github.io/es/">la web principal</a>. Cuéntame a qué te dedicas y dónde, y te contestaré en un lenguaje claro. La web está <a href="https://wellyington.github.io/challenge/day31/">aquí</a>, y Julia Crespo Biehler está en Instagram <a href="https://www.instagram.com/juliacrespobiehlerabogada/">aquí</a>. Treinta y una hechas, quedan sesenta y nueve.</p>
+
+      <p class="fin" aria-label="Fin de la entrada">fin.</p>
+    </div>
+  </div><div class="rail entry-tags">
+    <span class="label">archivado en</span>
+    <ul class="chips"><li>100 días</li><li>caso de estudio</li><li>abogada</li><li>derecho de familia</li><li>diseño web</li></ul>
+  </div><nav class="rail pager" aria-label="más entradas."><a class="pager-cell rollable" href="/journal/es/articles/alrededor-de-la-vitrina/">
+      <span class="label">← anterior</span>
+      <span class="pager-title">alrededor de la vitrina<span class="dot">.</span></span>
+    </a><span class="pager-cell pager-cell--next pager-cell--empty"><span class="label">la última entrada.</span></span></nav>
+</article><section class="section section--last" aria-labelledby="more-title">
+  <div class="rail section-head">
+    <span class="label">Sigue leyendo</span>
+    <h2 id="more-title" class="h-section">más entradas.</h2>
+  </div>
+  <div class="rail">
+    <ul class="cards"><li class="card"><a href="/journal/es/articles/alrededor-de-la-vitrina/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-30/10-landscape.webp" alt="Portada del caso de estudio de la web de Umami22: Design Challenge Day 30, Umami22, Coffee, brunch and pastry, un escritorio con una tarta de queso casera dentro de un halo ámbar sobre verde profundo y un móvil con la carta abierta en los precios del café." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>N.º 034</span>
+</div>
+<span class="label">100 días · 20.12.26</span><span class="card-title">alrededor de la vitrina<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/es/articles/los-primeros-en-ver-la-luz/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-29/10-landscape.webp" alt="Portada del caso de estudio de la web de Lowestoft Town Council: Design Challenge Day 29, Lowestoft Town Council, First to the light, un escritorio con el titular Working for a brighter Lowestoft junto a la foto de un lago de barcas y el amanecer y el atardecer de hoy, y un móvil con el menú verde oscuro abierto." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>N.º 033</span>
+</div>
+<span class="label">100 días · 19.12.26</span><span class="card-title">los primeros en ver la luz<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/es/articles/construido-para-la-oportunidad/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-28/10-landscape.webp" alt="Portada del caso de CDCPDA: Design Challenge Day 28, CDCPDA, Restored for the Central District, un ordenador con la fachada ilustrada en verde y plata del McKinney Center, de seis plantas, bajo el titular Built for opportunity in 1974, y un móvil con el menú abierto y un botón Donate en latón." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>N.º 032</span>
+</div>
+<span class="label">100 días · 17.12.26</span><span class="card-title">construido para la oportunidad<span class="dot">.</span></span></a></li></ul>
+  </div>
+</section>
+  </main>
+
+  <footer class="foot"><div class="foot-banner">
+    <img src="/images/footer-city.webp" alt="" loading="lazy" decoding="async">
+    <p class="label">Independiente por diseño · Escrito en público</p>
+  </div><nav class="foot-nav" aria-label="Footer"><a href="/journal/es/" class="rollable"><span class="roll"><span>diario</span><span aria-hidden="true">diario</span></span>
+    </a><a href="/journal/es/archive/" class="rollable"><span class="roll"><span>archivo</span><span aria-hidden="true">archivo</span></span>
+    </a><a href="/journal/es/about/" class="rollable"><span class="roll"><span>sobre mí</span><span aria-hidden="true">sobre mí</span></span>
+    </a><a href="https://wellyington.github.io/es/" target="_blank" rel="noopener" class="rollable"><span class="roll"><span>web principal</span><span aria-hidden="true">web principal</span></span>
+    </a></nav>
+
+  <div class="rail rail--light">
+    <div class="foot-cols">
+      <div class="foot-col">
+        <p class="label">en otros sitios</p>
+        <ul class="foot-social"><li><a href="https://x.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>X</span><span aria-hidden="true">X</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://instagram.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>Instagram</span><span aria-hidden="true">Instagram</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://www.linkedin.com/in/wellyington/" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="/journal/es/feed.xml" class="rollable"><span class="roll"><span>RSS</span><span aria-hidden="true">RSS</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-col--right">
+        <p class="label">escríbeme</p>
+        <a class="foot-mail" href="mailto:welly.almeida@gmail.com">welly.almeida@gmail.com</a>
+        <p class="foot-small">Leo todas las respuestas. Todas.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="wordmark-xl" aria-hidden="true">Wellyington</p><nav class="foot-legal" aria-label="Legal">
+    <a href="/es/privacidad/">Privacidad</a>
+    <a href="/es/cookies/">Cookies</a>
+    <a href="/es/aviso-legal/">Aviso legal</a>
+    <a href="#" data-cookie-settings>Configurar cookies</a>
+  </nav>
+
+  <div class="foot-colophon">
+    <span>© 2026 Wellyington</span>
+    <span>Compuesto en Space Grotesk · Hecho con Jekyll</span>
+    <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
+  </div>
+</footer>
+
+
+  <div class="hover-peek" aria-hidden="true" data-peek><img alt=""></div>
+  <script src="/journal/assets/js/journal.js" defer></script>
+</body>
+</html>
