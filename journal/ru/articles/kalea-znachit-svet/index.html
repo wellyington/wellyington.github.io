@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="google-site-verification" content="ptOX4Nblk0HEPAUqhB0MfkWI-QZh4OxOJSxmOHCPCws">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17484d">
+<script>
+  /* Set the theme before first paint — no flash. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("journal-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/journal/assets/css/journal.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="describedby" type="text/markdown" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Wellyington — Журнал" href="/journal/ru/feed.xml">
+<link rel="alternate" hreflang="en" href="https://wellyington.github.io/journal/en/articles/kalea-means-light/">
+<link rel="alternate" hreflang="x-default" href="https://wellyington.github.io/journal/en/articles/kalea-means-light/">
+<link rel="alternate" hreflang="es" href="https://wellyington.github.io/journal/es/articles/kalea-significa-luz/">
+<link rel="alternate" hreflang="pt-BR" href="https://wellyington.github.io/journal/pt/articles/kalea-significa-luz/">
+<link rel="alternate" hreflang="ru" href="https://wellyington.github.io/journal/ru/articles/kalea-znachit-svet/">
+<link rel="alternate" hreflang="de" href="https://wellyington.github.io/journal/de/articles/kalea-heisst-licht/">
+<script src="/js/consent.js" data-ga="G-4XBY16BPLY" data-bg="rgb(var(--fg))" data-fg="rgb(var(--bg))" defer></script>
+<title>Сайт для стоматологической клиники в Эстепоне: Clínica Kalèa · Wellyington</title>
+<meta name="description" content="Двуязычная главная страница, написанная с нуля для Clínica Kalèa, стоматологической и эстетической клиники в Эстепоне: свет сквозь мелкую воду на первом экра...">
+<meta name="keywords" content="сайт для стоматологической клиники, сайт стоматологии в Эстепоне, сайт клиники эстетической медицины, двуязычный сайт стоматологии испанский и английский, сайт стоматологии с записью через WhatsApp, запись через Doctoralia на сайте клиники, честные тексты для сайта стоматологии, световой эффект на Three.js на сайте, веб-дизайнер для клиник на Коста-дель-Соль, челлендж 100 дней 100 сайтов">
+<meta name="author" content="Wellyington">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://wellyington.github.io/journal/ru/articles/kalea-znachit-svet/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wellyington — Журнал">
+<meta property="og:title" content="Сайт для стоматологической клиники в Эстепоне: Clínica Kalèa">
+<meta property="og:description" content="Двуязычная главная страница, написанная с нуля для Clínica Kalèa, стоматологической и эстетической клиники в Эстепоне: свет сквозь мелкую воду на первом экра...">
+<meta property="og:url" content="https://wellyington.github.io/journal/ru/articles/kalea-znachit-svet/">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:image" content="https://wellyington.github.io/images/journal/100-days-day-32/10-landscape.webp">
+<meta property="og:image:alt" content="Обложка кейса сайта Clínica Kalèa: Design Challenge Day 32, Clínica Kalèa, Smile with Kalèa, компьютер с крупным логотипом антиквой на фоне мягкого пастельного света и четырьмя членами команды и телефон с открытым меню.">
+<meta property="article:published_time" content="2026-12-23T20:30:00+01:00">
+<meta property="article:modified_time" content="2026-12-23T20:30:00+01:00">
+<meta property="article:author" content="https://wellyington.github.io/">
+<meta property="article:section" content="100 дней">
+<meta property="article:tag" content="сайт для стоматологической клиники">
+<meta property="article:tag" content="сайт стоматологии в Эстепоне">
+<meta property="article:tag" content="сайт клиники эстетической медицины">
+<meta property="article:tag" content="двуязычный сайт стоматологии испанский и английский">
+<meta property="article:tag" content="сайт стоматологии с записью через WhatsApp">
+<meta property="article:tag" content="запись через Doctoralia на сайте клиники">
+<meta property="article:tag" content="честные тексты для сайта стоматологии">
+<meta property="article:tag" content="световой эффект на Three.js на сайте">
+<meta property="article:tag" content="веб-дизайнер для клиник на Коста-дель-Соль">
+<meta property="article:tag" content="челлендж 100 дней 100 сайтов">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Сайт для стоматологической клиники в Эстепоне: Clínica Kalèa">
+<meta name="twitter:description" content="Двуязычная главная страница, написанная с нуля для Clínica Kalèa, стоматологической и эстетической клиники в Эстепоне: свет сквозь мелкую воду на первом экра...">
+<meta name="twitter:image" content="https://wellyington.github.io/images/journal/100-days-day-32/10-landscape.webp">
+<meta name="twitter:image:alt" content="Обложка кейса сайта Clínica Kalèa: Design Challenge Day 32, Clínica Kalèa, Smile with Kalèa, компьютер с крупным логотипом антиквой на фоне мягкого пастельного света и четырьмя членами команды и телефон с открытым меню.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://wellyington.github.io/journal/ru/articles/kalea-znachit-svet/#article",
+      "url": "https://wellyington.github.io/journal/ru/articles/kalea-znachit-svet/",
+      "mainEntityOfPage": "https://wellyington.github.io/journal/ru/articles/kalea-znachit-svet/",
+      "headline": "Сайт для стоматологической клиники в Эстепоне: Clínica Kalèa",
+      "alternativeHeadline": "kalèa значит свет",
+      "description": "Двуязычная главная страница, написанная с нуля для Clínica Kalèa, стоматологической и эстетической клиники в Эстепоне: свет сквозь мелкую воду на первом экра...",
+      "inLanguage": "ru",
+      "datePublished": "2026-12-23T20:30:00+01:00",
+      "dateModified": "2026-12-23T20:30:00+01:00",
+      "articleSection": "100 дней",
+      "keywords": "сайт для стоматологической клиники, сайт стоматологии в Эстепоне, сайт клиники эстетической медицины, двуязычный сайт стоматологии испанский и английский, сайт стоматологии с записью через WhatsApp, запись через Doctoralia на сайте клиники, честные тексты для сайта стоматологии, световой эффект на Three.js на сайте, веб-дизайнер для клиник на Коста-дель-Соль, челлендж 100 дней 100 сайтов",
+      "image": { "@type": "ImageObject", "url": "https://wellyington.github.io/images/journal/100-days-day-32/10-landscape.webp", "caption": "Обложка кейса сайта Clínica Kalèa: Design Challenge Day 32, Clínica Kalèa, Smile with Kalèa, компьютер с крупным логотипом антиквой на фоне мягкого пастельного света и четырьмя членами команды и телефон с открытым меню." },
+      "about": {
+        "@type": "Dentist",
+        "name": "Clínica Kalèa", "url": "https://kaleadental.com/", "address": { "@type": "PostalAddress", "addressLocality": "Estepona", "addressCountry": "ES" }
+      },
+      "isPartOf": { "@type": "CreativeWorkSeries", "name": "100 дней", "url": "https://wellyington.github.io/journal/ru/" },
+      "author": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" },
+      "publisher": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Журнал", "item": "https://wellyington.github.io/journal/ru/" },
+        { "@type": "ListItem", "position": 2, "name": "kalèa значит свет", "item": "https://wellyington.github.io/journal/ru/articles/kalea-znachit-svet/" }
+      ]
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body class="layout-article">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <div class="grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="bar" data-header>
+  <a href="/journal/ru/" class="bar-cell bar-brand" aria-label="Wellyington Журнал">
+    <span class="wordmark">Wellyington</span>
+    <span class="wordmark-dot" aria-hidden="true"></span>
+    <span class="bar-kicker">/ журнал</span>
+  </a>
+
+  <div class="bar-cell bar-ticker">
+    <p class="sr-only">Местное время и над чем я сейчас работаю.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" data-marquee><span class="tick tick--home">
+          <span>Estepona</span>
+          <span class="mono" data-clock="Europe/Madrid">--:--:--</span>
+          <span class="dim">CET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>London</span>
+          <span class="mono" data-clock="Europe/London">--:--:--</span>
+          <span class="dim">GMT</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>New York</span>
+          <span class="mono" data-clock="America/New_York">--:--:--</span>
+          <span class="dim">ET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>Dubai</span>
+          <span class="mono" data-clock="Asia/Dubai">--:--:--</span>
+          <span class="dim">GST</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Пишу</span><span>заметки о маленьких запусках</span></span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Слушаю</span><span>Wellyington — студийные черновики</span></span>
+        <span class="tick-sep">/</span></div>
+    </div>
+  </div>
+
+  <nav class="bar-cell lang-switch" aria-label="Язык">
+    <a href="/journal/en/articles/kalea-means-light/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/kalea-significa-luz/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/kalea-significa-luz/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/kalea-znachit-svet/" hreflang="ru" lang="ru" data-set-lang="ru" aria-current="true" title="Русский">RU</a><a href="/journal/de/articles/kalea-heisst-licht/" hreflang="de" lang="de" data-set-lang="de" title="Deutsch">DE</a>
+  </nav>
+
+  <button type="button" class="bar-cell theme-toggle" data-theme-toggle aria-pressed="false"
+          aria-label="Включить тёмную тему" data-label-dark="Включить тёмную тему" data-label-light="Включить светлую тему">
+    <span class="roll label"><span class="theme-word" data-light="Светлая" data-dark="Тёмная"></span><span class="theme-word" data-light="Светлая" data-dark="Тёмная" aria-hidden="true"></span></span>
+    <span class="theme-square" aria-hidden="true"><span></span></span>
+  </button><span class="progress" aria-hidden="true"><span data-progress></span></span></header>
+
+<button type="button" class="menu-btn" data-menu-btn aria-label="Открыть меню" data-label-open="Открыть меню" data-label-close="Закрыть меню" aria-expanded="false" aria-controls="menu">
+  <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+</button>
+
+  <div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Навигация" aria-hidden="true" inert data-menu>
+  <div class="menu-grid">
+    <nav aria-label="Навигация">
+      <p class="label">Навигация</p>
+      <ul class="menu-links"><li>
+          <a href="/journal/ru/" class="rollable">
+            <span class="roll"><span>журнал.</span><span aria-hidden="true">журнал.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/archive/" class="rollable">
+            <span class="roll"><span>архив.</span><span aria-hidden="true">архив.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/about/" class="rollable">
+            <span class="roll"><span>обо мне.</span><span aria-hidden="true">обо мне.</span></span>
+          </a>
+        </li><li>
+          <a href="https://wellyington.github.io/ru/" target="_blank" rel="noopener" class="rollable">
+            <span class="roll"><span>основной сайт.</span><span aria-hidden="true">основной сайт.</span></span>
+          </a>
+        </li></ul>
+    </nav>
+
+    <div class="menu-latest">
+      <p class="label">Последние записи</p><ol><li>
+          <a href="/journal/ru/articles/kalea-znachit-svet/" class="menu-entry">
+            <span class="mono dim">№ 036</span>
+            <span>kalèa значит свет<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/articles/spokoynaya-uverennost/" class="menu-entry">
+            <span class="mono dim">№ 035</span>
+            <span>спокойная уверенность<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/articles/vokrug-vitriny/" class="menu-entry">
+            <span class="mono dim">№ 034</span>
+            <span>вокруг витрины<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/articles/pervymi-vstrechaem-rassvet/" class="menu-entry">
+            <span class="mono dim">№ 033</span>
+            <span>первыми встречаем рассвет<span class="dot">.</span></span>
+          </a>
+        </li></ol></div>
+  </div>
+
+  <div class="menu-foot">
+    <nav class="lang-switch lang-switch--menu" aria-label="Язык"><a href="/journal/en/articles/kalea-means-light/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/kalea-significa-luz/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/kalea-significa-luz/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/kalea-znachit-svet/" hreflang="ru" lang="ru" data-set-lang="ru" aria-current="true" title="Русский">RU</a><a href="/journal/de/articles/kalea-heisst-licht/" hreflang="de" lang="de" data-set-lang="de" title="Deutsch">DE</a></nav>
+    <a class="label rollable" href="/journal/ru/feed.xml"><span class="roll"><span>RSS-лента →</span><span aria-hidden="true">RSS-лента →</span></span></a>
+  </div>
+</div>
+
+
+  <main id="main" tabindex="-1">
+    <article class="entry">
+
+  <div class="rail entry-bar">
+    <a href="/journal/ru/" class="entry-cell entry-back rollable"><span class="roll"><span>← журнал</span><span aria-hidden="true">← журнал</span></span></a>
+    <span class="entry-cell mono">№ 036</span>
+    <span class="entry-cell label">100 дней</span>
+    <time class="entry-cell" datetime="2026-12-23T20:30:00+01:00">23 декабря 2026</time>
+    <span class="entry-cell">12 мин чтения</span>
+  </div>
+
+  <header class="rail entry-head">
+    <h1 class="entry-title">kalèa значит свет<span class="dot">.</span></h1><p class="entry-lede">День тридцать второй из ста: главная страница для Clínica Kalèa, стоматологической и эстетической клиники в Эстепоне, построенная вокруг её собственного имени: мягкий свет на первом экране, четырнадцать процедур в одном касании от WhatsApp, первый визит в трёх шагах и честные слова о том, кому подходит каждая процедура.</p></header>
+
+  <div class="rail entry-cover">
+    <div class="cover cover--lg"><img src="https://wellyington.github.io/images/journal/100-days-day-32/10-landscape.webp" alt="Обложка кейса сайта Clínica Kalèa: Design Challenge Day 32, Clínica Kalèa, Smile with Kalèa, компьютер с крупным логотипом антиквой на фоне мягкого пастельного света и четырьмя членами команды и телефон с открытым меню." fetchpriority="high" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 036</span>
+</div>
+<p class="caption label">День тридцать второй. Сайт для Clínica Kalèa.</p></div>
+
+  <div class="rail entry-grid">
+    <aside class="entry-aside" aria-label="на этой странице.">
+      <div class="entry-aside-inner">
+        <nav class="toc" data-toc hidden>
+          <p class="label">на этой странице.</p>
+          <ol data-toc-list></ol>
+        </nav>
+        <div class="share">
+          <p class="label">поделиться.</p>
+          <button type="button" class="share-btn rollable" data-copy-link data-copied="скопировано."><span class="roll"><span>скопировать ссылку</span><span aria-hidden="true">скопировать ссылку</span></span></button>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://x.com/intent/post?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fru%2Farticles%2Fkalea-znachit-svet%2F&text=kal%C3%A8a+%D0%B7%D0%BD%D0%B0%D1%87%D0%B8%D1%82+%D1%81%D0%B2%D0%B5%D1%82"><span class="roll"><span>опубликовать в X</span><span aria-hidden="true">опубликовать в X</span></span></a>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fru%2Farticles%2Fkalea-znachit-svet%2F"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="prose" data-prose>
+      <p>23 декабря я опубликовал тридцать вторую заметку этой серии — челленджа, который придумал Рамайя Траск: сто дней, сто бизнесов, сто сайтов. День первый — семейная строительная компания с Марина-Альты. <a href="https://wellyington.github.io/journal/ru/articles/sait-do-slova-da/">Эта страница здесь.</a> День второй — театр в Малаге. <a href="https://wellyington.github.io/journal/ru/articles/mesto-dlya-tselogo-sezona/">Она здесь.</a> День третий — семейный ресторан в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/mesto-za-dlinnym-stolom/">Она здесь.</a> День четвёртый — частная консалтинговая компания по недвижимости в Малаге. <a href="https://wellyington.github.io/journal/ru/articles/suzhdenie-vazhnee-obema/">Она здесь.</a> День пятый — ресторан дегустационных меню в Мотриле. <a href="https://wellyington.github.io/journal/ru/articles/tak-zhe-tshchatelno-kak-na-kukhne/">Она здесь.</a> День шестой — заведение с курицей-гриль в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/ot-prilavka-do-cheka/">Она здесь.</a> День седьмой — семейный отель в Кавосе на Корфу. <a href="https://wellyington.github.io/journal/ru/articles/tot-zhe-bassein-nochyu/">Она здесь.</a> День восьмой — три дома в историческом центре Малаги. <a href="https://wellyington.github.io/journal/ru/articles/tri-doma-odna-dver/">Она здесь.</a> День девятый — модельное агентство из Марбельи и Лондона. <a href="https://wellyington.github.io/journal/ru/articles/pust-govoryat-fotografii/">Она здесь.</a> День десятый — студия пилатеса в Марбелье. <a href="https://wellyington.github.io/journal/ru/articles/kachestvo-vazhnee-mody/">Она здесь.</a> День одиннадцатый — виртуальный ассистент из Лидса. <a href="https://wellyington.github.io/journal/ru/articles/vsyo-na-svoikh-mestakh/">Она здесь.</a> День двенадцатый — бич-клуб в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/tselyi-den-u-morya/">Она здесь.</a> День тринадцатый — креативное агентство из Эр-Рияда и Фуджейры. <a href="https://wellyington.github.io/journal/ru/articles/brend-v-dvizhenii/">Она здесь.</a> День четырнадцатый — установщик кондиционеров в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/proektirovat-vozdukh/">Она здесь.</a> День пятнадцатый — диджей из Малаги. <a href="https://wellyington.github.io/journal/ru/articles/poryadok-v-mikse/">Она здесь.</a> День шестнадцатый — бутик бельгийского шоколада в Марбелье. <a href="https://wellyington.github.io/journal/ru/articles/na-ves-vruchnuyu/">Она здесь.</a> День семнадцатый — агентство недвижимости из Сан-Жозе-дус-Пиньяйса в Бразилии. <a href="https://wellyington.github.io/journal/ru/articles/pravilnyi-adres/">Она здесь.</a> День восемнадцатый — служба личного водителя в Марбелье. <a href="https://wellyington.github.io/journal/ru/articles/priekhat-ne-spesha/">Она здесь.</a> День девятнадцатый — маленький магазин одежды в стиле вестерн на заказ. <a href="https://wellyington.github.io/journal/ru/articles/mnogo-dikosti/">Она здесь.</a> День двадцатый — команда хозяев, которая присматривает за девятью домами для отпуска между Марбельей и Эстепоной. <a href="https://wellyington.github.io/journal/ru/articles/kak-doma/">Она здесь.</a> День двадцать первый — компания, которая моет высотные здания дронами. <a href="https://wellyington.github.io/journal/ru/articles/bez-lesov/">Она здесь.</a> День двадцать второй — установщик солнечных панелей из Фуэнхиролы, у которого не было сайта. <a href="https://wellyington.github.io/journal/ru/articles/solntse-po-proektu/">Она здесь.</a> День двадцать третий — поставщик автоподъёмников и оборудования для мастерских из Данденонга, Австралия. <a href="https://wellyington.github.io/journal/ru/articles/masterskie-bez-prostoya/">Она здесь.</a> День двадцать четвёртый — семейная строительная компания из Хавеи на Марина-Альте. <a href="https://wellyington.github.io/journal/ru/articles/stroim-vash-zamysel/">Она здесь.</a> День двадцать пятый — студия бренда и сайтов из Сент-Хелиера на Джерси. <a href="https://wellyington.github.io/journal/ru/articles/brendy-kotorye-zapominayutsya/">Она здесь.</a> День двадцать шестой — андеграундный клуб в старом городе Малаги. <a href="https://wellyington.github.io/journal/ru/articles/odna-tyomnaya-komnata/">Она здесь.</a> День двадцать седьмой — автомобильная компания из Лусаки, Замбия. <a href="https://wellyington.github.io/journal/ru/articles/za-rulyom-zambii/">Она здесь.</a> День двадцать восьмой — публичная организация, которая реставрирует историческое здание в Сентрал-Дистрикте Сиэтла. <a href="https://wellyington.github.io/journal/ru/articles/postroeno-dlya-vozmozhnostey/">Она здесь.</a> День двадцать девятый — городской совет самого восточного города Великобритании. <a href="https://wellyington.github.io/journal/ru/articles/pervymi-vstrechaem-rassvet/">Она здесь.</a> День тридцатый — кафе у марины Эстепоны, известное домашним чизкейком. <a href="https://wellyington.github.io/journal/ru/articles/vokrug-vitriny/">Она здесь.</a> День тридцать первый — семейный адвокат в Малаге и узел, который распутывается. <a href="https://wellyington.github.io/journal/ru/articles/spokoynaya-uverennost/">Она здесь.</a></p>
+
+<p>Сегодня челлендж остаётся дома, в Эстепоне. Clínica Kalèa — стоматологическая и эстетическая клиника в центре города, на улице Полисия Насьональ. С одной стороны — стоматология: осмотры, ортодонтия и прозрачные элайнеры, имплантаты, эстетическая стоматология, спортивная стоматология, височно-нижнечелюстной сустав и детская ортодонтия. С другой — эстетическая медицина: ботулотоксин, гиалуроновая кислота, омоложение лица и другое. Их Instagram, <a href="https://www.instagram.com/kaleadental/">@kaleadental</a>, выглядит премиально: мягкие цвета, команда в шалфейно-зелёной форме, чистый логотип. Нынешний сайт клиники — <a href="https://kaleadental.com/">kaleadental.com</a>.</p>
+
+<p>Сайт здесь: <a href="https://wellyington.github.io/challenge/day32/">Clínica Kalèa, день тридцать второй</a>.</p>
+
+<h2 id="имя-которое-значит-свет">имя, которое значит «свет»</h2>
+
+<p>Когда я публиковал этот проект, я написал, что Kalèa значит «свет». Это история самой клиники: Kalèa — слово гавайского происхождения, означающее «свет, сияющий», и они говорят, что именно таким хотят сделать визит к ним. Ясным.</p>
+
+<p>Это дало мне всё задание в одном слове. Стоматологической клинике не нужен сайт, который выглядит по-больничному. Люди и так приходят немного нервными. Почти у каждого был хотя бы один неприятный опыт в кресле стоматолога, и многие собираются потратить серьёзные деньги на то, чего не видят у себя во рту. От первого экрана им нужна не фотография бормашины. Им нужно ощущение, что здесь спокойно, чисто и честно и что люди здесь всё объяснят.</p>
+
+<p>Поэтому главная страница построена вокруг света. Не логотип с солнцем, не слоган о сиянии. Настоящий свет, мягко движущийся по первому экрану, как он движется по дну бассейна в солнечный день.</p>
+
+<p>Задание от клиники было простым: главная страница на испанском и английском, испанский первым, с настоящими процедурами, настоящими часами работы и настоящим адресом. Остальная работа — сделать так, чтобы сайт ощущался так же, как клиника в Instagram, и работал лучше, чем шаблон в Google.</p>
+
+<p><img src="/images/journal/100-days-day-32/01-cover.webp" alt="Design Challenge Day 32: Smile with Kalèa. Компьютер и телефон с первым экраном: «Улыбайтесь с Kalèa» крупной антиквой на мягком пастельном свете, четверо из команды в шалфейно-зелёной форме и пиджаке и две кнопки, с метками Estepona, Málaga, dental and aesthetic, English and Spanish и запись через WhatsApp." />
+<em>День тридцать второй: клиника, чьё имя значит «свет».</em></p>
+
+<h2 id="свет-сквозь-мелкую-воду">свет сквозь мелкую воду</h2>
+
+<p>Первый экран говорит всё в нескольких словах: Sonríe con Kalèa. Улыбайтесь с Kalèa. «Sonríe con» — мелко, «Kalèa» — огромно, антиквой с тонкими элегантными изгибами. Ниже одна строка: стоматологическая и эстетическая клиника в Эстепоне, ваша лучшая версия начинается здесь. Две кнопки: записаться и WhatsApp. И маленькая пометка, важная на этом побережье: мы говорим по-испански и по-английски.</p>
+
+<p>Справа стоит команда. Четыре человека, трое в шалфейно-зелёной форме и одна в тёмном пиджаке, руки скрещены, все улыбаются. Настоящие люди, а не модели из фотобанка. Эта фотография делает для доверия больше любого абзаца.</p>
+
+<p>За всем этим — свет. Фон — бледная вуаль из аквамарина, розового и персикового, и по ней медленно скользят мягкие яркие линии, которые изгибаются, сходятся и расходятся, как солнечный свет сквозь мелкую воду над песчаным дном. Это ровно то, чем они являются. Небольшой шейдер на Three.js рассчитывает, где движущаяся поверхность воды фокусировала бы свет, и рисует яркие блики там, куда он падает. Он работает не в полном разрешении, потому что мягкому свету не нужны чёткие пиксели, и только пока первый экран виден, вкладка открыта, а посетитель не просил устройство уменьшить движение. При экономии трафика или на телефоне с малым объёмом памяти он вообще не загружается: страница оставляет неподвижную версию того же пастельного света, нарисованную на CSS.</p>
+
+<p>И есть деталь, которой я немного горжусь. Ударение над è в Kalèa — единственный штрих цвета загара во всём логотипе. Через мгновение после загрузки страницы он загорается, будто его коснулся свет фона. Это имя клиники и его значение в одном штрихе.</p>
+
+<h2 id="два-мира-одна-клиника">два мира, одна клиника</h2>
+
+<p>Первый раздел отвечает на вопрос, который есть у каждого посетителя: чем вы, собственно, занимаетесь? Заголовок: два мира, одна клиника. И под ним указание, которое отличает этот раздел от обычного списка услуг: выберите процедуру и спросите нас в WhatsApp. Сообщение уже начато.</p>
+
+<p>Две колонки. Здоровье зубов слева, на тёплом белом. Эстетическая медицина справа, на песочной панели с диагональным краем, чтобы два мира стояли рядом, не сливаясь. По семь процедур в каждом. Общая и профилактическая стоматология, ортодонтия и прозрачные элайнеры, хирургия и имплантаты, эстетическая стоматология, спортивная стоматология, ВНЧС и детская ортодонтия. А с другой стороны: ботулотоксин, гиалуроновая кислота, омоложение лица, полинуклеотиды, мезотерапия, безоперационная коррекция носа и стимуляторы коллагена.</p>
+
+<p>Каждая из этих четырнадцати строк — ссылка. Нажмите «ортодонтия и прозрачные элайнеры», и откроется WhatsApp с уже написанным сообщением с просьбой рассказать об этой процедуре. По-испански, если вы читаете по-испански, по-английски — если по-английски. Пациенту остаётся только нажать «отправить».</p>
+
+<p>Это самое большое изменение на странице. Большинство сайтов клиник заставляют выбрать процедуру, прочитать о ней страницу, найти страницу контактов, выбрать между формой и телефоном, а потом с нуля объяснять, чего вы хотели. Здесь — одно касание. А клиника получает сообщение, в котором уже сказано, о чём спрашивает человек, и это ускоряет и первый ответ.</p>
+
+<p><img src="/images/journal/100-days-day-32/02-menu.webp" alt="Меню на телефоне: полноэкранная панель, переходящая от бледного аквамарина к розовому, с логотипом Kalèa, пятью крупными ссылками антиквой от процедур до контактов и Español и English внизу." />
+<em>Пять ссылок и язык под большим пальцем.</em></p>
+
+<p><img src="/images/journal/100-days-day-32/03-treatments.webp" alt="«Два мира, одна клиника» на телефоне и двух компьютерах: здоровье зубов и эстетическая медицина рядом, по семь процедур, у каждой маленький значок WhatsApp, эстетическая колонка на песочной панели с диагональным краем." />
+<em>Четырнадцать процедур, каждая в одном касании от начатого сообщения.</em></p>
+
+<h2 id="кому-подходит--и-кому-нет">кому подходит — и кому нет</h2>
+
+<p>Дальше — четыре избранные процедуры, у каждой фото и короткий абзац. И здесь текст делает то, что я нечасто вижу на сайтах клиник: говорит, кому подходит каждая процедура, и честно — когда нет.</p>
+
+<p>Имплантаты: для тех, кто потерял один или несколько зубов и хочет несъёмное решение, если предварительное исследование кости и дёсен это позволяет. Прозрачные элайнеры: для тех, кто хочет выровнять зубы без брекетов и готов носить элайнеры постоянно. Не каждый случай подходит. Эстетическая стоматология: для тех, у кого здоровые зубы и кто хочет поработать над цветом, формой или пропорциями. Если что-то нужно лечить, это идёт первым. Гармонизация лица: для тех, кто предпочитает, чтобы лицо оценили целиком, с врачебным подходом, а не подправляли одну отдельную точку.</p>
+
+<p>Перечитайте их и обратите внимание на вторую половину каждой. Если кость позволяет. Не каждый случай подходит. Если что-то нужно лечить, это первым. А не подправлять одну точку. Каждая фраза тихо задаёт ожидание и этим вызывает больше доверия, чем любые «потрясающие результаты». Кто прочитал «не каждый случай подходит», поверит клинике, когда она потом скажет, что его случай подходит.</p>
+
+<p><img src="/images/journal/100-days-day-32/04-featured.webp" alt="Избранные процедуры на двух телефонах и компьютере: имплантаты, прозрачные элайнеры, эстетическая стоматология и гармонизация лица, у каждой фото и короткая заметка о том, кому она подходит, над ними на телефоне — список эстетической медицины." />
+<em>Четыре процедуры и честная строка о каждой.</em></p>
+
+<h2 id="первый-визит-в-трёх-шагах">первый визит в трёх шагах</h2>
+
+<p>Затем — каким будет ваш первый визит, на мягком розовом фоне. Три пронумерованных шага, у каждого фотография самой клиники.</p>
+
+<p>Первый: выслушать и поставить диагноз. Вы рассказываете, что вас беспокоит и чего бы вам хотелось. Потом мы осматриваем и объясняем, что видим. На фото — сотрудница клиники и пациентка вместе смотрят на экране скан зубов, обе улыбаются. Второй: понятный план, письменно. Вы получаете варианты и шаги в письменном виде, чтобы решать спокойно. На фото — кто-то из команды объясняет документ пациенту за столом. Третий: лечение в вашем темпе. Мы начинаем, когда вы решите, и согласуем приёмы с вами. На фото — руки передают пациентке белый пакет Kalèa.</p>
+
+<p>Порядок важен. Сначала выслушать, потом осмотреть. План письменно, потом решение. Начать, когда скажете вы. Для нервного пациента или для того, кто сравнивает предложения, эти три шага говорят: здесь вас никто не будет торопить в кресло.</p>
+
+<p><img src="/images/journal/100-days-day-32/05-visit.webp" alt="Первый визит на телефоне и двух компьютерах: три пронумерованных шага с фотографиями — выслушать и поставить диагноз, понятный план письменно и лечение в вашем темпе — над песочным разделом «Почему Kalèa»." />
+<em>Выслушать, спланировать письменно, начать, когда решите.</em></p>
+
+<h2 id="мы-говорим-что-вам-нужно--и-что-нет">мы говорим, что вам нужно — и что нет</h2>
+
+<p>Следующий раздел — песочное сердце страницы: почему Kalèa. Он начинается со значения имени, а затем — четыре ценности, у каждой заголовок и одна строка.</p>
+
+<p>Теплота и участие: мы слушаем без спешки и не осуждаем, в каком состоянии вы пришли. Безупречность в деталях: мы заботимся о том, что видно, и о том, что нет. Честность: мы говорим, что вам нужно, а что нет. Сопровождение: вы знаете, где находитесь, до, во время и после.</p>
+
+<p>Третья — та фраза, которую я процитировал, публикуя проект: te decimos lo que necesitas y lo que no. И именно её мне больше всего хотелось бы, чтобы запомнили. В эстетической медицине особенно страх всегда один: продадут больше, чем нужно. Клиника, которая пишет «и что не нужно» на главной странице, даёт обещание, которое легко проверить, и потому оно работает.</p>
+
+<p>А «не осуждаем, в каком состоянии вы пришли» — тихая доброта. Многие годами избегают стоматолога из-за стыда. Эта строка говорит им, что прийти всё равно можно.</p>
+
+<p><img src="/images/journal/100-days-day-32/06-why.webp" alt="«Почему Kalèa» на двух телефонах и компьютере, на песочном фоне: Kalèa — слово гавайского происхождения, означающее «свет, сияющий», затем теплота и участие, безупречность в деталях, честность и сопровождение." />
+<em>Четыре ценности, по одной строке.</em></p>
+
+<h2 id="дневник-и-вопросы">дневник и вопросы</h2>
+
+<p>Клиника уже ведёт блог, и он хороший: ясные, аккуратные статьи, отвечающие на реальные вопросы. Поэтому главная страница выносит его вперёд как дневник Kalèa: одна большая главная статья и четыре поменьше, каждая ведёт на статью на их нынешнем сайте. Сколько служит зубной имплантат и от чего это зависит. Первый визит к ортодонту в Эстепоне: что спросить. Отбеливание зубов: три вопроса перед началом. Если вы сжимаете зубы: что учесть кроме каппы. И почему зубы становятся прозрачными на кончиках. В английской версии маленькая пометка предупреждает, что статьи на испанском, чтобы никто не кликал, ожидая другого.</p>
+
+<p>Затем четыре вопроса, которые люди действительно задают перед записью. Вы говорите по-английски? Да. Где вы и где припарковаться рядом? В центре Эстепоны, со ссылкой на карту, чтобы посмотреть варианты парковки заранее, а если не найдёте клинику — позвоните. Как записаться? Онлайн в Doctoralia, через WhatsApp или по телефону в часы работы клиники. Есть ли детская ортодонтия? Да: укажите возраст ребёнка при записи.</p>
+
+<p>Под вопросами — широкая фотография ресепшена: изогнутая стойка песочного цвета, растение и сотрудница, разговаривающая с пациенткой. Это последнее, что вы видите перед контактами, и это ровно то место, куда вы войдёте.</p>
+
+<p><img src="/images/journal/100-days-day-32/07-journal.webp" alt="Дневник Kalèa на телефоне и двух компьютерах: большая главная статья о том, сколько служит зубной имплантат, и четыре статьи поменьше об ортодонтии, отбеливании, сжатии зубов и прозрачных кончиках." />
+<em>Статьи самой клиники, вынесенные вперёд.</em></p>
+
+<p><img src="/images/journal/100-days-day-32/08-faq.webp" alt="Частые вопросы на телефоне и двух компьютерах: говорите ли вы по-английски, где вы и как припарковаться, как записаться и есть ли детская ортодонтия, над широкой фотографией ресепшена с изогнутой стойкой." />
+<em>Четыре вопроса, а потом ресепшен, куда вы войдёте.</em></p>
+
+<h2 id="настоящие-часы-настоящий-адрес">настоящие часы, настоящий адрес</h2>
+
+<p>Раздел контактов — на бледном аквамарине. Адрес, улица Полисия Насьональ, 17, помещение 4, со ссылкой, открывающей его в Google Maps. Телефон, WhatsApp, почта и Instagram, каждый в одном касании. И часы работы — так, как их на самом деле читают: с понедельника по четверг с 10:00 до 14:30 и с 15:30 до 20:00, в пятницу с 9:00 до 14:00, в выходные закрыто.</p>
+
+<p>Под каждой строкой — тонкая полоска, показывающая часы работы в течение дня, так что с одного взгляда видно, что в пятницу закрываются раньше, а в будни есть перерыв на обед. А строка сегодняшнего дня выделена, по испанскому времени, чтобы тот, кто читает в пятницу днём из другой страны, сразу понял, стоит ли звонить.</p>
+
+<p>Рядом — короткая форма: напишите нам. Имя, телефон, интересующая процедура из списка, разделённого на стоматологию и эстетику, с вариантом «пока не знаю» первым, и необязательное сообщение. Кнопка — продолжить в WhatsApp. При нажатии форма проверяет имя и что в телефоне достаточно цифр, и открывает WhatsApp с готовым сообщением для клиники. А строка над формой говорит прямо: вы проверяете и отправляете сами. Эта страница не хранит ваши данные.</p>
+
+<p>На телефоне внизу каждого экрана три кнопки: позвонить, WhatsApp и записаться — последняя открывает их страницу в Doctoralia. Где бы вы ни были на странице, следующий шаг — под большим пальцем.</p>
+
+<p><img src="/images/journal/100-days-day-32/09-contact.webp" alt="Раздел контактов на телефоне и двух компьютерах: адрес в центре Эстепоны, телефон, WhatsApp, почта и Instagram, часы работы с маленькими полосками и форма «Напишите нам» с именем, телефоном, процедурой, сообщением и кнопкой «Продолжить в WhatsApp»." />
+<em>Адрес, настоящие часы и форма, которая заканчивается в WhatsApp.</em></p>
+
+<h2 id="детали">детали</h2>
+
+<p>Цвета — цвета клиники: тёплый бумажно-белый, песочный, розовый и персиковый, бледный аквамарин, который добавляет свежести, и глубокий кофейно-коричневый для текста и самых важных кнопок. Заголовки набраны Ibarra Real Nova — той же антиквой, что я вчера использовал для адвоката в Малаге. Здесь, очень крупная и очень светлая, она ощущается совсем иначе: меньше книги, больше бьюти-бренда. Текст — Hanken Grotesk, чистым и удобным для чтения.</p>
+
+<p>Вся страница на испанском и английском. Она открывается на испанском, запоминает ваш выбор, а ссылка, оканчивающаяся на ?lang=en, сразу открывается на английском. Переключатель меняет каждое слово, включая сообщения в WhatsApp, которые пишут каждая процедура и каждая кнопка. Шапка остаётся прозрачной над светом первого экрана и получает собственный фон при прокрутке, а раздел, который вы читаете, в ней подчёркнут. Тексты поднимаются на место, когда вы до них доходите; фотографии появляются одна за другой. Внутренние ссылки плавно ведут к своему разделу. На телефоне меню закрывает весь экран, страница за ним перестаёт прокручиваться, а Escape его закрывает.</p>
+
+<p>В начале месяца в длинной шутке под названием <a href="https://wellyington.github.io/journal/ru/articles/kazhdyi-sait-nachinaetsya-s-kuba/">каждый сайт начинается с куба</a> я писал, что у 3D на сайте всегда должна быть работа. У этого — самая простая работа из всех: сделать видимым имя клиники. Свет в движении.</p>
+
+<h2 id="что-это-за-сайт-и-что-дальше">что это за сайт и что дальше</h2>
+
+<p>Факты принадлежат клинике: процедуры, адрес, телефоны, почта, часы работы, команда, фотографии первого визита и ресепшена, статьи дневника, значение имени. Ссылка на Doctoralia — их собственная. Ссылки на юридическую информацию и политику конфиденциальности ведут на страницы, которые у них уже есть. Я не добавил ни цены, ни числа пациентов, ни рейтинга отзывов, ни фото «до и после».</p>
+
+<p>У меня нет цифр о посещениях, сообщениях или записях, и выдумывать их я не буду. Это главная страница, и работа не закончена. Фотографии к статьям дневника временные, из бесплатного фотобанка, подобраны под каждую тему, и их стоит заменить фотографиями клиники. Каждая избранная процедура заслуживает собственной страницы на двух языках, чтобы её можно было найти отдельно. И страница должна переехать на домен клиники. Если вам интересно, почему ваш сайт не приводит тех пациентов, которых приводит Instagram, я когда-то написал <a href="https://wellyington.github.io/journal/ru/articles/pochemu-sait-ne-privodit-klientov/">десять причин</a>, и большинство из них относится и к клиникам.</p>
+
+<h2 id="тридцать-два-готово">тридцать два готово</h2>
+
+<p>Клиника по имени Kalèa обещает свет. Её сайт должен держать это обещание с первой секунды: мягкий свет на экране, честные слова о том, кому подходит каждая процедура, первый визит без сюрпризов и способ задать вопрос, который стоит одного касания.</p>
+
+<p>Tu mejor versión empieza aquí. Теперь и сайт так выглядит.</p>
+
+<p>Я веб-дизайнер в Эстепоне, на Коста-дель-Соль, проектирую и делаю сайты для бизнеса и клиник в Испании и других странах, в том числе для тех, что за углом. Если это похоже на вашу клинику, напишите мне через <a href="https://wellyington.github.io/ru/">основной сайт</a>. Расскажите, чем вы занимаетесь и где, и я отвечу понятным языком. Сайт <a href="https://wellyington.github.io/challenge/day32/">здесь</a>, нынешний сайт Clínica Kalèa — <a href="https://kaleadental.com/">здесь</a>, а их Instagram — <a href="https://www.instagram.com/kaleadental/">здесь</a>. Тридцать два готово, осталось шестьдесят восемь.</p>
+
+      <p class="fin" aria-label="Конец записи">конец.</p>
+    </div>
+  </div><div class="rail entry-tags">
+    <span class="label">рубрики</span>
+    <ul class="chips"><li>100 дней</li><li>кейс</li><li>стоматология</li><li>эстетическая медицина</li><li>веб-дизайн</li></ul>
+  </div><nav class="rail pager" aria-label="ещё записи."><a class="pager-cell rollable" href="/journal/ru/articles/spokoynaya-uverennost/">
+      <span class="label">← предыдущая</span>
+      <span class="pager-title">спокойная уверенность<span class="dot">.</span></span>
+    </a><span class="pager-cell pager-cell--next pager-cell--empty"><span class="label">последняя запись.</span></span></nav>
+</article><section class="section section--last" aria-labelledby="more-title">
+  <div class="rail section-head">
+    <span class="label">Читайте дальше</span>
+    <h2 id="more-title" class="h-section">ещё записи.</h2>
+  </div>
+  <div class="rail">
+    <ul class="cards"><li class="card"><a href="/journal/ru/articles/spokoynaya-uverennost/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-31/10-landscape.webp" alt="Обложка кейса сайта Julia Crespo Biehler: Design Challenge Day 31, Julia Crespo Biehler, Family Lawyer in Málaga, компьютер с её именем крупной антиквой над запутанной бирюзово-мятной линией и телефон с открытым белым меню." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 035</span>
+</div>
+<span class="label">100 дней · 22.12.26</span><span class="card-title">спокойная уверенность<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/ru/articles/vokrug-vitriny/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-30/10-landscape.webp" alt="Обложка кейса сайта Umami22: Design Challenge Day 30, Umami22, Coffee, brunch and pastry, компьютер с домашним чизкейком внутри янтарного ореола на глубоком зелёном фоне и телефон с открытым меню на ценах на кофе." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 034</span>
+</div>
+<span class="label">100 дней · 20.12.26</span><span class="card-title">вокруг витрины<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/ru/articles/pervymi-vstrechaem-rassvet/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-29/10-landscape.webp" alt="Обложка кейса сайта Lowestoft Town Council: Design Challenge Day 29, Lowestoft Town Council, First to the light, компьютер с заголовком Working for a brighter Lowestoft рядом с фотографией лодочного озера и сегодняшними рассветом и закатом, и телефон с открытым тёмно-зелёным меню." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 033</span>
+</div>
+<span class="label">100 дней · 19.12.26</span><span class="card-title">первыми встречаем рассвет<span class="dot">.</span></span></a></li></ul>
+  </div>
+</section>
+  </main>
+
+  <footer class="foot"><div class="foot-banner">
+    <img src="/images/footer-city.webp" alt="" loading="lazy" decoding="async">
+    <p class="label">Независимый дизайн · Пишу открыто</p>
+  </div><nav class="foot-nav" aria-label="Footer"><a href="/journal/ru/" class="rollable"><span class="roll"><span>журнал</span><span aria-hidden="true">журнал</span></span>
+    </a><a href="/journal/ru/archive/" class="rollable"><span class="roll"><span>архив</span><span aria-hidden="true">архив</span></span>
+    </a><a href="/journal/ru/about/" class="rollable"><span class="roll"><span>обо мне</span><span aria-hidden="true">обо мне</span></span>
+    </a><a href="https://wellyington.github.io/ru/" target="_blank" rel="noopener" class="rollable"><span class="roll"><span>основной сайт</span><span aria-hidden="true">основной сайт</span></span>
+    </a></nav>
+
+  <div class="rail rail--light">
+    <div class="foot-cols">
+      <div class="foot-col">
+        <p class="label">в других местах</p>
+        <ul class="foot-social"><li><a href="https://x.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>X</span><span aria-hidden="true">X</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://instagram.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>Instagram</span><span aria-hidden="true">Instagram</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://www.linkedin.com/in/wellyington/" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="/journal/ru/feed.xml" class="rollable"><span class="roll"><span>RSS</span><span aria-hidden="true">RSS</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-col--right">
+        <p class="label">напишите мне</p>
+        <a class="foot-mail" href="mailto:welly.almeida@gmail.com">welly.almeida@gmail.com</a>
+        <p class="foot-small">Я читаю все ответы. Каждый.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="wordmark-xl" aria-hidden="true">Wellyington</p><nav class="foot-legal" aria-label="Правовая информация">
+    <a href="/ru/privacy/">Конфиденциальность</a>
+    <a href="/ru/cookies/">Cookies</a>
+    <a href="/ru/terms/">Правовая информация</a>
+    <a href="#" data-cookie-settings>Настройки cookies</a>
+  </nav>
+
+  <div class="foot-colophon">
+    <span>© 2026 Wellyington</span>
+    <span>Набрано Space Grotesk · Собрано на Jekyll</span>
+    <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
+  </div>
+</footer>
+
+
+  <div class="hover-peek" aria-hidden="true" data-peek><img alt=""></div>
+  <script src="/journal/assets/js/journal.js" defer></script>
+</body>
+</html>

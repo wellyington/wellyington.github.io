@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="google-site-verification" content="ptOX4Nblk0HEPAUqhB0MfkWI-QZh4OxOJSxmOHCPCws">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17484d">
+<script>
+  /* Set the theme before first paint — no flash. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("journal-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/journal/assets/css/journal.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="describedby" type="text/markdown" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Wellyington — Diário" href="/journal/pt/feed.xml">
+<link rel="alternate" hreflang="en" href="https://wellyington.github.io/journal/en/articles/kalea-means-light/">
+<link rel="alternate" hreflang="x-default" href="https://wellyington.github.io/journal/en/articles/kalea-means-light/">
+<link rel="alternate" hreflang="es" href="https://wellyington.github.io/journal/es/articles/kalea-significa-luz/">
+<link rel="alternate" hreflang="pt-BR" href="https://wellyington.github.io/journal/pt/articles/kalea-significa-luz/">
+<link rel="alternate" hreflang="ru" href="https://wellyington.github.io/journal/ru/articles/kalea-znachit-svet/">
+<link rel="alternate" hreflang="de" href="https://wellyington.github.io/journal/de/articles/kalea-heisst-licht/">
+<script src="/js/consent.js" data-ga="G-4XBY16BPLY" data-bg="rgb(var(--fg))" data-fg="rgb(var(--bg))" defer></script>
+<title>Site para clínica odontológica em Estepona: Clínica Kalèa · Wellyington</title>
+<meta name="description" content="Uma página inicial bilíngue programada sob medida para a Clínica Kalèa, clínica odontológica e estética em Estepona: luz atravessando água rasa no topo, trat...">
+<meta name="keywords" content="site para clínica odontológica, site para clínica odontológica em Estepona, site para clínica de medicina estética, site bilíngue para clínica odontológica, site de dentista com agendamento por WhatsApp, agendamento pelo Doctoralia no site da clínica, textos honestos para site de clínica odontológica, efeito de luz com Three.js num site, web designer para clínicas na Costa del Sol, desafio 100 dias 100 sites">
+<meta name="author" content="Wellyington">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://wellyington.github.io/journal/pt/articles/kalea-significa-luz/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wellyington — Diário">
+<meta property="og:title" content="Site para clínica odontológica em Estepona: Clínica Kalèa">
+<meta property="og:description" content="Uma página inicial bilíngue programada sob medida para a Clínica Kalèa, clínica odontológica e estética em Estepona: luz atravessando água rasa no topo, trat...">
+<meta property="og:url" content="https://wellyington.github.io/journal/pt/articles/kalea-significa-luz/">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:image" content="https://wellyington.github.io/images/journal/100-days-day-32/10-landscape.webp">
+<meta property="og:image:alt" content="Capa do estudo de caso do site da Clínica Kalèa: Design Challenge Day 32, Clínica Kalèa, Smile with Kalèa, um desktop com o logotipo em serifa grande sobre uma luz suave em tons pastel e as quatro pessoas da equipe, e um celular com o menu aberto.">
+<meta property="article:published_time" content="2026-12-23T20:30:00+01:00">
+<meta property="article:modified_time" content="2026-12-23T20:30:00+01:00">
+<meta property="article:author" content="https://wellyington.github.io/">
+<meta property="article:section" content="100 dias">
+<meta property="article:tag" content="site para clínica odontológica">
+<meta property="article:tag" content="site para clínica odontológica em Estepona">
+<meta property="article:tag" content="site para clínica de medicina estética">
+<meta property="article:tag" content="site bilíngue para clínica odontológica">
+<meta property="article:tag" content="site de dentista com agendamento por WhatsApp">
+<meta property="article:tag" content="agendamento pelo Doctoralia no site da clínica">
+<meta property="article:tag" content="textos honestos para site de clínica odontológica">
+<meta property="article:tag" content="efeito de luz com Three.js num site">
+<meta property="article:tag" content="web designer para clínicas na Costa del Sol">
+<meta property="article:tag" content="desafio 100 dias 100 sites">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Site para clínica odontológica em Estepona: Clínica Kalèa">
+<meta name="twitter:description" content="Uma página inicial bilíngue programada sob medida para a Clínica Kalèa, clínica odontológica e estética em Estepona: luz atravessando água rasa no topo, trat...">
+<meta name="twitter:image" content="https://wellyington.github.io/images/journal/100-days-day-32/10-landscape.webp">
+<meta name="twitter:image:alt" content="Capa do estudo de caso do site da Clínica Kalèa: Design Challenge Day 32, Clínica Kalèa, Smile with Kalèa, um desktop com o logotipo em serifa grande sobre uma luz suave em tons pastel e as quatro pessoas da equipe, e um celular com o menu aberto.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://wellyington.github.io/journal/pt/articles/kalea-significa-luz/#article",
+      "url": "https://wellyington.github.io/journal/pt/articles/kalea-significa-luz/",
+      "mainEntityOfPage": "https://wellyington.github.io/journal/pt/articles/kalea-significa-luz/",
+      "headline": "Site para clínica odontológica em Estepona: Clínica Kalèa",
+      "alternativeHeadline": "kalèa significa luz",
+      "description": "Uma página inicial bilíngue programada sob medida para a Clínica Kalèa, clínica odontológica e estética em Estepona: luz atravessando água rasa no topo, trat...",
+      "inLanguage": "pt-BR",
+      "datePublished": "2026-12-23T20:30:00+01:00",
+      "dateModified": "2026-12-23T20:30:00+01:00",
+      "articleSection": "100 dias",
+      "keywords": "site para clínica odontológica, site para clínica odontológica em Estepona, site para clínica de medicina estética, site bilíngue para clínica odontológica, site de dentista com agendamento por WhatsApp, agendamento pelo Doctoralia no site da clínica, textos honestos para site de clínica odontológica, efeito de luz com Three.js num site, web designer para clínicas na Costa del Sol, desafio 100 dias 100 sites",
+      "image": { "@type": "ImageObject", "url": "https://wellyington.github.io/images/journal/100-days-day-32/10-landscape.webp", "caption": "Capa do estudo de caso do site da Clínica Kalèa: Design Challenge Day 32, Clínica Kalèa, Smile with Kalèa, um desktop com o logotipo em serifa grande sobre uma luz suave em tons pastel e as quatro pessoas da equipe, e um celular com o menu aberto." },
+      "about": {
+        "@type": "Dentist",
+        "name": "Clínica Kalèa", "url": "https://kaleadental.com/", "address": { "@type": "PostalAddress", "addressLocality": "Estepona", "addressCountry": "ES" }
+      },
+      "isPartOf": { "@type": "CreativeWorkSeries", "name": "100 dias", "url": "https://wellyington.github.io/journal/pt/" },
+      "author": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" },
+      "publisher": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Diário", "item": "https://wellyington.github.io/journal/pt/" },
+        { "@type": "ListItem", "position": 2, "name": "kalèa significa luz", "item": "https://wellyington.github.io/journal/pt/articles/kalea-significa-luz/" }
+      ]
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body class="layout-article">
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <div class="grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="bar" data-header>
+  <a href="/journal/pt/" class="bar-cell bar-brand" aria-label="Wellyington Diário">
+    <span class="wordmark">Wellyington</span>
+    <span class="wordmark-dot" aria-hidden="true"></span>
+    <span class="bar-kicker">/ diário</span>
+  </a>
+
+  <div class="bar-cell bar-ticker">
+    <p class="sr-only">Horário local e no que estou trabalhando.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" data-marquee><span class="tick tick--home">
+          <span>Estepona</span>
+          <span class="mono" data-clock="Europe/Madrid">--:--:--</span>
+          <span class="dim">CET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>London</span>
+          <span class="mono" data-clock="Europe/London">--:--:--</span>
+          <span class="dim">GMT</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>New York</span>
+          <span class="mono" data-clock="America/New_York">--:--:--</span>
+          <span class="dim">ET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>Dubai</span>
+          <span class="mono" data-clock="Asia/Dubai">--:--:--</span>
+          <span class="dim">GST</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Escrevendo</span><span>notas sobre lançar pequeno</span></span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Ouvindo</span><span>Wellyington — demos de estúdio</span></span>
+        <span class="tick-sep">/</span></div>
+    </div>
+  </div>
+
+  <nav class="bar-cell lang-switch" aria-label="Idioma">
+    <a href="/journal/en/articles/kalea-means-light/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/kalea-significa-luz/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/kalea-significa-luz/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" aria-current="true" title="Português">PT</a><a href="/journal/ru/articles/kalea-znachit-svet/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/kalea-heisst-licht/" hreflang="de" lang="de" data-set-lang="de" title="Deutsch">DE</a>
+  </nav>
+
+  <button type="button" class="bar-cell theme-toggle" data-theme-toggle aria-pressed="false"
+          aria-label="Mudar para o tema escuro" data-label-dark="Mudar para o tema escuro" data-label-light="Mudar para o tema claro">
+    <span class="roll label"><span class="theme-word" data-light="Claro" data-dark="Escuro"></span><span class="theme-word" data-light="Claro" data-dark="Escuro" aria-hidden="true"></span></span>
+    <span class="theme-square" aria-hidden="true"><span></span></span>
+  </button><span class="progress" aria-hidden="true"><span data-progress></span></span></header>
+
+<button type="button" class="menu-btn" data-menu-btn aria-label="Abrir menu" data-label-open="Abrir menu" data-label-close="Fechar menu" aria-expanded="false" aria-controls="menu">
+  <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+</button>
+
+  <div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Navegação" aria-hidden="true" inert data-menu>
+  <div class="menu-grid">
+    <nav aria-label="Navegação">
+      <p class="label">Navegação</p>
+      <ul class="menu-links"><li>
+          <a href="/journal/pt/" class="rollable">
+            <span class="roll"><span>diário.</span><span aria-hidden="true">diário.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/pt/archive/" class="rollable">
+            <span class="roll"><span>arquivo.</span><span aria-hidden="true">arquivo.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/pt/about/" class="rollable">
+            <span class="roll"><span>sobre.</span><span aria-hidden="true">sobre.</span></span>
+          </a>
+        </li><li>
+          <a href="https://wellyington.github.io/pt/" target="_blank" rel="noopener" class="rollable">
+            <span class="roll"><span>site principal.</span><span aria-hidden="true">site principal.</span></span>
+          </a>
+        </li></ul>
+    </nav>
+
+    <div class="menu-latest">
+      <p class="label">Últimas entradas</p><ol><li>
+          <a href="/journal/pt/articles/kalea-significa-luz/" class="menu-entry">
+            <span class="mono dim">Nº 036</span>
+            <span>kalèa significa luz<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/pt/articles/confianca-serena/" class="menu-entry">
+            <span class="mono dim">Nº 035</span>
+            <span>confiança serena<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/pt/articles/em-volta-da-vitrine/" class="menu-entry">
+            <span class="mono dim">Nº 034</span>
+            <span>em volta da vitrine<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/pt/articles/os-primeiros-a-ver-a-luz/" class="menu-entry">
+            <span class="mono dim">Nº 033</span>
+            <span>os primeiros a ver a luz<span class="dot">.</span></span>
+          </a>
+        </li></ol></div>
+  </div>
+
+  <div class="menu-foot">
+    <nav class="lang-switch lang-switch--menu" aria-label="Idioma"><a href="/journal/en/articles/kalea-means-light/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/kalea-significa-luz/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/kalea-significa-luz/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" aria-current="true" title="Português">PT</a><a href="/journal/ru/articles/kalea-znachit-svet/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/kalea-heisst-licht/" hreflang="de" lang="de" data-set-lang="de" title="Deutsch">DE</a></nav>
+    <a class="label rollable" href="/journal/pt/feed.xml"><span class="roll"><span>Feed RSS →</span><span aria-hidden="true">Feed RSS →</span></span></a>
+  </div>
+</div>
+
+
+  <main id="main" tabindex="-1">
+    <article class="entry">
+
+  <div class="rail entry-bar">
+    <a href="/journal/pt/" class="entry-cell entry-back rollable"><span class="roll"><span>← diário</span><span aria-hidden="true">← diário</span></span></a>
+    <span class="entry-cell mono">Nº 036</span>
+    <span class="entry-cell label">100 dias</span>
+    <time class="entry-cell" datetime="2026-12-23T20:30:00+01:00">23 de dezembro de 2026</time>
+    <span class="entry-cell">15 min de leitura</span>
+  </div>
+
+  <header class="rail entry-head">
+    <h1 class="entry-title">kalèa significa luz<span class="dot">.</span></h1><p class="entry-lede">Dia trinta e dois de cem: uma página inicial para a Clínica Kalèa, clínica odontológica e estética em Estepona, construída em volta do próprio nome: luz suave se movendo no topo, catorze tratamentos a um toque do WhatsApp, uma primeira consulta em três passos e palavras honestas sobre para quem é cada tratamento.</p></header>
+
+  <div class="rail entry-cover">
+    <div class="cover cover--lg"><img src="https://wellyington.github.io/images/journal/100-days-day-32/10-landscape.webp" alt="Capa do estudo de caso do site da Clínica Kalèa: Design Challenge Day 32, Clínica Kalèa, Smile with Kalèa, um desktop com o logotipo em serifa grande sobre uma luz suave em tons pastel e as quatro pessoas da equipe, e um celular com o menu aberto." fetchpriority="high" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nº 036</span>
+</div>
+<p class="caption label">Dia trinta e dois. Um site para a Clínica Kalèa.</p></div>
+
+  <div class="rail entry-grid">
+    <aside class="entry-aside" aria-label="nesta página.">
+      <div class="entry-aside-inner">
+        <nav class="toc" data-toc hidden>
+          <p class="label">nesta página.</p>
+          <ol data-toc-list></ol>
+        </nav>
+        <div class="share">
+          <p class="label">compartilhar.</p>
+          <button type="button" class="share-btn rollable" data-copy-link data-copied="copiado."><span class="roll"><span>copiar link</span><span aria-hidden="true">copiar link</span></span></button>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://x.com/intent/post?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fpt%2Farticles%2Fkalea-significa-luz%2F&text=kal%C3%A8a+significa+luz"><span class="roll"><span>publicar no X</span><span aria-hidden="true">publicar no X</span></span></a>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fpt%2Farticles%2Fkalea-significa-luz%2F"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="prose" data-prose>
+      <p>No dia 23 de dezembro publiquei a trigésima segunda nota desta série, o desafio que Ramiah Trask lançou: cem dias, cem negócios, cem sites. O dia um foi uma construtora familiar da Marina Alta. <a href="https://wellyington.github.io/journal/pt/articles/o-site-antes-do-sim/">Essa página está aqui.</a> O dia dois, um teatro em Málaga. <a href="https://wellyington.github.io/journal/pt/articles/espaco-para-a-temporada-inteira/">Essa está aqui.</a> O dia três, um restaurante familiar em Estepona. <a href="https://wellyington.github.io/journal/pt/articles/um-lugar-na-mesa-comprida/">Essa está aqui.</a> O dia quatro, uma consultoria imobiliária privada em Málaga. <a href="https://wellyington.github.io/journal/pt/articles/criterio-antes-de-volume/">Essa está aqui.</a> O dia cinco, um restaurante de menus degustação em Motril. <a href="https://wellyington.github.io/journal/pt/articles/tao-cuidadoso-quanto-a-cozinha/">Essa está aqui.</a> O dia seis, uma casa de frango assado em Estepona. <a href="https://wellyington.github.io/journal/pt/articles/do-balcao-a-comanda/">Essa está aqui.</a> O dia sete, um hotel familiar em Kavos, Corfu. <a href="https://wellyington.github.io/journal/pt/articles/a-mesma-piscina-a-noite/">Essa está aqui.</a> O dia oito, três casas no centro histórico de Málaga. <a href="https://wellyington.github.io/journal/pt/articles/tres-casas-uma-so-porta/">Essa está aqui.</a> O dia nove, uma agência de modelos de Marbella e Londres. <a href="https://wellyington.github.io/journal/pt/articles/deixe-as-fotos-falarem/">Essa está aqui.</a> O dia dez, um estúdio de Pilates em Marbella. <a href="https://wellyington.github.io/journal/pt/articles/qualidade-acima-de-modismos/">Essa está aqui.</a> O dia onze, uma assistente virtual em Leeds. <a href="https://wellyington.github.io/journal/pt/articles/cada-coisa-no-seu-lugar/">Essa está aqui.</a> O dia doze, um beach club em Estepona. <a href="https://wellyington.github.io/journal/pt/articles/um-dia-inteiro-a-beira-mar/">Essa está aqui.</a> O dia treze, uma agência criativa em Riad e Fujairah. <a href="https://wellyington.github.io/journal/pt/articles/uma-marca-em-movimento/">Essa está aqui.</a> O dia catorze, uma instaladora de ar-condicionado em Estepona. <a href="https://wellyington.github.io/journal/pt/articles/projetar-o-ar/">Essa está aqui.</a> O dia quinze, um DJ de Málaga. <a href="https://wellyington.github.io/journal/pt/articles/ordem-na-mixagem/">Essa está aqui.</a> O dia dezesseis, uma boutique de chocolate belga em Marbella. <a href="https://wellyington.github.io/journal/pt/articles/a-peso-a-mao/">Essa está aqui.</a> O dia dezessete, uma imobiliária de São José dos Pinhais, no Paraná. <a href="https://wellyington.github.io/journal/pt/articles/o-endereco-certo/">Essa está aqui.</a> O dia dezoito, um serviço de motorista particular em Marbella. <a href="https://wellyington.github.io/journal/pt/articles/chegar-sem-pressa/">Essa está aqui.</a> O dia dezenove, uma pequena loja de moda country sob encomenda. <a href="https://wellyington.github.io/journal/pt/articles/muito-de-selvagem/">Essa está aqui.</a> O dia vinte, uma equipe de anfitriões que cuida de nove casas de temporada entre Marbella e Estepona. <a href="https://wellyington.github.io/journal/pt/articles/como-em-casa/">Essa está aqui.</a> O dia vinte e um, uma empresa que limpa prédios altos com drones. <a href="https://wellyington.github.io/journal/pt/articles/sem-andaimes/">Essa está aqui.</a> O dia vinte e dois, uma instaladora solar de Fuengirola que não tinha site. <a href="https://wellyington.github.io/journal/pt/articles/luz-do-sol-sob-medida/">Essa está aqui.</a> O dia vinte e três, um fornecedor de elevadores e equipamentos para oficina de Dandenong, na Austrália. <a href="https://wellyington.github.io/journal/pt/articles/oficinas-que-nao-param/">Essa está aqui.</a> O dia vinte e quatro, uma construtora familiar de Xàbia, na Marina Alta. <a href="https://wellyington.github.io/journal/pt/articles/construimos-a-sua-visao/">Essa está aqui.</a> O dia vinte e cinco, um estúdio de marca e web de St Helier, em Jersey. <a href="https://wellyington.github.io/journal/pt/articles/marcas-que-ficam/">Essa está aqui.</a> O dia vinte e seis, um clube underground no centro antigo de Málaga. <a href="https://wellyington.github.io/journal/pt/articles/uma-sala-escura/">Essa está aqui.</a> O dia vinte e sete, uma empresa automotiva de Lusaka, na Zâmbia. <a href="https://wellyington.github.io/journal/pt/articles/movendo-a-zambia/">Essa está aqui.</a> O dia vinte e oito, uma autoridade pública que restaura um edifício histórico no Central District de Seattle. <a href="https://wellyington.github.io/journal/pt/articles/construido-para-a-oportunidade/">Essa está aqui.</a> O dia vinte e nove, a câmara municipal da cidade mais oriental da Grã-Bretanha. <a href="https://wellyington.github.io/journal/pt/articles/os-primeiros-a-ver-a-luz/">Essa está aqui.</a> O dia trinta, um café na marina de Estepona conhecido pelo cheesecake caseiro. <a href="https://wellyington.github.io/journal/pt/articles/em-volta-da-vitrine/">Essa está aqui.</a> O dia trinta e um, uma advogada de família em Málaga, com um nó que se desfaz. <a href="https://wellyington.github.io/journal/pt/articles/confianca-serena/">Essa está aqui.</a></p>
+
+<p>Hoje o desafio fica em casa, em Estepona. A Clínica Kalèa é uma clínica odontológica e estética no centro da cidade, na rua Policía Nacional. De um lado, a odontologia: check-ups, ortodontia e alinhadores invisíveis, implantes, estética dental, odontologia esportiva, a articulação da mandíbula e ortodontia infantil. Do outro, a medicina estética: toxina botulínica, ácido hialurônico, rejuvenescimento facial e mais. O Instagram deles, <a href="https://www.instagram.com/kaleadental/">@kaleadental</a>, tem cara de premium: cores suaves, uma equipe vestida de verde-sálvia, um logotipo limpo. O site atual deles está em <a href="https://kaleadental.com/">kaleadental.com</a>.</p>
+
+<p>O site está aqui: <a href="https://wellyington.github.io/challenge/day32/">Clínica Kalèa, dia trinta e dois</a>.</p>
+
+<h2 id="um-nome-que-significa-luz">um nome que significa luz</h2>
+
+<p>Quando publiquei este, escrevi que Kalèa significa luz. É a história da própria clínica: Kalèa é uma palavra de origem havaiana que significa luz, brilhante, e eles dizem que é assim que querem que seja vir à clínica. Claro.</p>
+
+<p>Isso me deu o briefing inteiro numa palavra. Uma clínica odontológica não precisa de um site com cara de clínica. As pessoas já chegam um pouco nervosas. Quase todo mundo já teve alguma experiência ruim na cadeira do dentista, e muita gente está prestes a gastar dinheiro de verdade com algo que não consegue ver dentro da própria boca. O que querem da primeira tela não é a foto de uma broca. É a sensação de que este lugar é calmo, limpo e honesto, e de que as pessoas que trabalham nele vão explicar as coisas.</p>
+
+<p>Então a página inicial foi construída em volta da luz. Não um logo com um sol, não um slogan sobre brilhar. Luz de verdade, se movendo suavemente pela primeira tela, como se move no fundo de uma piscina num dia de sol.</p>
+
+<p>O pedido da clínica era simples: uma página inicial em espanhol e em inglês, espanhol primeiro, com os tratamentos reais, o horário real e o endereço real. O resto do trabalho foi fazê-la parecer o que a clínica parece no Instagram, e funcionar melhor do que um template funciona no Google.</p>
+
+<p><img src="/images/journal/100-days-day-32/01-cover.webp" alt="Design Challenge Day 32: Smile with Kalèa. Um desktop e um celular com o topo: Sorria com a Kalèa numa serifa grande sobre uma luz suave em tons pastel, as quatro pessoas da equipe de uniforme verde-sálvia e de blazer, e dois botões, com etiquetas de Estepona, Málaga, odontologia e estética, inglês e espanhol, e agendamento por WhatsApp." />
+<em>Dia trinta e dois: uma clínica cujo nome significa luz.</em></p>
+
+<h2 id="luz-atravessando-a-água">luz atravessando a água</h2>
+
+<p>O topo diz tudo em poucas palavras: Sonríe con Kalèa. Sorria com a Kalèa. «Sonríe con», pequeno; «Kalèa», enorme, numa serifa de curvas finas e elegantes. Embaixo, uma linha: clínica odontológica e estética em Estepona, a sua melhor versão começa aqui. Dois botões: marcar consulta e WhatsApp. E um aviso pequeno que nesta costa importa: atendemos em espanhol e em inglês.</p>
+
+<p>À direita está a equipe. Quatro pessoas, três de uniforme verde-sálvia e uma de blazer escuro, de braços cruzados e sorrindo. Pessoas de verdade, não modelos de banco de imagens. Essa foto faz mais pela confiança do que qualquer parágrafo.</p>
+
+<p>Atrás de tudo, a luz. O fundo é um véu pálido de água-marinha, rosa e pêssego, e por cima passam linhas suaves e brilhantes que se curvam, se juntam e se separam, devagar, como a luz do sol atravessando água rasa sobre um fundo de areia. É exatamente isso. Um pequeno shader em Three.js calcula onde uma superfície de água em movimento concentraria a luz e desenha esses reflexos onde ela cai. Ele roda abaixo da resolução total, porque uma luz suave não precisa de pixels nítidos, e só enquanto o topo está na tela, a aba está aberta e quem visita não pediu ao aparelho para reduzir o movimento. Com economia de dados ou num celular com pouca memória, ele nem é baixado: a página mantém uma versão parada da mesma luz pastel, pintada em CSS.</p>
+
+<p>E há um detalhe de que me orgulho um pouco. O acento do è de Kalèa é o único toque cor de caramelo de todo o logotipo. Um instante depois de a página carregar, ele se acende, como se a luz do fundo o tivesse alcançado. É o nome da clínica, e o seu significado, num único traço.</p>
+
+<h2 id="dois-mundos-uma-clínica">dois mundos, uma clínica</h2>
+
+<p>A primeira seção responde à pergunta que todo mundo tem ao entrar: o que vocês fazem exatamente? O título: dois mundos, uma clínica. E embaixo, a instrução que torna esta seção diferente de uma lista comum de serviços: escolha um tratamento e pergunte para nós no WhatsApp. A mensagem já vem começada.</p>
+
+<p>Duas colunas. Saúde dental à esquerda, sobre branco quente. Medicina estética à direita, sobre um painel cor de areia com uma borda na diagonal, para que os dois mundos fiquem lado a lado sem se misturar. Sete tratamentos em cada um. Odontologia geral e preventiva, ortodontia e alinhadores invisíveis, cirurgia e implantes, estética dental, odontologia esportiva, ATM e ortodontia infantil. E do outro lado: toxina botulínica, ácido hialurônico, rejuvenescimento facial, polinucleotídeos, mesoterapia, rinomodelação e bioestimuladores de colágeno.</p>
+
+<p>Cada uma dessas catorze linhas é um link. Toque em «ortodontia e alinhadores invisíveis» e o WhatsApp abre com uma mensagem já escrita pedindo informações sobre esse tratamento. Em espanhol se você está lendo em espanhol, em inglês se está lendo em inglês. Ao paciente só resta apertar enviar.</p>
+
+<p>É a maior mudança da página. A maioria dos sites de clínicas obriga você a escolher um tratamento, ler uma página sobre ele, procurar a página de contato, escolher entre um formulário e um telefone, e depois explicar do zero o que queria. Aqui é um toque. E a clínica recebe uma mensagem que já diz sobre o que a pessoa está perguntando, o que também acelera a primeira resposta.</p>
+
+<p><img src="/images/journal/100-days-day-32/02-menu.webp" alt="O menu no celular: um painel em tela cheia que vai da água-marinha pálida ao rosa, com o logo da Kalèa, cinco links grandes em serifa de tratamentos a contato, e Español e English embaixo." />
+<em>Cinco links, e a língua ao alcance do polegar.</em></p>
+
+<p><img src="/images/journal/100-days-day-32/03-treatments.webp" alt="Dois mundos, uma clínica, num celular e em dois desktops: saúde dental e medicina estética lado a lado, sete tratamentos cada, todos com um pequeno ícone de WhatsApp, a coluna estética sobre um painel cor de areia com borda diagonal." />
+<em>Catorze tratamentos, cada um a um toque de uma mensagem já começada.</em></p>
+
+<h2 id="para-quem-é-e-para-quem-não-é">para quem é, e para quem não é</h2>
+
+<p>Depois, quatro tratamentos em destaque, cada um com uma foto e um parágrafo curto. E aqui o texto faz algo que não vejo com frequência em sites de clínicas: diz para quem é cada tratamento, e é honesto sobre quando ele não serve.</p>
+
+<p>Implantes: para quem perdeu um ou mais dentes e quer uma solução fixa, desde que o estudo prévio do osso e da gengiva permita. Alinhadores invisíveis: para quem quer alinhar os dentes sem aparelho fixo e está disposto a usar os alinhadores com constância. Nem todos os casos são adequados. Estética dental: para quem tem a boca saudável e quer cuidar da cor, da forma ou da proporção dos dentes. Se houver algo a tratar, isso vem primeiro. Harmonização facial: para quem prefere avaliar o rosto como um todo, com critério médico, em vez de retocar um ponto isolado.</p>
+
+<p>Leia de novo e repare na segunda metade de cada frase. Desde que o osso permita. Nem todos os casos são adequados. Se houver algo a tratar, isso vem primeiro. Em vez de retocar um ponto isolado. Cada frase coloca uma expectativa sem fazer barulho, e com isso gera mais confiança do que qualquer «resultados incríveis». Quem lê «nem todos os casos são adequados» acredita na clínica quando ela depois diz que o seu caso é.</p>
+
+<p><img src="/images/journal/100-days-day-32/04-featured.webp" alt="Tratamentos em destaque em dois celulares e um desktop: implantes, alinhadores invisíveis, estética dental e harmonização facial, cada um com foto e uma nota curta sobre para quem serve, com a lista de medicina estética acima no celular." />
+<em>Quatro tratamentos, e uma linha honesta sobre cada um.</em></p>
+
+<h2 id="a-primeira-consulta-em-três-passos">a primeira consulta, em três passos</h2>
+
+<p>Em seguida, como é a sua primeira consulta, sobre um fundo rosa suave. Três passos numerados, cada um com uma foto da própria clínica.</p>
+
+<p>Um: escuta e diagnóstico. Você conta o que o preocupa e o que gostaria. Depois examinamos e explicamos o que vemos. A foto: uma profissional da clínica e uma paciente olhando juntas um escaneamento dental na tela, as duas sorrindo. Dois: um plano claro, por escrito. Você recebe as opções e os passos por escrito, para decidir com calma. A foto: alguém da equipe explicando um documento a um paciente na mesa. Três: tratamento no seu ritmo. Começamos quando você decidir e organizamos as consultas com você. A foto: mãos entregando uma sacola branca da Kalèa a uma paciente.</p>
+
+<p>A ordem importa. Primeiro escutar, depois examinar. Plano por escrito, depois decidir. Começar quando você disser. Para um paciente nervoso, ou para alguém comparando orçamentos, esses três passos dizem: aqui ninguém vai apressar você para sentar na cadeira.</p>
+
+<p><img src="/images/journal/100-days-day-32/05-visit.webp" alt="Como é a sua primeira consulta num celular e em dois desktops: três passos numerados com fotos, escuta e diagnóstico, um plano claro por escrito e tratamento no seu ritmo, acima da seção cor de areia Por que Kalèa." />
+<em>Escutar, planejar por escrito, começar quando você decidir.</em></p>
+
+<h2 id="dizemos-o-que-você-precisa-e-o-que-não">dizemos o que você precisa, e o que não</h2>
+
+<p>A seção seguinte é o coração cor de areia da página: por que Kalèa. Começa com o significado do nome e segue com quatro valores, cada um com um título e uma linha.</p>
+
+<p>Proximidade e empatia: escutamos sem pressa e sem julgar como você chega. Excelência no detalhe: cuidamos do que se vê e também do que não se vê. Honestidade: dizemos o que você precisa e o que não precisa. Acompanhamento: você sabe em que ponto está antes, durante e depois.</p>
+
+<p>A terceira é a frase que citei ao publicar: te decimos lo que necesitas y lo que no. E é a que eu mais gostaria que as pessoas lembrassem. Na medicina estética, sobretudo, o medo é sempre que vendam mais do que você precisa. Uma clínica que coloca «e o que não precisa» na página inicial faz uma promessa fácil de conferir, e é por isso que funciona.</p>
+
+<p>E «sem julgar como você chega» é uma gentileza discreta. Muita gente evita o dentista durante anos por vergonha. Essa frase diz que elas podem vir mesmo assim.</p>
+
+<p><img src="/images/journal/100-days-day-32/06-why.webp" alt="Por que Kalèa em dois celulares e um desktop, sobre fundo cor de areia: Kalèa é uma palavra de origem havaiana que significa luz, brilhante, seguida de proximidade e empatia, excelência no detalhe, honestidade e acompanhamento." />
+<em>Quatro valores, uma linha cada.</em></p>
+
+<h2 id="o-diário-e-as-perguntas">o diário, e as perguntas</h2>
+
+<p>A clínica já escreve um blog, e ele é bom: artigos claros e cuidadosos que respondem a perguntas reais. Então a página inicial o traz para a frente como o diário da Kalèa, com um artigo principal grande e quatro menores, cada um com link para o artigo no site atual. Quanto dura um implante dentário e o que influencia. A primeira consulta de ortodontia em Estepona: o que perguntar. Clareamento dental: três perguntas antes de começar. Se você range os dentes: o que avaliar além de uma placa. E por que os dentes ficam transparentes nas pontas. Em inglês, um aviso pequeno diz que os artigos estão em espanhol, para ninguém clicar esperando outra coisa.</p>
+
+<p>Depois, as quatro perguntas que as pessoas realmente fazem antes de marcar. Vocês atendem em inglês? Sim. Onde ficam e como estaciono perto? No centro de Estepona, com um link para o mapa para ver as opções de estacionamento antes de sair, e se não encontrar a clínica, ligue para nós. Como marco consulta? Online pelo Doctoralia, por WhatsApp ou por telefone no horário da clínica. Vocês fazem ortodontia infantil? Sim: diga a idade do seu filho ou filha ao marcar.</p>
+
+<p>Embaixo das perguntas, uma foto larga da recepção: um balcão curvo cor de areia, uma planta e alguém da equipe conversando com uma paciente. É a última coisa que você vê antes do contato, e mostra exatamente onde você vai entrar.</p>
+
+<p><img src="/images/journal/100-days-day-32/07-journal.webp" alt="O diário da Kalèa num celular e em dois desktops: um artigo principal grande sobre quanto dura um implante dentário e quatro artigos menores sobre ortodontia, clareamento, ranger os dentes e dentes transparentes nas pontas." />
+<em>Os artigos da própria clínica, trazidos para a frente.</em></p>
+
+<p><img src="/images/journal/100-days-day-32/08-faq.webp" alt="As perguntas frequentes num celular e em dois desktops: se atendem em inglês, onde ficam e como estacionar, como marcar consulta e se fazem ortodontia infantil, acima de uma foto larga da recepção com o balcão curvo." />
+<em>Quatro perguntas, e depois a recepção onde você vai entrar.</em></p>
+
+<h2 id="horário-real-endereço-real">horário real, endereço real</h2>
+
+<p>A seção de contato fica sobre água-marinha pálida. O endereço, rua Policía Nacional 17, loja 4, com um link para abrir no Google Maps. O telefone, o WhatsApp, o e-mail e o Instagram, cada um a um toque. E o horário, do jeito que as pessoas realmente o leem: de segunda a quinta das 10:00 às 14:30 e das 15:30 às 20:00, sexta das 9:00 às 14:00, fechado no fim de semana.</p>
+
+<p>Cada linha tem embaixo uma barra fina que mostra as horas de funcionamento ao longo do dia, então dá para ver de relance que na sexta fecha mais cedo e que no meio da semana há pausa para o almoço. E a linha de hoje aparece em destaque, calculada no horário da Espanha, para que quem estiver lendo numa sexta à tarde de fora do país saiba logo se vale a pena ligar.</p>
+
+<p>Ao lado, um formulário curto: escreva para nós. Nome, telefone, o tratamento que interessa, de uma lista agrupada em odontologia e estética, com «ainda não sei» como primeira opção, e uma mensagem opcional. O botão diz continuar no WhatsApp. Ao apertá-lo, ele confere o nome e se o telefone tem dígitos suficientes, e abre o WhatsApp com a mensagem pronta, endereçada à clínica. E a linha acima do formulário diz com clareza: você confere e envia. Esta página não guarda os seus dados.</p>
+
+<p>No celular, três botões ficam no pé de todas as telas: ligar, WhatsApp e marcar consulta, que abre a página deles no Doctoralia. Esteja onde estiver na página, o próximo passo está a um polegar.</p>
+
+<p><img src="/images/journal/100-days-day-32/09-contact.webp" alt="O contato num celular e em dois desktops: o endereço no centro de Estepona, telefone, WhatsApp, e-mail e Instagram, o horário com pequenas barras e o formulário Escreva para nós com nome, telefone, tratamento, mensagem e Continuar no WhatsApp." />
+<em>Um endereço, o horário real e um formulário que termina no WhatsApp.</em></p>
+
+<h2 id="os-detalhes">os detalhes</h2>
+
+<p>As cores são as da clínica: um branco papel quente, areia, rosa e pêssego, uma água-marinha pálida que mantém tudo fresco e um marrom café profundo para o texto e os botões mais fortes. Os títulos vêm em Ibarra Real Nova, a mesma serifa que usei ontem para uma advogada em Málaga. Aqui, muito grande e muito leve, parece outra coisa: menos livro, mais marca de beleza. O texto vem em Hanken Grotesk, limpa e fácil de ler.</p>
+
+<p>A página inteira está em espanhol e em inglês. Abre em espanhol, lembra a sua escolha, e um link terminado em ?lang=en abre direto em inglês. O seletor troca todas as palavras, inclusive as mensagens de WhatsApp que cada tratamento e cada botão escrevem. O cabeçalho fica transparente sobre a luz do topo e ganha fundo próprio quando você rola, e sublinha a seção que você está lendo. Os textos sobem para o lugar quando você chega até eles; as fotos entram uma depois da outra. Os links internos deslizam até a sua seção. No celular, o menu cobre a tela, a página de trás para de rolar e Esc fecha.</p>
+
+<p>No começo do mês, numa piada longa chamada <a href="https://wellyington.github.io/journal/pt/articles/todo-site-comeca-com-um-cubo/">todo site começa com um cubo</a>, escrevi que o 3D num site sempre tem de cumprir uma função. Este cumpre a mais simples de todas: tornar visível o nome da clínica. Luz, em movimento.</p>
+
+<h2 id="o-que-é-o-site-e-o-que-vem-depois">o que é o site, e o que vem depois</h2>
+
+<p>Os dados são da clínica: os tratamentos, o endereço, os telefones, o e-mail, o horário, a equipe, as fotos da primeira consulta e da recepção, os artigos do diário, o significado do nome. O link do Doctoralia é o deles. Os links para o aviso legal e a privacidade levam às páginas que eles já têm. Não acrescentei nenhum preço, nenhum número de pacientes, nenhuma nota de avaliações nem nenhum antes e depois.</p>
+
+<p>Não tenho números de visitas, mensagens ou consultas, e não vou inventá-los. Isto é uma página inicial, e o trabalho não está terminado. As fotos dos artigos do diário são provisórias, de um banco de imagens gratuito, escolhidas para combinar com cada tema, e deveriam ser trocadas por fotos da clínica. Cada tratamento em destaque merece uma página própria, nas duas línguas, para poder ser encontrado sozinho. E a página deveria ir para o domínio da clínica. Se você se pergunta por que o seu site não traz os pacientes que o seu Instagram traz, escrevi há um tempo <a href="https://wellyington.github.io/journal/pt/articles/por-que-seu-site-nao-traz-clientes/">dez motivos</a>, e a maioria vale também para uma clínica.</p>
+
+<h2 id="trinta-e-dois-feitos">trinta e dois feitos</h2>
+
+<p>Uma clínica chamada Kalèa promete luz. O site dela deveria cumprir essa promessa desde o primeiro segundo: luz suave na tela, palavras honestas sobre para quem é cada tratamento, uma primeira consulta sem surpresas e um jeito de perguntar que custa um toque.</p>
+
+<p>Tu mejor versión empieza aquí. Agora o site também parece.</p>
+
+<p>Sou web designer em Estepona, na Costa del Sol, e desenho e construo sites para negócios e clínicas na Espanha e em outros países, inclusive alguns aqui na esquina. Se isto se parece com a sua clínica, escreva-me pelo <a href="https://wellyington.github.io/pt/">site principal</a>. Conte o que você faz e onde, e eu respondo em linguagem clara. O site está <a href="https://wellyington.github.io/challenge/day32/">aqui</a>, o site atual da Clínica Kalèa está <a href="https://kaleadental.com/">aqui</a> e o Instagram deles, <a href="https://www.instagram.com/kaleadental/">aqui</a>. Trinta e dois feitos, faltam sessenta e oito.</p>
+
+      <p class="fin" aria-label="Fim da entrada">fim.</p>
+    </div>
+  </div><div class="rail entry-tags">
+    <span class="label">arquivado em</span>
+    <ul class="chips"><li>100 dias</li><li>estudo de caso</li><li>clínica odontológica</li><li>medicina estética</li><li>web design</li></ul>
+  </div><nav class="rail pager" aria-label="mais entradas."><a class="pager-cell rollable" href="/journal/pt/articles/confianca-serena/">
+      <span class="label">← anterior</span>
+      <span class="pager-title">confiança serena<span class="dot">.</span></span>
+    </a><span class="pager-cell pager-cell--next pager-cell--empty"><span class="label">a entrada mais recente.</span></span></nav>
+</article><section class="section section--last" aria-labelledby="more-title">
+  <div class="rail section-head">
+    <span class="label">Continue lendo</span>
+    <h2 id="more-title" class="h-section">mais entradas.</h2>
+  </div>
+  <div class="rail">
+    <ul class="cards"><li class="card"><a href="/journal/pt/articles/confianca-serena/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-31/10-landscape.webp" alt="Capa do estudo de caso do site de Julia Crespo Biehler: Design Challenge Day 31, Julia Crespo Biehler, Family Lawyer in Málaga, um desktop com o nome dela numa serifa grande sobre uma linha embaraçada em verde-azulado e menta, e um celular com o menu branco aberto." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nº 035</span>
+</div>
+<span class="label">100 dias · 22.12.26</span><span class="card-title">confiança serena<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/pt/articles/em-volta-da-vitrine/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-30/10-landscape.webp" alt="Capa do estudo de caso do site do Umami22: Design Challenge Day 30, Umami22, Coffee, brunch and pastry, um desktop com um cheesecake caseiro dentro de um halo âmbar sobre verde profundo e um celular com o cardápio aberto nos preços do café." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nº 034</span>
+</div>
+<span class="label">100 dias · 20.12.26</span><span class="card-title">em volta da vitrine<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/pt/articles/os-primeiros-a-ver-a-luz/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-29/10-landscape.webp" alt="Capa do estudo de caso do site do Lowestoft Town Council: Design Challenge Day 29, Lowestoft Town Council, First to the light, um desktop com o título Working for a brighter Lowestoft ao lado da foto de um lago de barcos e do nascer e pôr do sol de hoje, e um celular com o menu verde-escuro aberto." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nº 033</span>
+</div>
+<span class="label">100 dias · 19.12.26</span><span class="card-title">os primeiros a ver a luz<span class="dot">.</span></span></a></li></ul>
+  </div>
+</section>
+  </main>
+
+  <footer class="foot"><div class="foot-banner">
+    <img src="/images/footer-city.webp" alt="" loading="lazy" decoding="async">
+    <p class="label">Independente por design · Escrito em público</p>
+  </div><nav class="foot-nav" aria-label="Footer"><a href="/journal/pt/" class="rollable"><span class="roll"><span>diário</span><span aria-hidden="true">diário</span></span>
+    </a><a href="/journal/pt/archive/" class="rollable"><span class="roll"><span>arquivo</span><span aria-hidden="true">arquivo</span></span>
+    </a><a href="/journal/pt/about/" class="rollable"><span class="roll"><span>sobre</span><span aria-hidden="true">sobre</span></span>
+    </a><a href="https://wellyington.github.io/pt/" target="_blank" rel="noopener" class="rollable"><span class="roll"><span>site principal</span><span aria-hidden="true">site principal</span></span>
+    </a></nav>
+
+  <div class="rail rail--light">
+    <div class="foot-cols">
+      <div class="foot-col">
+        <p class="label">em outros lugares</p>
+        <ul class="foot-social"><li><a href="https://x.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>X</span><span aria-hidden="true">X</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://instagram.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>Instagram</span><span aria-hidden="true">Instagram</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://www.linkedin.com/in/wellyington/" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="/journal/pt/feed.xml" class="rollable"><span class="roll"><span>RSS</span><span aria-hidden="true">RSS</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-col--right">
+        <p class="label">escreva para mim</p>
+        <a class="foot-mail" href="mailto:welly.almeida@gmail.com">welly.almeida@gmail.com</a>
+        <p class="foot-small">Eu leio todas as respostas. Todas.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="wordmark-xl" aria-hidden="true">Wellyington</p><nav class="foot-legal" aria-label="Legal">
+    <a href="/pt/privacidade/">Privacidade</a>
+    <a href="/pt/cookies/">Cookies</a>
+    <a href="/pt/termos/">Aviso legal</a>
+    <a href="#" data-cookie-settings>Configurar cookies</a>
+  </nav>
+
+  <div class="foot-colophon">
+    <span>© 2026 Wellyington</span>
+    <span>Composto em Space Grotesk · Feito com Jekyll</span>
+    <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
+  </div>
+</footer>
+
+
+  <div class="hover-peek" aria-hidden="true" data-peek><img alt=""></div>
+  <script src="/journal/assets/js/journal.js" defer></script>
+</body>
+</html>
