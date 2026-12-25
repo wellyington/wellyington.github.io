@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="google-site-verification" content="ptOX4Nblk0HEPAUqhB0MfkWI-QZh4OxOJSxmOHCPCws">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17484d">
+<script>
+  /* Set the theme before first paint — no flash. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("journal-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/journal/assets/css/journal.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="describedby" type="text/markdown" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Wellyington — Журнал" href="/journal/ru/feed.xml">
+<link rel="alternate" hreflang="en" href="https://wellyington.github.io/journal/en/articles/book-with-the-house/">
+<link rel="alternate" hreflang="x-default" href="https://wellyington.github.io/journal/en/articles/book-with-the-house/">
+<link rel="alternate" hreflang="es" href="https://wellyington.github.io/journal/es/articles/reserva-con-la-casa/">
+<link rel="alternate" hreflang="pt-BR" href="https://wellyington.github.io/journal/pt/articles/reserve-com-a-casa/">
+<link rel="alternate" hreflang="ru" href="https://wellyington.github.io/journal/ru/articles/bronirovat-napryamuyu/">
+<link rel="alternate" hreflang="de" href="https://wellyington.github.io/journal/de/articles/direkt-beim-haus-buchen/">
+<script src="/js/consent.js" data-ga="G-4XBY16BPLY" data-bg="rgb(var(--fg))" data-fg="rgb(var(--bg))" defer></script>
+<title>Сайт бутик-отеля с прямым бронированием: Casa Veracruz, Эстепона · Wellyington</title>
+<meta name="description" content="Двуязычная главная страница, написанная с нуля для Hotel Boutique Casa Veracruz в Эстепоне: прокрутка, проходящая через арку патио, шесть типов номеров, услу...">
+<meta name="keywords" content="сайт для бутик-отеля, сайт отеля с прямым бронированием, бронировать напрямую без платформ, сайт для небольшого отеля в Эстепоне, сайт андалузского бутик-отеля, система бронирования, подключённая к сайту отеля, двуязычный сайт отеля испанский и английский, анимация прокрутки через арку, веб-дизайнер для отелей на Коста-дель-Соль, челлендж 100 дней 100 сайтов">
+<meta name="author" content="Wellyington">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://wellyington.github.io/journal/ru/articles/bronirovat-napryamuyu/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wellyington — Журнал">
+<meta property="og:title" content="Сайт бутик-отеля с прямым бронированием: Casa Veracruz, Эстепона">
+<meta property="og:description" content="Двуязычная главная страница, написанная с нуля для Hotel Boutique Casa Veracruz в Эстепоне: прокрутка, проходящая через арку патио, шесть типов номеров, услу...">
+<meta property="og:url" content="https://wellyington.github.io/journal/ru/articles/bronirovat-napryamuyu/">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:image" content="https://wellyington.github.io/images/journal/100-days-day-33/10-landscape.webp">
+<meta property="og:image:alt" content="Обложка кейса сайта Casa Veracruz: Design Challenge Day 33, Hotel Boutique Casa Veracruz, In the heart of Estepona, компьютер с кирпичными арками и коваными галереями патио над строкой бронирования и телефон с открытым тёмно-синим меню.">
+<meta property="article:published_time" content="2026-12-24T23:00:00+01:00">
+<meta property="article:modified_time" content="2026-12-24T23:00:00+01:00">
+<meta property="article:author" content="https://wellyington.github.io/">
+<meta property="article:section" content="100 дней">
+<meta property="article:tag" content="сайт для бутик-отеля">
+<meta property="article:tag" content="сайт отеля с прямым бронированием">
+<meta property="article:tag" content="бронировать напрямую без платформ">
+<meta property="article:tag" content="сайт для небольшого отеля в Эстепоне">
+<meta property="article:tag" content="сайт андалузского бутик-отеля">
+<meta property="article:tag" content="система бронирования, подключённая к сайту отеля">
+<meta property="article:tag" content="двуязычный сайт отеля испанский и английский">
+<meta property="article:tag" content="анимация прокрутки через арку">
+<meta property="article:tag" content="веб-дизайнер для отелей на Коста-дель-Соль">
+<meta property="article:tag" content="челлендж 100 дней 100 сайтов">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Сайт бутик-отеля с прямым бронированием: Casa Veracruz, Эстепона">
+<meta name="twitter:description" content="Двуязычная главная страница, написанная с нуля для Hotel Boutique Casa Veracruz в Эстепоне: прокрутка, проходящая через арку патио, шесть типов номеров, услу...">
+<meta name="twitter:image" content="https://wellyington.github.io/images/journal/100-days-day-33/10-landscape.webp">
+<meta name="twitter:image:alt" content="Обложка кейса сайта Casa Veracruz: Design Challenge Day 33, Hotel Boutique Casa Veracruz, In the heart of Estepona, компьютер с кирпичными арками и коваными галереями патио над строкой бронирования и телефон с открытым тёмно-синим меню.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://wellyington.github.io/journal/ru/articles/bronirovat-napryamuyu/#article",
+      "url": "https://wellyington.github.io/journal/ru/articles/bronirovat-napryamuyu/",
+      "mainEntityOfPage": "https://wellyington.github.io/journal/ru/articles/bronirovat-napryamuyu/",
+      "headline": "Сайт бутик-отеля с прямым бронированием: Casa Veracruz, Эстепона",
+      "alternativeHeadline": "бронировать напрямую",
+      "description": "Двуязычная главная страница, написанная с нуля для Hotel Boutique Casa Veracruz в Эстепоне: прокрутка, проходящая через арку патио, шесть типов номеров, услу...",
+      "inLanguage": "ru",
+      "datePublished": "2026-12-24T23:00:00+01:00",
+      "dateModified": "2026-12-24T23:00:00+01:00",
+      "articleSection": "100 дней",
+      "keywords": "сайт для бутик-отеля, сайт отеля с прямым бронированием, бронировать напрямую без платформ, сайт для небольшого отеля в Эстепоне, сайт андалузского бутик-отеля, система бронирования, подключённая к сайту отеля, двуязычный сайт отеля испанский и английский, анимация прокрутки через арку, веб-дизайнер для отелей на Коста-дель-Соль, челлендж 100 дней 100 сайтов",
+      "image": { "@type": "ImageObject", "url": "https://wellyington.github.io/images/journal/100-days-day-33/10-landscape.webp", "caption": "Обложка кейса сайта Casa Veracruz: Design Challenge Day 33, Hotel Boutique Casa Veracruz, In the heart of Estepona, компьютер с кирпичными арками и коваными галереями патио над строкой бронирования и телефон с открытым тёмно-синим меню." },
+      "about": {
+        "@type": "Hotel",
+        "name": "Hotel Boutique Casa Veracruz", "url": "https://www.hotelboutiquecasaveracruz.com/", "address": { "@type": "PostalAddress", "addressLocality": "Estepona", "addressCountry": "ES" }
+      },
+      "isPartOf": { "@type": "CreativeWorkSeries", "name": "100 дней", "url": "https://wellyington.github.io/journal/ru/" },
+      "author": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" },
+      "publisher": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Журнал", "item": "https://wellyington.github.io/journal/ru/" },
+        { "@type": "ListItem", "position": 2, "name": "бронировать напрямую", "item": "https://wellyington.github.io/journal/ru/articles/bronirovat-napryamuyu/" }
+      ]
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body class="layout-article">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <div class="grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="bar" data-header>
+  <a href="/journal/ru/" class="bar-cell bar-brand" aria-label="Wellyington Журнал">
+    <span class="wordmark">Wellyington</span>
+    <span class="wordmark-dot" aria-hidden="true"></span>
+    <span class="bar-kicker">/ журнал</span>
+  </a>
+
+  <div class="bar-cell bar-ticker">
+    <p class="sr-only">Местное время и над чем я сейчас работаю.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" data-marquee><span class="tick tick--home">
+          <span>Estepona</span>
+          <span class="mono" data-clock="Europe/Madrid">--:--:--</span>
+          <span class="dim">CET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>London</span>
+          <span class="mono" data-clock="Europe/London">--:--:--</span>
+          <span class="dim">GMT</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>New York</span>
+          <span class="mono" data-clock="America/New_York">--:--:--</span>
+          <span class="dim">ET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>Dubai</span>
+          <span class="mono" data-clock="Asia/Dubai">--:--:--</span>
+          <span class="dim">GST</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Пишу</span><span>заметки о маленьких запусках</span></span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Слушаю</span><span>Wellyington — студийные черновики</span></span>
+        <span class="tick-sep">/</span></div>
+    </div>
+  </div>
+
+  <nav class="bar-cell lang-switch" aria-label="Язык">
+    <a href="/journal/en/articles/book-with-the-house/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/reserva-con-la-casa/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/reserve-com-a-casa/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/bronirovat-napryamuyu/" hreflang="ru" lang="ru" data-set-lang="ru" aria-current="true" title="Русский">RU</a><a href="/journal/de/articles/direkt-beim-haus-buchen/" hreflang="de" lang="de" data-set-lang="de" title="Deutsch">DE</a>
+  </nav>
+
+  <button type="button" class="bar-cell theme-toggle" data-theme-toggle aria-pressed="false"
+          aria-label="Включить тёмную тему" data-label-dark="Включить тёмную тему" data-label-light="Включить светлую тему">
+    <span class="roll label"><span class="theme-word" data-light="Светлая" data-dark="Тёмная"></span><span class="theme-word" data-light="Светлая" data-dark="Тёмная" aria-hidden="true"></span></span>
+    <span class="theme-square" aria-hidden="true"><span></span></span>
+  </button><span class="progress" aria-hidden="true"><span data-progress></span></span></header>
+
+<button type="button" class="menu-btn" data-menu-btn aria-label="Открыть меню" data-label-open="Открыть меню" data-label-close="Закрыть меню" aria-expanded="false" aria-controls="menu">
+  <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+</button>
+
+  <div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Навигация" aria-hidden="true" inert data-menu>
+  <div class="menu-grid">
+    <nav aria-label="Навигация">
+      <p class="label">Навигация</p>
+      <ul class="menu-links"><li>
+          <a href="/journal/ru/" class="rollable">
+            <span class="roll"><span>журнал.</span><span aria-hidden="true">журнал.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/archive/" class="rollable">
+            <span class="roll"><span>архив.</span><span aria-hidden="true">архив.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/about/" class="rollable">
+            <span class="roll"><span>обо мне.</span><span aria-hidden="true">обо мне.</span></span>
+          </a>
+        </li><li>
+          <a href="https://wellyington.github.io/ru/" target="_blank" rel="noopener" class="rollable">
+            <span class="roll"><span>основной сайт.</span><span aria-hidden="true">основной сайт.</span></span>
+          </a>
+        </li></ul>
+    </nav>
+
+    <div class="menu-latest">
+      <p class="label">Последние записи</p><ol><li>
+          <a href="/journal/ru/articles/bronirovat-napryamuyu/" class="menu-entry">
+            <span class="mono dim">№ 037</span>
+            <span>бронировать напрямую<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/articles/kalea-znachit-svet/" class="menu-entry">
+            <span class="mono dim">№ 036</span>
+            <span>kalèa значит свет<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/articles/spokoynaya-uverennost/" class="menu-entry">
+            <span class="mono dim">№ 035</span>
+            <span>спокойная уверенность<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/articles/vokrug-vitriny/" class="menu-entry">
+            <span class="mono dim">№ 034</span>
+            <span>вокруг витрины<span class="dot">.</span></span>
+          </a>
+        </li></ol></div>
+  </div>
+
+  <div class="menu-foot">
+    <nav class="lang-switch lang-switch--menu" aria-label="Язык"><a href="/journal/en/articles/book-with-the-house/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/reserva-con-la-casa/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/reserve-com-a-casa/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/bronirovat-napryamuyu/" hreflang="ru" lang="ru" data-set-lang="ru" aria-current="true" title="Русский">RU</a><a href="/journal/de/articles/direkt-beim-haus-buchen/" hreflang="de" lang="de" data-set-lang="de" title="Deutsch">DE</a></nav>
+    <a class="label rollable" href="/journal/ru/feed.xml"><span class="roll"><span>RSS-лента →</span><span aria-hidden="true">RSS-лента →</span></span></a>
+  </div>
+</div>
+
+
+  <main id="main" tabindex="-1">
+    <article class="entry">
+
+  <div class="rail entry-bar">
+    <a href="/journal/ru/" class="entry-cell entry-back rollable"><span class="roll"><span>← журнал</span><span aria-hidden="true">← журнал</span></span></a>
+    <span class="entry-cell mono">№ 037</span>
+    <span class="entry-cell label">100 дней</span>
+    <time class="entry-cell" datetime="2026-12-24T23:00:00+01:00">24 декабря 2026</time>
+    <span class="entry-cell">14 мин чтения</span>
+  </div>
+
+  <header class="rail entry-head">
+    <h1 class="entry-title">бронировать напрямую<span class="dot">.</span></h1><p class="entry-lede">День тридцать третий из ста: главная страница для Hotel Boutique Casa Veracruz, небольшого андалузского дома в центре Эстепоны, где вы прокруткой входите через арку патио, знакомитесь с шестью номерами, у каждого из которых своё имя, и бронируете напрямую в системе самого отеля, с уже заполненными датами.</p></header>
+
+  <div class="rail entry-cover">
+    <div class="cover cover--lg"><img src="https://wellyington.github.io/images/journal/100-days-day-33/10-landscape.webp" alt="Обложка кейса сайта Casa Veracruz: Design Challenge Day 33, Hotel Boutique Casa Veracruz, In the heart of Estepona, компьютер с кирпичными арками и коваными галереями патио над строкой бронирования и телефон с открытым тёмно-синим меню." fetchpriority="high" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 037</span>
+</div>
+<p class="caption label">День тридцать третий. Сайт для Hotel Boutique Casa Veracruz.</p></div>
+
+  <div class="rail entry-grid">
+    <aside class="entry-aside" aria-label="на этой странице.">
+      <div class="entry-aside-inner">
+        <nav class="toc" data-toc hidden>
+          <p class="label">на этой странице.</p>
+          <ol data-toc-list></ol>
+        </nav>
+        <div class="share">
+          <p class="label">поделиться.</p>
+          <button type="button" class="share-btn rollable" data-copy-link data-copied="скопировано."><span class="roll"><span>скопировать ссылку</span><span aria-hidden="true">скопировать ссылку</span></span></button>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://x.com/intent/post?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fru%2Farticles%2Fbronirovat-napryamuyu%2F&text=%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C+%D0%BD%D0%B0%D0%BF%D1%80%D1%8F%D0%BC%D1%83%D1%8E"><span class="roll"><span>опубликовать в X</span><span aria-hidden="true">опубликовать в X</span></span></a>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fru%2Farticles%2Fbronirovat-napryamuyu%2F"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="prose" data-prose>
+      <p>24 декабря я опубликовал тридцать третью заметку этой серии — челленджа, который придумал Рамайя Траск: сто дней, сто бизнесов, сто сайтов. День первый — семейная строительная компания с Марина-Альты. <a href="https://wellyington.github.io/journal/ru/articles/sait-do-slova-da/">Эта страница здесь.</a> День второй — театр в Малаге. <a href="https://wellyington.github.io/journal/ru/articles/mesto-dlya-tselogo-sezona/">Она здесь.</a> День третий — семейный ресторан в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/mesto-za-dlinnym-stolom/">Она здесь.</a> День четвёртый — частная консалтинговая компания по недвижимости в Малаге. <a href="https://wellyington.github.io/journal/ru/articles/suzhdenie-vazhnee-obema/">Она здесь.</a> День пятый — ресторан дегустационных меню в Мотриле. <a href="https://wellyington.github.io/journal/ru/articles/tak-zhe-tshchatelno-kak-na-kukhne/">Она здесь.</a> День шестой — заведение с курицей-гриль в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/ot-prilavka-do-cheka/">Она здесь.</a> День седьмой — семейный отель в Кавосе на Корфу. <a href="https://wellyington.github.io/journal/ru/articles/tot-zhe-bassein-nochyu/">Она здесь.</a> День восьмой — три дома в историческом центре Малаги. <a href="https://wellyington.github.io/journal/ru/articles/tri-doma-odna-dver/">Она здесь.</a> День девятый — модельное агентство из Марбельи и Лондона. <a href="https://wellyington.github.io/journal/ru/articles/pust-govoryat-fotografii/">Она здесь.</a> День десятый — студия пилатеса в Марбелье. <a href="https://wellyington.github.io/journal/ru/articles/kachestvo-vazhnee-mody/">Она здесь.</a> День одиннадцатый — виртуальный ассистент из Лидса. <a href="https://wellyington.github.io/journal/ru/articles/vsyo-na-svoikh-mestakh/">Она здесь.</a> День двенадцатый — бич-клуб в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/tselyi-den-u-morya/">Она здесь.</a> День тринадцатый — креативное агентство из Эр-Рияда и Фуджейры. <a href="https://wellyington.github.io/journal/ru/articles/brend-v-dvizhenii/">Она здесь.</a> День четырнадцатый — установщик кондиционеров в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/proektirovat-vozdukh/">Она здесь.</a> День пятнадцатый — диджей из Малаги. <a href="https://wellyington.github.io/journal/ru/articles/poryadok-v-mikse/">Она здесь.</a> День шестнадцатый — бутик бельгийского шоколада в Марбелье. <a href="https://wellyington.github.io/journal/ru/articles/na-ves-vruchnuyu/">Она здесь.</a> День семнадцатый — агентство недвижимости из Сан-Жозе-дус-Пиньяйса в Бразилии. <a href="https://wellyington.github.io/journal/ru/articles/pravilnyi-adres/">Она здесь.</a> День восемнадцатый — служба личного водителя в Марбелье. <a href="https://wellyington.github.io/journal/ru/articles/priekhat-ne-spesha/">Она здесь.</a> День девятнадцатый — маленький магазин одежды в стиле вестерн на заказ. <a href="https://wellyington.github.io/journal/ru/articles/mnogo-dikosti/">Она здесь.</a> День двадцатый — команда хозяев, которая присматривает за девятью домами для отпуска между Марбельей и Эстепоной. <a href="https://wellyington.github.io/journal/ru/articles/kak-doma/">Она здесь.</a> День двадцать первый — компания, которая моет высотные здания дронами. <a href="https://wellyington.github.io/journal/ru/articles/bez-lesov/">Она здесь.</a> День двадцать второй — установщик солнечных панелей из Фуэнхиролы, у которого не было сайта. <a href="https://wellyington.github.io/journal/ru/articles/solntse-po-proektu/">Она здесь.</a> День двадцать третий — поставщик автоподъёмников и оборудования для мастерских из Данденонга, Австралия. <a href="https://wellyington.github.io/journal/ru/articles/masterskie-bez-prostoya/">Она здесь.</a> День двадцать четвёртый — семейная строительная компания из Хавеи на Марина-Альте. <a href="https://wellyington.github.io/journal/ru/articles/stroim-vash-zamysel/">Она здесь.</a> День двадцать пятый — студия бренда и сайтов из Сент-Хелиера на Джерси. <a href="https://wellyington.github.io/journal/ru/articles/brendy-kotorye-zapominayutsya/">Она здесь.</a> День двадцать шестой — андеграундный клуб в старом городе Малаги. <a href="https://wellyington.github.io/journal/ru/articles/odna-tyomnaya-komnata/">Она здесь.</a> День двадцать седьмой — автомобильная компания из Лусаки, Замбия. <a href="https://wellyington.github.io/journal/ru/articles/za-rulyom-zambii/">Она здесь.</a> День двадцать восьмой — публичная организация, которая реставрирует историческое здание в Сентрал-Дистрикте Сиэтла. <a href="https://wellyington.github.io/journal/ru/articles/postroeno-dlya-vozmozhnostey/">Она здесь.</a> День двадцать девятый — городской совет самого восточного города Великобритании. <a href="https://wellyington.github.io/journal/ru/articles/pervymi-vstrechaem-rassvet/">Она здесь.</a> День тридцатый — кафе у марины Эстепоны, известное домашним чизкейком. <a href="https://wellyington.github.io/journal/ru/articles/vokrug-vitriny/">Она здесь.</a> День тридцать первый — семейный адвокат в Малаге и узел, который распутывается. <a href="https://wellyington.github.io/journal/ru/articles/spokoynaya-uverennost/">Она здесь.</a> День тридцать второй — стоматологическая и эстетическая клиника в Эстепоне, чьё имя значит «свет». <a href="https://wellyington.github.io/journal/ru/articles/kalea-znachit-svet/">Она здесь.</a></p>
+
+<p>Сегодня челлендж снова остаётся в Эстепоне и заходит в старый центр. Hotel Boutique Casa Veracruz — небольшой отель в традиционном андалузском доме: кирпичные арки на светлых колоннах, кованые галереи вокруг патио, номера со своими именами и шахматная доска, ждущая партии. Нынешний сайт отеля — <a href="https://www.hotelboutiquecasaveracruz.com/">hotelboutiquecasaveracruz.com</a>, а в Instagram они — <a href="https://www.instagram.com/hotelboutiquecasaveracruz/">@hotelboutiquecasaveracruz</a>.</p>
+
+<p>Сайт здесь: <a href="https://wellyington.github.io/challenge/day33/">Casa Veracruz, день тридцать третий</a>. Это концептуальный прототип, а не официальный сайт отеля.</p>
+
+<h2 id="лучшая-цена--при-прямом-бронировании">лучшая цена — при прямом бронировании</h2>
+
+<p>Когда я публиковал этот проект, я начал с фразы, которую говорит каждый маленький отель: лучшая цена — при прямом бронировании. А затем проблема: забронировать напрямую было непросто.</p>
+
+<p>Этот пробел дорого обходится маленькому отелю. С каждого бронирования через крупную платформу отель платит платформе комиссию. Для дома с несколькими номерами эта комиссия часто решает, будет месяц хорошим или обычным. Поэтому отель просит гостя бронировать напрямую, а гость, который с телефона сравнивает четыре места в трёх открытых вкладках, начинает искать кнопку. Если на сайте отеля нет простого способа увидеть даты, номера и цены, он возвращается на платформу, где это одно касание. Отель теряет комиссию, а гость — то личное общение, ради которого ему и захотелось в это место.</p>
+
+<p>Поэтому у задания была одна главная задача: сделать прямое бронирование таким же простым, как бронирование где угодно ещё. Не номер телефона. Не сообщение в WhatsApp с вопросом, есть ли номер, — это мы отбросили сразу. Собственная система бронирования отеля, правильно подключённая, чтобы гость выбирал даты на главной странице и попадал к реальной доступности, реальным тарифам и реальным условиям, без посредников.</p>
+
+<p>А вокруг этого — сам дом. Потому что Casa Veracruz прекрасна вживую и почти невидима в интернете, а гость должен немного влюбиться в место, прежде чем возиться с прямым бронированием.</p>
+
+<p><img src="/images/journal/100-days-day-33/01-cover.webp" alt="Design Challenge Day 33: Casa Veracruz, бутик-отель в Эстепоне. Компьютер и телефон с первым экраном: кирпичные арки патио, светлые колонны и кованые галереи, фонарь и статуя чёрного всадника, название Casa Veracruz и строка бронирования с заездом, выездом и гостями, с метками Estepona, Málaga, boutique hotel, patio and arches и book direct." />
+<em>День тридцать третий: небольшой дом в центре Эстепоны.</em></p>
+
+<h2 id="проходите-будьте-как-дома">проходите, будьте как дома</h2>
+
+<p>Когда вы впервые открываете страницу, логотип отеля — три арки на четырёх колоннах — рисуется линия за линией на тёмном занавесе. Потом в центре занавеса открывается проём в форме арки и растёт, пока не заполнит окно, а за ним — патио: кирпичные арки, светлые колонны, фонарь в центре, чёрный всадник на постаменте, галереи с позолоченными перилами. Это происходит один раз за визит и не происходит вовсе, если вы пришли по ссылке на раздел или если устройство просит меньше движения.</p>
+
+<p>Поверх фото внизу: Casa Veracruz. Бутик-отель в самом сердце Эстепоны. Бронируйте напрямую и получите лучшую цену, без посредников. Под этим — белая строка бронирования: заезд, выезд, гости и кнопка цвета обожжённой глины — проверить наличие.</p>
+
+<p>А по стене патио движется мягкая тень листьев, будто пальма в углу покачивается на ветру. Она нарисована кодом, а не снята. На компьютере небольшая сцена на Three.js плавно её покачивает, нижние листья сильнее верхних, как настоящие листья на конце стебля. На телефоне — та же тень, неподвижная. Фото патио сделано в солнечный день, и именно тень создаёт ощущение, что этот день всё ещё продолжается.</p>
+
+<p>Потом вы прокручиваете, и страница делает то, что обещал пост: вы входите через патио. Камера движется вперёд, к центральной арке. Арка растёт, и сквозь неё появляется фото одного из номеров, будто вы пересекли патио и открыли дверь. Приветственный текст тает, и в центре экрана появляется новая строка — словами самого дома: pasa, estás en tu casa. Проходите, будьте как дома. И одна ссылка: посмотреть номера.</p>
+
+<p>Это самая простая идея сайта и та, что нравится мне больше всего. На главной странице отеля первая прокрутка обычно просто прокрутка. Здесь это прибытие.</p>
+
+<h2 id="андалузский-дом-вокруг-патио">андалузский дом вокруг патио</h2>
+
+<p>Следующий раздел — дом в одном абзаце, крупным шрифтом, который загорается слово за словом по мере чтения. Андалузский дом из кирпичных арок и кованого железа вокруг патио. Номера со своими именами, шахматная доска, ждущая партии, и Эстепона за дверью. Прямо в предложение вставлены три крошечные фотографии размером со слово, каждая вырезана в форме маленькой арки: арки, номер, шахматы.</p>
+
+<p>Ниже простыми словами: Casa Veracruz — небольшой отель традиционного дизайна в самом центре. Всё по-человечески с первого сообщения: вы пишете, мы отвечаем, а когда приезжаете — встречаем. И одна строка цвета глины: мы ждём вас в гости.</p>
+
+<p>Это весь «о нас», который нужен маленькому отелю. Ни истории, ни миссии. Что это, где это и кто ответит.</p>
+
+<p><img src="/images/journal/100-days-day-33/02-menu.webp" alt="Меню на телефоне: полноэкранная тёмно-синяя панель с логотипом Casa Veracruz, шесть крупных ссылок антиквой от «Дом» до «Контакты», ES и EN, кнопка бронирования цвета глины и телефон отеля." />
+<em>Шесть ссылок и кнопка бронирования внизу.</em></p>
+
+<p><img src="/images/journal/100-days-day-33/03-house.webp" alt="Раздел о доме на телефоне и двух компьютерах: андалузский дом из кирпичных арок и кованого железа вокруг патио, с крошечными фото внутри предложения, короткое знакомство и строка «Мы ждём вас в гости» над тёмно-синим разделом номеров." />
+<em>Дом в одном предложении, с тремя фото внутри.</em></p>
+
+<h2 id="шесть-способов-остановиться">шесть способов остановиться</h2>
+
+<p>Номера — на глубоком тёмно-синем, цвета теней под галереями. Заголовок: шесть способов остановиться. У каждого номера своё имя и своё оформление. На фото — по одному примеру каждого типа. Все рассчитаны на двоих, во всех есть кондиционер и телевизор.</p>
+
+<p>Второе предложение важно. В Casa Veracruz каждый номер оформлен по-своему, поэтому фото не может обещать именно тот номер, который вам достанется. Страница честно говорит об этом в самом начале, а не оставляет гостю узнать это при заселении.</p>
+
+<p>Затем шесть типов, у каждого фото, название, строка о том, для кого он, и характеристики. Люкс с террасой, 38 м², кровать king-size, мини-бар: для неспешных завтраков и для тех, кто любит начинать день на свежем воздухе. Люкс с балконом, 32 м², двуспальная кровать, мини-бар: для спокойного отдыха вдвоём и балкона, с которого можно смотреть на улицу. Двухместный номер с балконом, 18 м²: чтобы выйти подышать, не выходя из номера. Двухместный делюкс: чтобы что-то отпраздновать или порадовать себя без всякого повода. Номер с двумя кроватями и росписью сада с пальмами на стене: для друзей, братьев и сестёр или попутчиков, которые предпочитают каждый свою кровать. И двухместный номер: для тех, кто проведёт день в Эстепоне и вернётся ночевать в центр.</p>
+
+<p>Каждая строка написана для человека, а не для категории. Большинство сайтов отелей перечисляют номера по метражу и кроватям. Этот говорит, какой номер ваш.</p>
+
+<p>На компьютере шесть номеров стоят рядом, как высокие панели в форме арок. Одна открыта — широкая, с фото и текстом. Остальные — узкие полоски своих фото с названием, повёрнутым набок. Выбираете одну — она раскрывается, а остальные уступают место. На телефоне это карточки, которые листаются, а тонкая линия под ними показывает, сколько вы уже пролистали. Каждая заканчивается белой кнопкой: узнать цену.</p>
+
+<p><img src="/images/journal/100-days-day-33/04-rooms.webp" alt="Шесть способов остановиться на двух телефонах и компьютере, на тёмно-синем фоне: люкс с террасой раскрыт большой карточкой с фото, описанием и характеристиками, остальные пять номеров — узкие панели в форме арок с названиями набок, на телефонах — листаемые карточки с кнопкой See price." />
+<em>Шесть номеров, у каждого строка о том, для кого он.</em></p>
+
+<h2 id="что-у-вас-под-рукой">что у вас под рукой</h2>
+
+<p>Дальше — услуги, рядом с высокой фотографией галереи, вырезанной в форме арки. Пять строк, у каждой маленький значок. Бесплатный высокоскоростной Wi-Fi. Бесплатный кофейный уголок 24 часа: выпечка, снеки, кофе и вода, в номере или в патио. Велосипед для гостей: бесплатно, чтобы ездить по Эстепоне в своём темпе. Частная парковка. И трансфер из аэропорта.</p>
+
+<p>У двух последних есть вторая строка, цвета глины: при наличии мест и за доплату. Такую деталь легко убрать с главной страницы, потому что предложение выглядит скромнее. Но гость, который приехал, рассчитывая на бесплатную парковку, и увидел счёт, оставит плохой отзыв. А гость, который прочитал «за доплату» до бронирования, — нет. Быть честным здесь — тоже часть гостеприимства.</p>
+
+<p><img src="/images/journal/100-days-day-33/05-services.webp" alt="Услуги на двух телефонах и компьютере: бесплатный высокоскоростной Wi-Fi, бесплатный кофейный уголок 24 часа, велосипед для гостей, а также частная парковка и трансфер из аэропорта, оба при наличии и за доплату, рядом с высокой фотографией галереи в форме арки." />
+<em>Пять услуг и честная вторая строка у двух из них.</em></p>
+
+<h2 id="бронируйте-напрямую-у-дома">бронируйте напрямую у дома</h2>
+
+<p>Затем раздел, ради которого существует весь сайт, на глубоком оливковом, под изгибом, похожим на верх арки. Бронируйте напрямую у дома. Лучшая цена — у нас. Без посредников и с личным вниманием тех, кто вас встретит.</p>
+
+<p>Три шага, каждый пронумерован внутри маленькой арки. Первый: выберите даты. Заезд, выезд и сколько вас. Второй: посмотрите, что свободно. Система бронирования отеля покажет номера, тарифы и условия на эти дни. Третий: бронируйте и приезжайте. Вы бронируете у самого отеля. Приезжаете — мы встречаем. И одна кнопка: выбрать даты.</p>
+
+<p>Вот как это устроено внутри, потому что это для меня самое важное. Отель уже пользуется настоящей системой бронирования своих номеров, со своими тарифами и условиями. Новая главная страница её не заменяет и не копирует. Она передаёт ей гостя — с уже сделанной работой.</p>
+
+<p>Нажмите «проверить наличие», «узнать цену» или «выбрать даты» в любом месте страницы, и откроется небольшая панель бронирования. В ней календарь, сделанный для этой страницы: вы выбираете день заезда, а пока ведёте к дню выезда, пребывание заполняется под вашим пальцем, ночь за ночью. Затем взрослые — от одного до десяти — и дети — от нуля до шести, с кнопками «плюс» и «минус» размером с большой палец. Одна кнопка: посмотреть номера и цены. И одна строка, чтобы никто не удивился: вы продолжите в системе бронирования отеля, с уже указанными датами.</p>
+
+<p>Вот обещание, выполненное. Ссылка передаёт даты и число гостей прямо в систему самого отеля, которая открывается, показывая, что свободно именно на эти даты. Гостю ничего не нужно вводить дважды. Отель не платит комиссию. А бронирование попадает туда, где отель уже управляет своими номерами.</p>
+
+<p>На телефоне то же самое живёт в строке, которая держится внизу экрана на всём протяжении страницы: выберите даты, два взрослых и кнопка цвета глины — проверить наличие. Где бы гость ни решил, что хочет остановиться, следующий шаг уже под большим пальцем.</p>
+
+<p><img src="/images/journal/100-days-day-33/06-book-direct.webp" alt="Раздел прямого бронирования на двух телефонах и компьютере, на оливковом фоне: три шага в маленьких арках — выберите даты, посмотрите, что свободно, бронируйте и приезжайте — с кнопкой Choose dates, и начало раздела «Эстепона пешком»." />
+<em>Три шага, а в конце — собственная система бронирования отеля.</em></p>
+
+<h2 id="эстепона-пешком">Эстепона пешком</h2>
+
+<p>Небольшой отель в центре продаёт две вещи: дом и город за его дверью. Поэтому следующий раздел — Эстепона пешком. Вы в центре города, который называют Садом Коста-дель-Соль. Выйдите за дверь и спускайтесь к морю.</p>
+
+<p>Две фотографии рядом объясняют это лучше любого абзаца. Первая, внутри арки: колокольня церкви, видная из окна номера Veracruz. Вторая: та же колокольня с улицы, в конце переулка белых домов и цветочных горшков.</p>
+
+<p>Затем иллюстрированная карта, нарисованная для страницы, а не взятая готовой: белые блоки домов, крошечные точки цвета глины — цветы, песок пляжа и полоса серо-голубого моря с несколькими лодками. Пока вы прокручиваете, тёмная линия прорисовывается от метки отеля в форме арки по улицам к воде, и каждая остановка появляется, когда линия до неё доходит. Старый город: узкие улочки, белые дома и площади, где можно остановиться. Улицы с цветами: горшки на фасадах, улица за улицей. Пляж Ла-Рада: пляж в центре, полотенце на плечо — и всё. Набережная: вдоль пляжа, для прогулок или велосипеда. И порт: идите вдоль берега и окажетесь среди лодок. Под картой — маленькая честная пометка: схема примерная, не в масштабе.</p>
+
+<p><img src="/images/journal/100-days-day-33/07-estepona.webp" alt="Эстепона пешком на телефоне и двух компьютерах: колокольня, видная из окна номера, внутри арки, та же колокольня с улицы белых домов и иллюстрированная карта из белых блоков, цветов, пляжа и моря с маршрутом от отеля до пляжа Ла-Рада." />
+<em>Одна и та же колокольня из номера и с улицы, и дорога к морю.</em></p>
+
+<h2 id="дневник-дома">дневник дома</h2>
+
+<p>Потом три короткие истории, чтобы приехать в Эстепону, уже кое-что зная. У каждой улицы свой цвет: в старом городе цветочные горшки расставлены не случайно, у каждой улицы свой цвет — здесь жёлтые, за углом синие, дальше в горошек. Дом смотрит внутрь: с улицы андалузский дом почти ничего не показывает, а самое лучшее внутри, вокруг патио. Колокольня в окне: есть номер, где, отдёрнув штору, вы увидите жёлтую колокольню церкви Нуэстра-Сеньора-де-лос-Ремедиос.</p>
+
+<p>Нажмите «читать», и история откроется в панели поверх страницы, по несколько коротких абзацев. История об улицах упоминает более 130 улиц, которые обновил муниципалитет, и площадь Пласа-де-лас-Флорес как хорошую точку старта. История о патио в нескольких строках объясняет, почему на юге патио — не украшение: тень летом, свет без удара солнца и воздух, который движется по дому. История о колокольне предлагает найти солнце, луну и звёзды на барочном портале. Каждая заканчивается источниками со ссылками и кнопкой бронирования.</p>
+
+<p>Это самая щедрая часть страницы. Гость, который это прочитает, выйдет за дверь, уже зная, куда смотреть.</p>
+
+<p><img src="/images/journal/100-days-day-33/08-journal.webp" alt="Дневник дома на телефоне и двух компьютерах: три истории — у каждой улицы свой цвет с фото переулка с жёлтыми горшками, дом смотрит внутрь с патио и колокольня в окне." />
+<em>Три короткие истории для прогулки.</em></p>
+
+<h2 id="вопросы-и-как-с-нами-связаться">вопросы и как с нами связаться</h2>
+
+<p>Частые вопросы отвечают на пять вещей, о которых действительно спрашивают маленький отель. Как забронировать напрямую? Выберите даты и гостей на этой странице, и мы отправим вас в систему бронирования отеля, а если хотите поговорить с человеком — позвоните или напишите. Есть ли парковка? Да, частная, при наличии мест и за доплату: напишите до приезда, и мы подтвердим. Есть ли велосипеды? Да, бесплатный велосипед для гостей. Есть ли трансфер из аэропорта? Да, при наличии и за доплату: пришлите данные рейса, и мы подтвердим. Можно ли писать вам по-английски? Пишите на испанском или английском, как вам удобнее.</p>
+
+<p>Раздел контактов тёмный, на фоне фото номера с янтарным изголовьем и тяжёлыми шторами, с крупным логотипом. Напишите нам, когда угодно. Кнопка бронирования. Затем телефон, WhatsApp, почта, Instagram и где найти отель, со ссылкой на поиск в Google Maps. В подвале: website by Wellyington.</p>
+
+<p><img src="/images/journal/100-days-day-33/09-contact.webp" alt="Вопросы и контакты на телефоне и двух компьютерах: частые вопросы о прямом бронировании, парковке, велосипедах, трансфере и английском и тёмный раздел контактов с крупным логотипом, Talk to us any time, кнопкой бронирования, телефоном, WhatsApp, почтой и Instagram." />
+<em>Пять вопросов и все способы связаться с домом.</em></p>
+
+<h2 id="детали">детали</h2>
+
+<p>Цвета взяты у дома: меловой белый для стен, цвет обожжённой глины — от кирпича арок, оливковый — от растений патио, песочный и глубокий тёмно-синий — для теней под галереями. Заголовки набраны Marcellus — антиквой со спокойными формами букв, высеченных в камне. Всё остальное — Onest, чистым и дружелюбным гротеском.</p>
+
+<p>Вся страница на испанском и английском. Она открывается на испанском, запоминает ваш выбор, а ссылка, оканчивающаяся на ?lang=en, сразу открывается на английском, чтобы отель мог отправить её англоязычному гостю. Смена языка — одно мягкое перетекание, а не прыжок каждой строки, и меняется каждое слово, включая названия месяцев и дней в календаре бронирования.</p>
+
+<p>При прокрутке фотографии чуть смещаются внутри рамок. Тонкая линия под меню показывает, в каком вы разделе. Прокрутка колесом мыши немного весомая, а ссылки плавно ведут к своему разделу, но клавиатура, касание и полоса прокрутки всегда перехватывают управление мгновенно, так что страница никогда не спорит с вами. На телефоне меню закрывает экран, и страница за ним недоступна, пока оно не закроется. А если вы попросили устройство уменьшить движение, нет ни занавеса, ни прохода через арку, ни качающейся тени: только страница.</p>
+
+<p>В начале месяца в длинной шутке под названием <a href="https://wellyington.github.io/journal/ru/articles/kazhdyi-sait-nachinaetsya-s-kuba/">каждый сайт начинается с куба</a> я писал, что у 3D на сайте всегда должна быть работа. Здесь работа самая маленькая из всех: тень листьев, движущаяся по стене, чтобы патио казалось залитым солнцем. Она загружается только на больших экранах, где разрешено движение. Все остальные видят ту же тень, неподвижную.</p>
+
+<h2 id="что-это-за-сайт-и-что-дальше">что это за сайт и что дальше</h2>
+
+<p>Фотографии дома и номеров — самого отеля, взяты с их нынешнего сайта. Две уличные фотографии Эстепоны — Christian Hergesell, Unsplash, автор указан на странице. Номера, метраж, кровати, услуги, условия, телефон, почта и Instagram — отеля. Система бронирования — их собственная. Я не добавил ни цены, ни рейтинга, ни отзыва, ни числа гостей.</p>
+
+<p>У меня нет цифр о посещениях, бронированиях или сэкономленных комиссиях, и выдумывать их я не буду. Это концептуальный прототип главной страницы, а не официальный сайт отеля. Чтобы его закончить, следующими шагами были бы: сверить описание каждого номера с отелем; добавить юридическую информацию, политику конфиденциальности и уведомление о cookie; сделать для каждого номера собственную страницу на двух языках, чтобы его можно было найти и отправить отдельно; и перенести сайт на домен отеля до лета, когда это важнее всего. Если у вас небольшой отель и вам интересно, почему ваш сайт не приносит прямых бронирований, я когда-то написал <a href="https://wellyington.github.io/journal/ru/articles/pochemu-sait-ne-privodit-klientov/">десять причин</a>, и большинство из них относится и к отелям.</p>
+
+<h2 id="тридцать-три-готово">тридцать три готово</h2>
+
+<p>Летние гости бронируют уже сейчас. Когда я публиковал этот проект, я написал, что бронировать им стоит у дома, а не у платформы. Это случится, только если бронировать у дома так же просто, как где угодно ещё, и приятнее.</p>
+
+<p>Этот сайт позволяет гостю войти через патио, выбрать подходящий номер, немного прочитать о городе и забронировать у отеля в одной панели — с датами, которые уже ждут его на той стороне.</p>
+
+<p>Я веб-дизайнер в Эстепоне, на Коста-дель-Соль, проектирую и делаю сайты для бизнеса и отелей в Испании и других странах, в том числе в нескольких шагах от этого. Если это похоже на ваш отель, напишите мне через <a href="https://wellyington.github.io/ru/">основной сайт</a>. Расскажите, чем вы занимаетесь и где, и я отвечу понятным языком. Сайт <a href="https://wellyington.github.io/challenge/day33/">здесь</a>, нынешний сайт Casa Veracruz — <a href="https://www.hotelboutiquecasaveracruz.com/">здесь</a>, а их Instagram — <a href="https://www.instagram.com/hotelboutiquecasaveracruz/">здесь</a>. Тридцать три готово, осталось шестьдесят семь.</p>
+
+      <p class="fin" aria-label="Конец записи">конец.</p>
+    </div>
+  </div><div class="rail entry-tags">
+    <span class="label">рубрики</span>
+    <ul class="chips"><li>100 дней</li><li>кейс</li><li>бутик-отель</li><li>прямое бронирование</li><li>веб-дизайн</li></ul>
+  </div><nav class="rail pager" aria-label="ещё записи."><a class="pager-cell rollable" href="/journal/ru/articles/kalea-znachit-svet/">
+      <span class="label">← предыдущая</span>
+      <span class="pager-title">kalèa значит свет<span class="dot">.</span></span>
+    </a><span class="pager-cell pager-cell--next pager-cell--empty"><span class="label">последняя запись.</span></span></nav>
+</article><section class="section section--last" aria-labelledby="more-title">
+  <div class="rail section-head">
+    <span class="label">Читайте дальше</span>
+    <h2 id="more-title" class="h-section">ещё записи.</h2>
+  </div>
+  <div class="rail">
+    <ul class="cards"><li class="card"><a href="/journal/ru/articles/kalea-znachit-svet/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-32/10-landscape.webp" alt="Обложка кейса сайта Clínica Kalèa: Design Challenge Day 32, Clínica Kalèa, Smile with Kalèa, компьютер с крупным логотипом антиквой на фоне мягкого пастельного света и четырьмя членами команды и телефон с открытым меню." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 036</span>
+</div>
+<span class="label">100 дней · 23.12.26</span><span class="card-title">kalèa значит свет<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/ru/articles/spokoynaya-uverennost/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-31/10-landscape.webp" alt="Обложка кейса сайта Julia Crespo Biehler: Design Challenge Day 31, Julia Crespo Biehler, Family Lawyer in Málaga, компьютер с её именем крупной антиквой над запутанной бирюзово-мятной линией и телефон с открытым белым меню." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 035</span>
+</div>
+<span class="label">100 дней · 22.12.26</span><span class="card-title">спокойная уверенность<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/ru/articles/vokrug-vitriny/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-30/10-landscape.webp" alt="Обложка кейса сайта Umami22: Design Challenge Day 30, Umami22, Coffee, brunch and pastry, компьютер с домашним чизкейком внутри янтарного ореола на глубоком зелёном фоне и телефон с открытым меню на ценах на кофе." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 034</span>
+</div>
+<span class="label">100 дней · 20.12.26</span><span class="card-title">вокруг витрины<span class="dot">.</span></span></a></li></ul>
+  </div>
+</section>
+  </main>
+
+  <footer class="foot"><div class="foot-banner">
+    <img src="/images/footer-city.webp" alt="" loading="lazy" decoding="async">
+    <p class="label">Независимый дизайн · Пишу открыто</p>
+  </div><nav class="foot-nav" aria-label="Footer"><a href="/journal/ru/" class="rollable"><span class="roll"><span>журнал</span><span aria-hidden="true">журнал</span></span>
+    </a><a href="/journal/ru/archive/" class="rollable"><span class="roll"><span>архив</span><span aria-hidden="true">архив</span></span>
+    </a><a href="/journal/ru/about/" class="rollable"><span class="roll"><span>обо мне</span><span aria-hidden="true">обо мне</span></span>
+    </a><a href="https://wellyington.github.io/ru/" target="_blank" rel="noopener" class="rollable"><span class="roll"><span>основной сайт</span><span aria-hidden="true">основной сайт</span></span>
+    </a></nav>
+
+  <div class="rail rail--light">
+    <div class="foot-cols">
+      <div class="foot-col">
+        <p class="label">в других местах</p>
+        <ul class="foot-social"><li><a href="https://x.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>X</span><span aria-hidden="true">X</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://instagram.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>Instagram</span><span aria-hidden="true">Instagram</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://www.linkedin.com/in/wellyington/" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="/journal/ru/feed.xml" class="rollable"><span class="roll"><span>RSS</span><span aria-hidden="true">RSS</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-col--right">
+        <p class="label">напишите мне</p>
+        <a class="foot-mail" href="mailto:welly.almeida@gmail.com">welly.almeida@gmail.com</a>
+        <p class="foot-small">Я читаю все ответы. Каждый.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="wordmark-xl" aria-hidden="true">Wellyington</p><nav class="foot-legal" aria-label="Правовая информация">
+    <a href="/ru/privacy/">Конфиденциальность</a>
+    <a href="/ru/cookies/">Cookies</a>
+    <a href="/ru/terms/">Правовая информация</a>
+    <a href="#" data-cookie-settings>Настройки cookies</a>
+  </nav>
+
+  <div class="foot-colophon">
+    <span>© 2026 Wellyington</span>
+    <span>Набрано Space Grotesk · Собрано на Jekyll</span>
+    <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
+  </div>
+</footer>
+
+
+  <div class="hover-peek" aria-hidden="true" data-peek><img alt=""></div>
+  <script src="/journal/assets/js/journal.js" defer></script>
+</body>
+</html>

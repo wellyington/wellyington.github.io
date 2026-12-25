@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="google-site-verification" content="ptOX4Nblk0HEPAUqhB0MfkWI-QZh4OxOJSxmOHCPCws">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17484d">
+<script>
+  /* Set the theme before first paint — no flash. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("journal-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/journal/assets/css/journal.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="describedby" type="text/markdown" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Wellyington — Diario" href="/journal/es/feed.xml">
+<link rel="alternate" hreflang="en" href="https://wellyington.github.io/journal/en/articles/book-with-the-house/">
+<link rel="alternate" hreflang="x-default" href="https://wellyington.github.io/journal/en/articles/book-with-the-house/">
+<link rel="alternate" hreflang="es" href="https://wellyington.github.io/journal/es/articles/reserva-con-la-casa/">
+<link rel="alternate" hreflang="pt-BR" href="https://wellyington.github.io/journal/pt/articles/reserve-com-a-casa/">
+<link rel="alternate" hreflang="ru" href="https://wellyington.github.io/journal/ru/articles/bronirovat-napryamuyu/">
+<link rel="alternate" hreflang="de" href="https://wellyington.github.io/journal/de/articles/direkt-beim-haus-buchen/">
+<script src="/js/consent.js" data-ga="G-4XBY16BPLY" data-bg="rgb(var(--fg))" data-fg="rgb(var(--bg))" defer></script>
+<title>Web para hotel boutique con reserva directa: Casa Veracruz, Estepona · Wellyington</title>
+<meta name="description" content="Una página de inicio bilingüe programada a medida para el Hotel Boutique Casa Veracruz en Estepona: un scroll que cruza el arco del patio, seis tipos de habi...">
+<meta name="keywords" content="diseño web para hotel boutique, web de hotel con reserva directa, reservar directo sin plataformas, web para un hotel pequeño en Estepona, web para hotel boutique andaluz, motor de reservas conectado a la web del hotel, web bilingüe para hotel español e inglés, animación de scroll a través de un arco, diseñador web para hoteles en la Costa del Sol, reto 100 días 100 webs">
+<meta name="author" content="Wellyington">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://wellyington.github.io/journal/es/articles/reserva-con-la-casa/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wellyington — Diario">
+<meta property="og:title" content="Web para hotel boutique con reserva directa: Casa Veracruz, Estepona">
+<meta property="og:description" content="Una página de inicio bilingüe programada a medida para el Hotel Boutique Casa Veracruz en Estepona: un scroll que cruza el arco del patio, seis tipos de habi...">
+<meta property="og:url" content="https://wellyington.github.io/journal/es/articles/reserva-con-la-casa/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:image" content="https://wellyington.github.io/images/journal/100-days-day-33/10-landscape.webp">
+<meta property="og:image:alt" content="Portada del caso de estudio de la web de Casa Veracruz: Design Challenge Day 33, Hotel Boutique Casa Veracruz, In the heart of Estepona, un escritorio con los arcos de ladrillo y las galerías de hierro forjado del patio sobre una barra de reserva, y un móvil con el menú azul marino abierto.">
+<meta property="article:published_time" content="2026-12-24T23:00:00+01:00">
+<meta property="article:modified_time" content="2026-12-24T23:00:00+01:00">
+<meta property="article:author" content="https://wellyington.github.io/">
+<meta property="article:section" content="100 días">
+<meta property="article:tag" content="diseño web para hotel boutique">
+<meta property="article:tag" content="web de hotel con reserva directa">
+<meta property="article:tag" content="reservar directo sin plataformas">
+<meta property="article:tag" content="web para un hotel pequeño en Estepona">
+<meta property="article:tag" content="web para hotel boutique andaluz">
+<meta property="article:tag" content="motor de reservas conectado a la web del hotel">
+<meta property="article:tag" content="web bilingüe para hotel español e inglés">
+<meta property="article:tag" content="animación de scroll a través de un arco">
+<meta property="article:tag" content="diseñador web para hoteles en la Costa del Sol">
+<meta property="article:tag" content="reto 100 días 100 webs">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Web para hotel boutique con reserva directa: Casa Veracruz, Estepona">
+<meta name="twitter:description" content="Una página de inicio bilingüe programada a medida para el Hotel Boutique Casa Veracruz en Estepona: un scroll que cruza el arco del patio, seis tipos de habi...">
+<meta name="twitter:image" content="https://wellyington.github.io/images/journal/100-days-day-33/10-landscape.webp">
+<meta name="twitter:image:alt" content="Portada del caso de estudio de la web de Casa Veracruz: Design Challenge Day 33, Hotel Boutique Casa Veracruz, In the heart of Estepona, un escritorio con los arcos de ladrillo y las galerías de hierro forjado del patio sobre una barra de reserva, y un móvil con el menú azul marino abierto.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://wellyington.github.io/journal/es/articles/reserva-con-la-casa/#article",
+      "url": "https://wellyington.github.io/journal/es/articles/reserva-con-la-casa/",
+      "mainEntityOfPage": "https://wellyington.github.io/journal/es/articles/reserva-con-la-casa/",
+      "headline": "Web para hotel boutique con reserva directa: Casa Veracruz, Estepona",
+      "alternativeHeadline": "reserva con la casa",
+      "description": "Una página de inicio bilingüe programada a medida para el Hotel Boutique Casa Veracruz en Estepona: un scroll que cruza el arco del patio, seis tipos de habi...",
+      "inLanguage": "es",
+      "datePublished": "2026-12-24T23:00:00+01:00",
+      "dateModified": "2026-12-24T23:00:00+01:00",
+      "articleSection": "100 días",
+      "keywords": "diseño web para hotel boutique, web de hotel con reserva directa, reservar directo sin plataformas, web para un hotel pequeño en Estepona, web para hotel boutique andaluz, motor de reservas conectado a la web del hotel, web bilingüe para hotel español e inglés, animación de scroll a través de un arco, diseñador web para hoteles en la Costa del Sol, reto 100 días 100 webs",
+      "image": { "@type": "ImageObject", "url": "https://wellyington.github.io/images/journal/100-days-day-33/10-landscape.webp", "caption": "Portada del caso de estudio de la web de Casa Veracruz: Design Challenge Day 33, Hotel Boutique Casa Veracruz, In the heart of Estepona, un escritorio con los arcos de ladrillo y las galerías de hierro forjado del patio sobre una barra de reserva, y un móvil con el menú azul marino abierto." },
+      "about": {
+        "@type": "Hotel",
+        "name": "Hotel Boutique Casa Veracruz", "url": "https://www.hotelboutiquecasaveracruz.com/", "address": { "@type": "PostalAddress", "addressLocality": "Estepona", "addressCountry": "ES" }
+      },
+      "isPartOf": { "@type": "CreativeWorkSeries", "name": "100 días", "url": "https://wellyington.github.io/journal/es/" },
+      "author": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" },
+      "publisher": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Diario", "item": "https://wellyington.github.io/journal/es/" },
+        { "@type": "ListItem", "position": 2, "name": "reserva con la casa", "item": "https://wellyington.github.io/journal/es/articles/reserva-con-la-casa/" }
+      ]
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body class="layout-article">
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <div class="grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="bar" data-header>
+  <a href="/journal/es/" class="bar-cell bar-brand" aria-label="Wellyington Diario">
+    <span class="wordmark">Wellyington</span>
+    <span class="wordmark-dot" aria-hidden="true"></span>
+    <span class="bar-kicker">/ diario</span>
+  </a>
+
+  <div class="bar-cell bar-ticker">
+    <p class="sr-only">Hora local y en qué estoy trabajando.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" data-marquee><span class="tick tick--home">
+          <span>Estepona</span>
+          <span class="mono" data-clock="Europe/Madrid">--:--:--</span>
+          <span class="dim">CET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>London</span>
+          <span class="mono" data-clock="Europe/London">--:--:--</span>
+          <span class="dim">GMT</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>New York</span>
+          <span class="mono" data-clock="America/New_York">--:--:--</span>
+          <span class="dim">ET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>Dubai</span>
+          <span class="mono" data-clock="Asia/Dubai">--:--:--</span>
+          <span class="dim">GST</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Escribiendo</span><span>notas sobre lanzar en pequeño</span></span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Escuchando</span><span>Wellyington — maquetas de estudio</span></span>
+        <span class="tick-sep">/</span></div>
+    </div>
+  </div>
+
+  <nav class="bar-cell lang-switch" aria-label="Idioma">
+    <a href="/journal/en/articles/book-with-the-house/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/reserva-con-la-casa/" hreflang="es" lang="es" data-set-lang="es" aria-current="true" title="Español">ES</a><a href="/journal/pt/articles/reserve-com-a-casa/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/bronirovat-napryamuyu/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/direkt-beim-haus-buchen/" hreflang="de" lang="de" data-set-lang="de" title="Deutsch">DE</a>
+  </nav>
+
+  <button type="button" class="bar-cell theme-toggle" data-theme-toggle aria-pressed="false"
+          aria-label="Cambiar a tema oscuro" data-label-dark="Cambiar a tema oscuro" data-label-light="Cambiar a tema claro">
+    <span class="roll label"><span class="theme-word" data-light="Claro" data-dark="Oscuro"></span><span class="theme-word" data-light="Claro" data-dark="Oscuro" aria-hidden="true"></span></span>
+    <span class="theme-square" aria-hidden="true"><span></span></span>
+  </button><span class="progress" aria-hidden="true"><span data-progress></span></span></header>
+
+<button type="button" class="menu-btn" data-menu-btn aria-label="Abrir menú" data-label-open="Abrir menú" data-label-close="Cerrar menú" aria-expanded="false" aria-controls="menu">
+  <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+</button>
+
+  <div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Navegación" aria-hidden="true" inert data-menu>
+  <div class="menu-grid">
+    <nav aria-label="Navegación">
+      <p class="label">Navegación</p>
+      <ul class="menu-links"><li>
+          <a href="/journal/es/" class="rollable">
+            <span class="roll"><span>diario.</span><span aria-hidden="true">diario.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/es/archive/" class="rollable">
+            <span class="roll"><span>archivo.</span><span aria-hidden="true">archivo.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/es/about/" class="rollable">
+            <span class="roll"><span>sobre mí.</span><span aria-hidden="true">sobre mí.</span></span>
+          </a>
+        </li><li>
+          <a href="https://wellyington.github.io/es/" target="_blank" rel="noopener" class="rollable">
+            <span class="roll"><span>web principal.</span><span aria-hidden="true">web principal.</span></span>
+          </a>
+        </li></ul>
+    </nav>
+
+    <div class="menu-latest">
+      <p class="label">Últimas entradas</p><ol><li>
+          <a href="/journal/es/articles/reserva-con-la-casa/" class="menu-entry">
+            <span class="mono dim">N.º 037</span>
+            <span>reserva con la casa<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/es/articles/kalea-significa-luz/" class="menu-entry">
+            <span class="mono dim">N.º 036</span>
+            <span>kalèa significa luz<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/es/articles/confianza-serena/" class="menu-entry">
+            <span class="mono dim">N.º 035</span>
+            <span>confianza serena<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/es/articles/alrededor-de-la-vitrina/" class="menu-entry">
+            <span class="mono dim">N.º 034</span>
+            <span>alrededor de la vitrina<span class="dot">.</span></span>
+          </a>
+        </li></ol></div>
+  </div>
+
+  <div class="menu-foot">
+    <nav class="lang-switch lang-switch--menu" aria-label="Idioma"><a href="/journal/en/articles/book-with-the-house/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/reserva-con-la-casa/" hreflang="es" lang="es" data-set-lang="es" aria-current="true" title="Español">ES</a><a href="/journal/pt/articles/reserve-com-a-casa/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/bronirovat-napryamuyu/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/direkt-beim-haus-buchen/" hreflang="de" lang="de" data-set-lang="de" title="Deutsch">DE</a></nav>
+    <a class="label rollable" href="/journal/es/feed.xml"><span class="roll"><span>Feed RSS →</span><span aria-hidden="true">Feed RSS →</span></span></a>
+  </div>
+</div>
+
+
+  <main id="main" tabindex="-1">
+    <article class="entry">
+
+  <div class="rail entry-bar">
+    <a href="/journal/es/" class="entry-cell entry-back rollable"><span class="roll"><span>← diario</span><span aria-hidden="true">← diario</span></span></a>
+    <span class="entry-cell mono">N.º 037</span>
+    <span class="entry-cell label">100 días</span>
+    <time class="entry-cell" datetime="2026-12-24T23:00:00+01:00">24 de diciembre de 2026</time>
+    <span class="entry-cell">18 min de lectura</span>
+  </div>
+
+  <header class="rail entry-head">
+    <h1 class="entry-title">reserva con la casa<span class="dot">.</span></h1><p class="entry-lede">Día treinta y tres de cien: una página de inicio para el Hotel Boutique Casa Veracruz, una pequeña casa andaluza en el centro de Estepona, donde entras con el scroll por el arco del patio, conoces seis habitaciones con nombre propio y reservas directo con el sistema del propio hotel, con las fechas ya puestas.</p></header>
+
+  <div class="rail entry-cover">
+    <div class="cover cover--lg"><img src="https://wellyington.github.io/images/journal/100-days-day-33/10-landscape.webp" alt="Portada del caso de estudio de la web de Casa Veracruz: Design Challenge Day 33, Hotel Boutique Casa Veracruz, In the heart of Estepona, un escritorio con los arcos de ladrillo y las galerías de hierro forjado del patio sobre una barra de reserva, y un móvil con el menú azul marino abierto." fetchpriority="high" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>N.º 037</span>
+</div>
+<p class="caption label">Día treinta y tres. Una web para el Hotel Boutique Casa Veracruz.</p></div>
+
+  <div class="rail entry-grid">
+    <aside class="entry-aside" aria-label="en esta página.">
+      <div class="entry-aside-inner">
+        <nav class="toc" data-toc hidden>
+          <p class="label">en esta página.</p>
+          <ol data-toc-list></ol>
+        </nav>
+        <div class="share">
+          <p class="label">compartir.</p>
+          <button type="button" class="share-btn rollable" data-copy-link data-copied="copiado."><span class="roll"><span>copiar enlace</span><span aria-hidden="true">copiar enlace</span></span></button>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://x.com/intent/post?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fes%2Farticles%2Freserva-con-la-casa%2F&text=reserva+con+la+casa"><span class="roll"><span>publicar en X</span><span aria-hidden="true">publicar en X</span></span></a>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fes%2Farticles%2Freserva-con-la-casa%2F"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="prose" data-prose>
+      <p>El 24 de diciembre publiqué la trigésima tercera nota de esta serie, el reto que planteó Ramiah Trask: cien días, cien negocios, cien webs. El día uno fue un constructor familiar de la Marina Alta. <a href="https://wellyington.github.io/journal/es/articles/la-web-antes-del-si/">Esa página está aquí.</a> El día dos, un teatro de Málaga. <a href="https://wellyington.github.io/journal/es/articles/sitio-para-toda-la-temporada/">Esa está aquí.</a> El día tres, un restaurante familiar de Estepona. <a href="https://wellyington.github.io/journal/es/articles/un-sitio-en-la-mesa-larga/">Esa está aquí.</a> El día cuatro, una consultora inmobiliaria privada de Málaga. <a href="https://wellyington.github.io/journal/es/articles/criterio-antes-que-volumen/">Esa está aquí.</a> El día cinco, un restaurante de menús degustación en Motril. <a href="https://wellyington.github.io/journal/es/articles/tan-cuidada-como-la-cocina/">Esa está aquí.</a> El día seis, un asador de pollos de Estepona. <a href="https://wellyington.github.io/journal/es/articles/del-mostrador-a-la-comanda/">Esa está aquí.</a> El día siete, un hotel familiar en Kavos, Corfú. <a href="https://wellyington.github.io/journal/es/articles/la-misma-piscina-de-noche/">Esa está aquí.</a> El día ocho, tres casas en el centro histórico de Málaga. <a href="https://wellyington.github.io/journal/es/articles/tres-casas-una-sola-puerta/">Esa está aquí.</a> El día nueve, una agencia de modelos de Marbella y Londres. <a href="https://wellyington.github.io/journal/es/articles/que-hablen-las-fotografias/">Esa está aquí.</a> El día diez, un estudio de Pilates de Marbella. <a href="https://wellyington.github.io/journal/es/articles/calidad-antes-que-modas/">Esa está aquí.</a> El día once, una asistente virtual de Leeds. <a href="https://wellyington.github.io/journal/es/articles/cada-cosa-en-su-sitio/">Esa está aquí.</a> El día doce, un beach club de Estepona. <a href="https://wellyington.github.io/journal/es/articles/un-dia-entero-junto-al-mar/">Esa está aquí.</a> El día trece, una agencia creativa de Riad y Fujairah. <a href="https://wellyington.github.io/journal/es/articles/una-marca-en-movimiento/">Esa está aquí.</a> El día catorce, un instalador de aire acondicionado de Estepona. <a href="https://wellyington.github.io/journal/es/articles/disenar-el-aire/">Esa está aquí.</a> El día quince, un DJ de Málaga. <a href="https://wellyington.github.io/journal/es/articles/orden-en-la-mezcla/">Esa está aquí.</a> El día dieciséis, una boutique de chocolate belga en Marbella. <a href="https://wellyington.github.io/journal/es/articles/al-peso-a-mano/">Esa está aquí.</a> El día diecisiete, una inmobiliaria de São José dos Pinhais, en Brasil. <a href="https://wellyington.github.io/journal/es/articles/la-direccion-correcta/">Esa está aquí.</a> El día dieciocho, un servicio de chófer privado en Marbella. <a href="https://wellyington.github.io/journal/es/articles/llegar-sin-prisa/">Esa está aquí.</a> El día diecinueve, una pequeña tienda de ropa vaquera por encargo. <a href="https://wellyington.github.io/journal/es/articles/mucho-de-salvaje/">Esa está aquí.</a> El día veinte, un equipo de anfitriones que cuida nueve casas vacacionales entre Marbella y Estepona. <a href="https://wellyington.github.io/journal/es/articles/como-en-casa/">Esa está aquí.</a> El día veintiuno, una empresa que limpia edificios altos con drones. <a href="https://wellyington.github.io/journal/es/articles/sin-andamios/">Esa está aquí.</a> El día veintidós, un instalador solar de Fuengirola que no tenía web. <a href="https://wellyington.github.io/journal/es/articles/luz-solar-a-medida/">Esa está aquí.</a> El día veintitrés, un proveedor de elevadores y equipamiento de taller de Dandenong, en Australia. <a href="https://wellyington.github.io/journal/es/articles/talleres-que-no-paran/">Esa está aquí.</a> El día veinticuatro, una constructora familiar de Xàbia, en la Marina Alta. <a href="https://wellyington.github.io/journal/es/articles/construimos-tu-vision/">Esa está aquí.</a> El día veinticinco, un estudio de marca y web de St Helier, en Jersey. <a href="https://wellyington.github.io/journal/es/articles/marcas-que-se-quedan/">Esa está aquí.</a> El día veintiséis, un club underground en el casco antiguo de Málaga. <a href="https://wellyington.github.io/journal/es/articles/una-sala-oscura/">Esa está aquí.</a> El día veintisiete, una empresa de automoción de Lusaka, en Zambia. <a href="https://wellyington.github.io/journal/es/articles/moviendo-zambia/">Esa está aquí.</a> El día veintiocho, una autoridad pública que restaura un edificio emblemático en el Central District de Seattle. <a href="https://wellyington.github.io/journal/es/articles/construido-para-la-oportunidad/">Esa está aquí.</a> El día veintinueve, el ayuntamiento de la ciudad más oriental de Gran Bretaña. <a href="https://wellyington.github.io/journal/es/articles/los-primeros-en-ver-la-luz/">Esa está aquí.</a> El día treinta, una cafetería del puerto de Estepona conocida por su tarta de queso casera. <a href="https://wellyington.github.io/journal/es/articles/alrededor-de-la-vitrina/">Esa está aquí.</a> El día treinta y uno, una abogada de familia en Málaga, con un nudo que se deshace. <a href="https://wellyington.github.io/journal/es/articles/confianza-serena/">Esa está aquí.</a> El día treinta y dos, una clínica dental y estética de Estepona cuyo nombre significa luz. <a href="https://wellyington.github.io/journal/es/articles/kalea-significa-luz/">Esa está aquí.</a></p>
+
+<p>Hoy el reto vuelve a quedarse en Estepona y entra en el centro. El Hotel Boutique Casa Veracruz es un hotel pequeño en una casa andaluza tradicional: arcos de ladrillo sobre columnas claras, galerías de hierro forjado alrededor de un patio, habitaciones con nombre propio y un ajedrez que espera partida. Su web actual está en <a href="https://www.hotelboutiquecasaveracruz.com/">hotelboutiquecasaveracruz.com</a>, y en Instagram están como <a href="https://www.instagram.com/hotelboutiquecasaveracruz/">@hotelboutiquecasaveracruz</a>.</p>
+
+<p>La web está aquí: <a href="https://wellyington.github.io/challenge/day33/">Casa Veracruz, día treinta y tres</a>. Es una propuesta de concepto, no la web oficial del hotel.</p>
+
+<h2 id="el-mejor-precio-reservando-directo">el mejor precio, reservando directo</h2>
+
+<p>Cuando publiqué esta, empecé con una frase que dicen todos los hoteles pequeños: el mejor precio, reservando directo. Y luego el problema: no había una forma fácil de reservar directo.</p>
+
+<p>Ese hueco le cuesta mucho a un hotel pequeño. Cada reserva que llega por una gran plataforma le paga a la plataforma una comisión. En una casa con un puñado de habitaciones, esa comisión suele ser la diferencia entre un buen mes y uno normal. Así que el hotel le dice al huésped que reserve directo, y el huésped, que está en el móvil comparando cuatro sitios con tres pestañas abiertas, se pone a buscar el botón. Si no encuentra en la web del hotel una forma sencilla de ver fechas, habitaciones y precios, vuelve a la plataforma, donde es un toque. El hotel pierde la comisión, y el huésped pierde el trato personal que le hizo querer ese sitio.</p>
+
+<p>El encargo, entonces, tenía una tarea por encima de todas: que reservar directo fuera tan fácil como reservar en cualquier otro sitio. No un número de teléfono. No un WhatsApp para preguntar si hay habitación, que descartamos al principio. El propio sistema de reservas del hotel, bien conectado, para que el huésped elija fechas en la página de inicio y llegue a la disponibilidad real, las tarifas reales y las condiciones reales, sin nada en medio.</p>
+
+<p>Y alrededor de eso, la casa. Porque Casa Veracruz es preciosa en persona y casi invisible en internet, y un huésped tiene que enamorarse un poco de un sitio antes de molestarse en reservarlo directo.</p>
+
+<p><img src="/images/journal/100-days-day-33/01-cover.webp" alt="Design Challenge Day 33: Casa Veracruz, un hotel boutique en Estepona. Un escritorio y un móvil con la portada: los arcos de ladrillo del patio, columnas claras y galerías de hierro forjado, un farol y la estatua de un jinete negro, el nombre Casa Veracruz y una barra de reserva con entrada, salida y huéspedes, con etiquetas de Estepona, Málaga, hotel boutique, patio y arcos, y reserva directa." />
+<em>Día treinta y tres: una casa pequeña en el centro de Estepona.</em></p>
+
+<h2 id="pasa-estás-en-tu-casa">pasa, estás en tu casa</h2>
+
+<p>La primera vez que abres la página, el logo del hotel, tres arcos sobre cuatro columnas, se dibuja trazo a trazo sobre un telón oscuro. Después, en el centro del telón se abre un hueco con forma de arco que crece hasta llenar la ventana, y detrás está el patio: arcos de ladrillo, columnas claras, un farol colgado en el centro, un jinete negro sobre un pedestal, las galerías con su pasamanos dorado. Pasa una vez por visita, y nunca si llegas por un enlace a una sección o si tu dispositivo pide menos movimiento.</p>
+
+<p>Sobre la foto, abajo: Casa Veracruz. Hotel boutique en pleno corazón de Estepona. Reserva directo y consigue el mejor precio, sin intermediarios. Debajo, una barra blanca de reserva: entrada, salida, huéspedes y un botón rojo arcilla, ver disponibilidad.</p>
+
+<p>Y por la pared del patio se mueve una sombra suave de hojas, como si una palmera del rincón se meciera con la brisa. Está dibujada con código, no grabada. En el ordenador, una pequeña escena en Three.js la mueve con suavidad, las hojas de abajo más que las de arriba, como las hojas de verdad al final de su tallo. En el móvil es la misma sombra, quieta. La foto del patio se hizo un día de sol, y la sombra es lo que hace que parezca que ese día sigue.</p>
+
+<p>Luego haces scroll, y la página hace lo que prometía la publicación: entras por el patio. La cámara avanza hacia el arco central. El arco crece y, a través de él, aparece la foto de una de las habitaciones, como si hubieras cruzado el patio y abierto una puerta. El texto de bienvenida se desvanece, y en el centro de la pantalla aparece una frase nueva, con las palabras de la casa: pasa, estás en tu casa. Con un solo enlace: ver las habitaciones.</p>
+
+<p>Es la idea más sencilla de la web, y la que más me gusta. En la página de inicio de un hotel, el primer scroll suele ser solo un scroll. Aquí es una llegada.</p>
+
+<h2 id="una-casa-andaluza-alrededor-de-un-patio">una casa andaluza alrededor de un patio</h2>
+
+<p>La sección siguiente es la casa en un párrafo, en letra grande, que se va iluminando palabra a palabra mientras lees. Una casa andaluza de arcos de ladrillo y hierro forjado alrededor de un patio. Habitaciones con nombre propio, un ajedrez que espera partida y Estepona al otro lado de la puerta. Metidas dentro de la frase hay tres fotos diminutas, del tamaño de una palabra, cada una recortada en forma de arco pequeño: los arcos, una habitación, el ajedrez.</p>
+
+<p>Debajo, en palabras sencillas: Casa Veracruz es un hotel pequeño, de diseño tradicional, en el centro. El trato es cercano desde el primer mensaje: nos escribes, te respondemos nosotros y al llegar te recibimos. Y una línea en rojo arcilla: estamos deseando que nos visites.</p>
+
+<p>Es todo el «quiénes somos» que necesita un hotel pequeño. Ni una historia ni una misión. Qué es, dónde está y quién responde.</p>
+
+<p><img src="/images/journal/100-days-day-33/02-menu.webp" alt="El menú en el móvil: un panel azul marino a pantalla completa con el logo de Casa Veracruz, seis enlaces grandes en serif de La casa a Contacto, ES y EN, un botón rojo arcilla para reservar y el teléfono del hotel." />
+<em>Seis enlaces, y un botón para reservar abajo.</em></p>
+
+<p><img src="/images/journal/100-days-day-33/03-house.webp" alt="La casa en un móvil y dos escritorios: una casa andaluza de arcos de ladrillo y hierro forjado alrededor de un patio, con fotos diminutas dentro de la frase, la presentación breve y la línea Estamos deseando que nos visites, sobre la sección azul marino de habitaciones." />
+<em>La casa en una frase, con tres fotos metidas dentro.</em></p>
+
+<h2 id="seis-maneras-de-quedarte">seis maneras de quedarte</h2>
+
+<p>Las habitaciones van sobre azul marino profundo, el color de las sombras bajo las galerías. El título: seis maneras de quedarte. Cada habitación tiene nombre y decoración propios. Las fotos muestran un ejemplo de cada tipo. Todas son para dos personas y tienen aire acondicionado y televisión.</p>
+
+<p>La segunda frase importa. En Casa Veracruz cada habitación está decorada de forma distinta, así que una foto no puede prometer la habitación exacta que te tocará. La página lo dice con honestidad, arriba del todo, en lugar de dejar que el huésped lo descubra al llegar.</p>
+
+<p>Después, los seis tipos, cada uno con su foto, su nombre, una línea sobre para quién es y sus datos. La suite con terraza, 38 m², cama king, minibar: para quienes desayunan sin prisa y prefieren empezar el día al aire libre. La suite con balcón, 32 m², cama de matrimonio, minibar: para una escapada en pareja con calma y un balcón al que asomarse. La doble con balcón, 18 m²: para quien quiere salir a tomar el aire sin salir de la habitación. La doble deluxe: para celebrar algo, o para darse un gusto sin necesidad de excusa. La doble con dos camas, con un mural de un jardín con palmeras en la pared: para amigos, hermanos o compañeros de viaje que prefieren cada uno su cama. Y la doble: para quien piensa pasar el día por Estepona y volver a dormir en el centro.</p>
+
+<p>Cada línea está escrita para una persona, no para una categoría. La mayoría de webs de hoteles ordenan las habitaciones por metros y camas. Esta te dice cuál es la tuya.</p>
+
+<p>En el ordenador, las seis habitaciones están una junto a otra como paneles altos con forma de arco. Una está abierta, ancha, con su foto y su texto. Las demás son franjas estrechas de su foto con el nombre girado de lado. Eliges una y se abre mientras las otras le hacen sitio. En el móvil son tarjetas que se deslizan, con una línea fina debajo que indica cuánto llevas. Todas terminan en un botón blanco: ver precio.</p>
+
+<p><img src="/images/journal/100-days-day-33/04-rooms.webp" alt="Seis maneras de quedarte en dos móviles y un escritorio, sobre azul marino: la suite con terraza abierta como una tarjeta grande con su foto, descripción y datos, las otras cinco habitaciones como paneles estrechos con forma de arco y el nombre de lado, y tarjetas deslizables en los móviles con el botón Ver precio." />
+<em>Seis habitaciones, cada una con una línea sobre para quién es.</em></p>
+
+<h2 id="lo-que-tienes-a-mano">lo que tienes a mano</h2>
+
+<p>Los servicios vienen después, junto a una foto alta de la galería recortada en forma de arco. Cinco líneas, cada una con un pequeño icono. Wi-Fi gratuito de alta velocidad. Cafetería de cortesía 24 horas: bollería, snacks, café y agua, en tu habitación o en el patio. Bicicleta de cortesía: gratuita, para moverte por Estepona a tu aire. Parking privado. Y traslado al aeropuerto.</p>
+
+<p>Las dos últimas tienen una segunda línea, en rojo arcilla: sujeto a disponibilidad y suplemento. Es el tipo de detalle que es fácil quitar de una página de inicio, porque hace que la oferta parezca menor. Pero un huésped que llega esperando parking gratis y se encuentra un cargo deja una mala reseña. Un huésped que leyó «sujeto a suplemento» antes de reservar, no. Ser claro aquí también es ser buen anfitrión.</p>
+
+<p><img src="/images/journal/100-days-day-33/05-services.webp" alt="Lo que tienes a mano en dos móviles y un escritorio: Wi-Fi gratuito de alta velocidad, cafetería de cortesía 24 horas, bicicleta de cortesía, y parking privado y traslado al aeropuerto, los dos sujetos a disponibilidad y suplemento, junto a una foto alta de la galería en forma de arco." />
+<em>Cinco servicios, y una segunda línea honesta en dos de ellos.</em></p>
+
+<h2 id="reserva-directo-con-la-casa">reserva directo con la casa</h2>
+
+<p>Después, la sección por la que existe toda la web, sobre verde oliva profundo, bajo una curva como la parte alta de un arco. Reserva directo con la casa. El mejor precio lo consigues con nosotros. Sin intermediarios, y con el trato personal de quien te va a recibir.</p>
+
+<p>Tres pasos, cada uno numerado dentro de un pequeño arco. Uno: elige tus fechas. Entrada, salida y cuántos sois. Dos: mira qué hay libre. El sistema de reservas del hotel te enseña habitaciones, tarifas y condiciones para esos días. Tres: reserva y ven. Reservas con el propio hotel. Llegas y te recibimos. Y un botón: elegir fechas.</p>
+
+<p>Así funciona por dentro, porque esta es la parte que más me importa. El hotel ya usa un motor de reservas de verdad para sus habitaciones, con sus tarifas y sus condiciones. La nueva página de inicio no lo sustituye ni lo copia. Le entrega el huésped, con el trabajo ya hecho.</p>
+
+<p>Pulsa ver disponibilidad, ver precio o elegir fechas en cualquier punto de la página y se abre un pequeño panel de reserva. Tiene un calendario hecho para esta página: eliges el día que llegas y, mientras te mueves hacia el día que te vas, la estancia se va rellenando bajo tu dedo, noche a noche. Después, los adultos, de uno a diez, y los niños, de ninguno a seis, con botones de más y menos del tamaño de un pulgar. Un botón: ver habitaciones y precios. Y una línea, para que nadie se lleve una sorpresa: continúas en el sistema de reservas del hotel, con tus fechas ya puestas.</p>
+
+<p>Esa es la promesa, cumplida. El enlace lleva las fechas y el número de huéspedes directamente al motor del propio hotel, que se abre enseñando lo que hay libre exactamente para esa estancia. El huésped no escribe nada dos veces. El hotel no paga comisión. Y la reserva llega donde el hotel ya gestiona sus habitaciones.</p>
+
+<p>En el móvil, lo mismo vive en una barra que se queda abajo de la pantalla durante toda la página: elige tus fechas, dos adultos, y un botón rojo arcilla, ver disponibilidad. Allí donde el huésped decida que quiere quedarse, el siguiente paso ya está bajo su pulgar.</p>
+
+<p><img src="/images/journal/100-days-day-33/06-book-direct.webp" alt="Reserva directo con la casa en dos móviles y un escritorio, sobre verde oliva: tres pasos en pequeños arcos, elige tus fechas, mira qué hay libre y reserva y ven, con un botón Elegir fechas, y el principio de Estepona a pie." />
+<em>Tres pasos, y al final el propio sistema de reservas del hotel.</em></p>
+
+<h2 id="estepona-a-pie">Estepona a pie</h2>
+
+<p>Un hotel pequeño en el centro vende dos cosas: la casa y el pueblo que tiene en la puerta. Así que la sección siguiente es Estepona a pie. Estás en el centro de la que llaman Jardín de la Costa del Sol. Sal por la puerta y ve bajando hacia el mar.</p>
+
+<p>Dos fotos, una al lado de la otra, lo explican mejor que cualquier párrafo. La primera, dentro de un arco: la torre de la iglesia, vista desde la ventana de la habitación Veracruz. La segunda: la misma torre, a pie de calle, al final de un callejón de casas blancas y macetas.</p>
+
+<p>Después, un mapa ilustrado, dibujado para la página y no copiado de uno: bloques blancos para las casas, puntitos rojo arcilla para las flores, arena para la playa y una franja de mar gris azulado con algunos barcos. Mientras haces scroll, una línea oscura se va dibujando desde el marcador con forma de arco del hotel, por las calles, hasta el agua, y cada parada aparece cuando la línea llega a ella. El casco antiguo: calles estrechas, casas blancas y plazas donde parar. Las calles con flores: macetas en las fachadas, calle tras calle. La playa de La Rada: la playa del centro, toalla al hombro y poco más. El paseo marítimo: junto a la playa, para caminar o para la bici. Y el puerto: sigue la costa y termina entre barcos. Bajo el mapa, una nota pequeña y honesta: dibujo orientativo, no está a escala.</p>
+
+<p><img src="/images/journal/100-days-day-33/07-estepona.webp" alt="Estepona a pie en un móvil y dos escritorios: la torre de la iglesia vista desde la ventana de una habitación dentro de un arco, la misma torre desde una calle de casas blancas, y un mapa ilustrado de bloques blancos, flores, la playa y el mar, con una ruta dibujada desde el hotel hasta la playa de La Rada." />
+<em>La misma torre desde la habitación y desde la calle, y el camino hasta el mar.</em></p>
+
+<h2 id="el-diario-de-la-casa">el diario de la casa</h2>
+
+<p>Luego, tres historias cortas para llegar a Estepona sabiendo ya un par de cosas. Cada calle, un color: en el casco antiguo las macetas no están puestas al azar, cada calle tiene su color, aquí amarillas, a la vuelta azules, más allá de lunares. La casa mira hacia dentro: desde la calle, una casa andaluza enseña poco, y lo bueno está dentro, alrededor del patio. La torre de la ventana: hay una habitación en la que, al abrir la cortina, aparece una torre amarilla, la de la iglesia de Nuestra Señora de los Remedios.</p>
+
+<p>Pulsas leer y la historia se abre en un panel sobre la página, unos pocos párrafos cortos cada una. La de las calles menciona las más de 130 calles que ha renovado el municipio y la plaza de las Flores como buen punto de partida. La del patio explica en pocas líneas por qué en el sur un patio no es un adorno: sombra en verano, luz sin el golpe del sol y aire que se mueve por la casa. La de la torre te invita a buscar el sol, la luna y las estrellas de la portada barroca. Cada una termina con sus fuentes, enlazadas, y un botón para reservar.</p>
+
+<p>Es la parte más generosa de la página. El huésped que las lea saldrá por la puerta sabiendo hacia dónde mirar.</p>
+
+<p><img src="/images/journal/100-days-day-33/08-journal.webp" alt="El diario de la casa en un móvil y dos escritorios: tres historias, cada calle un color con la foto de un callejón de macetas amarillas, la casa mira hacia dentro con el patio, y la torre de la ventana." />
+<em>Tres historias cortas para el paseo.</em></p>
+
+<h2 id="preguntas-y-cómo-llegar-a-nosotros">preguntas, y cómo llegar a nosotros</h2>
+
+<p>Las preguntas frecuentes responden a las cinco cosas que la gente le pregunta de verdad a un hotel pequeño. ¿Cómo reservo directo? Elige fechas y huéspedes en esta página y te llevamos al sistema de reservas del hotel, y si prefieres hablar con alguien, llámanos o escríbenos. ¿Tenéis parking? Sí, privado, sujeto a disponibilidad y suplemento: escríbenos antes de venir y te confirmamos. ¿Hay bicicletas? Sí, una bicicleta de cortesía gratuita. ¿Hacéis traslado al aeropuerto? Sí, sujeto a disponibilidad y suplemento: envíanos los datos de tu vuelo y te confirmamos. ¿Atendéis en inglés? Escríbenos en español o en inglés, como te resulte más cómodo.</p>
+
+<p>La sección de contacto es oscura, sobre la foto de una habitación con cabecero ámbar y cortinas pesadas, y con el logo en grande. Hablamos cuando quieras. Un botón para reservar. Después, el teléfono, el WhatsApp, el correo, el Instagram y dónde encontrar el hotel, con un enlace que lo busca en Google Maps. En el pie: website by Wellyington.</p>
+
+<p><img src="/images/journal/100-days-day-33/09-contact.webp" alt="Preguntas y contacto en un móvil y dos escritorios: preguntas frecuentes sobre reservar directo, parking, bicicletas, traslado al aeropuerto e inglés, y una sección de contacto oscura con el logo grande, Hablamos cuando quieras, un botón para reservar, teléfono, WhatsApp, correo e Instagram." />
+<em>Cinco preguntas, y todas las formas de llegar a la casa.</em></p>
+
+<h2 id="los-detalles">los detalles</h2>
+
+<p>Los colores salen de la casa: blanco tiza para las paredes, rojo arcilla del ladrillo de los arcos, verde oliva de las plantas del patio, arena y un azul marino profundo para las sombras bajo las galerías. Los títulos van en Marcellus, una serif con las formas tranquilas de las letras talladas en piedra. Todo lo demás va en Onest, una sans limpia y amable.</p>
+
+<p>Toda la página está en español y en inglés. Se abre en español, recuerda tu elección, y un enlace que termina en ?lang=en se abre directamente en inglés, para que el hotel pueda mandárselo a un huésped que habla inglés. Cambiar de idioma es un solo fundido suave, no cada línea saltando a la vez, y cambia cada palabra, también los nombres de los meses y los días del calendario de reserva.</p>
+
+<p>Las fotos se desplazan unos píxeles dentro de su marco al hacer scroll. Una línea fina bajo el menú marca en qué sección estás. El scroll con la rueda del ratón tiene un poco de peso, y los enlaces se deslizan con suavidad hasta su sección, pero el teclado, el dedo y la barra de desplazamiento mandan siempre al instante, así que la página nunca pelea contigo. En el móvil, el menú cubre la pantalla y la página de detrás queda fuera de alcance hasta que se cierra. Y si has pedido a tu dispositivo menos movimiento, no hay telón, ni paseo por el arco, ni sombra que se mece: solo la página.</p>
+
+<p>A principios de mes, en una broma larga titulada <a href="https://wellyington.github.io/journal/es/articles/toda-web-empieza-con-un-cubo/">toda web empieza con un cubo</a>, escribí que el 3D en una web siempre tiene que cumplir una función. Aquí la función es la más pequeña hasta ahora: una sombra de hojas moviéndose en una pared, para que el patio parezca al sol. Solo se descarga en pantallas grandes que permiten movimiento. Todos los demás ven la misma sombra, quieta.</p>
+
+<h2 id="qué-es-la-web-y-qué-viene-después">qué es la web, y qué viene después</h2>
+
+<p>Las fotos de la casa y de las habitaciones son del propio hotel, sacadas de su web actual. Las dos fotos de calles de Estepona son de Christian Hergesell, de Unsplash, con su crédito en la página. Las habitaciones, los metros, las camas, los servicios, las condiciones, el teléfono, el correo y el Instagram son del hotel. El motor de reservas es el suyo. No añadí ningún precio, ninguna puntuación, ninguna reseña ni ningún número de huéspedes.</p>
+
+<p>No tengo cifras de visitas, reservas ni comisiones ahorradas, y no voy a inventarlas. Esto es una propuesta de concepto para una página de inicio, no la web oficial del hotel. Para terminarla, los siguientes pasos serían: revisar cada descripción de habitación con el hotel; añadir el aviso legal, la política de privacidad y el aviso de cookies; dar a cada habitación su propia página, en los dos idiomas, para que cada una pueda encontrarse y compartirse por separado; y ponerla en el dominio del hotel antes del verano, que es cuando más importa. Si llevas un hotel pequeño y te preguntas por qué tu web no te trae las reservas directas que debería, hace un tiempo escribí <a href="https://wellyington.github.io/journal/es/articles/por-que-tu-web-no-consigue-clientes/">diez razones</a>, y la mayoría valen también para un hotel.</p>
+
+<h2 id="treinta-y-tres-hechas">treinta y tres hechas</h2>
+
+<p>Los huéspedes del verano están reservando ya. Cuando publiqué esta, escribí que deberían reservar con la casa, no con una plataforma. Eso solo pasa si reservar con la casa es tan fácil como reservar en cualquier otro sitio, y más agradable.</p>
+
+<p>Esta deja que el huésped entre por el patio, elija la habitación que le va, lea un poco sobre el pueblo y reserve con el hotel en un solo panel, con sus fechas ya esperándole al otro lado.</p>
+
+<p>Soy diseñador web en Estepona, en la Costa del Sol, y diseño y construyo webs para negocios y hoteles de España y otros países, también algunos a pocos pasos de este. Si esto se parece a tu hotel, escríbeme desde <a href="https://wellyington.github.io/es/">la web principal</a>. Cuéntame a qué te dedicas y dónde, y te contestaré en un lenguaje claro. La web está <a href="https://wellyington.github.io/challenge/day33/">aquí</a>, la web actual de Casa Veracruz está <a href="https://www.hotelboutiquecasaveracruz.com/">aquí</a> y su Instagram, <a href="https://www.instagram.com/hotelboutiquecasaveracruz/">aquí</a>. Treinta y tres hechas, quedan sesenta y siete.</p>
+
+      <p class="fin" aria-label="Fin de la entrada">fin.</p>
+    </div>
+  </div><div class="rail entry-tags">
+    <span class="label">archivado en</span>
+    <ul class="chips"><li>100 días</li><li>caso de estudio</li><li>hotel boutique</li><li>reserva directa</li><li>diseño web</li></ul>
+  </div><nav class="rail pager" aria-label="más entradas."><a class="pager-cell rollable" href="/journal/es/articles/kalea-significa-luz/">
+      <span class="label">← anterior</span>
+      <span class="pager-title">kalèa significa luz<span class="dot">.</span></span>
+    </a><span class="pager-cell pager-cell--next pager-cell--empty"><span class="label">la última entrada.</span></span></nav>
+</article><section class="section section--last" aria-labelledby="more-title">
+  <div class="rail section-head">
+    <span class="label">Sigue leyendo</span>
+    <h2 id="more-title" class="h-section">más entradas.</h2>
+  </div>
+  <div class="rail">
+    <ul class="cards"><li class="card"><a href="/journal/es/articles/kalea-significa-luz/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-32/10-landscape.webp" alt="Portada del caso de estudio de la web de Clínica Kalèa: Design Challenge Day 32, Clínica Kalèa, Smile with Kalèa, un escritorio con el logotipo en serif grande sobre una luz suave en tonos pastel y las cuatro personas del equipo, y un móvil con el menú abierto." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>N.º 036</span>
+</div>
+<span class="label">100 días · 23.12.26</span><span class="card-title">kalèa significa luz<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/es/articles/confianza-serena/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-31/10-landscape.webp" alt="Portada del caso de estudio de la web de Julia Crespo Biehler: Design Challenge Day 31, Julia Crespo Biehler, Family Lawyer in Málaga, un escritorio con su nombre en una serif grande sobre una línea enredada en verde azulado y menta, y un móvil con el menú blanco abierto." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>N.º 035</span>
+</div>
+<span class="label">100 días · 22.12.26</span><span class="card-title">confianza serena<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/es/articles/alrededor-de-la-vitrina/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-30/10-landscape.webp" alt="Portada del caso de estudio de la web de Umami22: Design Challenge Day 30, Umami22, Coffee, brunch and pastry, un escritorio con una tarta de queso casera dentro de un halo ámbar sobre verde profundo y un móvil con la carta abierta en los precios del café." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>N.º 034</span>
+</div>
+<span class="label">100 días · 20.12.26</span><span class="card-title">alrededor de la vitrina<span class="dot">.</span></span></a></li></ul>
+  </div>
+</section>
+  </main>
+
+  <footer class="foot"><div class="foot-banner">
+    <img src="/images/footer-city.webp" alt="" loading="lazy" decoding="async">
+    <p class="label">Independiente por diseño · Escrito en público</p>
+  </div><nav class="foot-nav" aria-label="Footer"><a href="/journal/es/" class="rollable"><span class="roll"><span>diario</span><span aria-hidden="true">diario</span></span>
+    </a><a href="/journal/es/archive/" class="rollable"><span class="roll"><span>archivo</span><span aria-hidden="true">archivo</span></span>
+    </a><a href="/journal/es/about/" class="rollable"><span class="roll"><span>sobre mí</span><span aria-hidden="true">sobre mí</span></span>
+    </a><a href="https://wellyington.github.io/es/" target="_blank" rel="noopener" class="rollable"><span class="roll"><span>web principal</span><span aria-hidden="true">web principal</span></span>
+    </a></nav>
+
+  <div class="rail rail--light">
+    <div class="foot-cols">
+      <div class="foot-col">
+        <p class="label">en otros sitios</p>
+        <ul class="foot-social"><li><a href="https://x.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>X</span><span aria-hidden="true">X</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://instagram.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>Instagram</span><span aria-hidden="true">Instagram</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://www.linkedin.com/in/wellyington/" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="/journal/es/feed.xml" class="rollable"><span class="roll"><span>RSS</span><span aria-hidden="true">RSS</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-col--right">
+        <p class="label">escríbeme</p>
+        <a class="foot-mail" href="mailto:welly.almeida@gmail.com">welly.almeida@gmail.com</a>
+        <p class="foot-small">Leo todas las respuestas. Todas.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="wordmark-xl" aria-hidden="true">Wellyington</p><nav class="foot-legal" aria-label="Legal">
+    <a href="/es/privacidad/">Privacidad</a>
+    <a href="/es/cookies/">Cookies</a>
+    <a href="/es/aviso-legal/">Aviso legal</a>
+    <a href="#" data-cookie-settings>Configurar cookies</a>
+  </nav>
+
+  <div class="foot-colophon">
+    <span>© 2026 Wellyington</span>
+    <span>Compuesto en Space Grotesk · Hecho con Jekyll</span>
+    <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
+  </div>
+</footer>
+
+
+  <div class="hover-peek" aria-hidden="true" data-peek><img alt=""></div>
+  <script src="/journal/assets/js/journal.js" defer></script>
+</body>
+</html>
