@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="google-site-verification" content="ptOX4Nblk0HEPAUqhB0MfkWI-QZh4OxOJSxmOHCPCws">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17484d">
+<script>
+  /* Set the theme before first paint — no flash. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("journal-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/journal/assets/css/journal.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="describedby" type="text/markdown" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Wellyington — Diario" href="/journal/es/feed.xml">
+<link rel="alternate" hreflang="en" href="https://wellyington.github.io/journal/en/articles/come-to-play-stay-to-eat/">
+<link rel="alternate" hreflang="x-default" href="https://wellyington.github.io/journal/en/articles/come-to-play-stay-to-eat/">
+<link rel="alternate" hreflang="es" href="https://wellyington.github.io/journal/es/articles/ven-a-jugar-quedate-a-comer/">
+<link rel="alternate" hreflang="pt-BR" href="https://wellyington.github.io/journal/pt/articles/venha-jogar-fique-para-comer/">
+<link rel="alternate" hreflang="ru" href="https://wellyington.github.io/journal/ru/articles/prikhodi-igrat-ostavaysya-poest/">
+<link rel="alternate" hreflang="de" href="https://wellyington.github.io/journal/de/articles/zum-spielen-kommen-zum-essen-bleiben/">
+<script src="/js/consent.js" data-ga="G-4XBY16BPLY" data-bg="rgb(var(--fg))" data-fg="rgb(var(--bg))" defer></script>
+<title>Web para club de tenis y pádel con reserva en Playtomic: Club de Tenis y Pádel Estepona · Wellyington</title>
+<meta name="description" content="Una página de inicio en español e inglés programada a medida para el Club de Tenis y Pádel Estepona: un peloteo en Three.js sobre tierra batida, veinte pista...">
+<meta name="keywords" content="diseño web para club de tenis y pádel, web de club de pádel con reserva en Playtomic, web para club de tenis en Estepona, web para club de pickleball, web para club de raqueta abierto al público, web de academia de tenis con inscripción por WhatsApp, web bilingüe para club deportivo en español e inglés, plano de pistas a escala en una web, diseñador web para clubes deportivos en la Costa del Sol, reto 100 días 100 webs">
+<meta name="author" content="Wellyington">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://wellyington.github.io/journal/es/articles/ven-a-jugar-quedate-a-comer/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wellyington — Diario">
+<meta property="og:title" content="Web para club de tenis y pádel con reserva en Playtomic: Club de Tenis y Pádel Estepona">
+<meta property="og:description" content="Una página de inicio en español e inglés programada a medida para el Club de Tenis y Pádel Estepona: un peloteo en Three.js sobre tierra batida, veinte pista...">
+<meta property="og:url" content="https://wellyington.github.io/journal/es/articles/ven-a-jugar-quedate-a-comer/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:image" content="https://wellyington.github.io/images/journal/100-days-day-35/10-landscape.webp">
+<meta property="og:image:alt" content="Portada del caso de estudio de la web del Club de Tenis y Pádel Estepona: Design Challenge Day 35, 20 courts, Since 1988, un ordenador con un hero rojo arcilla y una pista de tenis dibujada en líneas blancas con una bola amarilla en el aire, y un móvil con el menú terracota abierto y un selector de español e inglés.">
+<meta property="article:published_time" content="2026-12-27T19:00:00+01:00">
+<meta property="article:modified_time" content="2026-12-27T19:00:00+01:00">
+<meta property="article:author" content="https://wellyington.github.io/">
+<meta property="article:section" content="100 días">
+<meta property="article:tag" content="diseño web para club de tenis y pádel">
+<meta property="article:tag" content="web de club de pádel con reserva en Playtomic">
+<meta property="article:tag" content="web para club de tenis en Estepona">
+<meta property="article:tag" content="web para club de pickleball">
+<meta property="article:tag" content="web para club de raqueta abierto al público">
+<meta property="article:tag" content="web de academia de tenis con inscripción por WhatsApp">
+<meta property="article:tag" content="web bilingüe para club deportivo en español e inglés">
+<meta property="article:tag" content="plano de pistas a escala en una web">
+<meta property="article:tag" content="diseñador web para clubes deportivos en la Costa del Sol">
+<meta property="article:tag" content="reto 100 días 100 webs">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Web para club de tenis y pádel con reserva en Playtomic: Club de Tenis y Pádel Estepona">
+<meta name="twitter:description" content="Una página de inicio en español e inglés programada a medida para el Club de Tenis y Pádel Estepona: un peloteo en Three.js sobre tierra batida, veinte pista...">
+<meta name="twitter:image" content="https://wellyington.github.io/images/journal/100-days-day-35/10-landscape.webp">
+<meta name="twitter:image:alt" content="Portada del caso de estudio de la web del Club de Tenis y Pádel Estepona: Design Challenge Day 35, 20 courts, Since 1988, un ordenador con un hero rojo arcilla y una pista de tenis dibujada en líneas blancas con una bola amarilla en el aire, y un móvil con el menú terracota abierto y un selector de español e inglés.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://wellyington.github.io/journal/es/articles/ven-a-jugar-quedate-a-comer/#article",
+      "url": "https://wellyington.github.io/journal/es/articles/ven-a-jugar-quedate-a-comer/",
+      "mainEntityOfPage": "https://wellyington.github.io/journal/es/articles/ven-a-jugar-quedate-a-comer/",
+      "headline": "Web para club de tenis y pádel con reserva en Playtomic: Club de Tenis y Pádel Estepona",
+      "alternativeHeadline": "ven a jugar, quédate a comer",
+      "description": "Una página de inicio en español e inglés programada a medida para el Club de Tenis y Pádel Estepona: un peloteo en Three.js sobre tierra batida, veinte pista...",
+      "inLanguage": "es",
+      "datePublished": "2026-12-27T19:00:00+01:00",
+      "dateModified": "2026-12-27T19:00:00+01:00",
+      "articleSection": "100 días",
+      "keywords": "diseño web para club de tenis y pádel, web de club de pádel con reserva en Playtomic, web para club de tenis en Estepona, web para club de pickleball, web para club de raqueta abierto al público, web de academia de tenis con inscripción por WhatsApp, web bilingüe para club deportivo en español e inglés, plano de pistas a escala en una web, diseñador web para clubes deportivos en la Costa del Sol, reto 100 días 100 webs",
+      "image": { "@type": "ImageObject", "url": "https://wellyington.github.io/images/journal/100-days-day-35/10-landscape.webp", "caption": "Portada del caso de estudio de la web del Club de Tenis y Pádel Estepona: Design Challenge Day 35, 20 courts, Since 1988, un ordenador con un hero rojo arcilla y una pista de tenis dibujada en líneas blancas con una bola amarilla en el aire, y un móvil con el menú terracota abierto y un selector de español e inglés." },
+      "about": {
+        "@type": "SportsClub",
+        "name": "Club de Tenis y Pádel Estepona", "url": "https://www.tenisestepona.com/", "address": { "@type": "PostalAddress", "addressLocality": "Estepona", "addressCountry": "ES" }
+      },
+      "isPartOf": { "@type": "CreativeWorkSeries", "name": "100 días", "url": "https://wellyington.github.io/journal/es/" },
+      "author": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" },
+      "publisher": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Diario", "item": "https://wellyington.github.io/journal/es/" },
+        { "@type": "ListItem", "position": 2, "name": "ven a jugar, quédate a comer", "item": "https://wellyington.github.io/journal/es/articles/ven-a-jugar-quedate-a-comer/" }
+      ]
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body class="layout-article">
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <div class="grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="bar" data-header>
+  <a href="/journal/es/" class="bar-cell bar-brand" aria-label="Wellyington Diario">
+    <span class="wordmark">Wellyington</span>
+    <span class="wordmark-dot" aria-hidden="true"></span>
+    <span class="bar-kicker">/ diario</span>
+  </a>
+
+  <div class="bar-cell bar-ticker">
+    <p class="sr-only">Hora local y en qué estoy trabajando.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" data-marquee><span class="tick tick--home">
+          <span>Estepona</span>
+          <span class="mono" data-clock="Europe/Madrid">--:--:--</span>
+          <span class="dim">CET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>London</span>
+          <span class="mono" data-clock="Europe/London">--:--:--</span>
+          <span class="dim">GMT</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>New York</span>
+          <span class="mono" data-clock="America/New_York">--:--:--</span>
+          <span class="dim">ET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>Dubai</span>
+          <span class="mono" data-clock="Asia/Dubai">--:--:--</span>
+          <span class="dim">GST</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Escribiendo</span><span>notas sobre lanzar en pequeño</span></span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Escuchando</span><span>Wellyington — maquetas de estudio</span></span>
+        <span class="tick-sep">/</span></div>
+    </div>
+  </div>
+
+  <nav class="bar-cell lang-switch" aria-label="Idioma">
+    <a href="/journal/en/articles/come-to-play-stay-to-eat/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/ven-a-jugar-quedate-a-comer/" hreflang="es" lang="es" data-set-lang="es" aria-current="true" title="Español">ES</a><a href="/journal/pt/articles/venha-jogar-fique-para-comer/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/prikhodi-igrat-ostavaysya-poest/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/zum-spielen-kommen-zum-essen-bleiben/" hreflang="de" lang="de" data-set-lang="de" title="Deutsch">DE</a>
+  </nav>
+
+  <button type="button" class="bar-cell theme-toggle" data-theme-toggle aria-pressed="false"
+          aria-label="Cambiar a tema oscuro" data-label-dark="Cambiar a tema oscuro" data-label-light="Cambiar a tema claro">
+    <span class="roll label"><span class="theme-word" data-light="Claro" data-dark="Oscuro"></span><span class="theme-word" data-light="Claro" data-dark="Oscuro" aria-hidden="true"></span></span>
+    <span class="theme-square" aria-hidden="true"><span></span></span>
+  </button><span class="progress" aria-hidden="true"><span data-progress></span></span></header>
+
+<button type="button" class="menu-btn" data-menu-btn aria-label="Abrir menú" data-label-open="Abrir menú" data-label-close="Cerrar menú" aria-expanded="false" aria-controls="menu">
+  <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+</button>
+
+  <div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Navegación" aria-hidden="true" inert data-menu>
+  <div class="menu-grid">
+    <nav aria-label="Navegación">
+      <p class="label">Navegación</p>
+      <ul class="menu-links"><li>
+          <a href="/journal/es/" class="rollable">
+            <span class="roll"><span>diario.</span><span aria-hidden="true">diario.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/es/archive/" class="rollable">
+            <span class="roll"><span>archivo.</span><span aria-hidden="true">archivo.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/es/about/" class="rollable">
+            <span class="roll"><span>sobre mí.</span><span aria-hidden="true">sobre mí.</span></span>
+          </a>
+        </li><li>
+          <a href="https://wellyington.github.io/es/" target="_blank" rel="noopener" class="rollable">
+            <span class="roll"><span>web principal.</span><span aria-hidden="true">web principal.</span></span>
+          </a>
+        </li></ul>
+    </nav>
+
+    <div class="menu-latest">
+      <p class="label">Últimas entradas</p><ol><li>
+          <a href="/journal/es/articles/ven-a-jugar-quedate-a-comer/" class="menu-entry">
+            <span class="mono dim">N.º 039</span>
+            <span>ven a jugar, quédate a comer<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/es/articles/nadie-levanta-solo/" class="menu-entry">
+            <span class="mono dim">N.º 038</span>
+            <span>aquí nadie levanta solo<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/es/articles/reserva-con-la-casa/" class="menu-entry">
+            <span class="mono dim">N.º 037</span>
+            <span>reserva con la casa<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/es/articles/kalea-significa-luz/" class="menu-entry">
+            <span class="mono dim">N.º 036</span>
+            <span>kalèa significa luz<span class="dot">.</span></span>
+          </a>
+        </li></ol></div>
+  </div>
+
+  <div class="menu-foot">
+    <nav class="lang-switch lang-switch--menu" aria-label="Idioma"><a href="/journal/en/articles/come-to-play-stay-to-eat/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/ven-a-jugar-quedate-a-comer/" hreflang="es" lang="es" data-set-lang="es" aria-current="true" title="Español">ES</a><a href="/journal/pt/articles/venha-jogar-fique-para-comer/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/prikhodi-igrat-ostavaysya-poest/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/zum-spielen-kommen-zum-essen-bleiben/" hreflang="de" lang="de" data-set-lang="de" title="Deutsch">DE</a></nav>
+    <a class="label rollable" href="/journal/es/feed.xml"><span class="roll"><span>Feed RSS →</span><span aria-hidden="true">Feed RSS →</span></span></a>
+  </div>
+</div>
+
+
+  <main id="main" tabindex="-1">
+    <article class="entry">
+
+  <div class="rail entry-bar">
+    <a href="/journal/es/" class="entry-cell entry-back rollable"><span class="roll"><span>← diario</span><span aria-hidden="true">← diario</span></span></a>
+    <span class="entry-cell mono">N.º 039</span>
+    <span class="entry-cell label">100 días</span>
+    <time class="entry-cell" datetime="2026-12-27T19:00:00+01:00">27 de diciembre de 2026</time>
+    <span class="entry-cell">17 min de lectura</span>
+  </div>
+
+  <header class="rail entry-head">
+    <h1 class="entry-title">ven a jugar, quédate a comer<span class="dot">.</span></h1><p class="entry-lede">Día treinta y cinco de cien: una página de inicio bilingüe para el Club de Tenis y Pádel Estepona en Forest Hills, con un peloteo lento sobre tierra batida, las veinte pistas dibujadas a escala, reserva en un toque por Playtomic, una academia para enero y una promesa para quien viene solo.</p></header>
+
+  <div class="rail entry-cover">
+    <div class="cover cover--lg"><img src="https://wellyington.github.io/images/journal/100-days-day-35/10-landscape.webp" alt="Portada del caso de estudio de la web del Club de Tenis y Pádel Estepona: Design Challenge Day 35, 20 courts, Since 1988, un ordenador con un hero rojo arcilla y una pista de tenis dibujada en líneas blancas con una bola amarilla en el aire, y un móvil con el menú terracota abierto y un selector de español e inglés." fetchpriority="high" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>N.º 039</span>
+</div>
+<p class="caption label">Día treinta y cinco. Una web para el Club de Tenis y Pádel Estepona.</p></div>
+
+  <div class="rail entry-grid">
+    <aside class="entry-aside" aria-label="en esta página.">
+      <div class="entry-aside-inner">
+        <nav class="toc" data-toc hidden>
+          <p class="label">en esta página.</p>
+          <ol data-toc-list></ol>
+        </nav>
+        <div class="share">
+          <p class="label">compartir.</p>
+          <button type="button" class="share-btn rollable" data-copy-link data-copied="copiado."><span class="roll"><span>copiar enlace</span><span aria-hidden="true">copiar enlace</span></span></button>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://x.com/intent/post?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fes%2Farticles%2Fven-a-jugar-quedate-a-comer%2F&text=ven+a+jugar%2C+qu%C3%A9date+a+comer"><span class="roll"><span>publicar en X</span><span aria-hidden="true">publicar en X</span></span></a>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fes%2Farticles%2Fven-a-jugar-quedate-a-comer%2F"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="prose" data-prose>
+      <p>La tarde del 27 de diciembre publiqué la trigésima quinta nota de esta serie, el reto que planteó Ramiah Trask: cien días, cien negocios, cien webs. El día uno fue un constructor familiar de la Marina Alta. <a href="https://wellyington.github.io/journal/es/articles/la-web-antes-del-si/">Esa página está aquí.</a> El día dos, un teatro de Málaga. <a href="https://wellyington.github.io/journal/es/articles/sitio-para-toda-la-temporada/">Esa está aquí.</a> El día tres, un restaurante familiar de Estepona. <a href="https://wellyington.github.io/journal/es/articles/un-sitio-en-la-mesa-larga/">Esa está aquí.</a> El día cuatro, una consultora inmobiliaria privada de Málaga. <a href="https://wellyington.github.io/journal/es/articles/criterio-antes-que-volumen/">Esa está aquí.</a> El día cinco, un restaurante de menús degustación en Motril. <a href="https://wellyington.github.io/journal/es/articles/tan-cuidada-como-la-cocina/">Esa está aquí.</a> El día seis, un asador de pollos de Estepona. <a href="https://wellyington.github.io/journal/es/articles/del-mostrador-a-la-comanda/">Esa está aquí.</a> El día siete, un hotel familiar en Kavos, Corfú. <a href="https://wellyington.github.io/journal/es/articles/la-misma-piscina-de-noche/">Esa está aquí.</a> El día ocho, tres casas en el centro histórico de Málaga. <a href="https://wellyington.github.io/journal/es/articles/tres-casas-una-sola-puerta/">Esa está aquí.</a> El día nueve, una agencia de modelos de Marbella y Londres. <a href="https://wellyington.github.io/journal/es/articles/que-hablen-las-fotografias/">Esa está aquí.</a> El día diez, un estudio de Pilates de Marbella. <a href="https://wellyington.github.io/journal/es/articles/calidad-antes-que-modas/">Esa está aquí.</a> El día once, una asistente virtual de Leeds. <a href="https://wellyington.github.io/journal/es/articles/cada-cosa-en-su-sitio/">Esa está aquí.</a> El día doce, un beach club de Estepona. <a href="https://wellyington.github.io/journal/es/articles/un-dia-entero-junto-al-mar/">Esa está aquí.</a> El día trece, una agencia creativa de Riad y Fujairah. <a href="https://wellyington.github.io/journal/es/articles/una-marca-en-movimiento/">Esa está aquí.</a> El día catorce, un instalador de aire acondicionado de Estepona. <a href="https://wellyington.github.io/journal/es/articles/disenar-el-aire/">Esa está aquí.</a> El día quince, un DJ de Málaga. <a href="https://wellyington.github.io/journal/es/articles/orden-en-la-mezcla/">Esa está aquí.</a> El día dieciséis, una boutique de chocolate belga en Marbella. <a href="https://wellyington.github.io/journal/es/articles/al-peso-a-mano/">Esa está aquí.</a> El día diecisiete, una inmobiliaria de São José dos Pinhais, en Brasil. <a href="https://wellyington.github.io/journal/es/articles/la-direccion-correcta/">Esa está aquí.</a> El día dieciocho, un servicio de chófer privado en Marbella. <a href="https://wellyington.github.io/journal/es/articles/llegar-sin-prisa/">Esa está aquí.</a> El día diecinueve, una pequeña tienda de ropa vaquera por encargo. <a href="https://wellyington.github.io/journal/es/articles/mucho-de-salvaje/">Esa está aquí.</a> El día veinte, un equipo de anfitriones que cuida nueve casas vacacionales entre Marbella y Estepona. <a href="https://wellyington.github.io/journal/es/articles/como-en-casa/">Esa está aquí.</a> El día veintiuno, una empresa que limpia edificios altos con drones. <a href="https://wellyington.github.io/journal/es/articles/sin-andamios/">Esa está aquí.</a> El día veintidós, un instalador solar de Fuengirola que no tenía web. <a href="https://wellyington.github.io/journal/es/articles/luz-solar-a-medida/">Esa está aquí.</a> El día veintitrés, un proveedor de elevadores y equipamiento de taller de Dandenong, en Australia. <a href="https://wellyington.github.io/journal/es/articles/talleres-que-no-paran/">Esa está aquí.</a> El día veinticuatro, una constructora familiar de Xàbia, en la Marina Alta. <a href="https://wellyington.github.io/journal/es/articles/construimos-tu-vision/">Esa está aquí.</a> El día veinticinco, un estudio de marca y web de St Helier, en Jersey. <a href="https://wellyington.github.io/journal/es/articles/marcas-que-se-quedan/">Esa está aquí.</a> El día veintiséis, un club underground en el casco antiguo de Málaga. <a href="https://wellyington.github.io/journal/es/articles/una-sala-oscura/">Esa está aquí.</a> El día veintisiete, una empresa de automoción de Lusaka, en Zambia. <a href="https://wellyington.github.io/journal/es/articles/moviendo-zambia/">Esa está aquí.</a> El día veintiocho, una autoridad pública que restaura un edificio emblemático en el Central District de Seattle. <a href="https://wellyington.github.io/journal/es/articles/construido-para-la-oportunidad/">Esa está aquí.</a> El día veintinueve, el ayuntamiento de la ciudad más oriental de Gran Bretaña. <a href="https://wellyington.github.io/journal/es/articles/los-primeros-en-ver-la-luz/">Esa está aquí.</a> El día treinta, una cafetería del puerto de Estepona conocida por su tarta de queso casera. <a href="https://wellyington.github.io/journal/es/articles/alrededor-de-la-vitrina/">Esa está aquí.</a> El día treinta y uno, una abogada de familia en Málaga, con un nudo que se deshace. <a href="https://wellyington.github.io/journal/es/articles/confianza-serena/">Esa está aquí.</a> El día treinta y dos, una clínica dental y estética de Estepona cuyo nombre significa luz. <a href="https://wellyington.github.io/journal/es/articles/kalea-significa-luz/">Esa está aquí.</a> El día treinta y tres, un hotel boutique en el centro de Estepona donde se reserva directamente con la casa. <a href="https://wellyington.github.io/journal/es/articles/reserva-con-la-casa/">Esa está aquí.</a> El día treinta y cuatro, un gimnasio de fuerza en Málaga donde nadie levanta solo. <a href="https://wellyington.github.io/journal/es/articles/nadie-levanta-solo/">Esa está aquí.</a></p>
+
+<p>Hoy el reto vuelve a casa, a Estepona, y sube la colina hasta Forest Hills. El Club de Tenis y Pádel Estepona está allí desde 1988: 24.000 metros cuadrados de club, diez pistas de tenis, seis de pádel, cuatro de pickleball, un restaurante con terraza y unas puertas abiertas al público todos los días del año. Su web actual está en <a href="https://www.tenisestepona.com/">tenisestepona.com</a>, y están en Instagram como <a href="https://www.instagram.com/tenisypadelestepona/">@tenisypadelestepona</a>.</p>
+
+<p>La web está aquí: <a href="https://wellyington.github.io/challenge/day35/">Club de Tenis y Pádel Estepona, día treinta y cinco</a>. Es una propuesta de página de inicio, en español e inglés, hecha con el espíritu de la nueva etapa que vive el club desde 2024.</p>
+
+<h2 id="un-club-no-una-lista-de-palabras-clave">un club, no una lista de palabras clave</h2>
+
+<p>Cuando lo publiqué, dije que su web se leía como una lista de palabras clave, y que la había rehecho como un club. En realidad, ese es todo el encargo.</p>
+
+<p>Las webs de clubes deportivos acaban muchas veces escritas para los buscadores: tenis Estepona, pádel Estepona, clases Estepona, las mismas palabras en cada párrafo. Se entiende. La gente busca esas cosas. Pero quien llega a la página no es un buscador. Es una madre que se pregunta si su hijo tiene edad para clases. Es alguien que se mudó a la costa en octubre y quiere jugar al pádel pero no conoce a nadie. Es una pareja jubilada que ha oído hablar del pickleball a unos amigos. Cada uno trae una pregunta, y una lista de palabras clave no responde a ninguna.</p>
+
+<p>Un club es un lugar. Tiene pistas que se ven, una cafetería donde la gente espera, un director, un entrenador, una historia. Así que la página de inicio tenía que enseñar el lugar y luego responder, lo antes posible, a las tres cosas por las que viene la gente: ¿puedo reservar pista?, ¿puedo aprender?, ¿puedo encontrar con quién jugar? Las tres en la primera pantalla, y después todo lo demás para quien quiera quedarse un rato.</p>
+
+<p><img src="/images/journal/100-days-day-35/01-cover.webp" alt="Design Challenge Day 35: Club de Tenis y Pádel, 20 courts, since 1988. Un ordenador y un móvil con el hero rojo arcilla: una pista de tenis dibujada en líneas blancas en perspectiva, una bola amarilla con su estela, el nombre del club, la frase 20 pistas, tres deportes, desde 1988, y los botones Reservar pista y Apuntarme a la academia, con etiquetas de Estepona y Forest Hills, 20 pistas y 3 deportes, desde 1988, y español e inglés." />
+<em>Día treinta y cinco: un club de raqueta en Estepona.</em></p>
+
+<h2 id="un-peloteo-lento-sobre-tierra">un peloteo lento sobre tierra</h2>
+
+<p>La página se abre sobre tierra batida. No una foto de tierra: el color mismo, el terracota de una pista recién barrida, con una pista de tenis dibujada encima en líneas blancas, en perspectiva, como si estuvieras de pie cerca de la línea de fondo. Una bola amarilla la cruza, con una estela fina detrás que se va afinando, bota y vuelve. Luego otra vez, a la otra esquina. Es un peloteo lento que no termina nunca, cuatro golpes en bucle, y cada bote deja una pequeña marca oscura en la tierra, como la deja una bola de verdad. Quien juega en tierra conoce esas marcas.</p>
+
+<p>Es una escena pequeña de Three.js, y me puse un poco cabezota con los detalles. La pista está dibujada a la medida reglamentaria, 23,77 por 10,97 metros, para que las líneas estén donde el ojo las espera. La red tiene su cinta blanca. La bola es un poco más grande que una real, porque una real sería una mota a esa distancia. La escena solo arranca cuando el resto de la página ya ha cargado, así que nunca frena el primer vistazo. Y si el dispositivo pide menos movimiento, el móvil está ahorrando datos o no hay WebGL, la misma pista sigue dibujada, quieta y plana, en líneas sencillas. Nadie se encuentra un hueco vacío.</p>
+
+<p>Sobre la tierra, a la izquierda: Club de Tenis y Pádel Estepona. Debajo, la frase de la publicación: 20 pistas. Tres deportes. Desde 1988. Y dos botones, uno blanco y otro con borde: reservar pista y apuntarme a la academia.</p>
+
+<p>Bajo el hero, cuatro cifras dentro de líneas blancas, como las casillas de una pista: 1988, el año de fundación. 24.000 m² de club en Forest Hills. 20 pistas: diez de tenis, seis de pádel, cuatro de pickleball. Y la que más le importa a un desconocido: abierto al público. Todos los días de ocho de la mañana a once de la noche. No hace falta ser socio.</p>
+
+<p>Esa última línea responde a la pregunta que frena a más gente que ninguna otra. «Club» suena a privado. Este no lo es, y ahora la página lo dice antes que nada.</p>
+
+<p><img src="/images/journal/100-days-day-35/02-menu.webp" alt="El menú del móvil: un panel terracota a pantalla completa con el escudo del club, seis enlaces desde Deportes hasta Contacto y un selector entre Español e English abajo." />
+<em>Seis enlaces y un selector de idioma abajo.</em></p>
+
+<h2 id="veinte-pistas-dibujadas-a-escala">veinte pistas, dibujadas a escala</h2>
+
+<p>La siguiente sección es de la que estoy más orgulloso. Tres deportes, veinte pistas. Estas son todas, dibujadas a la misma escala. Elige la tuya.</p>
+
+<p>En el ordenador, las veinte pistas aparecen en la página como un plano visto desde arriba, una detrás de otra según llegas a ellas. Diez pistas de tenis en dos filas: cinco en terracota para la tierra batida, cinco en verde para las rápidas. Al lado, seis de pádel: cinco en azul, las de cristal World Padel Tour, y una en verde para el césped sintético. Y al final, cuatro pequeñas pistas de pickleball. Como todas están a la misma escala, el plano dice cosas que ninguna frase podría. Una pista de tenis es grande. Una de pádel es menos de la mitad. Una de pickleball, más pequeña todavía. Ves el tamaño del club, y ves dónde te vas a meter.</p>
+
+<p>Cada deporte tiene luego su tarjeta, con una foto aérea de las pistas de verdad. Tenis: cinco de tierra batida, cinco rápidas. Para quien empieza, para quien vuelve y para quien compite. Tierra si te gustan los puntos largos, rápida si prefieres acabarlos pronto. Pádel: cinco World Padel Tour de cristal y una de césped sintético. Para grupos de cuatro, y para quien llega sin grupo: te buscamos partido de tu nivel. Pickleball: cuatro pistas, nuevas desde 2024. Para quien nunca ha cogido una pala. Pista pequeña, reglas sencillas y se aprende rápido.</p>
+
+<p>Cada tarjeta termina en dos enlaces: reservar y clases. «Reservar» lleva directo a la página del club en Playtomic, la aplicación que ya usan para las reservas, donde están las horas libres y los precios del día. La web no los copia, no intenta sustituir a Playtomic y no obliga a nadie a darse de alta en nada nuevo. Solo pone el sistema de reservas real del club a un toque, estés donde estés de la página.</p>
+
+<p>En el móvil, abajo de la pantalla, hay dos botones que se quedan ahí durante toda la página: reservar y WhatsApp. Es el «reservar en un toque» de la publicación, al pie de la letra.</p>
+
+<p><img src="/images/journal/100-days-day-35/03-courts.webp" alt="Tres deportes, veinte pistas, en un móvil y un ordenador: todas las pistas dibujadas desde arriba a la misma escala, cinco de tenis de tierra y cinco rápidas, cinco de pádel de cristal en azul y una en verde, y cuatro de pickleball, y en el móvil una foto aérea de pistas de pádel azules con la tarjeta de pádel y los enlaces Reservar y Clases, con etiquetas de 10 de tenis, 6 de pádel y 4 de pickleball." />
+<em>Todas las pistas del club, a la misma escala.</em></p>
+
+<h2 id="empieza-enero-en-pista">empieza enero en pista</h2>
+
+<p>Después, la academia, sobre verde profundo, junto a una foto de una clase en grupo en la tierra del club. El título es la frase de la publicación: empieza enero en pista.</p>
+
+<p>La Fernando Gil Academy la dirige Fernando Gil, exjugador profesional. Da clases de tenis, pádel y pickleball a niños y adultos, en grupo o particulares. Y luego, la frase que necesita un principiante: no necesitas saber tu nivel. Lo vemos juntos en tu primera visita y te decimos qué grupo o qué clase te encaja.</p>
+
+<p>Al lado, un pequeño formulario que en realidad no lo es. Cuéntanos qué buscas. ¿Para quién son las clases?: un adulto, o un niño o una niña. ¿Cómo?: en grupo o particulares. Luego eliges deporte, y se abre WhatsApp con el mensaje ya escrito. Si has elegido un niño, particulares y tenis, el mensaje dice: hola, me interesan clases de tenis particulares para un niño o una niña en la Fernando Gil Academy, ¿cuándo podemos ir a una primera visita para ver el nivel?</p>
+
+<p>Tres toques, y al club le llega un mensaje que ya dice todo lo que necesita para responder. Sin campos que rellenar, sin un email que esperar, sin una llamada a la hora de recoger a los niños del colegio. El padre lo escribe en el aparcamiento, y el club responde en el mismo chat.</p>
+
+<p>Enero es cuando esto importa. Mucha gente decide empezar algo nuevo, y muchos padres buscan una actividad extraescolar para el nuevo trimestre. La sección está pensada para ese momento, y pide lo mínimo posible.</p>
+
+<p><img src="/images/journal/100-days-day-35/04-academy.webp" alt="Empieza enero en pista en un ordenador y un móvil, sobre verde profundo: la presentación de la Fernando Gil Academy, una foto aérea de una clase en grupo en tierra batida y Cuéntanos qué buscas, con opciones para un adulto o un niño, en grupo o particulares, y botones de tenis, pádel y pickleball que abren WhatsApp con el mensaje escrito." />
+<em>Tres elecciones, y el mensaje se escribe solo.</em></p>
+
+<h2 id="pones-uno-los-otros-tres-los-buscamos-nosotros">pones uno, los otros tres los buscamos nosotros</h2>
+
+<p>El pádel se juega de cuatro en cuatro. Eso es estupendo cuando tienes tres amigos que juegan, y un muro para quien no los tiene. La publicación traía la respuesta del club en dos frases cortas, y están en la página bajo un pequeño dibujo: pones uno. Los otros tres los buscamos nosotros.</p>
+
+<p>El dibujo es una pista de pádel vista desde arriba, en verde, con cuatro círculos blancos para cuatro jugadores. Uno dice «tú». Una bola amarilla espera junto al círculo de la esquina contraria. Es el dibujo más sencillo de la web, y explica la oferta antes de que la leas.</p>
+
+<p>Luego, bajo el título juega esta semana, tres maneras de entrar. Mix-ins, de tenis, pádel y pickleball: te apuntas, llegas y juegas con gente distinta. Partidos por nivel: si vienes solo, te organizamos un partido con gente que juega como tú. Y torneos, durante todo el año, para medirte con alguien nuevo. Un botón rojo arcilla: ver fechas en Playtomic.</p>
+
+<p>Para un club abierto al público en un pueblo donde mucha gente llega de otra parte, esta sección es la bienvenida. Alguien recién llegado a Estepona no necesita una pista. Necesita un partido, y tres personas con quien jugarlo.</p>
+
+<p><img src="/images/journal/100-days-day-35/05-matches.webp" alt="Pones uno, los otros tres los buscamos nosotros, en un móvil y un ordenador: una pista de pádel verde vista desde arriba con cuatro círculos, uno marcado como Tú, la frase y Juega esta semana con mix-ins, partidos por nivel y torneos, y un botón Ver fechas en Playtomic." />
+<em>Un círculo eres tú. El club pone los otros tres.</em></p>
+
+<h2 id="ven-a-jugar-quédate-a-comer">ven a jugar, quédate a comer</h2>
+
+<p>La sección del club va sobre casi negro, y su título es la última línea de la lista de la publicación: ven a jugar, quédate a comer.</p>
+
+<p>Es un club de ambiente familiar, dice la página: unos juegan, otros miran desde la cafetería y los niños salen de clase. Si te falta algo, lo tienes aquí. Luego, cuatro líneas: restaurante y cafetería, parking gratuito, tienda, alquiler de material. Y cuatro fotos en fila: la casa club, con su terraza sobre una pista de tierra; la terraza de la cafetería mirando a las pistas y las palmeras; una hamburguesa con patatas en el plato; y palas de pádel y ropa colgada en la tienda.</p>
+
+<p>La foto de la comida es la que más trabaja. Un club no es solo un sitio donde juegas noventa minutos. Es donde comes después, donde espera tu familia, donde un partido termina con algo de beber. Eso es lo que hace que la gente vuelva el sábado en lugar de reservar pista en cualquier otro sitio.</p>
+
+<p>Bajo las fotos, dos fechas, la historia del club en dos líneas. 1988: se funda el club. Empiezan más de treinta y cinco años de raqueta en Estepona. 2024: Alberto Gil asume la dirección y empieza una nueva etapa. Llegan las cuatro pistas de pickleball.</p>
+
+<p>Esa segunda línea es la razón por la que la publicación terminó como terminó. Nueva etapa desde 2024, y ahora una nueva puerta de entrada para 2027.</p>
+
+<p><img src="/images/journal/100-days-day-35/06-club.webp" alt="Ven a jugar, quédate a comer en un ordenador y un móvil, sobre casi negro: un club familiar con restaurante y cafetería, parking gratuito, tienda y alquiler de material, cuatro fotos de la casa club, la terraza, un plato de comida y la tienda, y dos fechas, 1988, cuando se fundó el club, y 2024, cuando Alberto Gil asumió la dirección." />
+<em>Restaurante, terraza, tienda y dos fechas.</em></p>
+
+<h2 id="el-diario-del-club">el diario del club</h2>
+
+<p>Después, cuatro artículos cortos, cada uno en su propia página, en español e inglés, para que el club pueda compartirlos en Instagram o mandárselos a quien preguntó.</p>
+
+<p>Empezar en enero sin haber cogido una raqueta: qué traer, qué contarle al entrenador y qué no hace falta comprar, porque en el club se alquila material, así que puedes probar primero y comprar después. Tierra o rápida: las líneas miden lo mismo, pero el partido no se parece. La tierra frena la bola y la levanta, la rápida la deja baja y viva, y los pies también tienen que cambiar. En pádel, el cristal juega contigo: quien llega del tenis corre a golpear la bola antes de que toque la pared, y en pádel muchas veces conviene dejarla pasar. Y pickleball, lo que hay que saber antes del primer punto: el saque por debajo, la regla de los dos botes y la cocina, la franja a cada lado de la red donde no se puede volear. En las pistas del club, es la verde.</p>
+
+<p>Cada artículo se lee en un par de minutos y termina recordando lo que el club ofrece justo para esa situación. Las fotos son de Unsplash, con el crédito debajo de cada una.</p>
+
+<p><img src="/images/journal/100-days-day-35/07-journal.webp" alt="El diario del club en un móvil y un ordenador: un artículo destacado, Empezar en enero sin haber cogido una raqueta, con la foto de una bola y su sombra en tierra batida, otros tres artículos al lado sobre tierra o rápida, el cristal del pádel y el pickleball, y la página propia del artículo en el móvil." />
+<em>Cuatro artículos cortos, cada uno en su página.</em></p>
+
+<h2 id="partners-y-respuestas-antes-de-venir">partners, y respuestas antes de venir</h2>
+
+<p>Un club de este tamaño tiene patrocinadores, y se merecen algo mejor que una fila de logotipos diminutos en el pie. Así que tienen su sección: nuestros partners, las marcas de nuestro lado de la red. Seis logotipos en una cuadrícula limpia: Babolat, Cervezas Victoria, Grupo Morales &amp; Arnal, Spectrum, Todopadel y Training Results. Debajo, una tarjeta rojo arcilla: sé nuestro sponsor. Tu marca en un club con 20 pistas, torneos todo el año y gente de Estepona y de fuera. Escríbenos y vemos cómo. Con dos botones, email y WhatsApp, cada uno con su mensaje ya escrito.</p>
+
+<p>Luego, seis preguntas, las que de verdad se hacen antes de la primera visita. ¿Hay que ser socio? No: reservas, vienes y juegas. ¿Cómo reservo? En Playtomic, desde la app o la web, donde ves las horas libres y los precios al día, con un enlace para abrir el club allí. ¿Puedo venir solo? Sí: dinos tu nivel y te buscamos partido, o apúntate a un mix-in. ¿Hay clases para niños? Sí, de tenis, pádel y pickleball, en grupo o particulares, y en la primera visita vemos su nivel. ¿Atendéis en inglés? Sí, las clases se dan en español y en inglés. ¿Dónde estáis? En Forest Hills, en la calle Sidney, y el parking es gratuito, con enlace a Google Maps.</p>
+
+<p>Seis respuestas cortas, justo antes de los datos de contacto, que es donde la gente decide.</p>
+
+<p><img src="/images/journal/100-days-day-35/08-partners-faq.webp" alt="Partners y preguntas frecuentes en un ordenador y un móvil: seis preguntas desplegadas sobre ser socio, reservar en Playtomic, venir solo, clases para niños, inglés y ubicación, y en el móvil una cuadrícula de seis logotipos de partners y una tarjeta rojo arcilla de Sé nuestro sponsor." />
+<em>Seis partners y seis respuestas.</em></p>
+
+<h2 id="nos-vemos-en-forest-hills">nos vemos en Forest Hills</h2>
+
+<p>La sección de contacto es rojo arcilla. Nos vemos en Forest Hills. La dirección, todos los días de 8:00 a 23:00 y un botón para verla en Google Maps. Después, WhatsApp, teléfono, email e Instagram, cada uno con su enlace. Debajo, un pie oscuro ordenado como el tablón de anuncios de un club: el escudo y una línea sobre el club, y luego tres columnas, descubre, ven a jugar y visítanos. Un enlace al aviso legal y la política de privacidad del club y, al final del todo: website by Wellyington.</p>
+
+<p><img src="/images/journal/100-days-day-35/09-contact.webp" alt="Nos vemos en Forest Hills en un móvil y un ordenador: la sección de contacto rojo arcilla con la dirección en Forest Hills, Estepona, todos los días de 8:00 a 23:00, un botón Ver en Google Maps, WhatsApp, teléfono, email e Instagram, y un pie oscuro con el escudo y tres columnas de enlaces." />
+<em>Todas las formas de llegar al club, y el horario.</em></p>
+
+<h2 id="los-detalles">los detalles</h2>
+
+<p>Los colores salen de las pistas. Rojo arcilla en tres tonos, de un terracota soleado a un ladrillo profundo. El verde oscuro de las pistas rápidas y de los cortavientos. Un blanco hueso cálido para las líneas. Una tinta casi negra. Y un amarillo vivo, reservado para la bola. La tipografía es Archivo de principio a fin, una sans-serif robusta con un aire algo deportivo, servida desde la propia web y no desde un servicio externo de fuentes.</p>
+
+<p>Toda la página está en español y en inglés. Se abre en español, recuerda tu elección, y un enlace que termina en ?lang=en la abre directamente en inglés, para que el club pueda mandársela a jugadores de habla inglesa. Cambiar de idioma lo cambia todo, incluidos los mensajes de WhatsApp que la página escribe por ti y las descripciones que los lectores de pantalla anuncian para cada dibujo. Los artículos del diario llevan también los dos idiomas.</p>
+
+<p>Los títulos y los párrafos suben suavemente a su sitio. Las fotos se desplazan un poco más despacio que la página. El scroll con la rueda del ratón o el trackpad tiene un poco de peso; el táctil y el teclado se quedan exactamente como los hace tu dispositivo. En el móvil, el menú cubre la pantalla de terracota, con seis enlaces y el selector de idioma abajo, y la página de detrás no se puede tocar hasta que se cierra.</p>
+
+<p>A principios de mes, en una broma larga titulada <a href="https://wellyington.github.io/journal/es/articles/toda-web-empieza-con-un-cubo/">toda web empieza con un cubo</a>, escribí que el 3D en una web siempre tiene que cumplir una función. Aquí la función es decir tenis antes de que leas una palabra: una bola que cruza una pista, y las marcas que deja en la tierra.</p>
+
+<h2 id="qué-es-la-web-y-qué-viene-después">qué es la web y qué viene después</h2>
+
+<p>Las pistas, las cifras, el horario, la historia, la academia, los partners, la dirección y todos los datos de contacto son del club. Las fotos del diario son de Unsplash y llevan su crédito; las fotos de la página de inicio, de las pistas, la casa club y la comida, todavía no llevan crédito, así que revisarlas está en la lista. El sistema de reservas es su Playtomic. No he añadido precios, puntuaciones, reseñas ni número de socios.</p>
+
+<p>No tengo cifras de visitas, reservas ni alumnos nuevos, y no voy a inventarlas. Esto es una propuesta de página de inicio, no la web oficial del club. Para terminarla, los siguientes pasos serían: revisar con el club cada línea, cada foto y cada logotipo; confirmar los mensajes de WhatsApp con las personas que los van a responder; dar a cada deporte y a la academia su propia página en los dos idiomas, para que cada uno se pueda encontrar y compartir por separado; y ponerla en el dominio del club antes de la primera semana de enero. Si tienes un club y te preguntas por qué tu web no te trae las reservas que debería, hace tiempo escribí <a href="https://wellyington.github.io/journal/es/articles/por-que-tu-web-no-consigue-clientes/">diez razones</a>, y casi todas valen también para clubes.</p>
+
+<h2 id="treinta-y-cinco-hechas">treinta y cinco hechas</h2>
+
+<p>Cuando lo publiqué escribí: nueva etapa desde 2024, nueva puerta de entrada para 2027. Un club abierto a cualquiera desde 1988 se merece una puerta de entrada que lo diga, que enseñe sus pistas y que deje a un desconocido reservar, aprender o encontrar partido en un toque.</p>
+
+<p>Esta te deja ver las veinte pistas a la vez, elegir la tuya, apuntar a tu hijo para enero en tres toques, venir solo y jugar igualmente, y quedarte a comer.</p>
+
+<p>Soy diseñador web en Estepona, en la Costa del Sol, y diseño y construyo webs para negocios de España y otros países, también algunos colina abajo de este. Si esto se parece a tu club, escríbeme desde <a href="https://wellyington.github.io/es/">la web principal</a>. Cuéntame a qué te dedicas y dónde, y te contestaré en un lenguaje claro. La web está <a href="https://wellyington.github.io/challenge/day35/">aquí</a>, la web actual del club está <a href="https://www.tenisestepona.com/">aquí</a> y su Instagram, <a href="https://www.instagram.com/tenisypadelestepona/">aquí</a>. Treinta y cinco hechas, quedan sesenta y cinco. Día treinta y seis: ¿quién es el siguiente?</p>
+
+      <p class="fin" aria-label="Fin de la entrada">fin.</p>
+    </div>
+  </div><div class="rail entry-tags">
+    <span class="label">archivado en</span>
+    <ul class="chips"><li>100 días</li><li>caso de estudio</li><li>club de tenis</li><li>pádel</li><li>pickleball</li><li>diseño web</li></ul>
+  </div><nav class="rail pager" aria-label="más entradas."><a class="pager-cell rollable" href="/journal/es/articles/nadie-levanta-solo/">
+      <span class="label">← anterior</span>
+      <span class="pager-title">aquí nadie levanta solo<span class="dot">.</span></span>
+    </a><span class="pager-cell pager-cell--next pager-cell--empty"><span class="label">la última entrada.</span></span></nav>
+</article><section class="section section--last" aria-labelledby="more-title">
+  <div class="rail section-head">
+    <span class="label">Sigue leyendo</span>
+    <h2 id="more-title" class="h-section">más entradas.</h2>
+  </div>
+  <div class="rail">
+    <ul class="cards"><li class="card"><a href="/journal/es/articles/nadie-levanta-solo/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-34/10-landscape.webp" alt="Portada del caso de estudio de la web de KIZUNA: Design Challenge Day 34, KIZUNA Training Center, Train strength. Build your bond, un ordenador con el logotipo lila de KIZUNA y la puerta torii entre polvo de tiza, y un móvil con el menú lila a pantalla completa abierto." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>N.º 038</span>
+</div>
+<span class="label">100 días · 27.12.26</span><span class="card-title">aquí nadie levanta solo<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/es/articles/reserva-con-la-casa/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-33/10-landscape.webp" alt="Portada del caso de estudio de la web de Casa Veracruz: Design Challenge Day 33, Hotel Boutique Casa Veracruz, In the heart of Estepona, un escritorio con los arcos de ladrillo y las galerías de hierro forjado del patio sobre una barra de reserva, y un móvil con el menú azul marino abierto." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>N.º 037</span>
+</div>
+<span class="label">100 días · 24.12.26</span><span class="card-title">reserva con la casa<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/es/articles/kalea-significa-luz/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-32/10-landscape.webp" alt="Portada del caso de estudio de la web de Clínica Kalèa: Design Challenge Day 32, Clínica Kalèa, Smile with Kalèa, un escritorio con el logotipo en serif grande sobre una luz suave en tonos pastel y las cuatro personas del equipo, y un móvil con el menú abierto." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>N.º 036</span>
+</div>
+<span class="label">100 días · 23.12.26</span><span class="card-title">kalèa significa luz<span class="dot">.</span></span></a></li></ul>
+  </div>
+</section>
+  </main>
+
+  <footer class="foot"><div class="foot-banner">
+    <img src="/images/footer-city.webp" alt="" loading="lazy" decoding="async">
+    <p class="label">Independiente por diseño · Escrito en público</p>
+  </div><nav class="foot-nav" aria-label="Footer"><a href="/journal/es/" class="rollable"><span class="roll"><span>diario</span><span aria-hidden="true">diario</span></span>
+    </a><a href="/journal/es/archive/" class="rollable"><span class="roll"><span>archivo</span><span aria-hidden="true">archivo</span></span>
+    </a><a href="/journal/es/about/" class="rollable"><span class="roll"><span>sobre mí</span><span aria-hidden="true">sobre mí</span></span>
+    </a><a href="https://wellyington.github.io/es/" target="_blank" rel="noopener" class="rollable"><span class="roll"><span>web principal</span><span aria-hidden="true">web principal</span></span>
+    </a></nav>
+
+  <div class="rail rail--light">
+    <div class="foot-cols">
+      <div class="foot-col">
+        <p class="label">en otros sitios</p>
+        <ul class="foot-social"><li><a href="https://x.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>X</span><span aria-hidden="true">X</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://instagram.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>Instagram</span><span aria-hidden="true">Instagram</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://www.linkedin.com/in/wellyington/" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="/journal/es/feed.xml" class="rollable"><span class="roll"><span>RSS</span><span aria-hidden="true">RSS</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-col--right">
+        <p class="label">escríbeme</p>
+        <a class="foot-mail" href="mailto:welly.almeida@gmail.com">welly.almeida@gmail.com</a>
+        <p class="foot-small">Leo todas las respuestas. Todas.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="wordmark-xl" aria-hidden="true">Wellyington</p><nav class="foot-legal" aria-label="Legal">
+    <a href="/es/privacidad/">Privacidad</a>
+    <a href="/es/cookies/">Cookies</a>
+    <a href="/es/aviso-legal/">Aviso legal</a>
+    <a href="#" data-cookie-settings>Configurar cookies</a>
+  </nav>
+
+  <div class="foot-colophon">
+    <span>© 2026 Wellyington</span>
+    <span>Compuesto en Space Grotesk · Hecho con Jekyll</span>
+    <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
+  </div>
+</footer>
+
+
+  <div class="hover-peek" aria-hidden="true" data-peek><img alt=""></div>
+  <script src="/journal/assets/js/journal.js" defer></script>
+</body>
+</html>
