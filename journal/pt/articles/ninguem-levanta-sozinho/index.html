@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="google-site-verification" content="ptOX4Nblk0HEPAUqhB0MfkWI-QZh4OxOJSxmOHCPCws">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17484d">
+<script>
+  /* Set the theme before first paint — no flash. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("journal-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/journal/assets/css/journal.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="describedby" type="text/markdown" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Wellyington — Diário" href="/journal/pt/feed.xml">
+<link rel="alternate" hreflang="en" href="https://wellyington.github.io/journal/en/articles/nobody-lifts-alone/">
+<link rel="alternate" hreflang="x-default" href="https://wellyington.github.io/journal/en/articles/nobody-lifts-alone/">
+<link rel="alternate" hreflang="es" href="https://wellyington.github.io/journal/es/articles/nadie-levanta-solo/">
+<link rel="alternate" hreflang="pt-BR" href="https://wellyington.github.io/journal/pt/articles/ninguem-levanta-sozinho/">
+<link rel="alternate" hreflang="ru" href="https://wellyington.github.io/journal/ru/articles/nikto-ne-podnimaet-v-odinochku/">
+<link rel="alternate" hreflang="de" href="https://wellyington.github.io/journal/de/articles/niemand-hebt-allein/">
+<script src="/js/consent.js" data-ga="G-4XBY16BPLY" data-bg="rgb(var(--fg))" data-fg="rgb(var(--bg))" defer></script>
+<title>Site para academia de força com aula experimental pelo WhatsApp: KIZUNA, Málaga · Wellyington</title>
+<meta name="description" content="Uma página inicial em espanhol programada sob medida para o KIZUNA Training Center em Málaga: um hero com pó de magnésio em WebGL, oito modalidades com mensa...">
+<meta name="keywords" content="design de site para academia de força, site de academia com agendamento pelo WhatsApp, site para academia em Málaga, agendar aula experimental pelo WhatsApp, site para academia de levantamento de peso e powerlifting, site de academia para captar alunos em janeiro, site para academia boutique em espanhol, hero com pó de magnésio em WebGL, web designer para academias na Costa del Sol, desafio 100 dias 100 sites">
+<meta name="author" content="Wellyington">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://wellyington.github.io/journal/pt/articles/ninguem-levanta-sozinho/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wellyington — Diário">
+<meta property="og:title" content="Site para academia de força com aula experimental pelo WhatsApp: KIZUNA, Málaga">
+<meta property="og:description" content="Uma página inicial em espanhol programada sob medida para o KIZUNA Training Center em Málaga: um hero com pó de magnésio em WebGL, oito modalidades com mensa...">
+<meta property="og:url" content="https://wellyington.github.io/journal/pt/articles/ninguem-levanta-sozinho/">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:image" content="https://wellyington.github.io/images/journal/100-days-day-34/10-landscape.webp">
+<meta property="og:image:alt" content="Capa do estudo de caso do site do KIZUNA: Design Challenge Day 34, KIZUNA Training Center, Train strength. Build your bond, um computador com o logotipo lilás do KIZUNA e o portal torii em pó de magnésio, e um celular com o menu lilás em tela cheia aberto.">
+<meta property="article:published_time" content="2026-12-27T12:30:00+01:00">
+<meta property="article:modified_time" content="2026-12-27T12:30:00+01:00">
+<meta property="article:author" content="https://wellyington.github.io/">
+<meta property="article:section" content="100 dias">
+<meta property="article:tag" content="design de site para academia de força">
+<meta property="article:tag" content="site de academia com agendamento pelo WhatsApp">
+<meta property="article:tag" content="site para academia em Málaga">
+<meta property="article:tag" content="agendar aula experimental pelo WhatsApp">
+<meta property="article:tag" content="site para academia de levantamento de peso e powerlifting">
+<meta property="article:tag" content="site de academia para captar alunos em janeiro">
+<meta property="article:tag" content="site para academia boutique em espanhol">
+<meta property="article:tag" content="hero com pó de magnésio em WebGL">
+<meta property="article:tag" content="web designer para academias na Costa del Sol">
+<meta property="article:tag" content="desafio 100 dias 100 sites">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Site para academia de força com aula experimental pelo WhatsApp: KIZUNA, Málaga">
+<meta name="twitter:description" content="Uma página inicial em espanhol programada sob medida para o KIZUNA Training Center em Málaga: um hero com pó de magnésio em WebGL, oito modalidades com mensa...">
+<meta name="twitter:image" content="https://wellyington.github.io/images/journal/100-days-day-34/10-landscape.webp">
+<meta name="twitter:image:alt" content="Capa do estudo de caso do site do KIZUNA: Design Challenge Day 34, KIZUNA Training Center, Train strength. Build your bond, um computador com o logotipo lilás do KIZUNA e o portal torii em pó de magnésio, e um celular com o menu lilás em tela cheia aberto.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://wellyington.github.io/journal/pt/articles/ninguem-levanta-sozinho/#article",
+      "url": "https://wellyington.github.io/journal/pt/articles/ninguem-levanta-sozinho/",
+      "mainEntityOfPage": "https://wellyington.github.io/journal/pt/articles/ninguem-levanta-sozinho/",
+      "headline": "Site para academia de força com aula experimental pelo WhatsApp: KIZUNA, Málaga",
+      "alternativeHeadline": "aqui ninguém levanta sozinho",
+      "description": "Uma página inicial em espanhol programada sob medida para o KIZUNA Training Center em Málaga: um hero com pó de magnésio em WebGL, oito modalidades com mensa...",
+      "inLanguage": "pt-BR",
+      "datePublished": "2026-12-27T12:30:00+01:00",
+      "dateModified": "2026-12-27T12:30:00+01:00",
+      "articleSection": "100 dias",
+      "keywords": "design de site para academia de força, site de academia com agendamento pelo WhatsApp, site para academia em Málaga, agendar aula experimental pelo WhatsApp, site para academia de levantamento de peso e powerlifting, site de academia para captar alunos em janeiro, site para academia boutique em espanhol, hero com pó de magnésio em WebGL, web designer para academias na Costa del Sol, desafio 100 dias 100 sites",
+      "image": { "@type": "ImageObject", "url": "https://wellyington.github.io/images/journal/100-days-day-34/10-landscape.webp", "caption": "Capa do estudo de caso do site do KIZUNA: Design Challenge Day 34, KIZUNA Training Center, Train strength. Build your bond, um computador com o logotipo lilás do KIZUNA e o portal torii em pó de magnésio, e um celular com o menu lilás em tela cheia aberto." },
+      "about": {
+        "@type": "ExerciseGym",
+        "name": "KIZUNA Training Center", "url": "https://www.instagram.com/kizuna_tc/", "address": { "@type": "PostalAddress", "addressLocality": "Málaga", "addressCountry": "ES" }
+      },
+      "isPartOf": { "@type": "CreativeWorkSeries", "name": "100 dias", "url": "https://wellyington.github.io/journal/pt/" },
+      "author": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" },
+      "publisher": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Diário", "item": "https://wellyington.github.io/journal/pt/" },
+        { "@type": "ListItem", "position": 2, "name": "aqui ninguém levanta sozinho", "item": "https://wellyington.github.io/journal/pt/articles/ninguem-levanta-sozinho/" }
+      ]
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body class="layout-article">
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <div class="grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="bar" data-header>
+  <a href="/journal/pt/" class="bar-cell bar-brand" aria-label="Wellyington Diário">
+    <span class="wordmark">Wellyington</span>
+    <span class="wordmark-dot" aria-hidden="true"></span>
+    <span class="bar-kicker">/ diário</span>
+  </a>
+
+  <div class="bar-cell bar-ticker">
+    <p class="sr-only">Horário local e no que estou trabalhando.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" data-marquee><span class="tick tick--home">
+          <span>Estepona</span>
+          <span class="mono" data-clock="Europe/Madrid">--:--:--</span>
+          <span class="dim">CET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>London</span>
+          <span class="mono" data-clock="Europe/London">--:--:--</span>
+          <span class="dim">GMT</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>New York</span>
+          <span class="mono" data-clock="America/New_York">--:--:--</span>
+          <span class="dim">ET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>Dubai</span>
+          <span class="mono" data-clock="Asia/Dubai">--:--:--</span>
+          <span class="dim">GST</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Escrevendo</span><span>notas sobre lançar pequeno</span></span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Ouvindo</span><span>Wellyington — demos de estúdio</span></span>
+        <span class="tick-sep">/</span></div>
+    </div>
+  </div>
+
+  <nav class="bar-cell lang-switch" aria-label="Idioma">
+    <a href="/journal/en/articles/nobody-lifts-alone/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/nadie-levanta-solo/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/ninguem-levanta-sozinho/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" aria-current="true" title="Português">PT</a><a href="/journal/ru/articles/nikto-ne-podnimaet-v-odinochku/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/niemand-hebt-allein/" hreflang="de" lang="de" data-set-lang="de" title="Deutsch">DE</a>
+  </nav>
+
+  <button type="button" class="bar-cell theme-toggle" data-theme-toggle aria-pressed="false"
+          aria-label="Mudar para o tema escuro" data-label-dark="Mudar para o tema escuro" data-label-light="Mudar para o tema claro">
+    <span class="roll label"><span class="theme-word" data-light="Claro" data-dark="Escuro"></span><span class="theme-word" data-light="Claro" data-dark="Escuro" aria-hidden="true"></span></span>
+    <span class="theme-square" aria-hidden="true"><span></span></span>
+  </button><span class="progress" aria-hidden="true"><span data-progress></span></span></header>
+
+<button type="button" class="menu-btn" data-menu-btn aria-label="Abrir menu" data-label-open="Abrir menu" data-label-close="Fechar menu" aria-expanded="false" aria-controls="menu">
+  <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+</button>
+
+  <div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Navegação" aria-hidden="true" inert data-menu>
+  <div class="menu-grid">
+    <nav aria-label="Navegação">
+      <p class="label">Navegação</p>
+      <ul class="menu-links"><li>
+          <a href="/journal/pt/" class="rollable">
+            <span class="roll"><span>diário.</span><span aria-hidden="true">diário.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/pt/archive/" class="rollable">
+            <span class="roll"><span>arquivo.</span><span aria-hidden="true">arquivo.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/pt/about/" class="rollable">
+            <span class="roll"><span>sobre.</span><span aria-hidden="true">sobre.</span></span>
+          </a>
+        </li><li>
+          <a href="https://wellyington.github.io/pt/" target="_blank" rel="noopener" class="rollable">
+            <span class="roll"><span>site principal.</span><span aria-hidden="true">site principal.</span></span>
+          </a>
+        </li></ul>
+    </nav>
+
+    <div class="menu-latest">
+      <p class="label">Últimas entradas</p><ol><li>
+          <a href="/journal/pt/articles/ninguem-levanta-sozinho/" class="menu-entry">
+            <span class="mono dim">Nº 038</span>
+            <span>aqui ninguém levanta sozinho<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/pt/articles/reserve-com-a-casa/" class="menu-entry">
+            <span class="mono dim">Nº 037</span>
+            <span>reserve com a casa<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/pt/articles/kalea-significa-luz/" class="menu-entry">
+            <span class="mono dim">Nº 036</span>
+            <span>kalèa significa luz<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/pt/articles/confianca-serena/" class="menu-entry">
+            <span class="mono dim">Nº 035</span>
+            <span>confiança serena<span class="dot">.</span></span>
+          </a>
+        </li></ol></div>
+  </div>
+
+  <div class="menu-foot">
+    <nav class="lang-switch lang-switch--menu" aria-label="Idioma"><a href="/journal/en/articles/nobody-lifts-alone/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/nadie-levanta-solo/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/ninguem-levanta-sozinho/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" aria-current="true" title="Português">PT</a><a href="/journal/ru/articles/nikto-ne-podnimaet-v-odinochku/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/niemand-hebt-allein/" hreflang="de" lang="de" data-set-lang="de" title="Deutsch">DE</a></nav>
+    <a class="label rollable" href="/journal/pt/feed.xml"><span class="roll"><span>Feed RSS →</span><span aria-hidden="true">Feed RSS →</span></span></a>
+  </div>
+</div>
+
+
+  <main id="main" tabindex="-1">
+    <article class="entry">
+
+  <div class="rail entry-bar">
+    <a href="/journal/pt/" class="entry-cell entry-back rollable"><span class="roll"><span>← diário</span><span aria-hidden="true">← diário</span></span></a>
+    <span class="entry-cell mono">Nº 038</span>
+    <span class="entry-cell label">100 dias</span>
+    <time class="entry-cell" datetime="2026-12-27T12:30:00+01:00">27 de dezembro de 2026</time>
+    <span class="entry-cell">15 min de leitura</span>
+  </div>
+
+  <header class="rail entry-head">
+    <h1 class="entry-title">aqui ninguém levanta sozinho<span class="dot">.</span></h1><p class="entry-lede">Dia trinta e quatro de cem: uma página inicial para o KIZUNA Training Center, uma academia de força em Cruz de Humilladero, Málaga, com um portal torii que pousa em pó de magnésio, oito modalidades a um toque do WhatsApp, uma aula experimental em três passos e uma porta para cada tipo de iniciante.</p></header>
+
+  <div class="rail entry-cover">
+    <div class="cover cover--lg"><img src="https://wellyington.github.io/images/journal/100-days-day-34/10-landscape.webp" alt="Capa do estudo de caso do site do KIZUNA: Design Challenge Day 34, KIZUNA Training Center, Train strength. Build your bond, um computador com o logotipo lilás do KIZUNA e o portal torii em pó de magnésio, e um celular com o menu lilás em tela cheia aberto." fetchpriority="high" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nº 038</span>
+</div>
+<p class="caption label">Dia trinta e quatro. Um site para o KIZUNA Training Center.</p></div>
+
+  <div class="rail entry-grid">
+    <aside class="entry-aside" aria-label="nesta página.">
+      <div class="entry-aside-inner">
+        <nav class="toc" data-toc hidden>
+          <p class="label">nesta página.</p>
+          <ol data-toc-list></ol>
+        </nav>
+        <div class="share">
+          <p class="label">compartilhar.</p>
+          <button type="button" class="share-btn rollable" data-copy-link data-copied="copiado."><span class="roll"><span>copiar link</span><span aria-hidden="true">copiar link</span></span></button>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://x.com/intent/post?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fpt%2Farticles%2Fninguem-levanta-sozinho%2F&text=aqui+ningu%C3%A9m+levanta+sozinho"><span class="roll"><span>publicar no X</span><span aria-hidden="true">publicar no X</span></span></a>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fpt%2Farticles%2Fninguem-levanta-sozinho%2F"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="prose" data-prose>
+      <p>O dia trinta e três, um hotel boutique no centro de Estepona onde se reserva direto com a casa. <a href="https://wellyington.github.io/journal/pt/articles/reserve-com-a-casa/">Essa está aqui.</a></p>
+
+<p>Hoje o desafio volta a Málaga, a Cruz de Humilladero, um distrito logo a oeste do centro. O KIZUNA Training Center é uma academia de força: aulas de Cross, Hybrid, levantamento de peso olímpico, powerlifting e força, treino personalizado, nutrição e fisioterapia, tudo sob o mesmo teto. Eles não têm site. Estão no Instagram como <a href="https://www.instagram.com/kizuna_tc/">@kizuna_tc</a>.</p>
+
+<p>O site está aqui: <a href="https://wellyington.github.io/challenge/day34/">KIZUNA, dia trinta e quatro</a>. É uma proposta de página inicial, em espanhol, para uma academia que ainda não tem uma.</p>
+
+<h2 id="horários-mas-nenhuma-porta-de-entrada">horários, mas nenhuma porta de entrada</h2>
+
+<p>Quando publiquei, comecei com duas frases curtas: eles têm horários, não têm porta de entrada.</p>
+
+<p>A grade de aulas do KIZUNA vive num portal de reservas, que é onde os alunos vão garantir sua vaga. Para quem já treina lá, funciona bem. Mas um portal é uma ferramenta para alunos, não uma boas-vindas para desconhecidos. Alguém que nunca entrou, que viu um reel no Instagram e se pergunta se uma academia cheia de barras é para ele, abre o portal e encontra uma tabela de nomes de aula e horários. Nada diz o que é Hybrid, se precisa de experiência, quem são os treinadores ou o que acontece no primeiro dia. A história deles não vivia em lugar nenhum.</p>
+
+<p>E o momento faz diferença. Daqui a poucos dias chega janeiro, quando muita gente decide que este é o ano em que vai começar a treinar. Quase todos decidem pelo celular, à noite, no tempo de passar por algumas academias. Se a primeira coisa que encontram é uma grade de horários, fecham e dizem a si mesmos que vão pensar. E é pensando que janeiro acaba.</p>
+
+<p>Então o briefing era simples. Não um segundo sistema de reservas. Uma porta de entrada: uma página inicial que conte a história do lugar, responda aos medos de um iniciante antes que ele pergunte e transforme o “talvez” numa mensagem de WhatsApp, que é como o KIZUNA já fala com as pessoas.</p>
+
+<p><img src="/images/journal/100-days-day-34/01-cover.webp" alt="Design Challenge Day 34: KIZUNA Training Center, Train strength. Build your bond. Um computador e um celular com o hero: o logotipo lilás do KIZUNA e o portal torii sobre quase preto, pó de magnésio no ar e a frase Entrena fuerza. Construye tu vínculo, com etiquetas de Málaga, Cruz de Humilladero, hero de magnésio em WebGL, 8 modalidades e aula experimental pelo WhatsApp." />
+<em>Dia trinta e quatro: uma academia de força em Málaga.</em></p>
+
+<h2 id="o-portal-pousa-no-magnésio">o portal pousa no magnésio</h2>
+
+<p>A página abre sobre quase preto. O logotipo do KIZUNA é um torii, o portal que fica na entrada de um santuário japonês, desenhado em lilás acima do nome. No primeiro instante, o portal cai e pousa sobre as letras. Ao tocar o chão, levanta uma nuvem de magnésio, como a que uma barra faz quando você a solta numa plataforma empoeirada. O pó se espalha de uma vez e depois fica flutuando no ar acima do nome, à deriva, como se a sala ainda estivesse assentando depois da última repetição de alguém.</p>
+
+<p>O magnésio é o único 3D do site. É uma pequena cena em Three.js: alguns milhares de partículas de luz, cada uma desenhada como um ponto suave, cada uma com sua velocidade e sua profundidade, de modo que, ao rolar a página, as mais próximas se afastam mais rápido que as distantes e o ar parece fundo em vez de plano. No celular há bem menos partículas. Se o aparelho pede menos movimento, se o celular está em modo de economia de dados ou se não há WebGL, nada disso é carregado, e o hero é o mesmo logotipo e o mesmo nome sem o pó. A cena também para de desenhar quando o hero sai da tela ou a aba vai para segundo plano, para nunca trabalhar à toa.</p>
+
+<p>Por cima, num canto, a frase sobre a qual todo o site é construído: entrena fuerza, construye tu vínculo. Treine força, construa o seu vínculo. E um botão lilás: reserva tu clase de prueba, agende sua aula experimental. Quando você começa a rolar, o logotipo desce um pouco e encolhe, como se você desse um passo para trás antes de atravessar o portal.</p>
+
+<h2 id="o-vínculo">o vínculo</h2>
+
+<p>Kizuna é uma palavra japonesa. Nomeia o laço que une as pessoas: o de uma família, o de amigos, o de uma equipe que passou por algo junta. O post disse isso em quatro palavras, e elas estão na página, em maiúsculas grandes e condensadas sobre a foto de uma mão sacudindo o magnésio: aquí nadie levanta solo. Aqui ninguém levanta sozinho.</p>
+
+<p>A foto, como todas as do site, é tingida de violeta e preto, para que a página inteira se leia numa cor só, a cor do logotipo. No computador, a foto começa um pouco ampliada e vai se acomodando enquanto você passa por ela.</p>
+
+<p>Depois, a própria palavra, em japonês, grande e violeta: 絆. Embaixo, em letra pequena: lê-se kizuna, e em japonês é o laço que une as pessoas. Ao lado, o parágrafo que explica o que isso tem a ver com uma academia, e ele se acende palavra por palavra enquanto você lê: a barra quem pega é você. Mas tem alguém que corrige suas costas, alguém que conta suas repetições e alguém que fica até você terminar a última.</p>
+
+<p>E então, sem rodeios: isso é treinar no KIZUNA. Os treinadores adaptam cada sessão ao seu nível, então quem começa hoje divide a sala com quem compete. Muda o peso da barra. O trabalho e o respeito são os mesmos.</p>
+
+<p>A seção termina com três palavras, empilhadas, em maiúsculas pretas e pesadas, a última em violeta: fuerza, comunidad, kizuna. Força, comunidade, kizuna.</p>
+
+<p>Esse é o “quem somos”. Não uma história de fundação, nem uma lista de certificados. O que se sente dentro da sala.</p>
+
+<p><img src="/images/journal/100-days-day-34/02-menu.webp" alt="O menu do celular: um painel lilás em tela cheia com o logotipo torii, Cerrar e um X, seis links em negrito condensado de El vínculo a Contacto, e um botão preto de Clase de prueba no fim." />
+<em>Seis links, e um botão de aula experimental embaixo.</em></p>
+
+<p><img src="/images/journal/100-days-day-34/03-bond.webp" alt="O vínculo num celular e em dois computadores: uma foto violeta de uma mão sacudindo o magnésio com as palavras Aquí nadie levanta solo, o kanji 絆 com uma breve explicação, o parágrafo sobre quem corrige suas costas e conta suas repetições, e Fuerza. Comunidad. Kizuna. em maiúsculas pesadas." />
+<em>Uma palavra, uma foto e um parágrafo sobre quem fica até a última repetição.</em></p>
+
+<h2 id="escolha-a-sua-barra">escolha a sua barra</h2>
+
+<p>As modalidades ficam sobre quase preto, sob uma foto larga de mãos segurando uma barra carregada no começo de um levantamento terra. O título: elige tu barra, escolha a sua barra. Oito modalidades sob o mesmo teto. Toque na que chamar você e pergunte por ela.</p>
+
+<p>Depois, oito linhas, como um índice. Cada uma tem o nome em lilás, uma frase sobre para quem é e um pequeno link: preguntar, perguntar.</p>
+
+<p>Cross, para quem quer fôlego, ritmo e entrar em forma sem se entediar. Hybrid, para quem corre e também quer levantar, sem precisar escolher. Levantamento de peso olímpico, para quem gosta de técnica: arranco e arremesso, repetição por repetição. Powerlifting, para quem persegue sua força máxima no agachamento, no supino e no levantamento terra. Força, para todo mundo: a base sobre a qual se constrói o resto. Treino personalizado, um a um, para quem quer toda a atenção no seu objetivo. Nutrição, apoio para quem quer que o que come acompanhe o que treina. E fisioterapia, apoio para quem carrega um incômodo ou volta a treinar depois de uma pausa.</p>
+
+<p>Como no dia trinta e três, cada frase é escrita para uma pessoa, não para uma categoria. Um iniciante não sabe o que é Hybrid, mas sabe se corre.</p>
+
+<p>O link “perguntar” é onde está o trabalho. Cada um abre o WhatsApp com uma mensagem já escrita, citando aquela modalidade: olá, tenho interesse em Cross no KIZUNA, podem me contar mais? A pessoa não precisa pensar no que dizer, que é a parte mais difícil de escrever para uma academia onde você nunca esteve. E o treinador que lê sabe na hora o que está respondendo. Oito modalidades, oito primeiras mensagens diferentes, um toque cada.</p>
+
+<p><img src="/images/journal/100-days-day-34/04-disciplines.webp" alt="Escolha a sua barra num celular e num computador: uma foto violeta de uma barra carregada, o título Elige tu barra e um índice de oito modalidades de Cross a Fisioterapia, cada uma com uma frase sobre para quem é e um link Preguntar, com etiquetas de Cross e Hybrid, Halterofilia, Powerlifting e Fuerza, e Nutrición e Fisio." />
+<em>Oito modalidades, cada uma com a sua primeira mensagem.</em></p>
+
+<h2 id="comece-janeiro-treinando-não-pensando">comece janeiro treinando, não pensando</h2>
+
+<p>A seção seguinte é aquela para a qual o site inteiro foi feito, sobre violeta profundo. O título é a frase do post: empieza enero entrenando, no pensándolo. Comece janeiro treinando, não pensando. Sua primeira semana no KIZUNA são três passos. O primeiro leva um minuto.</p>
+
+<p>Ao lado, a foto de duas mãos mergulhando numa caixa de madeira cheia de magnésio.</p>
+
+<p>Depois, os três passos, com números grandes num lilás com textura de giz. Um: escreva para a gente pelo WhatsApp. Conte o que você procura e se já treinou antes. Isso basta. Dois: venha para a sua aula experimental. Você conhece o espaço, os treinadores e as pessoas. E treina, claro. Três: encontre o seu lugar. A gente recomenda modalidade e horário de acordo com o seu nível e o que você quer conquistar.</p>
+
+<p>E um botão: agende sua aula experimental. Este abre o WhatsApp com a sua própria mensagem: olá, quero começar janeiro treinando, quando posso ir a uma aula experimental?</p>
+
+<p>O que eu gosto nesta seção é o que ela deixa de fora. Não há formulário, nem conta para criar, nem plano para escolher, nem preço para comparar. Um iniciante em janeiro é frágil. Cada passo a mais é um momento para mudar de ideia. Três passos, sendo o primeiro uma única mensagem, é quase o mais curto que um começo pode ser.</p>
+
+<p><img src="/images/journal/100-days-day-34/05-first-week.webp" alt="Comece janeiro treinando, não pensando, num computador e num celular, sobre violeta profundo: o título, a frase Tu primera semana en KIZUNA son tres pasos, uma foto violeta de mãos numa caixa de magnésio e três passos numerados, escreva pelo WhatsApp, venha para a aula experimental e encontre o seu lugar." />
+<em>Três passos, e o primeiro leva um minuto.</em></p>
+
+<h2 id="qual-destas-frases-é-a-sua">qual destas frases é a sua?</h2>
+
+<p>As pessoas não adiam a matrícula numa academia porque não sabem o horário. Adiam por causa de uma frase que têm na cabeça. Então a seção seguinte pergunta, em maiúsculas grandes ao lado da foto de pés junto a uma barra carregada: ¿cuál de estas frases es tuya? Qual destas frases é a sua?</p>
+
+<p>Três frases, entre aspas, em violeta, e uma resposta para cada uma.</p>
+
+<p>“Nunca toquei numa barra.” Perfeito, assim não há vícios para corrigir. Você começa aprendendo a se mover bem, e o peso chega quando for a hora.</p>
+
+<p>“Quero render mais.” Você já treina ou compete e falta um pouco de força, técnica ou estrutura. Aqui você tem com quem trabalhar isso.</p>
+
+<p>“Estou voltando depois de uma pausa.” Por um tempo parado ou por uma lesão. Você retoma de onde está hoje, com fisioterapia no próprio centro se precisar.</p>
+
+<p>Essas são as três portas do post. Alguém que começa, alguém que compete e alguém que volta. Cada um lê uma frase e sabe que o lugar pensou nele. E nenhum precisa confessar nada a um desconhecido para descobrir isso.</p>
+
+<p><img src="/images/journal/100-days-day-34/06-who.webp" alt="Qual destas frases é a sua, num celular e num computador: uma foto violeta de pés ao lado de uma barra carregada, o título ¿Cuál de estas frases es tuya? e três frases entre aspas, nunca toquei numa barra, quero render mais e estou voltando depois de uma pausa, cada uma com uma resposta curta." />
+<em>Três frases, e uma porta para cada uma.</em></p>
+
+<h2 id="antes-de-vir">antes de vir</h2>
+
+<p>As perguntas frequentes são cinco, sobre branco osso, as que as pessoas realmente mandam para uma academia antes da primeira visita, e cada resposta abre e fecha com um mais e um menos.</p>
+
+<p>Preciso de experiência? Não. Os treinadores adaptam o trabalho ao seu nível, seja o seu primeiro dia com uma barra, seja você competindo há anos. Como agendo a aula experimental? Pelo WhatsApp, com o número escrito e com link. Você escreve, a gente vê qual dia é melhor e confirma na mesma conversa. Posso combinar modalidades? Muitas se complementam: a força, por exemplo, é a base de todas as outras. Diga quais interessam e a gente orienta como encaixá-las de acordo com o seu nível. Vocês têm nutrição e fisio? Sim, as duas estão no KIZUNA como apoio ao seu treino. Pergunte pelo WhatsApp e a gente explica como funcionam. Onde vocês ficam? Na calle Cuevas de San Marcos, em Cruz de Humilladero, com um link para o Google Maps.</p>
+
+<p>Cinco respostas curtas, e três terminam no mesmo lugar: escreva para a gente. É de propósito. Todas as perguntas de um iniciante são, no fundo, uma só, isto é para mim?, e a resposta honesta é sempre a mesma: venha ver.</p>
+
+<p><img src="/images/journal/100-days-day-34/07-faq.webp" alt="Antes de vir num computador e num celular: o título Antes de venir e cinco perguntas expansíveis, sobre experiência, como agendar a aula experimental, combinar modalidades, nutrição e fisio, e onde fica, com etiquetas de sem experiência, agendamento pelo WhatsApp, nutrição e fisio, e Cruz de Humilladero." />
+<em>Cinco respostas antes da primeira sessão.</em></p>
+
+<h2 id="histórias-entre-uma-série-e-outra">histórias entre uma série e outra</h2>
+
+<p>Depois, o diário, sobre quase preto, com o título diario e uma frase: o que a gente conta entre uma série e outra. Uma história vem em destaque com uma foto grande, outras três aparecem ao lado, e um link leva a todas. Cada uma abre na sua própria página, com o seu próprio endereço, para que a academia possa compartilhá-la no Instagram ou mandá-la para quem perguntou.</p>
+
+<p>São quatro, curtas, de dois minutos cada. Janeiro não se ganha no dia 1: um plano pequeno que você cumpre vale mais que um perfeito que você abandona, com três ideias para que a resolução chegue a fevereiro. Lembra que a Organização Mundial da Saúde recomenda que os adultos trabalhem a força pelo menos dois dias por semana, com a fonte em link, e que dois dias cabem em quase qualquer agenda. A sua primeira vez com uma barra: o que levar, o que contar ao treinador e o que esperar se você nunca levantou, e a tranquilidade de que ninguém está olhando para você. Como escolher a sua modalidade: a versão curta de cada uma, que termina com uma frase que eu colocaria na parede de qualquer academia: a melhor modalidade é a que faz você voltar na quinta-feira. E kizuna, o vínculo que se treina: de onde vem o nome, e o detalhe de que o lado esquerdo do caractere é o usado para “fio”. Um fio sozinho arrebenta com facilidade. Muitos fios juntos fazem uma corda.</p>
+
+<p>Cada história termina com um link para outra e um botão para agendar a aula experimental. Quem lê uma à meia-noite no fim de dezembro tem à frente um próximo passo que não é fechar a aba.</p>
+
+<p><img src="/images/journal/100-days-day-34/08-journal.webp" alt="O diário num celular e em dois computadores: a seção com uma história em destaque, Enero no se gana el día 1, com uma foto violeta de mãos numa tigela de magnésio, outras três histórias ao lado, e a página da própria história com título, data e tempo de leitura." />
+<em>Quatro histórias curtas, cada uma na sua página.</em></p>
+
+<h2 id="atravesse-o-portal">atravesse o portal</h2>
+
+<p>A última seção foi a que mais me divertiu fazer. Quando você passa pelo diário, o torii do logotipo aparece em violeta sobre branco osso, pequeno, no meio da tela. Continue rolando e ele cresce. Devagar no começo, depois cada vez mais rápido, do jeito que algo cresce quando você caminha na direção dele, até que o vão entre os pilares ocupa a janela inteira e você está do outro lado. Do outro lado: lilás, e o título cruza la puerta. Atravesse o portal.</p>
+
+<p>É a última frase do post levada ao pé da letra. O site começa com um portal pousando no magnésio e termina com você atravessando-o.</p>
+
+<p>Depois, tudo o que você precisa para ir: o endereço, na calle Cuevas de San Marcos, em Cruz de Humilladero, com link para o Google Maps. WhatsApp. E-mail. Instagram. E um botão preto: agende sua aula experimental. No celular, uma barra lilás com o ícone do WhatsApp fica na parte de baixo da tela durante a página inteira: clase de prueba. Onde quer que alguém se decida, o próximo passo já está sob o polegar. No rodapé: website by Wellyington.</p>
+
+<p><img src="/images/journal/100-days-day-34/09-contact.webp" alt="Atravesse o portal num celular e em dois computadores: o portal torii violeta em grande sobre branco osso, e o painel de contato lilás com o título Cruza la puerta, o endereço em Cruz de Humilladero com link para o Google Maps, WhatsApp, e-mail, Instagram e um botão preto Reserva tu clase de prueba." />
+<em>O torii cresce até você atravessá-lo.</em></p>
+
+<h2 id="os-detalhes">os detalhes</h2>
+
+<p>As cores vêm do logotipo: lilás, um violeta profundo, uma tinta quase preta e um branco osso quente, como uma parede que já viu muito magnésio. Todas as fotos são levadas para o mesmo violeta, para que nada na página brigue com a marca. Os títulos estão em Saira, no peso mais forte e na largura mais estreita, em maiúsculas, o tipo de letra que você pintaria com estêncil numa anilha. Todo o resto está em Instrument Sans, que continua fácil de ler em tamanhos pequenos. E o único caractere japonês, 絆, vem da Noto Sans JP, que a página baixa só para esse caractere, não a fonte inteira.</p>
+
+<p>Os títulos sobem para o lugar palavra por palavra quando aparecem. Os parágrafos grandes se acendem enquanto você lê. As fotos se movem alguns pixels dentro da moldura. A rolagem com a roda do mouse tem um pouco de peso, e os links deslizam até a sua seção. No celular, o menu cobre a tela inteira de lilás, com seis links em maiúsculas grandes e um botão de aula experimental embaixo; enquanto ele está aberto, a página de trás não rola nem pode ser tocada, e o Esc fecha o menu. Se o seu aparelho pede menos movimento, o magnésio, os títulos palavra por palavra e a passagem pelo portal ficam de fora, e a página é simplesmente a página.</p>
+
+<p>No começo do mês, numa piada longa chamada <a href="https://wellyington.github.io/journal/pt/articles/todo-site-comeca-com-um-cubo/">todo site começa com um cubo</a>, escrevi que o 3D num site sempre tem de cumprir uma função. Aqui a função é o magnésio. Quem já treinou com barra conhece o cheiro e a nuvem que ele faz. É a primeira coisa que diz ao visitante que tipo de lugar é este, antes de ele ler uma palavra.</p>
+
+<h2 id="o-que-é-o-site-e-o-que-vem-depois">o que é o site, e o que vem depois</h2>
+
+<p>As modalidades, o endereço, o número de WhatsApp, o e-mail e o Instagram são do KIZUNA. O nome, o logotipo e a ideia por trás do nome são deles. Não acrescentei nenhum preço, nenhum horário, nenhum número de alunos, nenhum nome de treinador nem nenhuma avaliação.</p>
+
+<p>Não tenho números de visitas, mensagens ou aulas experimentais, e não vou inventá-los. Isto é uma proposta de página inicial, não o site oficial da academia. Para terminá-lo, os próximos passos seriam: revisar cada frase e cada foto com o KIZUNA; colocar um link para o portal de reservas, para que os alunos continuem indo direto aos horários; acrescentar aviso legal, política de privacidade e aviso de cookies; dar a cada modalidade a sua própria página, para que cada uma possa ser encontrada sozinha; e colocá-lo num domínio próprio antes da primeira semana de janeiro, que é quando mais importa. Se você tem uma academia e se pergunta por que o seu site não traz os alunos que deveria, escrevi há algum tempo <a href="https://wellyington.github.io/journal/pt/articles/por-que-seu-site-nao-traz-clientes/">dez motivos</a>, e quase todos valem para academias também.</p>
+
+<h2 id="trinta-e-quatro-feitos">trinta e quatro feitos</h2>
+
+<p>As resoluções de janeiro estão chegando. Quando publiquei, escrevi que agora elas têm onde pousar. Isso só funciona se o lugar onde pousam for uma porta e não uma grade de horários: uma página que diz para quem é, responde ao que dá medo perguntar e transforma a decisão numa mensagem.</p>
+
+<p>Este deixa um desconhecido ver a sala, encontrar a sua frase, escolher a sua barra e escrever para a academia num toque, com as primeiras palavras já escritas.</p>
+
+<p>Sou web designer em Estepona, na Costa del Sol, e desenho e construo sites para negócios na Espanha e em outros países, de Málaga ao outro lado do mundo. Se isto se parece com a sua academia, escreva-me pelo <a href="https://wellyington.github.io/pt/">site principal</a>. Conte o que você faz e onde, e eu respondo em linguagem clara. O site está <a href="https://wellyington.github.io/challenge/day34/">aqui</a>, e o KIZUNA está no Instagram <a href="https://www.instagram.com/kizuna_tc/">aqui</a>. Trinta e quatro feitos, faltam sessenta e seis. Dia trinta e cinco: quem precisa de uma porta?</p>
+
+      <p class="fin" aria-label="Fim da entrada">fim.</p>
+    </div>
+  </div><div class="rail entry-tags">
+    <span class="label">arquivado em</span>
+    <ul class="chips"><li>100 dias</li><li>estudo de caso</li><li>academia</li><li>treino de força</li><li>web design</li></ul>
+  </div><nav class="rail pager" aria-label="mais entradas."><a class="pager-cell rollable" href="/journal/pt/articles/reserve-com-a-casa/">
+      <span class="label">← anterior</span>
+      <span class="pager-title">reserve com a casa<span class="dot">.</span></span>
+    </a><span class="pager-cell pager-cell--next pager-cell--empty"><span class="label">a entrada mais recente.</span></span></nav>
+</article><section class="section section--last" aria-labelledby="more-title">
+  <div class="rail section-head">
+    <span class="label">Continue lendo</span>
+    <h2 id="more-title" class="h-section">mais entradas.</h2>
+  </div>
+  <div class="rail">
+    <ul class="cards"><li class="card"><a href="/journal/pt/articles/reserve-com-a-casa/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-33/10-landscape.webp" alt="Capa do estudo de caso do site da Casa Veracruz: Design Challenge Day 33, Hotel Boutique Casa Veracruz, In the heart of Estepona, um desktop com os arcos de tijolo e as galerias de ferro forjado do pátio sobre uma barra de reserva, e um celular com o menu azul-marinho aberto." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nº 037</span>
+</div>
+<span class="label">100 dias · 24.12.26</span><span class="card-title">reserve com a casa<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/pt/articles/kalea-significa-luz/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-32/10-landscape.webp" alt="Capa do estudo de caso do site da Clínica Kalèa: Design Challenge Day 32, Clínica Kalèa, Smile with Kalèa, um desktop com o logotipo em serifa grande sobre uma luz suave em tons pastel e as quatro pessoas da equipe, e um celular com o menu aberto." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nº 036</span>
+</div>
+<span class="label">100 dias · 23.12.26</span><span class="card-title">kalèa significa luz<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/pt/articles/confianca-serena/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-31/10-landscape.webp" alt="Capa do estudo de caso do site de Julia Crespo Biehler: Design Challenge Day 31, Julia Crespo Biehler, Family Lawyer in Málaga, um desktop com o nome dela numa serifa grande sobre uma linha embaraçada em verde-azulado e menta, e um celular com o menu branco aberto." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nº 035</span>
+</div>
+<span class="label">100 dias · 22.12.26</span><span class="card-title">confiança serena<span class="dot">.</span></span></a></li></ul>
+  </div>
+</section>
+  </main>
+
+  <footer class="foot"><div class="foot-banner">
+    <img src="/images/footer-city.webp" alt="" loading="lazy" decoding="async">
+    <p class="label">Independente por design · Escrito em público</p>
+  </div><nav class="foot-nav" aria-label="Footer"><a href="/journal/pt/" class="rollable"><span class="roll"><span>diário</span><span aria-hidden="true">diário</span></span>
+    </a><a href="/journal/pt/archive/" class="rollable"><span class="roll"><span>arquivo</span><span aria-hidden="true">arquivo</span></span>
+    </a><a href="/journal/pt/about/" class="rollable"><span class="roll"><span>sobre</span><span aria-hidden="true">sobre</span></span>
+    </a><a href="https://wellyington.github.io/pt/" target="_blank" rel="noopener" class="rollable"><span class="roll"><span>site principal</span><span aria-hidden="true">site principal</span></span>
+    </a></nav>
+
+  <div class="rail rail--light">
+    <div class="foot-cols">
+      <div class="foot-col">
+        <p class="label">em outros lugares</p>
+        <ul class="foot-social"><li><a href="https://x.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>X</span><span aria-hidden="true">X</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://instagram.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>Instagram</span><span aria-hidden="true">Instagram</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://www.linkedin.com/in/wellyington/" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="/journal/pt/feed.xml" class="rollable"><span class="roll"><span>RSS</span><span aria-hidden="true">RSS</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-col--right">
+        <p class="label">escreva para mim</p>
+        <a class="foot-mail" href="mailto:welly.almeida@gmail.com">welly.almeida@gmail.com</a>
+        <p class="foot-small">Eu leio todas as respostas. Todas.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="wordmark-xl" aria-hidden="true">Wellyington</p><nav class="foot-legal" aria-label="Legal">
+    <a href="/pt/privacidade/">Privacidade</a>
+    <a href="/pt/cookies/">Cookies</a>
+    <a href="/pt/termos/">Aviso legal</a>
+    <a href="#" data-cookie-settings>Configurar cookies</a>
+  </nav>
+
+  <div class="foot-colophon">
+    <span>© 2026 Wellyington</span>
+    <span>Composto em Space Grotesk · Feito com Jekyll</span>
+    <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
+  </div>
+</footer>
+
+
+  <div class="hover-peek" aria-hidden="true" data-peek><img alt=""></div>
+  <script src="/journal/assets/js/journal.js" defer></script>
+</body>
+</html>
