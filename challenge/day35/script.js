@@ -133,7 +133,8 @@
       'club.h1': 'The club is founded: the start of more than thirty-five years of racket sport in Estepona.',
       'club.h2': 'Alberto Gil takes over as director and a new chapter begins. The four pickleball courts arrive.',
 
-      'partners.title': 'On our side of the net',
+      'partners.title': 'Our partners',
+      'partners.text': 'The brands on our side of the net.',
       'sponsor.title': 'Become a sponsor',
       'sponsor.text': 'Your brand at a club with 20 courts, tournaments all year and players from Estepona and abroad. Write to us and we’ll work out how.',
       'sponsor.mail': 'Send an email',
@@ -280,7 +281,7 @@
       if (group) el.style.setProperty('--i', [...el.parentElement.children].filter(c => c.matches(selector)).indexOf(el));
     });
     mark('main h2:not(.tease h2):not(.post__body h2)', 'title');
-    mark('.head p, .sport__body, .academy__grid > div:first-child > p, .signup h3, .signup legend, .signup__pick, .ways > div, .club__intro p, .heritage li, .names li, .sponsor h3, .sponsor p, .contact address, .contact__grid > div > p, .journal__head a, .tease a > div', 'text', true);
+    mark('.head p, .sport__body, .academy__grid > div:first-child > p, .signup h3, .signup legend, .signup__pick, .ways > div, .club__intro p, .heritage li, .logos li, .sponsor h3, .sponsor p, .contact address, .contact__grid > div > p, .journal__head a, .tease a > div', 'text', true);
     mark('.frame', 'photo');
     $$('.album .frame, .trio .frame').forEach((el, i) => el.style.setProperty('--i', i % 4));
     mark('.signs li, .faq details, .lines div', 'rule', true);

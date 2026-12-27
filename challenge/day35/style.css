@@ -279,13 +279,19 @@ h1 span { display: block; white-space: nowrap; }
 
 /* Partners */
 .partners { padding-block: var(--gap) 0; }
-.partners__grid { display: grid; gap: 3rem; }
-.names { margin-top: 1.25rem; font-size: 1.0625rem; font-weight: 600; line-height: 1.75; }
-.sponsor { background: var(--clay); background-image: var(--grain); color: #fff; padding: clamp(1.5rem, 4vw, 3rem); align-self: end; }
+.logos { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; padding: 1px; background: rgb(23 27 24 / .16); }
+.logos li { display: grid; place-items: center; min-height: 8.5rem; padding: 1.25rem 1rem; background: #fff; }
+.logos img { width: min(var(--w), 100%); height: auto; }
+.sponsor { display: grid; gap: 1.75rem; margin-top: 1rem; padding: clamp(1.5rem, 4vw, 3rem); background: var(--grain), var(--clay); color: #fff; }
 .sponsor h3 { font-size: 1.375rem; }
-.sponsor p { margin-block: 1rem 1.75rem; max-width: 34rem; }
+.sponsor p { margin-top: .75rem; max-width: 34rem; }
 .sponsor .btn--dark:focus-visible { outline-color: #fff; }
-@media (min-width: 64rem) { .partners__grid { grid-template-columns: 1fr 1fr; gap: 5rem; } }
+@media (min-width: 40rem) { .logos { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 64rem) {
+  .logos { grid-template-columns: repeat(6, 1fr); }
+  .logos li { min-height: 10.5rem; }
+  .sponsor { grid-template-columns: 1fr auto; align-items: center; gap: 4rem; }
+}
 
 /* Preguntas */
 .faq__grid { display: grid; gap: 2rem; }
