@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="de" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="google-site-verification" content="ptOX4Nblk0HEPAUqhB0MfkWI-QZh4OxOJSxmOHCPCws">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17484d">
+<script>
+  /* Set the theme before first paint — no flash. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("journal-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/journal/assets/css/journal.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="describedby" type="text/markdown" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Wellyington — Journal" href="/journal/de/feed.xml">
+<link rel="alternate" hreflang="en" href="https://wellyington.github.io/journal/en/articles/the-numbers-first/">
+<link rel="alternate" hreflang="x-default" href="https://wellyington.github.io/journal/en/articles/the-numbers-first/">
+<link rel="alternate" hreflang="es" href="https://wellyington.github.io/journal/es/articles/primero-los-numeros/">
+<link rel="alternate" hreflang="pt-BR" href="https://wellyington.github.io/journal/pt/articles/primeiro-os-numeros/">
+<link rel="alternate" hreflang="ru" href="https://wellyington.github.io/journal/ru/articles/snachala-tsifry/">
+<link rel="alternate" hreflang="de" href="https://wellyington.github.io/journal/de/articles/zuerst-die-zahlen/">
+<script src="/js/consent.js" data-ga="G-4XBY16BPLY" data-bg="rgb(var(--fg))" data-fg="rgb(var(--bg))" defer></script>
+<title>Fahrschul-Website mit Filialwahl und WhatsApp: Autoescuela Valenciana, Estepona · Wellyington</title>
+<meta name="description" content="Eine individuell programmierte spanische und englische Startseite für die Autoescuela Valenciana in Estepona und San Pedro Alcántara: ein Three.js-Hero, in d...">
+<meta name="keywords" content="Webdesign für eine Fahrschule, Fahrschul-Website in Estepona, Fahrschul-Website mit WhatsApp, Bestehensquote auf der Fahrschul-Startseite, Fahrschul-Website für den Führerschein Klasse B, Website für eine Fahrschule mit zwei Filialen, zweisprachige Fahrschul-Website Spanisch und Englisch, Straßen-Hero mit Three.js, Webdesigner für Fahrschulen an der Costa del Sol, Challenge 100 Tage 100 Websites">
+<meta name="author" content="Wellyington">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://wellyington.github.io/journal/de/articles/zuerst-die-zahlen/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wellyington — Journal">
+<meta property="og:title" content="Fahrschul-Website mit Filialwahl und WhatsApp: Autoescuela Valenciana, Estepona">
+<meta property="og:description" content="Eine individuell programmierte spanische und englische Startseite für die Autoescuela Valenciana in Estepona und San Pedro Alcántara: ein Three.js-Hero, in d...">
+<meta property="og:url" content="https://wellyington.github.io/journal/de/articles/zuerst-die-zahlen/">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:image" content="https://wellyington.github.io/images/journal/100-days-day-37/10-landscape.webp">
+<meta property="og:image:alt" content="Titelbild der Fallstudie zur Website der Autoescuela Valenciana: Design Challenge Day 37, See you on the road, ein Computer mit dem roten Journalabschnitt und drei Artikeln, die mit Verkehrszeichen markiert sind, 30, 17 und einem L, und ein Smartphone mit geöffnetem rotem Vollbildmenü.">
+<meta property="article:published_time" content="2026-12-30T11:00:00+01:00">
+<meta property="article:modified_time" content="2026-12-30T11:00:00+01:00">
+<meta property="article:author" content="https://wellyington.github.io/">
+<meta property="article:section" content="100 Tage">
+<meta property="article:tag" content="Webdesign für eine Fahrschule">
+<meta property="article:tag" content="Fahrschul-Website in Estepona">
+<meta property="article:tag" content="Fahrschul-Website mit WhatsApp">
+<meta property="article:tag" content="Bestehensquote auf der Fahrschul-Startseite">
+<meta property="article:tag" content="Fahrschul-Website für den Führerschein Klasse B">
+<meta property="article:tag" content="Website für eine Fahrschule mit zwei Filialen">
+<meta property="article:tag" content="zweisprachige Fahrschul-Website Spanisch und Englisch">
+<meta property="article:tag" content="Straßen-Hero mit Three.js">
+<meta property="article:tag" content="Webdesigner für Fahrschulen an der Costa del Sol">
+<meta property="article:tag" content="Challenge 100 Tage 100 Websites">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fahrschul-Website mit Filialwahl und WhatsApp: Autoescuela Valenciana, Estepona">
+<meta name="twitter:description" content="Eine individuell programmierte spanische und englische Startseite für die Autoescuela Valenciana in Estepona und San Pedro Alcántara: ein Three.js-Hero, in d...">
+<meta name="twitter:image" content="https://wellyington.github.io/images/journal/100-days-day-37/10-landscape.webp">
+<meta name="twitter:image:alt" content="Titelbild der Fallstudie zur Website der Autoescuela Valenciana: Design Challenge Day 37, See you on the road, ein Computer mit dem roten Journalabschnitt und drei Artikeln, die mit Verkehrszeichen markiert sind, 30, 17 und einem L, und ein Smartphone mit geöffnetem rotem Vollbildmenü.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://wellyington.github.io/journal/de/articles/zuerst-die-zahlen/#article",
+      "url": "https://wellyington.github.io/journal/de/articles/zuerst-die-zahlen/",
+      "mainEntityOfPage": "https://wellyington.github.io/journal/de/articles/zuerst-die-zahlen/",
+      "headline": "Fahrschul-Website mit Filialwahl und WhatsApp: Autoescuela Valenciana, Estepona",
+      "alternativeHeadline": "zuerst die zahlen",
+      "description": "Eine individuell programmierte spanische und englische Startseite für die Autoescuela Valenciana in Estepona und San Pedro Alcántara: ein Three.js-Hero, in d...",
+      "inLanguage": "de",
+      "datePublished": "2026-12-30T11:00:00+01:00",
+      "dateModified": "2026-12-30T11:00:00+01:00",
+      "articleSection": "100 Tage",
+      "keywords": "Webdesign für eine Fahrschule, Fahrschul-Website in Estepona, Fahrschul-Website mit WhatsApp, Bestehensquote auf der Fahrschul-Startseite, Fahrschul-Website für den Führerschein Klasse B, Website für eine Fahrschule mit zwei Filialen, zweisprachige Fahrschul-Website Spanisch und Englisch, Straßen-Hero mit Three.js, Webdesigner für Fahrschulen an der Costa del Sol, Challenge 100 Tage 100 Websites",
+      "image": { "@type": "ImageObject", "url": "https://wellyington.github.io/images/journal/100-days-day-37/10-landscape.webp", "caption": "Titelbild der Fallstudie zur Website der Autoescuela Valenciana: Design Challenge Day 37, See you on the road, ein Computer mit dem roten Journalabschnitt und drei Artikeln, die mit Verkehrszeichen markiert sind, 30, 17 und einem L, und ein Smartphone mit geöffnetem rotem Vollbildmenü." },
+      "about": {
+        "@type": "EducationalOrganization",
+        "name": "Autoescuela Valenciana", "url": "https://www.instagram.com/autoescuelavalenciana.estepona", "address": { "@type": "PostalAddress", "addressLocality": "Estepona", "addressCountry": "ES" }
+      },
+      "isPartOf": { "@type": "CreativeWorkSeries", "name": "100 Tage", "url": "https://wellyington.github.io/journal/de/" },
+      "author": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" },
+      "publisher": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Journal", "item": "https://wellyington.github.io/journal/de/" },
+        { "@type": "ListItem", "position": 2, "name": "zuerst die zahlen", "item": "https://wellyington.github.io/journal/de/articles/zuerst-die-zahlen/" }
+      ]
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body class="layout-article">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <div class="grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="bar" data-header>
+  <a href="/journal/de/" class="bar-cell bar-brand" aria-label="Wellyington Journal">
+    <span class="wordmark">Wellyington</span>
+    <span class="wordmark-dot" aria-hidden="true"></span>
+    <span class="bar-kicker">/ journal</span>
+  </a>
+
+  <div class="bar-cell bar-ticker">
+    <p class="sr-only">Ortszeiten und woran ich gerade arbeite.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" data-marquee><span class="tick tick--home">
+          <span>Estepona</span>
+          <span class="mono" data-clock="Europe/Madrid">--:--:--</span>
+          <span class="dim">CET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>London</span>
+          <span class="mono" data-clock="Europe/London">--:--:--</span>
+          <span class="dim">GMT</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>New York</span>
+          <span class="mono" data-clock="America/New_York">--:--:--</span>
+          <span class="dim">ET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>Dubai</span>
+          <span class="mono" data-clock="Asia/Dubai">--:--:--</span>
+          <span class="dim">GST</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Schreibe gerade</span><span>Notizen über kleine Launches</span></span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Höre gerade</span><span>Wellyington — Studio-Entwürfe</span></span>
+        <span class="tick-sep">/</span></div>
+    </div>
+  </div>
+
+  <nav class="bar-cell lang-switch" aria-label="Sprache">
+    <a href="/journal/en/articles/the-numbers-first/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/primero-los-numeros/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/primeiro-os-numeros/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/snachala-tsifry/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/zuerst-die-zahlen/" hreflang="de" lang="de" data-set-lang="de" aria-current="true" title="Deutsch">DE</a>
+  </nav>
+
+  <button type="button" class="bar-cell theme-toggle" data-theme-toggle aria-pressed="false"
+          aria-label="Zum dunklen Modus wechseln" data-label-dark="Zum dunklen Modus wechseln" data-label-light="Zum hellen Modus wechseln">
+    <span class="roll label"><span class="theme-word" data-light="Hell" data-dark="Dunkel"></span><span class="theme-word" data-light="Hell" data-dark="Dunkel" aria-hidden="true"></span></span>
+    <span class="theme-square" aria-hidden="true"><span></span></span>
+  </button><span class="progress" aria-hidden="true"><span data-progress></span></span></header>
+
+<button type="button" class="menu-btn" data-menu-btn aria-label="Menü öffnen" data-label-open="Menü öffnen" data-label-close="Menü schließen" aria-expanded="false" aria-controls="menu">
+  <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+</button>
+
+  <div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Navigation" aria-hidden="true" inert data-menu>
+  <div class="menu-grid">
+    <nav aria-label="Navigation">
+      <p class="label">Navigation</p>
+      <ul class="menu-links"><li>
+          <a href="/journal/de/" class="rollable">
+            <span class="roll"><span>journal.</span><span aria-hidden="true">journal.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/archive/" class="rollable">
+            <span class="roll"><span>archiv.</span><span aria-hidden="true">archiv.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/about/" class="rollable">
+            <span class="roll"><span>über mich.</span><span aria-hidden="true">über mich.</span></span>
+          </a>
+        </li><li>
+          <a href="https://wellyington.github.io/de/" target="_blank" rel="noopener" class="rollable">
+            <span class="roll"><span>hauptseite.</span><span aria-hidden="true">hauptseite.</span></span>
+          </a>
+        </li></ul>
+    </nav>
+
+    <div class="menu-latest">
+      <p class="label">Neueste Einträge</p><ol><li>
+          <a href="/journal/de/articles/zuerst-die-zahlen/" class="menu-entry">
+            <span class="mono dim">Nr. 041</span>
+            <span>zuerst die zahlen<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/articles/zwei-sprachen-eine-schule/" class="menu-entry">
+            <span class="mono dim">Nr. 040</span>
+            <span>zwei sprachen, eine schule<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/articles/zum-spielen-kommen-zum-essen-bleiben/" class="menu-entry">
+            <span class="mono dim">Nr. 039</span>
+            <span>zum spielen kommen, zum essen bleiben<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/articles/niemand-hebt-allein/" class="menu-entry">
+            <span class="mono dim">Nr. 038</span>
+            <span>hier hebt niemand allein<span class="dot">.</span></span>
+          </a>
+        </li></ol></div>
+  </div>
+
+  <div class="menu-foot">
+    <nav class="lang-switch lang-switch--menu" aria-label="Sprache"><a href="/journal/en/articles/the-numbers-first/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/primero-los-numeros/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/primeiro-os-numeros/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/snachala-tsifry/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/zuerst-die-zahlen/" hreflang="de" lang="de" data-set-lang="de" aria-current="true" title="Deutsch">DE</a></nav>
+    <a class="label rollable" href="/journal/de/feed.xml"><span class="roll"><span>RSS-Feed →</span><span aria-hidden="true">RSS-Feed →</span></span></a>
+  </div>
+</div>
+
+
+  <main id="main" tabindex="-1">
+    <article class="entry">
+
+  <div class="rail entry-bar">
+    <a href="/journal/de/" class="entry-cell entry-back rollable"><span class="roll"><span>← journal</span><span aria-hidden="true">← journal</span></span></a>
+    <span class="entry-cell mono">Nr. 041</span>
+    <span class="entry-cell label">100 Tage</span>
+    <time class="entry-cell" datetime="2026-12-30T11:00:00+01:00">30. Dezember 2026</time>
+    <span class="entry-cell">15 Min. Lesezeit</span>
+  </div>
+
+  <header class="rail entry-head">
+    <h1 class="entry-title">zuerst die zahlen<span class="dot">.</span></h1><p class="entry-lede">Tag siebenunddreißig von hundert: eine zweisprachige Startseite für die Autoescuela Valenciana, eine Fahrschule in Estepona und San Pedro Alcántara, mit ihrer Bestehensquote als Straße, auf der ein kleines Auto fährt, einer Theorieprüfung zum Ausprobieren in dreißig Fingertipps, einer Filialwahl, die die WhatsApp-Nachricht schreibt, einem Schaufenster voller L-Schilder und einem Journal für Januar.</p></header>
+
+  <div class="rail entry-cover">
+    <div class="cover cover--lg"><img src="https://wellyington.github.io/images/journal/100-days-day-37/10-landscape.webp" alt="Titelbild der Fallstudie zur Website der Autoescuela Valenciana: Design Challenge Day 37, See you on the road, ein Computer mit dem roten Journalabschnitt und drei Artikeln, die mit Verkehrszeichen markiert sind, 30, 17 und einem L, und ein Smartphone mit geöffnetem rotem Vollbildmenü." fetchpriority="high" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 041</span>
+</div>
+<p class="caption label">Tag siebenunddreißig. Eine Website für die Autoescuela Valenciana.</p></div>
+
+  <div class="rail entry-grid">
+    <aside class="entry-aside" aria-label="auf dieser seite.">
+      <div class="entry-aside-inner">
+        <nav class="toc" data-toc hidden>
+          <p class="label">auf dieser seite.</p>
+          <ol data-toc-list></ol>
+        </nav>
+        <div class="share">
+          <p class="label">teilen.</p>
+          <button type="button" class="share-btn rollable" data-copy-link data-copied="kopiert."><span class="roll"><span>Link kopieren</span><span aria-hidden="true">Link kopieren</span></span></button>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://x.com/intent/post?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fde%2Farticles%2Fzuerst-die-zahlen%2F&text=zuerst+die+zahlen"><span class="roll"><span>auf X posten</span><span aria-hidden="true">auf X posten</span></span></a>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fde%2Farticles%2Fzuerst-die-zahlen%2F"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="prose" data-prose>
+      <p>Am 30. Dezember habe ich die siebenunddreißigste Notiz dieser Reihe veröffentlicht, die Challenge, die Ramiah Trask gestellt hat: hundert Tage, hundert Unternehmen, hundert Websites. Tag eins war ein Familienbauunternehmen in der Marina Alta. <a href="https://wellyington.github.io/journal/de/articles/die-website-vor-dem-ja/">Die Seite ist hier.</a> Tag zwei war ein Theater in Málaga. <a href="https://wellyington.github.io/journal/de/articles/platz-fuer-eine-ganze-saison/">Hier ist sie.</a> Tag drei war ein Familienrestaurant in Estepona. <a href="https://wellyington.github.io/journal/de/articles/ein-platz-an-der-langen-tafel/">Hier ist sie.</a> Tag vier war eine private Immobilienberatung in Málaga. <a href="https://wellyington.github.io/journal/de/articles/urteil-statt-masse/">Hier ist sie.</a> Tag fünf war ein Restaurant mit Degustationsmenüs in Motril. <a href="https://wellyington.github.io/journal/de/articles/so-sorgfaeltig-wie-die-kueche/">Hier ist sie.</a> Tag sechs war ein Hähnchengrill in Estepona. <a href="https://wellyington.github.io/journal/de/articles/vom-tresen-zum-bon/">Hier ist sie.</a> Tag sieben war ein familiengeführtes Hotel in Kavos auf Korfu. <a href="https://wellyington.github.io/journal/de/articles/derselbe-pool-bei-nacht/">Hier ist sie.</a> Tag acht war drei Häuser in der Altstadt von Málaga. <a href="https://wellyington.github.io/journal/de/articles/drei-haeuser-eine-haustuer/">Hier ist sie.</a> Tag neun war eine Modelagentur in Marbella und London. <a href="https://wellyington.github.io/journal/de/articles/lass-die-fotos-sprechen/">Hier ist sie.</a> Tag zehn war ein Pilates-Studio in Marbella. <a href="https://wellyington.github.io/journal/de/articles/qualitaet-vor-trends/">Hier ist sie.</a> Tag elf war eine virtuelle Assistentin in Leeds. <a href="https://wellyington.github.io/journal/de/articles/alles-an-seinem-platz/">Hier ist sie.</a> Tag zwölf war ein Beach Club in Estepona. <a href="https://wellyington.github.io/journal/de/articles/ein-ganzer-tag-am-meer/">Hier ist sie.</a> Tag dreizehn war eine Kreativagentur in Riad und Fudschaira. <a href="https://wellyington.github.io/journal/de/articles/eine-marke-in-bewegung/">Hier ist sie.</a> Tag vierzehn war ein Installateur für Klimaanlagen in Estepona. <a href="https://wellyington.github.io/journal/de/articles/die-luft-gestalten/">Hier ist sie.</a> Tag fünfzehn war ein DJ aus Málaga. <a href="https://wellyington.github.io/journal/de/articles/ordnung-im-mix/">Hier ist sie.</a> Tag sechzehn war eine Boutique für belgische Schokolade in Marbella. <a href="https://wellyington.github.io/journal/de/articles/nach-gewicht-von-hand/">Hier ist sie.</a> Tag siebzehn war eine Immobilienagentur in São José dos Pinhais, Brasilien. <a href="https://wellyington.github.io/journal/de/articles/die-richtige-adresse/">Hier ist sie.</a> Tag achtzehn war ein privater Chauffeurservice in Marbella. <a href="https://wellyington.github.io/journal/de/articles/ohne-eile-ankommen/">Hier ist sie.</a> Tag neunzehn war ein kleiner Laden für Western-Mode nach Maß. <a href="https://wellyington.github.io/journal/de/articles/ganz-schoen-wild/">Hier ist sie.</a> Tag zwanzig war eine Ferienvermietung zwischen Marbella und Estepona. <a href="https://wellyington.github.io/journal/de/articles/wie-zu-hause/">Hier ist sie.</a> Tag einundzwanzig war ein Unternehmen, das hohe Gebäude mit Drohnen reinigt. <a href="https://wellyington.github.io/journal/de/articles/ohne-geruest/">Hier ist sie.</a> Tag zweiundzwanzig war ein Solarinstallateur aus Fuengirola. <a href="https://wellyington.github.io/journal/de/articles/sonnenlicht-nach-mass/">Hier ist sie.</a> Tag dreiundzwanzig war ein Werkstattausrüster aus Australien. <a href="https://wellyington.github.io/journal/de/articles/werkstaetten-die-laufen/">Hier ist sie.</a> Tag vierundzwanzig war eine Baufirma in Jávea. <a href="https://wellyington.github.io/journal/de/articles/wir-bauen-ihre-vision/">Hier ist sie.</a> Tag fünfundzwanzig war ein Markenstudio auf Jersey. <a href="https://wellyington.github.io/journal/de/articles/marken-die-haften-bleiben/">Hier ist sie.</a> Tag sechsundzwanzig war ein Underground-Club in Málaga. <a href="https://wellyington.github.io/journal/de/articles/ein-dunkler-raum/">Hier ist sie.</a> Tag siebenundzwanzig war ein Autohaus in Lusaka. <a href="https://wellyington.github.io/journal/de/articles/sambia-in-bewegung/">Hier ist sie.</a> Tag achtundzwanzig war eine öffentliche Körperschaft, die ein denkmalgeschütztes Gebäude im Central District von Seattle restauriert. <a href="https://wellyington.github.io/journal/de/articles/gebaut-fuer-chancen/">Hier ist sie.</a> Tag neunundzwanzig war der Stadtrat der östlichsten Stadt Großbritanniens. <a href="https://wellyington.github.io/journal/de/articles/als-erste-im-licht/">Hier ist sie.</a> Tag dreißig war ein Café am Hafen von Estepona, bekannt für seinen hausgemachten Cheesecake. <a href="https://wellyington.github.io/journal/de/articles/rund-um-die-vitrine/">Hier ist sie.</a> Tag einunddreißig war eine Familienanwältin in Málaga, mit einem Knoten, der sich löst. <a href="https://wellyington.github.io/journal/de/articles/ruhige-zuversicht/">Hier ist sie.</a> Tag zweiunddreißig war eine Zahn- und Ästhetikklinik in Estepona, deren Name Licht bedeutet. <a href="https://wellyington.github.io/journal/de/articles/kalea-heisst-licht/">Hier ist sie.</a> Tag dreiunddreißig war ein Boutique-Hotel in der Altstadt von Estepona, bei dem man direkt beim Haus bucht. <a href="https://wellyington.github.io/journal/de/articles/direkt-beim-haus-buchen/">Hier ist sie.</a> Tag vierunddreißig war ein Kraftstudio in Málaga, in dem niemand allein hebt. <a href="https://wellyington.github.io/journal/de/articles/niemand-hebt-allein/">Hier ist sie.</a> Tag fünfunddreißig war ein Tennis-, Padel- und Pickleballclub in Forest Hills, zu dem man zum Spielen kommt und zum Essen bleibt. <a href="https://wellyington.github.io/journal/de/articles/zum-spielen-kommen-zum-essen-bleiben/">Hier ist sie.</a> Tag sechsunddreißig war eine Sprachschule im Zentrum von Estepona, mit einer Tür für jede Sprache. <a href="https://wellyington.github.io/journal/de/articles/zwei-sprachen-eine-schule/">Hier ist sie.</a></p>
+
+<p>Heute bleibt die Challenge in Estepona und setzt sich ans Steuer. Die Autoescuela Valenciana ist eine Fahrschule mit zwei Filialen, eine in der Calle Gibraltar in Estepona und eine in der Calle Doctor Eusebio Ramírez in San Pedro Alcántara, die auf den Führerschein der Klasse B vorbereitet. Eine Website haben sie nicht. Auf Instagram sind sie <a href="https://www.instagram.com/autoescuelavalenciana.estepona">@autoescuelavalenciana.estepona</a>, außerdem auf <a href="https://www.facebook.com/autoescuelavalenciana/">Facebook</a>.</p>
+
+<p>Die Website ist hier: <a href="https://wellyington.github.io/challenge/day37/">Autoescuela Valenciana, Tag siebenunddreißig</a>. Sie ist ein Vorschlag für eine Startseite, auf Spanisch und Englisch.</p>
+
+<h2 id="die-beste-zahl-der-stadt-und-kein-ort-sie-zu-zeigen">die beste zahl der stadt, und kein ort, sie zu zeigen</h2>
+
+<p>Als ich diesen Tag gepostet habe, begann ich mit zwei Zahlen. 61,9 % bestehen die Theorieprüfung. 0 Preise im Internet.</p>
+
+<p>Die erste Zahl stammt von der DGT, der spanischen Verkehrsbehörde, die die Bestehensquoten jeder Fahrschule veröffentlicht. Im Jahr von September 2025 bis September 2026 lag die Quote der Autoescuela Valenciana in der Theorie der Klasse B bei 61,9 %, die beste Theoriequote in den lokalen Top 10. In der Praxis waren es 59,8 %.</p>
+
+<p>Die zweite Zahl ist das Problem. Eine Fahrschule mit solchen Ergebnissen hatte überhaupt keine Website. Keinen Ort für die Quote, keinen Ort, um zu erklären, wie der Führerschein funktioniert, keinen Ort, an den man jemanden schicken kann, der um elf Uhr abends auf Instagram fragt: „Was kostet das?“ Nur ein Schaufenster in der Calle Gibraltar, voller grüner L-Schilder.</p>
+
+<p>Und der Januar ist Führerscheinsaison. Schüler, die nach Weihnachten zurückkommen, Leute, die achtzehn werden, Leute, die sich vorgenommen haben, dass dies das Jahr ist. Sie werden suchen, vergleichen und sich für eine Fahrschule entscheiden. Der Auftrag war einfach: Wenn sie diese Fahrschule finden, sollen sie als Erstes die beste Zahl der Stadt sehen.</p>
+
+<p><img src="/images/journal/100-days-day-37/01-cover.webp" alt="Design Challenge Day 37: Autoescuela Valenciana, 61.9% pass their theory test, 0 prices online. Ein Computer und ein Smartphone mit dem roten Hero: die Zahl 61,9 % aus dunklen Straßen mit weißen Rändern und gestrichelter Mittellinie, ein kleines Auto, das darauf fährt, darunter 61,9 % bestehen die Theorie, 59,8 % bestehen die Praxis und 2 Filialen, mit einer Karte Category B, die erklärt, dass man die Straße zwischen Theorie, Praxis und Zahl der Filialen umschalten kann." />
+<em>Tag siebenunddreißig: eine Fahrschule in Estepona und San Pedro.</em></p>
+
+<h2 id="die-zahl-ist-eine-straße">die zahl ist eine straße</h2>
+
+<p>Die Seite öffnet sich auf dem Rot der Fahrschule. Dahinter, in die Farbe übergehend, ein Luftbild der Küste. Und quer über die Mitte des Bildschirms, sehr groß: 61,9 %. Nur ist jede Ziffer kein Buchstabe. Sie ist eine Straße.</p>
+
+<p>Die Sechs, die Eins, die Neun, das Komma, das Prozentzeichen: Jeder Strich ist eine Straße aus dunklem Asphalt mit weißen Rändern und einer gestrichelten weißen Mittellinie, in 3D gebaut und von oben beleuchtet, sodass die Straßen weiche Schatten auf den roten Boden werfen. Und ein kleines weißes Auto mit dem Logo der Fahrschule auf dem Dach fährt darauf, Strich für Strich, den Kurven der Ziffern folgend, als wären es die Kreisverkehre der Prüfung.</p>
+
+<p>Unter der Zahl drei kleine Buttons wie auf einer Anzeigetafel: 61,9 % bestehen die Theorie, 59,8 % bestehen die Praxis, 2 Filialen. Tippen Sie auf einen, und die Straßen bauen sich zu dieser Zahl um, und das Auto fährt auf der neuen weiter. Auf dem Smartphone passiert dasselbe in einem schmaleren Rahmen. Unter den Buttons eine Zeile Kleingedrucktes mit der Quelle: Klasse B, DGT-Daten von September 2025 bis September 2026, beste Theoriequote in den lokalen Top 10.</p>
+
+<p>Dieses Kleingedruckte ist so wichtig wie die große Zahl. Eine Zahl ohne Quelle ist nur eine Behauptung. Eine Zahl mit der Verkehrsbehörde und den Daten daneben ist eine Tatsache, die jedes Elternteil überprüfen kann.</p>
+
+<p>Die Szene ist mit Three.js gebaut. Die Ziffern werden aus einfachen Pfaden gezeichnet, so wie man sie mit einem Stift zeichnen würde, und dann zu Asphalt mit Mittellinie. Wenn das Gerät weniger Bewegung wünscht, fährt das Auto nicht. Wenn kein WebGL verfügbar ist, wird das 3D entfernt, und die Zahl bleibt als Text stehen, mit denselben Buttons und derselben Quelle.</p>
+
+<p>Oben neben dem Menü ein Button, der auf der ganzen Website auftaucht: Filiale wählen.</p>
+
+<p><img src="/images/journal/100-days-day-37/02-menu.webp" alt="Das mobile Menü und der Footer auf zwei Smartphones: ein rotes Vollbildmenü mit fünf Links, How it works, About us, Journal, FAQ und Contact us, einem cremefarbenen Button Choose a branch und einem Schalter zwischen Español und English, und ein dunkelroter Footer unter einem Straßenstreifen mit See you on the road, einem Button Choose a branch, den Seitenlinks, beiden Filialadressen und WhatsApp, Telefon, Instagram und Facebook." />
+<em>Fünf Links, ein Filialbutton und der Sprachschalter.</em></p>
+
+<h2 id="von-der-theorie-zur-praxis-in-drei-schritten">von der theorie zur praxis, in drei schritten</h2>
+
+<p>Der erste Abschnitt, auf Creme, erklärt den ganzen Führerschein in drei Schritten. So macht man den Führerschein Klasse B. Die Reihenfolge ist immer dieselbe; das Tempo bestimmen Sie.</p>
+
+<p>Am linken Rand läuft eine Straße hinunter, mit gestrichelter Linie und großen weißen Zahlen auf dem Asphalt: 1, 2, 3. Während Sie scrollen, fährt ein kleines Auto von einer Zahl zur nächsten, im Tempo Ihres Lesens.</p>
+
+<p>Schritt eins: Filiale wählen und Unterlagen vorbereiten. Schreiben Sie an Estepona oder San Pedro, man sagt Ihnen, was Sie mitbringen und wann Sie vorbeikommen sollen. Und ein praktischer Tipp, den man meist zu spät lernt: Buchen Sie den medizinischen Eignungstest, den psicotécnico, rechtzeitig, denn ohne ihn können Sie nicht zur Prüfung.</p>
+
+<p>Schritt zwei: die Theorie bestehen. Es sind 30 Fragen in 30 Minuten, und 3 dürfen falsch sein. Und dann der Teil, den ich am liebsten gebaut habe: darunter ein Raster aus dreißig nummerierten Kästchen, eines für jede Prüfungsfrage. Tippen Sie auf die, die Sie Ihrer Meinung nach falsch beantworten würden. Ist keines markiert, steht darunter: keine Fehler, bestanden. Markieren Sie zwei: 2 Fehler, bestanden. Markieren Sie ein viertes, und es ändert sich zu: 4 Fehler, nicht bestanden, das Maximum sind 3.</p>
+
+<p>Es klingt nach Spielzeug, und das ist es auch. Aber es leistet etwas, das ein Satz nicht kann. Fast alle Anfänger sehen die Theorieprüfung als Mauer. Drei Kästchen anzutippen und trotzdem „bestanden“ zu lesen, macht sie zu dem, was sie ist: dreißig Fragen, und Spielraum für drei schlechte Tage.</p>
+
+<p>Schritt drei: üben, Prüfung machen, L anbringen. Mit bestandener Theorie haben Sie zwei Jahre Zeit für die Praxis. Danach kommt das Foto an der Tür und ein Jahr mit dem grünen L am Auto.</p>
+
+<p><img src="/images/journal/100-days-day-37/03-steps.webp" alt="Von der Theorie zur Praxis in drei Schritten, auf einem Computer und einem Smartphone: eine Straße am linken Rand mit den aufgemalten Zahlen 1 und 2 und einem kleinen Auto, Schritt eins über Filialwahl und Unterlagen und Schritt zwei mit einem Raster aus dreißig nummerierten Fragekästchen und der Zeile No mistakes: pass, mit einer Karte 30 / 30, die erklärt, dass man die Fragen antippt, bei denen man Fehler erwartet." />
+<em>Dreißig Kästchen, und Spielraum für drei Fehler.</em></p>
+
+<h2 id="welche-filiale-liegt-näher">welche filiale liegt näher?</h2>
+
+<p>Zwei Filialen bedeuten eine Entscheidung, und bei Entscheidungen bleiben Menschen hängen. Deshalb stellt der Filialabschnitt, auf Himmelblau, die Frage gleich im Titel: Welche Filiale liegt näher? Und macht die Antwort dann einfach.</p>
+
+<p>Zuerst drei Optionen: Ich fange bei null an, ich habe die Theorie schon, ich möchte Preise wissen. Wählen Sie eine, und die Nachricht ist geschrieben.</p>
+
+<p>Dann zwei Karten nebeneinander, gezeichnet wie die großen blauen Wegweiser über der Autobahn, auf ihren Pfosten. Eine für Estepona in der Calle Gibraltar, eine für San Pedro Alcántara in der Calle Doctor Eusebio Ramírez, jeweils mit Link zur Karte. In jedem Schild die gerade gewählte Nachricht, schon an diese Filiale gerichtet: Hallo, ich schreibe wegen der Filiale in Estepona, ich fange bei null an mit dem Führerschein Klasse B, was brauche ich für die Anmeldung? Und ein Button: WhatsApp an Estepona oder WhatsApp an San Pedro.</p>
+
+<p>Die dritte Option, ich möchte Preise wissen, ist die ehrliche Antwort auf die zweite Zahl im Post. Die Fahrschule veröffentlicht keine Preise, und ich habe keine erfunden. Aber wer sie wissen will, sollte nicht überlegen müssen, wie er fragt. Ein Fingertipp, und die Nachricht mit der Bitte um Informationen zur Klasse B, Preise inklusive, ist bereit für die richtige Filiale.</p>
+
+<p>Ein Detail mehr, auf das ich still stolz bin. Wenn die Seite auf Englisch ist, wird die Nachricht trotzdem auf Spanisch geschrieben, damit sie in der Fahrschule sofort gelesen werden kann, und sie endet mit dem Satz: Ich spreche Englisch, könnt ihr mir auf Englisch antworten? Die Seite sagt das im Kleingedruckten unter den Optionen. Wer neu hier ist, muss nicht Spanisch schreiben, um verstanden zu werden, und die Fahrschule muss nicht übersetzen, um zu wissen, was er will.</p>
+
+<p>Unter den Schildern die Öffnungszeiten, Montag bis Donnerstag von 10:00 bis 13:30 und von 18:00 bis 20:50 Uhr, Freitag bis 20:00 Uhr, und die WhatsApp-Nummer.</p>
+
+<p><img src="/images/journal/100-days-day-37/04-branches.webp" alt="Welche Filiale liegt näher, auf einem Computer und einem Smartphone, auf Himmelblau: drei Optionen, bei null anfangen, Theorie bestanden und Preise wissen, ein Hinweis im Kleingedruckten, dass die Nachricht auf Spanisch gesendet wird und um eine Antwort auf Englisch bittet, und zwei marineblaue Karten wie Autobahnschilder auf Pfosten, Estepona und San Pedro Alcántara, jede mit Adresse, Kartenlink, der geschriebenen Nachricht und einem WhatsApp-Button." />
+<em>Zwei Filialen, und für jede die fertige Nachricht.</em></p>
+
+<h2 id="ein-schaufenster-voller-l-schilder">ein schaufenster voller l-schilder</h2>
+
+<p>Der Abschnitt über die Fahrschule ist der, den ich im Post das Schaufenster genannt habe, das besser verkauft als jede Werbung.</p>
+
+<p>In der Calle Gibraltar in Estepona zeigt das Schaufenster keine Autos. Es zeigt Schüler: Dutzende Fotos, jedes mit einem grünen Schild und dem Namen der Fahrschule darüber. Wenn Sie bestehen, so sagt es die Seite, ist Platz für Ihr Foto.</p>
+
+<p>Also zeigt der Abschnitt genau das: drei Fotos frischgebackener Fahrer mit ihrem L-Schild vor der Fahrschule, eines davon vor genau diesem Schaufenster voller Schülerfotos. Dann ein kurzer Absatz: Die Autoescuela Valenciana bereitet auf die Klasse B vor, vom ersten Probetest bis zur Prüfung auf der Straße, mit Filialen in Estepona und San Pedro Alcántara.</p>
+
+<p>Und ein Satz der Fahrschule selbst, in Rot, von ihrer eigenen Facebook-Seite: tú pones las ganas y nosotros el método. Sie bringen die Lust mit, wir die Methode.</p>
+
+<p>Ich habe kein Leitbild geschrieben. Das Schaufenster ist schon eins.</p>
+
+<p><img src="/images/journal/100-days-day-37/05-window.webp" alt="Ein Schaufenster voller L-Schilder auf einem Computer und einem Smartphone: der Text auf Creme über das Schaufenster in der Calle Gibraltar voller Schülerfotos, der Satz der Fahrschule You bring the drive, we bring the method, und auf dem Smartphone das Foto einer lächelnden frischgebackenen Fahrerin mit ihrem L-Schild vor dem Schaufenster voller Schülerfotos, mit einer Karte L über einen Platz für jeden neuen Fahrer." />
+<em>Das Schaufenster, das besser verkauft als jede Werbung.</em></p>
+
+<h2 id="wissenswert-vor-der-prüfung">wissenswert vor der prüfung</h2>
+
+<p>Das Journal ist rot, mit drei Artikeln, jeder mit einem Verkehrszeichen statt einer Kategorie markiert. Ein Tempolimit-Kreis mit 30 für die Theorie, ein blauer Kreis mit 17 für die Altersfrage, und ein grünes L-Schild für Fahranfänger.</p>
+
+<p>Dreißig Fragen, drei Fehler: so ist die Theorieprüfung. Was auf dem Bildschirm erscheint, wie lange sie dauert und was passiert, wenn man durchfällt. Dreißig Fragen mit drei möglichen Antworten und einer richtigen, eine Minute pro Frage, etwas mehr Zeit bei denen, die mit einem Video beginnen. Drei Fehler und Sie bestehen, vier nicht, und das Ergebnis ist nur bestanden oder nicht bestanden, ohne Note, knapp bestehen zählt also so viel wie fehlerfrei. Die Gebühr deckt zwei Versuche. Und ein Absatz, der eine an dieser Küste häufige Frage beantwortet: Die Verkehrsbehörde erlaubt die Theorie auf Kastilisch, in den kooffiziellen Sprachen Spaniens und auch auf Englisch, Französisch oder Deutsch, gewählt im Antrag.</p>
+
+<p>Führerschein mit 17? Was beschlossen ist und was fehlt. Kurze Antwort: in Spanien noch nicht. Eine europäische Richtlinie von 2025 öffnet den Weg, die Klasse B mit 17 zu machen und bis 18 begleitet zu fahren, mit Bedingungen dafür, wer neben Ihnen sitzen darf. Im Dezember 2026 kann man das in Spanien noch nicht beantragen. Es ist eine dieser Schlagzeilen, nach denen Jugendliche ihre Eltern fragen und Eltern die Fahrschule, also sollte die Fahrschule diejenige sein, die es erklärt.</p>
+
+<p>Ihr erstes Jahr mit dem L: wohin das Schild kommt, wie lange es bleibt, mit wie vielen Punkten man startet und die Alkoholregel für Fahranfänger, auf eine Zeile gebracht: Wer fährt, null.</p>
+
+<p>Jeder Artikel öffnet sich in einem Lesefenster über der Seite, in derselben Sprache wie der Rest der Website, mit Datum und einem Foto mit Bildnachweis, und einem Schließen-Button, um dorthin zurückzukehren, wo man war.</p>
+
+<p><img src="/images/journal/100-days-day-37/06-journal.webp" alt="Wissenswert vor der Prüfung auf einem Computer und einem Smartphone: der Artikel über dreißig Fragen und drei Fehler in der Theorieprüfung, geöffnet in einem Lesefenster mit Datum, einem Foto mit Bildnachweis von Händen auf einem Laptop und Abschnitten über den Bildschirm und die Grenze, und auf dem Smartphone der Artikel über den Führerschein mit 17, mit einem Foto mit Bildnachweis von Fahrer und Beifahrer." />
+<em>Drei Artikel, jeder in seinem Lesefenster.</em></p>
+
+<h2 id="was-man-vor-dem-start-fragt">was man vor dem start fragt</h2>
+
+<p>Die häufigen Fragen sind drei, die jede Fahrschule in der ersten Nachricht bekommt.</p>
+
+<p>Wie alt muss man mindestens sein? Für die Klasse B 18, und die Theorie kann man bis zu drei Monate vorher machen, also ab 17 Jahren und 9 Monaten. Mit demselben Hinweis wie im Journal: Begleitetes Fahren ab 17 ist in Europa beschlossen, aber im Dezember 2026 kann man es in Spanien noch nicht beantragen.</p>
+
+<p>Welche Unterlagen brauche ich? Einen gültigen DNI oder NIE, ein Eignungszeugnis, den psicotécnico, von einem zugelassenen Zentrum und ein aktuelles Foto. Den Prüfungsantrag unterschreibt man in der Fahrschule. Und für die vielen hier, die von woanders kommen: Wenn Sie eine NIE oder einen Führerschein aus einem anderen Land haben, sagen Sie das in der ersten Nachricht, damit Ihr Fall geprüft werden kann.</p>
+
+<p>Wie lange dauert es? Das hängt von drei Dingen ab: den Stunden, die Sie in die Theorie stecken, den Fahrstunden, die Sie brauchen, und den Prüfungsterminen, die die Verkehrsbehörde vergibt. Sagen Sie Ihrer Filiale, wie viel Zeit Sie pro Woche haben, und man gibt Ihnen eine Einschätzung. Eine Grenze steht fest: Eine bestandene Theorie gilt zwei Jahre.</p>
+
+<p>Diese letzte Antwort ist die ehrliche. Niemand kann ein Datum versprechen, und die Seite tut es nicht. Sie erklärt, wovon die Zeit abhängt, und welche die einzige feste Frist ist.</p>
+
+<p><img src="/images/journal/100-days-day-37/07-faq.webp" alt="Was man vor dem Start fragt, auf einem Computer und einem Smartphone: drei aufgeklappte Fragen zum Mindestalter, zu den Unterlagen und zur Dauer, mit einer Karte 18, die erklärt, dass man die Theorie ab 17 Jahren und 9 Monaten machen kann." />
+<em>Drei Fragen, und eine ehrliche Antwort auf „wie lange“.</em></p>
+
+<h2 id="schreiben-sie-uns-oder-kommen-sie-vorbei">schreiben sie uns, oder kommen sie vorbei</h2>
+
+<p>Der Kontaktabschnitt ist marineblau. Schreiben Sie uns oder kommen Sie vorbei. Links alles: WhatsApp und Telefon, E-Mail, beide Filialadressen, die Öffnungszeiten, Instagram und Facebook. Rechts ein kurzes Formular: Ihr Name, Ihre Filiale, Estepona oder San Pedro Alcántara, und Ihre Nachricht. Und ein Button: in WhatsApp weiter.</p>
+
+<p>Das Formular schickt nichts irgendwohin. Es öffnet WhatsApp mit Ihrem Namen, Ihrer Filiale und Ihrer Nachricht, bereits geschrieben und bereit zum Senden. Das Kleingedruckte darunter sagt genau das: WhatsApp öffnet sich mit Ihrer fertigen Nachricht, und diese Seite speichert Ihre Daten nicht. Drücken Sie den Button mit leerer Nachricht, bittet er Sie zuerst etwas zu schreiben, statt einen leeren Chat zu öffnen.</p>
+
+<p>Für eine Fahrschule, deren ganzes Gespräch mit Schülern über WhatsApp läuft, schien mir das richtig. Ein Formular, das eine E-Mail schickt, würde nur ein zweites Postfach schaffen, in das niemand schaut.</p>
+
+<p><img src="/images/journal/100-days-day-37/08-contact.webp" alt="Schreiben Sie uns oder kommen Sie vorbei, auf einem Computer und einem Smartphone, auf Marineblau: WhatsApp und Telefon, E-Mail, die Adressen in Estepona und San Pedro Alcántara, Öffnungszeiten und soziale Netzwerke, und ein Formular mit Name, Filialwahl, Nachricht und einem Button Continue in WhatsApp, mit einer Karte Mon–Fri mit den Öffnungszeiten." />
+<em>Ein Formular, das in WhatsApp weitergeht und nichts speichert.</em></p>
+
+<h2 id="wir-sehen-uns-auf-der-straße">wir sehen uns auf der straße</h2>
+
+<p>Der Footer ist dunkelrot, unter einem Straßenstreifen mit gestrichelter weißer Linie. Seine Überschrift: Wir sehen uns auf der Straße. Dann wieder der Button zur Filialwahl, die Links zu jedem Abschnitt, beide Filialadressen, WhatsApp, die Telefonnummer, Instagram und Facebook, und ganz am Ende: website by Wellyington.</p>
+
+<p><img src="/images/journal/100-days-day-37/09-footer.webp" alt="Wir sehen uns auf der Straße auf einem Computer und einem Smartphone: der dunkelrote Footer mit Logo, Überschrift, einem Button Choose a branch, den Seitenlinks, beiden Filialen und den Kontaktlinks, und auf dem Smartphone ein Straßenstreifen oben, mit einer Karte ES / EN, die erklärt, dass der Schalter für Spanisch und Englisch in der Desktop-Navigation und im mobilen Menü sitzt." />
+<em>Der Footer, unter einem Straßenstreifen.</em></p>
+
+<h2 id="die-details">die details</h2>
+
+<p>Die Farben sind die der Fahrschule: ihr Rot, ein tieferes Weinrot, ein dunkles Marineblau wie frischer Asphalt, Himmelblau für die Schilder und Creme statt Weiß.</p>
+
+<p>Die ganze Seite funktioniert auf Spanisch und Englisch. Sie öffnet auf Spanisch, merkt sich Ihre Wahl, und ein Link mit ?lang=en am Ende öffnet sie direkt auf Englisch. Der Sprachwechsel ändert alles, auch den Artikel im Lesefenster, die Nachrichten auf den Filialschildern, das Ergebnis unter dem Theorieraster und die Beschreibungen jedes Fotos. Die Überschriften steigen an ihren Platz, die Fotos decken sich auf, wenn man sie erreicht, und die Verkehrszeichen springen hinein. Wenn das Gerät weniger Bewegung wünscht, entfällt das alles.</p>
+
+<p>Anfang des Monats habe ich in einem langen Scherz mit dem Titel <a href="https://wellyington.github.io/journal/de/articles/jede-website-beginnt-mit-einem-wuerfel/">jede Website beginnt mit einem Würfel</a> geschrieben, dass 3D auf einer Website immer eine Aufgabe haben sollte. Die Aufgabe hier ist, eine Zahl unübersehbar zu machen und dabei „Fahren“ zu sagen. Eine Bestehensquote ist nur ein Prozentsatz. Ein Prozentsatz, auf dem ein kleines Auto fährt, ist das Erste, woran sich jeder bei dieser Seite erinnert.</p>
+
+<h2 id="was-die-website-ist-und-was-als-nächstes-kommt">was die website ist und was als nächstes kommt</h2>
+
+<p>Die Bestehensquoten mit Quelle und Zeitraum, die Filialen, die Adressen, die Öffnungszeiten, das Telefon, die E-Mail, die sozialen Netzwerke, der Satz und die Fotos der frischgebackenen Fahrer gehören der Fahrschule. Die Journalfotos stammen von Unsplash und sind genannt. Ich habe keinen Preis, keine Schülerzahl, keine Bewertung und kein Versprechen hinzugefügt, wie schnell jemand besteht.</p>
+
+<p>Ich habe keine Zahlen zu Besuchen, Nachrichten oder Anmeldungen, und ich werde keine erfinden. Das ist ein Vorschlag für eine Startseite, nicht die offizielle Website der Fahrschule. Um sie fertigzustellen, wären die nächsten Schritte: jede Zeile, jede Nachricht und jedes Foto mit der Fahrschule abstimmen und die Erlaubnis der Schüler auf den Fotos einholen; die Quoten aktualisieren, sobald die DGT neue Zahlen veröffentlicht; Impressum, Datenschutzerklärung und Cookie-Hinweis ergänzen; jeder Filiale eine eigene Seite geben; und sie vor den ersten Anmeldungen im Januar auf eine eigene Domain der Fahrschule bringen. Wenn Sie eine Fahrschule führen und sich fragen, warum Ihre Website nicht die Schüler bringt, die sie bringen sollte, habe ich vor einiger Zeit <a href="https://wellyington.github.io/journal/de/articles/warum-ihre-website-keine-kunden-bringt/">zehn Gründe</a> aufgeschrieben, und die meisten gelten auch hier.</p>
+
+<h2 id="siebenunddreißig-geschafft">siebenunddreißig geschafft</h2>
+
+<p>Als ich diesen Tag gepostet habe, schrieb ich, dass der Januar Führerscheinsaison ist und dass jetzt die beste Quote der Stadt das Erste ist, was man sieht. Eine Fahrschule mit einem Schaufenster voller L-Schilder hatte den Beweis schon. Es fehlte nur ein Ort, ihn online zu zeigen.</p>
+
+<p>Diese hier stellt die Zahl an den Anfang, mit Quelle, zeigt den ganzen Führerschein in drei Schritten, lässt Sie sich in dreißig Fingertipps testen, wählt Ihre Filiale, schreibt Ihre erste Nachricht und zeigt Ihnen dann das Schaufenster, in dem Ihr Foto hängen wird.</p>
+
+<p>Ich bin Webdesigner in Estepona an der Costa del Sol und gestalte und baue Websites für Unternehmen in Spanien und darüber hinaus, auch für einige gleich um die Ecke der Calle Gibraltar. Wenn das nach Ihrem Unternehmen klingt, schreiben Sie mir über <a href="https://wellyington.github.io/de/">die Hauptseite</a>. Sagen Sie mir, was Sie tun und wo, und ich antworte in klarer Sprache. Die Website ist <a href="https://wellyington.github.io/challenge/day37/">hier</a>, und die Fahrschule ist auf Instagram <a href="https://www.instagram.com/autoescuelavalenciana.estepona">hier</a>. Siebenunddreißig geschafft, noch dreiundsechzig. Tag achtunddreißig: Wer ist der Nächste?</p>
+
+      <p class="fin" aria-label="Ende des Eintrags">ende.</p>
+    </div>
+  </div><div class="rail entry-tags">
+    <span class="label">abgelegt unter</span>
+    <ul class="chips"><li>100 Tage</li><li>Fallstudie</li><li>Fahrschule</li><li>Webdesign</li><li>Three.js</li></ul>
+  </div><nav class="rail pager" aria-label="weitere einträge."><a class="pager-cell rollable" href="/journal/de/articles/zwei-sprachen-eine-schule/">
+      <span class="label">← vorheriger</span>
+      <span class="pager-title">zwei sprachen, eine schule<span class="dot">.</span></span>
+    </a><span class="pager-cell pager-cell--next pager-cell--empty"><span class="label">der neueste eintrag.</span></span></nav>
+</article><section class="section section--last" aria-labelledby="more-title">
+  <div class="rail section-head">
+    <span class="label">Weiterlesen</span>
+    <h2 id="more-title" class="h-section">weitere einträge.</h2>
+  </div>
+  <div class="rail">
+    <ul class="cards"><li class="card"><a href="/journal/de/articles/zwei-sprachen-eine-schule/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-36/10-landscape.webp" alt="Titelbild der Fallstudie zur Website der Estepona Language School: Design Challenge Day 36, Two languages, One school, ein Computer mit einem marineblauen Hero, einem Foto von Studierenden im Gespräch in einem Klassenzimmer und zwei verwobenen Fäden in Himmelblau und Gelb, und ein Smartphone mit geöffnetem marineblauem Vollbildmenü." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 040</span>
+</div>
+<span class="label">100 Tage · 28.12.26</span><span class="card-title">zwei sprachen, eine schule<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/de/articles/zum-spielen-kommen-zum-essen-bleiben/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-35/10-landscape.webp" alt="Titelbild der Fallstudie zur Website des Club de Tenis y Pádel Estepona: Design Challenge Day 35, 20 courts, Since 1988, ein Computer mit einem sandroten Hero und einem in weißen Linien gezeichneten Tennisplatz mit einem gelben Ball im Flug und ein Smartphone mit geöffnetem terrakottafarbenem Menü und einem Schalter für Spanisch und Englisch." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 039</span>
+</div>
+<span class="label">100 Tage · 27.12.26</span><span class="card-title">zum spielen kommen, zum essen bleiben<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/de/articles/niemand-hebt-allein/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-34/10-landscape.webp" alt="Titelbild der Fallstudie zur KIZUNA-Website: Design Challenge Day 34, KIZUNA Training Center, Train strength. Build your bond, ein Computer mit dem fliederfarbenen KIZUNA-Logo und dem Torii-Tor im Magnesiastaub und ein Smartphone mit geöffnetem fliederfarbenem Vollbildmenü." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 038</span>
+</div>
+<span class="label">100 Tage · 27.12.26</span><span class="card-title">hier hebt niemand allein<span class="dot">.</span></span></a></li></ul>
+  </div>
+</section>
+  </main>
+
+  <footer class="foot"><div class="foot-banner">
+    <img src="/images/footer-city.webp" alt="" loading="lazy" decoding="async">
+    <p class="label">Unabhängig aus Überzeugung · Öffentlich geschrieben</p>
+  </div><nav class="foot-nav" aria-label="Footer"><a href="/journal/de/" class="rollable"><span class="roll"><span>journal</span><span aria-hidden="true">journal</span></span>
+    </a><a href="/journal/de/archive/" class="rollable"><span class="roll"><span>archiv</span><span aria-hidden="true">archiv</span></span>
+    </a><a href="/journal/de/about/" class="rollable"><span class="roll"><span>über mich</span><span aria-hidden="true">über mich</span></span>
+    </a><a href="https://wellyington.github.io/de/" target="_blank" rel="noopener" class="rollable"><span class="roll"><span>hauptseite</span><span aria-hidden="true">hauptseite</span></span>
+    </a></nav>
+
+  <div class="rail rail--light">
+    <div class="foot-cols">
+      <div class="foot-col">
+        <p class="label">anderswo</p>
+        <ul class="foot-social"><li><a href="https://x.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>X</span><span aria-hidden="true">X</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://instagram.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>Instagram</span><span aria-hidden="true">Instagram</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://www.linkedin.com/in/wellyington/" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="/journal/de/feed.xml" class="rollable"><span class="roll"><span>RSS</span><span aria-hidden="true">RSS</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-col--right">
+        <p class="label">schreiben Sie mir</p>
+        <a class="foot-mail" href="mailto:welly.almeida@gmail.com">welly.almeida@gmail.com</a>
+        <p class="foot-small">Ich lese alle Antworten. Jede einzelne.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="wordmark-xl" aria-hidden="true">Wellyington</p><nav class="foot-legal" aria-label="Rechtliches">
+    <a href="/de/datenschutz/">Datenschutz</a>
+    <a href="/de/cookies/">Cookies</a>
+    <a href="/de/impressum/">Impressum</a>
+    <a href="#" data-cookie-settings>Cookie-Einstellungen</a>
+  </nav>
+
+  <div class="foot-colophon">
+    <span>© 2026 Wellyington</span>
+    <span>Gesetzt in Space Grotesk · Gebaut mit Jekyll</span>
+    <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
+  </div>
+</footer>
+
+
+  <div class="hover-peek" aria-hidden="true" data-peek><img alt=""></div>
+  <script src="/journal/assets/js/journal.js" defer></script>
+</body>
+</html>
