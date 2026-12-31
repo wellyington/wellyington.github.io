@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="google-site-verification" content="ptOX4Nblk0HEPAUqhB0MfkWI-QZh4OxOJSxmOHCPCws">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17484d">
+<script>
+  /* Set the theme before first paint — no flash. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("journal-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/journal/assets/css/journal.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="describedby" type="text/markdown" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Wellyington — Diario" href="/journal/es/feed.xml">
+<link rel="alternate" hreflang="en" href="https://wellyington.github.io/journal/en/articles/sessions-without-a-clock/">
+<link rel="alternate" hreflang="x-default" href="https://wellyington.github.io/journal/en/articles/sessions-without-a-clock/">
+<link rel="alternate" hreflang="es" href="https://wellyington.github.io/journal/es/articles/sesiones-sin-reloj/">
+<link rel="alternate" hreflang="pt-BR" href="https://wellyington.github.io/journal/pt/articles/sessoes-sem-relogio/">
+<link rel="alternate" hreflang="ru" href="https://wellyington.github.io/journal/ru/articles/seansy-bez-chasov/">
+<link rel="alternate" hreflang="de" href="https://wellyington.github.io/journal/de/articles/sitzungen-ohne-uhr/">
+<script src="/js/consent.js" data-ga="G-4XBY16BPLY" data-bg="rgb(var(--fg))" data-fg="rgb(var(--bg))" defer></script>
+<title>Web para fisioterapeuta en Estepona: Héctor Amigo Fisioterapia · Wellyington</title>
+<meta name="description" content="Una página de inicio en español programada a medida para Héctor Amigo Fisioterapia en Estepona: un hero en Three.js de fibras trenzadas sacadas del logotipo,...">
+<meta name="keywords" content="web para fisioterapeuta en Estepona, diseño web para clínica de fisioterapia, web para clínica de terapia manual, web de fisioterapia con precios, web para clínica de fisioterapia privada, web de fisio con botón de llamada y formulario, web para clínica de lesiones deportivas y osteopatía, hero de fibras en Three.js, diseñador web para clínicas en la Costa del Sol, reto 100 días 100 webs">
+<meta name="author" content="Wellyington">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://wellyington.github.io/journal/es/articles/sesiones-sin-reloj/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wellyington — Diario">
+<meta property="og:title" content="Web para fisioterapeuta en Estepona: Héctor Amigo Fisioterapia">
+<meta property="og:description" content="Una página de inicio en español programada a medida para Héctor Amigo Fisioterapia en Estepona: un hero en Three.js de fibras trenzadas sacadas del logotipo,...">
+<meta property="og:url" content="https://wellyington.github.io/journal/es/articles/sesiones-sin-reloj/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:image" content="https://wellyington.github.io/images/journal/100-days-day-38/10-landscape.webp">
+<meta property="og:image:alt" content="Portada del caso de estudio de la web de Héctor Amigo Fisioterapia: Design Challenge Day 38, Héctor Amigo Fisioterapia Estepona, un ordenador con cinco especialidades en cinco columnas de color, de Traumatológica a Osteopatía, y un móvil con las tarifas y bonos y un botón naranja de llamada.">
+<meta property="article:published_time" content="2026-12-31T10:00:00+01:00">
+<meta property="article:modified_time" content="2026-12-31T10:00:00+01:00">
+<meta property="article:author" content="https://wellyington.github.io/">
+<meta property="article:section" content="100 días">
+<meta property="article:tag" content="web para fisioterapeuta en Estepona">
+<meta property="article:tag" content="diseño web para clínica de fisioterapia">
+<meta property="article:tag" content="web para clínica de terapia manual">
+<meta property="article:tag" content="web de fisioterapia con precios">
+<meta property="article:tag" content="web para clínica de fisioterapia privada">
+<meta property="article:tag" content="web de fisio con botón de llamada y formulario">
+<meta property="article:tag" content="web para clínica de lesiones deportivas y osteopatía">
+<meta property="article:tag" content="hero de fibras en Three.js">
+<meta property="article:tag" content="diseñador web para clínicas en la Costa del Sol">
+<meta property="article:tag" content="reto 100 días 100 webs">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Web para fisioterapeuta en Estepona: Héctor Amigo Fisioterapia">
+<meta name="twitter:description" content="Una página de inicio en español programada a medida para Héctor Amigo Fisioterapia en Estepona: un hero en Three.js de fibras trenzadas sacadas del logotipo,...">
+<meta name="twitter:image" content="https://wellyington.github.io/images/journal/100-days-day-38/10-landscape.webp">
+<meta name="twitter:image:alt" content="Portada del caso de estudio de la web de Héctor Amigo Fisioterapia: Design Challenge Day 38, Héctor Amigo Fisioterapia Estepona, un ordenador con cinco especialidades en cinco columnas de color, de Traumatológica a Osteopatía, y un móvil con las tarifas y bonos y un botón naranja de llamada.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://wellyington.github.io/journal/es/articles/sesiones-sin-reloj/#article",
+      "url": "https://wellyington.github.io/journal/es/articles/sesiones-sin-reloj/",
+      "mainEntityOfPage": "https://wellyington.github.io/journal/es/articles/sesiones-sin-reloj/",
+      "headline": "Web para fisioterapeuta en Estepona: Héctor Amigo Fisioterapia",
+      "alternativeHeadline": "sesiones sin reloj",
+      "description": "Una página de inicio en español programada a medida para Héctor Amigo Fisioterapia en Estepona: un hero en Three.js de fibras trenzadas sacadas del logotipo,...",
+      "inLanguage": "es",
+      "datePublished": "2026-12-31T10:00:00+01:00",
+      "dateModified": "2026-12-31T10:00:00+01:00",
+      "articleSection": "100 días",
+      "keywords": "web para fisioterapeuta en Estepona, diseño web para clínica de fisioterapia, web para clínica de terapia manual, web de fisioterapia con precios, web para clínica de fisioterapia privada, web de fisio con botón de llamada y formulario, web para clínica de lesiones deportivas y osteopatía, hero de fibras en Three.js, diseñador web para clínicas en la Costa del Sol, reto 100 días 100 webs",
+      "image": { "@type": "ImageObject", "url": "https://wellyington.github.io/images/journal/100-days-day-38/10-landscape.webp", "caption": "Portada del caso de estudio de la web de Héctor Amigo Fisioterapia: Design Challenge Day 38, Héctor Amigo Fisioterapia Estepona, un ordenador con cinco especialidades en cinco columnas de color, de Traumatológica a Osteopatía, y un móvil con las tarifas y bonos y un botón naranja de llamada." },
+      "about": {
+        "@type": "Physiotherapy",
+        "name": "Héctor Amigo Fisioterapia", "url": "https://www.fisioterapiaestepona.com/", "address": { "@type": "PostalAddress", "addressLocality": "Estepona", "addressCountry": "ES" }
+      },
+      "isPartOf": { "@type": "CreativeWorkSeries", "name": "100 días", "url": "https://wellyington.github.io/journal/es/" },
+      "author": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" },
+      "publisher": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Diario", "item": "https://wellyington.github.io/journal/es/" },
+        { "@type": "ListItem", "position": 2, "name": "sesiones sin reloj", "item": "https://wellyington.github.io/journal/es/articles/sesiones-sin-reloj/" }
+      ]
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body class="layout-article">
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <div class="grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="bar" data-header>
+  <a href="/journal/es/" class="bar-cell bar-brand" aria-label="Wellyington Diario">
+    <span class="wordmark">Wellyington</span>
+    <span class="wordmark-dot" aria-hidden="true"></span>
+    <span class="bar-kicker">/ diario</span>
+  </a>
+
+  <div class="bar-cell bar-ticker">
+    <p class="sr-only">Hora local y en qué estoy trabajando.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" data-marquee><span class="tick tick--home">
+          <span>Estepona</span>
+          <span class="mono" data-clock="Europe/Madrid">--:--:--</span>
+          <span class="dim">CET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>London</span>
+          <span class="mono" data-clock="Europe/London">--:--:--</span>
+          <span class="dim">GMT</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>New York</span>
+          <span class="mono" data-clock="America/New_York">--:--:--</span>
+          <span class="dim">ET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>Dubai</span>
+          <span class="mono" data-clock="Asia/Dubai">--:--:--</span>
+          <span class="dim">GST</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Escribiendo</span><span>notas sobre lanzar en pequeño</span></span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Escuchando</span><span>Wellyington — maquetas de estudio</span></span>
+        <span class="tick-sep">/</span></div>
+    </div>
+  </div>
+
+  <nav class="bar-cell lang-switch" aria-label="Idioma">
+    <a href="/journal/en/articles/sessions-without-a-clock/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/sesiones-sin-reloj/" hreflang="es" lang="es" data-set-lang="es" aria-current="true" title="Español">ES</a><a href="/journal/pt/articles/sessoes-sem-relogio/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/seansy-bez-chasov/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/sitzungen-ohne-uhr/" hreflang="de" lang="de" data-set-lang="de" title="Deutsch">DE</a>
+  </nav>
+
+  <button type="button" class="bar-cell theme-toggle" data-theme-toggle aria-pressed="false"
+          aria-label="Cambiar a tema oscuro" data-label-dark="Cambiar a tema oscuro" data-label-light="Cambiar a tema claro">
+    <span class="roll label"><span class="theme-word" data-light="Claro" data-dark="Oscuro"></span><span class="theme-word" data-light="Claro" data-dark="Oscuro" aria-hidden="true"></span></span>
+    <span class="theme-square" aria-hidden="true"><span></span></span>
+  </button><span class="progress" aria-hidden="true"><span data-progress></span></span></header>
+
+<button type="button" class="menu-btn" data-menu-btn aria-label="Abrir menú" data-label-open="Abrir menú" data-label-close="Cerrar menú" aria-expanded="false" aria-controls="menu">
+  <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+</button>
+
+  <div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Navegación" aria-hidden="true" inert data-menu>
+  <div class="menu-grid">
+    <nav aria-label="Navegación">
+      <p class="label">Navegación</p>
+      <ul class="menu-links"><li>
+          <a href="/journal/es/" class="rollable">
+            <span class="roll"><span>diario.</span><span aria-hidden="true">diario.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/es/archive/" class="rollable">
+            <span class="roll"><span>archivo.</span><span aria-hidden="true">archivo.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/es/about/" class="rollable">
+            <span class="roll"><span>sobre mí.</span><span aria-hidden="true">sobre mí.</span></span>
+          </a>
+        </li><li>
+          <a href="https://wellyington.github.io/es/" target="_blank" rel="noopener" class="rollable">
+            <span class="roll"><span>web principal.</span><span aria-hidden="true">web principal.</span></span>
+          </a>
+        </li></ul>
+    </nav>
+
+    <div class="menu-latest">
+      <p class="label">Últimas entradas</p><ol><li>
+          <a href="/journal/es/articles/sesiones-sin-reloj/" class="menu-entry">
+            <span class="mono dim">N.º 042</span>
+            <span>sesiones sin reloj<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/es/articles/primero-los-numeros/" class="menu-entry">
+            <span class="mono dim">N.º 041</span>
+            <span>primero, los números<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/es/articles/dos-idiomas-una-escuela/" class="menu-entry">
+            <span class="mono dim">N.º 040</span>
+            <span>dos idiomas, una escuela<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/es/articles/ven-a-jugar-quedate-a-comer/" class="menu-entry">
+            <span class="mono dim">N.º 039</span>
+            <span>ven a jugar, quédate a comer<span class="dot">.</span></span>
+          </a>
+        </li></ol></div>
+  </div>
+
+  <div class="menu-foot">
+    <nav class="lang-switch lang-switch--menu" aria-label="Idioma"><a href="/journal/en/articles/sessions-without-a-clock/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/sesiones-sin-reloj/" hreflang="es" lang="es" data-set-lang="es" aria-current="true" title="Español">ES</a><a href="/journal/pt/articles/sessoes-sem-relogio/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/seansy-bez-chasov/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/sitzungen-ohne-uhr/" hreflang="de" lang="de" data-set-lang="de" title="Deutsch">DE</a></nav>
+    <a class="label rollable" href="/journal/es/feed.xml"><span class="roll"><span>Feed RSS →</span><span aria-hidden="true">Feed RSS →</span></span></a>
+  </div>
+</div>
+
+
+  <main id="main" tabindex="-1">
+    <article class="entry">
+
+  <div class="rail entry-bar">
+    <a href="/journal/es/" class="entry-cell entry-back rollable"><span class="roll"><span>← diario</span><span aria-hidden="true">← diario</span></span></a>
+    <span class="entry-cell mono">N.º 042</span>
+    <span class="entry-cell label">100 días</span>
+    <time class="entry-cell" datetime="2026-12-31T10:00:00+01:00">31 de diciembre de 2026</time>
+    <span class="entry-cell">18 min de lectura</span>
+  </div>
+
+  <header class="rail entry-head">
+    <h1 class="entry-title">sesiones sin reloj<span class="dot">.</span></h1><p class="entry-lede">Día treinta y ocho de cien: una página de inicio para Héctor Amigo Fisioterapia en Estepona, una clínica privada donde cada sesión dura una hora como mínimo, con fibras de colores trenzadas a partir de su logotipo, cinco especialidades en cinco colores, precios a la vista, tres pasos para enero y un solo número al que llamar.</p></header>
+
+  <div class="rail entry-cover">
+    <div class="cover cover--lg"><img src="https://wellyington.github.io/images/journal/100-days-day-38/10-landscape.webp" alt="Portada del caso de estudio de la web de Héctor Amigo Fisioterapia: Design Challenge Day 38, Héctor Amigo Fisioterapia Estepona, un ordenador con cinco especialidades en cinco columnas de color, de Traumatológica a Osteopatía, y un móvil con las tarifas y bonos y un botón naranja de llamada." fetchpriority="high" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>N.º 042</span>
+</div>
+<p class="caption label">Día treinta y ocho. Una web para Héctor Amigo Fisioterapia.</p></div>
+
+  <div class="rail entry-grid">
+    <aside class="entry-aside" aria-label="en esta página.">
+      <div class="entry-aside-inner">
+        <nav class="toc" data-toc hidden>
+          <p class="label">en esta página.</p>
+          <ol data-toc-list></ol>
+        </nav>
+        <div class="share">
+          <p class="label">compartir.</p>
+          <button type="button" class="share-btn rollable" data-copy-link data-copied="copiado."><span class="roll"><span>copiar enlace</span><span aria-hidden="true">copiar enlace</span></span></button>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://x.com/intent/post?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fes%2Farticles%2Fsesiones-sin-reloj%2F&text=sesiones+sin+reloj"><span class="roll"><span>publicar en X</span><span aria-hidden="true">publicar en X</span></span></a>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fes%2Farticles%2Fsesiones-sin-reloj%2F"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="prose" data-prose>
+      <p>El 31 de diciembre publiqué la trigésima octava nota de esta serie, el reto que planteó Ramiah Trask: cien días, cien negocios, cien webs. El día uno fue un constructor familiar de la Marina Alta. <a href="https://wellyington.github.io/journal/es/articles/la-web-antes-del-si/">Esa página está aquí.</a> El día dos, un teatro de Málaga. <a href="https://wellyington.github.io/journal/es/articles/sitio-para-toda-la-temporada/">Esa está aquí.</a> El día tres, un restaurante familiar de Estepona. <a href="https://wellyington.github.io/journal/es/articles/un-sitio-en-la-mesa-larga/">Esa está aquí.</a> El día cuatro, una consultora inmobiliaria privada de Málaga. <a href="https://wellyington.github.io/journal/es/articles/criterio-antes-que-volumen/">Esa está aquí.</a> El día cinco, un restaurante de menús degustación en Motril. <a href="https://wellyington.github.io/journal/es/articles/tan-cuidada-como-la-cocina/">Esa está aquí.</a> El día seis, un asador de pollos de Estepona. <a href="https://wellyington.github.io/journal/es/articles/del-mostrador-a-la-comanda/">Esa está aquí.</a> El día siete, un hotel familiar en Kavos, Corfú. <a href="https://wellyington.github.io/journal/es/articles/la-misma-piscina-de-noche/">Esa está aquí.</a> El día ocho, tres casas en el centro histórico de Málaga. <a href="https://wellyington.github.io/journal/es/articles/tres-casas-una-sola-puerta/">Esa está aquí.</a> El día nueve, una agencia de modelos de Marbella y Londres. <a href="https://wellyington.github.io/journal/es/articles/que-hablen-las-fotografias/">Esa está aquí.</a> El día diez, un estudio de Pilates de Marbella. <a href="https://wellyington.github.io/journal/es/articles/calidad-antes-que-modas/">Esa está aquí.</a> El día once, una asistente virtual de Leeds. <a href="https://wellyington.github.io/journal/es/articles/cada-cosa-en-su-sitio/">Esa está aquí.</a> El día doce, un beach club de Estepona. <a href="https://wellyington.github.io/journal/es/articles/un-dia-entero-junto-al-mar/">Esa está aquí.</a> El día trece, una agencia creativa de Riad y Fujairah. <a href="https://wellyington.github.io/journal/es/articles/una-marca-en-movimiento/">Esa está aquí.</a> El día catorce, un instalador de aire acondicionado de Estepona. <a href="https://wellyington.github.io/journal/es/articles/disenar-el-aire/">Esa está aquí.</a> El día quince, un DJ de Málaga. <a href="https://wellyington.github.io/journal/es/articles/orden-en-la-mezcla/">Esa está aquí.</a> El día dieciséis, una boutique de chocolate belga en Marbella. <a href="https://wellyington.github.io/journal/es/articles/al-peso-a-mano/">Esa está aquí.</a> El día diecisiete, una inmobiliaria de São José dos Pinhais, en Brasil. <a href="https://wellyington.github.io/journal/es/articles/la-direccion-correcta/">Esa está aquí.</a> El día dieciocho, un servicio de chófer privado en Marbella. <a href="https://wellyington.github.io/journal/es/articles/llegar-sin-prisa/">Esa está aquí.</a> El día diecinueve, una pequeña tienda de ropa vaquera por encargo. <a href="https://wellyington.github.io/journal/es/articles/mucho-de-salvaje/">Esa está aquí.</a> El día veinte, un equipo de anfitriones que cuida nueve casas vacacionales entre Marbella y Estepona. <a href="https://wellyington.github.io/journal/es/articles/como-en-casa/">Esa está aquí.</a> El día veintiuno, una empresa que limpia edificios altos con drones. <a href="https://wellyington.github.io/journal/es/articles/sin-andamios/">Esa está aquí.</a> El día veintidós, un instalador solar de Fuengirola que no tenía web. <a href="https://wellyington.github.io/journal/es/articles/luz-solar-a-medida/">Esa está aquí.</a> El día veintitrés, un proveedor de elevadores y equipamiento de taller de Dandenong, en Australia. <a href="https://wellyington.github.io/journal/es/articles/talleres-que-no-paran/">Esa está aquí.</a> El día veinticuatro, una constructora familiar de Xàbia, en la Marina Alta. <a href="https://wellyington.github.io/journal/es/articles/construimos-tu-vision/">Esa está aquí.</a> El día veinticinco, un estudio de marca y web de St Helier, en Jersey. <a href="https://wellyington.github.io/journal/es/articles/marcas-que-se-quedan/">Esa está aquí.</a> El día veintiséis, un club underground en el casco antiguo de Málaga. <a href="https://wellyington.github.io/journal/es/articles/una-sala-oscura/">Esa está aquí.</a> El día veintisiete, una empresa de automoción de Lusaka, en Zambia. <a href="https://wellyington.github.io/journal/es/articles/moviendo-zambia/">Esa está aquí.</a> El día veintiocho, una autoridad pública que restaura un edificio emblemático en el Central District de Seattle. <a href="https://wellyington.github.io/journal/es/articles/construido-para-la-oportunidad/">Esa está aquí.</a> El día veintinueve, el ayuntamiento de la ciudad más oriental de Gran Bretaña. <a href="https://wellyington.github.io/journal/es/articles/los-primeros-en-ver-la-luz/">Esa está aquí.</a> El día treinta, una cafetería del puerto de Estepona conocida por su tarta de queso casera. <a href="https://wellyington.github.io/journal/es/articles/alrededor-de-la-vitrina/">Esa está aquí.</a> El día treinta y uno, una abogada de familia en Málaga, con un nudo que se deshace. <a href="https://wellyington.github.io/journal/es/articles/confianza-serena/">Esa está aquí.</a> El día treinta y dos, una clínica dental y estética de Estepona cuyo nombre significa luz. <a href="https://wellyington.github.io/journal/es/articles/kalea-significa-luz/">Esa está aquí.</a> El día treinta y tres, un hotel boutique en el centro de Estepona donde se reserva directamente con la casa. <a href="https://wellyington.github.io/journal/es/articles/reserva-con-la-casa/">Esa está aquí.</a> El día treinta y cuatro, un gimnasio de fuerza en Málaga donde nadie levanta solo. <a href="https://wellyington.github.io/journal/es/articles/nadie-levanta-solo/">Esa está aquí.</a> El día treinta y cinco, un club de tenis, pádel y pickleball en Forest Hills, donde vienes a jugar y te quedas a comer. <a href="https://wellyington.github.io/journal/es/articles/ven-a-jugar-quedate-a-comer/">Esa está aquí.</a> El día treinta y seis, una escuela de idiomas en el centro de Estepona, con una puerta para cada idioma. <a href="https://wellyington.github.io/journal/es/articles/dos-idiomas-una-escuela/">Esa está aquí.</a> El día treinta y siete, una autoescuela de Estepona y San Pedro que pone primero su porcentaje de aprobados. <a href="https://wellyington.github.io/journal/es/articles/primero-los-numeros/">Esa está aquí.</a></p>
+
+<p>Hoy, último día del año, el reto se queda en Estepona. Héctor Amigo es fisioterapeuta colegiado, con el número 3115, y su clínica, Amigo Fisioterapia Rehabilitación, está en la calle Alborán, en el Edificio Monterroso. Es una clínica privada, y su web actual está en <a href="https://www.fisioterapiaestepona.com/">fisioterapiaestepona.com</a>. También está en <a href="https://www.facebook.com/FisioterapiaEstepona">Facebook</a>.</p>
+
+<p>La web está aquí: <a href="https://wellyington.github.io/challenge/day38/">Héctor Amigo Fisioterapia, día treinta y ocho</a>. Es una propuesta de página de inicio, en español.</p>
+
+<h2 id="la-diferencia-es-el-tiempo">la diferencia es el tiempo</h2>
+
+<p>Cuando lo publiqué, escribí que su diferencia no es una máquina. Es el tiempo.</p>
+
+<p>Cada sesión en la clínica dura una hora como mínimo y, a partir de ahí, lo que necesite el tratamiento. No hay protocolo rígido, ni un paciente esperando en la puerta en el minuto cuarenta y cinco. Quien haya ido a fisioterapia sabe por qué importa. Las peores sesiones son aquellas en las que notas el reloj: unos minutos de manos, luego una máquina, y luego un «la semana que viene a la misma hora» con prisas.</p>
+
+<p>Esa es una diferencia real, y es de las que se pierden con facilidad en una web. No sale bien en las fotos. No cabe en un logotipo. Casi todas las webs de fisioterapia se parecen: una foto de una camilla, una lista de dolencias, un formulario de contacto. Si lo único que distingue a esta clínica es cuánto tiempo y con cuánto cuidado te trata, la página de inicio tiene que decirlo en unos tres segundos, antes de que alguien vuelva a los resultados de búsqueda.</p>
+
+<p>Y el momento también importa. Enero es el mes de las espaldas cargadas, los tirones y los propósitos que duelen. La gente busca fisioterapeuta en Estepona con el móvil, muchas veces con dolor, y quiere dos cosas: fiarse del sitio y llamar. Así que el encargo era corto: decir primero la diferencia, hacer imposible no ver el número y responder a las preguntas que frenan a la gente antes de llamar.</p>
+
+<p><img src="/images/journal/100-days-day-38/01-cover.webp" alt="Design Challenge Day 38: Héctor Amigo Fisioterapia, Hands-on care, Time to listen. Un ordenador y un móvil con el hero, Manos expertas. Sesiones sin reloj., fibras de colores trenzadas a la derecha del ordenador y en la parte baja del móvil, un botón naranja de llamada y la línea Héctor Amigo, fisioterapeuta colegiado nº 3115, con una tarjeta 60 min sobre una hora como mínimo por sesión." />
+<em>Día treinta y ocho: una clínica de fisioterapia en Estepona.</em></p>
+
+<h2 id="manos-expertas-sesiones-sin-reloj">manos expertas, sesiones sin reloj</h2>
+
+<p>La página se abre sobre un blanco cálido, con el titular en letras grandes y apretadas: manos expertas, sesiones sin reloj. Debajo, una frase: fisioterapia manual en Estepona, cada sesión dura una hora como mínimo y, a partir de ahí, lo que tu tratamiento necesite. Luego, el botón naranja que aparece en toda la página: llamar 952 79 01 80. Y una línea pequeña debajo que muchas clínicas olvidan: Héctor Amigo, fisioterapeuta colegiado nº 3115.</p>
+
+<p>A la derecha, en el ordenador, está lo único que se mueve en la página. El logotipo de la clínica es la palabra amigo junto a una mano dibujada como una maraña de líneas de colores, como si alguien la hubiera garabateado con cinco bolígrafos a la vez. Así que el hero dibuja algo parecido: unas sesenta fibras de colores, los del logotipo, trenzadas en un solo cordón largo que baja serpenteando por la derecha de la pantalla. Unas cuantas fibras sueltas se escapan y se enroscan en bucles, como la mano garabateada. Se dibujan solas en un par de segundos al abrirse la página, y al hacer scroll el trenzado se afloja y se hincha un poco, como un músculo que se relaja bajo las manos.</p>
+
+<p>En el móvil, el mismo trenzado cruza de lado la parte baja de la primera pantalla, con menos fibras.</p>
+
+<p>Es una escena pequeña de Three.js, y es pequeña a propósito. Se detiene cuando sale de la pantalla o la pestaña está oculta. Si el dispositivo pide menos movimiento, las fibras simplemente aparecen, ya dibujadas y quietas. En la publicación lo llamé un detalle sutil, y eso es lo que debe ser: algo que hace que la página se sienta de esta clínica y de ninguna otra, sin meterse entre alguien con dolor y el número de teléfono.</p>
+
+<p>Bajo el hero, cuatro datos cortos en fila. Una hora, como mínimo, en cada sesión. 100 % manual, si eliges el tratamiento exclusivamente manual. Cinco especialidades, de la lesión deportiva a la osteopatía. Y clínica privada, sin tiempos cerrados ni protocolos rígidos.</p>
+
+<p><img src="/images/journal/100-days-day-38/02-menu.webp" alt="El menú del móvil en dos teléfonos: un menú a pantalla completa con seis enlaces, Inicio, Nosotros, Especialidades, Promociones, Diario y Contacto, y un botón naranja de llamada abajo, y el pie azul marino con el logotipo claro, la dirección de la clínica en la calle Alborán, el teléfono, el correo y Facebook." />
+<em>Seis enlaces, y el teléfono siempre abajo.</em></p>
+
+<h2 id="sin-abusar-de-aparatología">sin abusar de aparatología</h2>
+
+<p>La siguiente sección, la de la clínica, pone junto al texto la mano garabateada del logotipo, dibujada en grande con sus líneas de colores, que se trazan solas al llegar a ella. Su título: sin abusar de aparatología.</p>
+
+<p>El primer párrafo lo dice en una línea: el masaje de fisioterapia es el sello de identidad de la clínica. Una máquina no nota dónde se resiste un músculo. Una mano con oficio, sí.</p>
+
+<p>Luego, tres ideas cortas, cada una con su título. Tu espalda no es la de al lado: dos personas pueden llegar con el mismo dolor lumbar y necesitar tratamientos distintos, por eso no se aplican protocolos rígidos, porque cada paciente es único y su tratamiento también. Antes de tratar, entender: te escuchan, te exploran a fondo y leen los informes y las pruebas que traigas, y el tratamiento sale de ese diagnóstico, nunca al revés. Y el tiempo lo marca el tratamiento: una sesión no tiene duración exacta, se reserva una hora como mínimo y se sigue lo que haga falta para trabajar bien.</p>
+
+<p>Al lado, una foto de Héctor tratando la muñeca de un paciente, con su nombre y su número de colegiado debajo. Y después de la sección, una foto ancha de dos manos trabajando la zona lumbar de un paciente, que dice lo mismo sin palabras.</p>
+
+<p>Esa sección es el «quiénes somos» de la clínica, y está escrita como una promesa, no como una biografía. Un paciente no necesita saber dónde estudió el fisioterapeuta antes de llamar. Necesita saber si le van a escuchar.</p>
+
+<p><img src="/images/journal/100-days-day-38/03-approach.webp" alt="El enfoque de la clínica en un ordenador y un móvil: fibras de colores con forma de mano junto al título Sin abusar de aparatología, la frase sobre la máquina que no nota dónde se resiste un músculo, y los párrafos Tu espalda no es la de al lado, Antes de tratar, entender y El tiempo lo marca el tratamiento, con una tarjeta Care sobre escuchar, explorar y luego tratar." />
+<em>Escuchar, explorar y luego tratar.</em></p>
+
+<h2 id="cinco-especialidades-las-mismas-manos">cinco especialidades, las mismas manos</h2>
+
+<p>La sección de especialidades es la parte más colorida de la página. Su título: cinco especialidades, las mismas manos. Y después, una línea honesta: estos son motivos de consulta frecuentes. Si no ves el tuyo, llama y pregúntanos.</p>
+
+<p>En el ordenador, la sección se convierte en cinco columnas altas, una al lado de otra, cada una en uno de los colores del logotipo. Azul marino para la traumatológica: dolor de espalda y lumbalgia, dolor de cuello, esguince de tobillo, contracturas, hernia discal y ciática. Naranja para la deportiva: lesión corriendo, tirón en el gimnasio, tendinitis, vendaje funcional y masaje antes o después de competir. Amarillo para la ortopédica: escoliosis, desequilibrios de la columna, pie plano y tortícolis. Verde claro para la reumatológica: artrosis, artritis, osteoporosis y dolor en las articulaciones. Y verde mar para la osteopatía: dolor vertebral, dolor de cabeza, vértigos y dolor de mandíbula.</p>
+
+<p>En el móvil, las columnas se apilan, un color tras otro, así que recorrerlas es como bajar por las fibras del logotipo.</p>
+
+<p>Puse motivos de consulta y no tratamientos técnicos a propósito. Nadie busca «valoración funcional de la columna lumbar». Busca «dolor de espalda». Quien repasa la columna amarilla buscando pie plano, o la naranja buscando una lesión corriendo, encuentra sus propias palabras y sabe que está en el sitio correcto.</p>
+
+<p><img src="/images/journal/100-days-day-38/04-specialties.webp" alt="Cinco especialidades en un móvil y un ordenador: cinco columnas de color, Traumatológica en azul marino, Deportiva en naranja, Ortopédica en amarillo, Reumatológica en verde claro y Osteopatía en verde mar, cada una con motivos de consulta frecuentes, y en el móvil las columnas apiladas con un botón naranja de llamada abajo, con una tarjeta 5 sobre los motivos de consulta." />
+<em>Cinco colores, del dolor de espalda a la osteopatía.</em></p>
+
+<h2 id="empieza-enero-sin-dolor">empieza enero sin dolor</h2>
+
+<p>Después, una sección para esta semana del año. Su título: empieza enero sin dolor. Y debajo, tres imágenes cortas que casi todo el mundo reconocerá: el primer entrenamiento después de meses, la espalda que cargó con toda la Navidad, y el propósito de no dejarlo otro año más.</p>
+
+<p>Bajo el título corre una sola fibra verde, enredada en bucles al principio y estirándose en una línea tranquila al final, que es más o menos a lo que se dedica la clínica.</p>
+
+<p>Luego, tres pasos. Uno: llama y cuéntanos qué te duele, desde cuándo, cómo empezó y qué te impide hacer, y con eso ya podemos darte cita. Dos: exploración y diagnóstico, en la primera sesión, así que trae los informes y las pruebas que tengas. Tres: tratamiento manual, el tiempo que necesites, sin otra cita pisándote los talones. Y otra vez el botón naranja.</p>
+
+<p>Esa tercera línea es la que más me gusta de la página. Convierte «sesiones sin reloj» de eslogan en algo que puedes imaginar: tumbado en la camilla, y nadie mirando hacia la puerta.</p>
+
+<p><img src="/images/journal/100-days-day-38/05-january.webp" alt="Empieza enero sin dolor en un ordenador y un móvil: el título, la frase sobre el primer entrenamiento después de meses y la espalda que cargó con la Navidad, una fibra verde que empieza en bucles y termina recta, y tres pasos, llama y cuéntanos qué te duele, exploración y diagnóstico, y tratamiento manual, con un botón naranja de llamada, y una tarjeta 1–3 sobre llamar, explorar y tratar." />
+<em>Tres pasos, y una fibra que se estira.</em></p>
+
+<h2 id="precios-antes-de-la-cita">precios antes de la cita</h2>
+
+<p>La siguiente sección es azul marino, y hace algo que la autoescuela del día anterior no hacía: enseña los precios. Tarifas y bonos: puedes venir a una sesión suelta o con un bono de cinco o diez, y con el bono cada sesión te sale más barata.</p>
+
+<p>Hay dos tratamientos, cada uno con tres precios. El tratamiento individual: una sesión, 50 €; bono de cinco, 230 €, que sale a 46 € por sesión; y bono de diez, 440 €, a 44 € la sesión. El tratamiento exclusivamente manual: una sesión, 65 €; bono de cinco, 310 €, a 62 € la sesión; y bono de diez, 590 €, a 59 € la sesión.</p>
+
+<p>Sobre cada precio, un pequeño muelle verde o naranja dibujado como las fibras del logotipo: un bucle para una sesión, cinco para el bono de cinco, diez para el de diez. En el ordenador van uno al lado del otro, así que se comparan los dos tratamientos de un vistazo. En el móvil se apilan, con el precio por sesión escrito debajo de cada bono.</p>
+
+<p>Y una línea al final para quien no sepa cuál elegir: llama, cuéntanos qué te duele y te orientamos.</p>
+
+<p>La fisioterapia es algo que la gente paga de su bolsillo, y la pregunta «¿cuánto cuesta?» es muchas veces la que frena la llamada. Poner los precios a la vista, con el precio por sesión ya calculado, quita esa pregunta de en medio antes de que nadie la haga.</p>
+
+<p><img src="/images/journal/100-days-day-38/06-prices.webp" alt="Tarifas y bonos en un móvil y un ordenador, sobre azul marino: el tratamiento individual a 50 € la sesión, 230 € el bono de cinco y 440 € el de diez, y el exclusivamente manual a 65 €, 310 € el de cinco y 590 € el de diez, cada uno con pequeños bucles encima y el precio por sesión debajo, con una tarjeta 50 € sobre el precio de partida por sesión." />
+<em>Dos tratamientos, tres precios cada uno y el precio por sesión ya calculado.</em></p>
+
+<h2 id="el-diario">el diario</h2>
+
+<p>El diario tiene tres artículos para empezar, cada uno en un panel de lectura sobre la página.</p>
+
+<p>¿Cuánto dura una sesión de fisioterapia de verdad? Aquí, una hora como mínimo, y la respuesta larga es que depende de lo que se encuentre. En una sesión hay varias tareas, y ninguna conviene hacerla con prisa: preguntar qué ha cambiado desde la última vez, explorar la zona y las que trabajan con ella, tratar con las manos, comprobar cómo responde el tejido y ajustar, y explicarte qué puedes hacer en casa. Una contractura reciente y una espalda que lleva años compensando no piden el mismo trabajo, y si el tiempo está cerrado de antemano, es el tratamiento el que se adapta al reloj. Y un consejo práctico: conviene venir sin un compromiso pegado a la cita, y si ese día tienes un límite, dilo al llamar.</p>
+
+<p>Contractura o lesión: cómo distinguirlas. Las dos duelen y las dos limitan. Una contractura suele llegar poco a poco, después de un esfuerzo, una mala postura o muchas horas sentado, y la zona se nota dura y cargada. Un pinchazo repentino en pleno gesto, un chasquido, hinchazón, un hematoma o no poder apoyar hacen pensar en otra cosa, como una rotura de fibras o un esguince, y eso significa parar y pedir que te exploren. El artículo enumera también las señales que piden ir al médico o a urgencias sin esperar, y deja claro que nada de esto sustituye a una exploración.</p>
+
+<p>Volver a entrenar en enero sin romperte. El problema de enero, dice el artículo, no suele ser entrenar. Es entrenar el día 7 como si noviembre hubiera sido ayer. Empieza por debajo de lo que crees, sube una sola cosa cada vez, deja descanso entre los entrenamientos que cargan la misma zona y aprende a distinguir las agujetas, que se van en pocos días, de un dolor localizado que vuelve siempre con el mismo gesto.</p>
+
+<p>Cada uno termina con el botón de llamada. Son cortos, útiles y están escritos para alguien que todavía no sabe si necesita llamar.</p>
+
+<p><img src="/images/journal/100-days-day-38/07-journal.webp" alt="El diario en un ordenador y un móvil: tres artículos, ¿Cuánto dura una sesión de fisioterapia de verdad?, Contractura o lesión: cómo distinguirlas y Volver a entrenar en enero sin romperte, cada uno con su foto, y en el móvil el artículo de la contractura abierto en un panel de lectura, con las secciones Suele parecer una contractura, Puede ser otra cosa y Cuándo ir al médico sin esperar." />
+<em>Tres artículos para quien aún no sabe si llamar.</em></p>
+
+<h2 id="preguntas-antes-de-venir">preguntas antes de venir</h2>
+
+<p>Luego, seis preguntas, con la primera ya abierta. ¿Cuánto dura la sesión? Una hora como mínimo, sin duración exacta. ¿Cuánto cuesta una sesión? 50 € el tratamiento individual y 65 € el exclusivamente manual, con un enlace a las tarifas. ¿Necesito traer informes o pruebas? Si los tienes, sí: radiografías, resonancias e informes médicos ayudan al diagnóstico, y si no tienes ninguno, se empieza por la exploración. ¿Trabajáis con seguros? Es una clínica íntegramente privada: llama y te informan. ¿Dónde estáis? En la calle Alborán 5, Edificio Monterroso, Local 3, en Estepona, con un enlace a Google Maps. Y ¿cómo pido cita? Por teléfono, contando qué te duele, o, si no puedes llamar ahora, desde el formulario.</p>
+
+<p>La respuesta de los seguros es la honesta. Una clínica privada que no trabaja con aseguradoras podría callárselo y esperar a que nadie pregunte. Decirlo claro ahorra a las dos partes una llamada perdida.</p>
+
+<p><img src="/images/journal/100-days-day-38/08-faq.webp" alt="Preguntas antes de venir en un ordenador y un móvil: seis preguntas, cuánto dura la sesión, cuánto cuesta, si hay que traer informes o pruebas, si trabajan con seguros, dónde están y cómo pedir cita, con la primera respuesta abierta, y un botón naranja de llamada abajo en el móvil, con una tarjeta 6 sobre las preguntas frecuentes." />
+<em>Seis respuestas, incluida la de los seguros.</em></p>
+
+<h2 id="una-llamada-o-que-te-llamen">una llamada, o que te llamen</h2>
+
+<p>La sección de contacto es del naranja de la clínica, y es casi toda número de teléfono. ¿Qué te duele? Y luego el número, todo lo grande que permite la página: 952 79 01 80. En el móvil, al tocarlo, llama.</p>
+
+<p>Debajo, para quien no pueda llamar ahora: ¿prefieres que te llamemos? Tres campos: nombre, teléfono, y qué te duele y desde cuándo. Una casilla para aceptar que la clínica use estos datos, incluido lo que cuentas de tu salud, solo para responderte. Y un botón: preparar el correo. Abre tu aplicación de correo con el mensaje ya escrito y dirigido a la clínica, así que solo tienes que enviarlo. Si tu correo no se abre, la página te ofrece copiar el mensaje para pegarlo donde quieras.</p>
+
+<p>La clínica ya trabaja por teléfono y por correo, así que el formulario simplemente le pasa el mensaje al correo, y la página no guarda nada.</p>
+
+<p>Junto al formulario, una foto del escaparate de la clínica con el logotipo en el cristal, la dirección en el Edificio Monterroso, un enlace para llegar y el correo. Debajo, el pie azul marino con la versión clara del logotipo, una línea sobre la clínica, otra vez el número de colegiado de Héctor, los enlaces de la página, la dirección, el teléfono, el correo, Facebook y website by Wellyington.</p>
+
+<p>En el móvil, el botón naranja de llamada se queda abajo de la pantalla durante toda la página, y se aparta cuando ya hay otro botón de llamada a la vista, para que nunca haya dos a la vez.</p>
+
+<p><img src="/images/journal/100-days-day-38/09-contact.webp" alt="Una llamada, o que te llamen, en un móvil y dos ordenadores: la sección de contacto naranja con el título ¿Qué te duele?, el teléfono 952 79 01 80 en letras enormes, un formulario para que te llamen con nombre, teléfono y qué te duele, un botón Preparar el correo, una foto del escaparate de la clínica con la dirección y el correo, y el pie oscuro con el logotipo, los enlaces de la página, la dirección y los datos para pedir cita." />
+<em>El número, todo lo grande que permite la página.</em></p>
+
+<h2 id="los-detalles">los detalles</h2>
+
+<p>Los colores son los del logotipo, los cinco: azul marino, naranja, amarillo girasol, un verde claro y un verde mar, sobre blanco cálido. Son los colores de las fibras, de las especialidades y de los bucles sobre los precios, así que toda la página se lee como una sola cosa dibujada a mano. La tipografía es Alegreya Sans de principio a fin, gruesa en los títulos y más suave en el texto, y se sirve desde la propia web.</p>
+
+<p>El texto sube suavemente a su sitio al hacer scroll, y el scroll con la rueda del ratón tiene un poco de peso. En el móvil, el menú cubre toda la pantalla, con seis enlaces grandes y el botón de llamada abajo, y la página de detrás no se puede tocar hasta que se cierra. Si el dispositivo pide menos movimiento, todo eso se queda fuera.</p>
+
+<p>A principios de mes, en una broma larga titulada <a href="https://wellyington.github.io/journal/es/articles/toda-web-empieza-con-un-cubo/">toda web empieza con un cubo</a>, escribí que el 3D en una web siempre tiene que cumplir una función. Aquí la función es pequeña: convertir la mano garabateada del logotipo en algo que se mueve como una fibra muscular, y luego quitarse de en medio.</p>
+
+<h2 id="qué-es-la-web-y-qué-viene-después">qué es la web y qué viene después</h2>
+
+<p>El enfoque, las especialidades, las tarifas, los bonos, la dirección, el teléfono, el correo, el número de colegiado, la página de Facebook y las fotos de Héctor y de la clínica son de la clínica. La información de salud del diario es general, y los artículos lo dicen. No he añadido reseñas, puntuaciones, número de pacientes ni promesas de resultados.</p>
+
+<p>No tengo cifras de visitas, llamadas ni citas, y no voy a inventarlas. Esto es una propuesta de página de inicio, no la web oficial de la clínica. Para terminarla, los siguientes pasos serían: revisar con Héctor cada línea, cada precio y cada foto; revisar con él los artículos del diario, porque hablan de salud; añadir el aviso legal, la política de privacidad y el aviso de cookies, que importan todavía más cuando un formulario pregunta por la salud de alguien; dar a cada especialidad su propia página, para que cada una se pueda encontrar por separado; y ponerla en el dominio de la clínica antes de la primera semana de enero. Si tienes una clínica y te preguntas por qué tu web no te trae los pacientes que debería, hace tiempo escribí <a href="https://wellyington.github.io/journal/es/articles/por-que-tu-web-no-consigue-clientes/">diez razones</a>, y casi todas valen también para clínicas.</p>
+
+<h2 id="treinta-y-ocho-hechas">treinta y ocho hechas</h2>
+
+<p>Cuando lo publiqué escribí que aparecer en Google cuando alguien busca «fisioterapeuta en Estepona» lo cambia todo. Aparecer es solo la mitad. La otra mitad es lo que ve al llegar: si la página le dice en tres segundos por qué esta clínica es distinta, y si llamar está a un toque.</p>
+
+<p>Esta lo dice con el titular, lo enseña con las fibras, lo demuestra con los precios y luego pone el número todo lo grande que da.</p>
+
+<p>Es la última nota de 2026. Soy diseñador web en Estepona, en la Costa del Sol, y diseño y construyo webs para negocios de España y otros países, también algunos a pocos pasos de la calle Alborán. Si esto se parece a tu negocio, escríbeme desde <a href="https://wellyington.github.io/es/">la web principal</a>. Cuéntame a qué te dedicas y dónde, y te contestaré en un lenguaje claro. La web está <a href="https://wellyington.github.io/challenge/day38/">aquí</a> y la web actual de la clínica, <a href="https://www.fisioterapiaestepona.com/">aquí</a>. Treinta y ocho hechas, quedan sesenta y dos. Día treinta y nueve: ¿quién es el siguiente?</p>
+
+      <p class="fin" aria-label="Fin de la entrada">fin.</p>
+    </div>
+  </div><div class="rail entry-tags">
+    <span class="label">archivado en</span>
+    <ul class="chips"><li>100 días</li><li>caso de estudio</li><li>fisioterapia</li><li>diseño web</li><li>Three.js</li></ul>
+  </div><nav class="rail pager" aria-label="más entradas."><a class="pager-cell rollable" href="/journal/es/articles/primero-los-numeros/">
+      <span class="label">← anterior</span>
+      <span class="pager-title">primero, los números<span class="dot">.</span></span>
+    </a><span class="pager-cell pager-cell--next pager-cell--empty"><span class="label">la última entrada.</span></span></nav>
+</article><section class="section section--last" aria-labelledby="more-title">
+  <div class="rail section-head">
+    <span class="label">Sigue leyendo</span>
+    <h2 id="more-title" class="h-section">más entradas.</h2>
+  </div>
+  <div class="rail">
+    <ul class="cards"><li class="card"><a href="/journal/es/articles/primero-los-numeros/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-37/10-landscape.webp" alt="Portada del caso de estudio de la web de Autoescuela Valenciana: Design Challenge Day 37, See you on the road, un ordenador con la sección roja del diario y tres artículos marcados con señales de tráfico, 30, 17 y una L, y un móvil con el menú rojo a pantalla completa abierto." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>N.º 041</span>
+</div>
+<span class="label">100 días · 30.12.26</span><span class="card-title">primero, los números<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/es/articles/dos-idiomas-una-escuela/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-36/10-landscape.webp" alt="Portada del caso de estudio de la web de Estepona Language School: Design Challenge Day 36, Two languages, One school, un ordenador con un hero azul marino, una foto de estudiantes conversando en un aula y dos hilos entrelazados en azul cielo y amarillo, y un móvil con el menú azul marino a pantalla completa abierto." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>N.º 040</span>
+</div>
+<span class="label">100 días · 28.12.26</span><span class="card-title">dos idiomas, una escuela<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/es/articles/ven-a-jugar-quedate-a-comer/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-35/10-landscape.webp" alt="Portada del caso de estudio de la web del Club de Tenis y Pádel Estepona: Design Challenge Day 35, 20 courts, Since 1988, un ordenador con un hero rojo arcilla y una pista de tenis dibujada en líneas blancas con una bola amarilla en el aire, y un móvil con el menú terracota abierto y un selector de español e inglés." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>N.º 039</span>
+</div>
+<span class="label">100 días · 27.12.26</span><span class="card-title">ven a jugar, quédate a comer<span class="dot">.</span></span></a></li></ul>
+  </div>
+</section>
+  </main>
+
+  <footer class="foot"><div class="foot-banner">
+    <img src="/images/footer-city.webp" alt="" loading="lazy" decoding="async">
+    <p class="label">Independiente por diseño · Escrito en público</p>
+  </div><nav class="foot-nav" aria-label="Footer"><a href="/journal/es/" class="rollable"><span class="roll"><span>diario</span><span aria-hidden="true">diario</span></span>
+    </a><a href="/journal/es/archive/" class="rollable"><span class="roll"><span>archivo</span><span aria-hidden="true">archivo</span></span>
+    </a><a href="/journal/es/about/" class="rollable"><span class="roll"><span>sobre mí</span><span aria-hidden="true">sobre mí</span></span>
+    </a><a href="https://wellyington.github.io/es/" target="_blank" rel="noopener" class="rollable"><span class="roll"><span>web principal</span><span aria-hidden="true">web principal</span></span>
+    </a></nav>
+
+  <div class="rail rail--light">
+    <div class="foot-cols">
+      <div class="foot-col">
+        <p class="label">en otros sitios</p>
+        <ul class="foot-social"><li><a href="https://x.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>X</span><span aria-hidden="true">X</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://instagram.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>Instagram</span><span aria-hidden="true">Instagram</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://www.linkedin.com/in/wellyington/" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="/journal/es/feed.xml" class="rollable"><span class="roll"><span>RSS</span><span aria-hidden="true">RSS</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-col--right">
+        <p class="label">escríbeme</p>
+        <a class="foot-mail" href="mailto:welly.almeida@gmail.com">welly.almeida@gmail.com</a>
+        <p class="foot-small">Leo todas las respuestas. Todas.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="wordmark-xl" aria-hidden="true">Wellyington</p><nav class="foot-legal" aria-label="Legal">
+    <a href="/es/privacidad/">Privacidad</a>
+    <a href="/es/cookies/">Cookies</a>
+    <a href="/es/aviso-legal/">Aviso legal</a>
+    <a href="#" data-cookie-settings>Configurar cookies</a>
+  </nav>
+
+  <div class="foot-colophon">
+    <span>© 2026 Wellyington</span>
+    <span>Compuesto en Space Grotesk · Hecho con Jekyll</span>
+    <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
+  </div>
+</footer>
+
+
+  <div class="hover-peek" aria-hidden="true" data-peek><img alt=""></div>
+  <script src="/journal/assets/js/journal.js" defer></script>
+</body>
+</html>
