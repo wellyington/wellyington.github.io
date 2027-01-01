@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="google-site-verification" content="ptOX4Nblk0HEPAUqhB0MfkWI-QZh4OxOJSxmOHCPCws">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17484d">
+<script>
+  /* Set the theme before first paint — no flash. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("journal-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/journal/assets/css/journal.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="describedby" type="text/markdown" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Wellyington — Журнал" href="/journal/ru/feed.xml">
+<link rel="alternate" hreflang="en" href="https://wellyington.github.io/journal/en/articles/a-number-to-call-at-any-hour/">
+<link rel="alternate" hreflang="x-default" href="https://wellyington.github.io/journal/en/articles/a-number-to-call-at-any-hour/">
+<link rel="alternate" hreflang="es" href="https://wellyington.github.io/journal/es/articles/un-numero-a-cualquier-hora/">
+<link rel="alternate" hreflang="pt-BR" href="https://wellyington.github.io/journal/pt/articles/um-numero-a-qualquer-hora/">
+<link rel="alternate" hreflang="ru" href="https://wellyington.github.io/journal/ru/articles/nomer-v-lyuboy-chas/">
+<link rel="alternate" hreflang="de" href="https://wellyington.github.io/journal/de/articles/eine-nummer-zu-jeder-stunde/">
+<script src="/js/consent.js" data-ga="G-4XBY16BPLY" data-bg="rgb(var(--fg))" data-fg="rgb(var(--bg))" defer></script>
+<title>Сайт ветклиники в Гибралтаре с круглосуточной экстренной линией: Gibraltar Veterinary Clinic · Wellyington</title>
+<meta name="description" content="Главная страница на английском, написанная вручную для Gibraltar Veterinary Clinic: экстренная линия всегда на экране, живой статус работы клиник Rosia и ICC...">
+<meta name="keywords" content="сайт ветеринара в Гибралтаре, дизайн сайта ветеринарной клиники, сайт ветклиники с круглосуточной экстренной линией, живые часы работы на сайте, сайт ветклиники с двумя филиалами, сайт передержки для собак и кошек, поездка с питомцем из Гибралтара в Великобританию, линия сердцебиения на Three.js, веб-дизайнер для клиник в Гибралтаре и на Коста-дель-Соль, челлендж 100 дней 100 сайтов">
+<meta name="author" content="Wellyington">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://wellyington.github.io/journal/ru/articles/nomer-v-lyuboy-chas/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wellyington — Журнал">
+<meta property="og:title" content="Сайт ветклиники в Гибралтаре с круглосуточной экстренной линией: Gibraltar Veterinary Clinic">
+<meta property="og:description" content="Главная страница на английском, написанная вручную для Gibraltar Veterinary Clinic: экстренная линия всегда на экране, живой статус работы клиник Rosia и ICC...">
+<meta property="og:url" content="https://wellyington.github.io/journal/ru/articles/nomer-v-lyuboy-chas/">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:image" content="https://wellyington.github.io/images/journal/100-days-day-39/10-landscape.webp">
+<meta property="og:image:alt" content="Обложка кейса сайта Gibraltar Veterinary Clinic: Design Challenge Day 39, Care for every pet, компьютер со списком того, что взять для передержки кошки, из журнала, и телефон с коралловой полосой экстренной помощи и открытым меню цвета морской волны на весь экран.">
+<meta property="article:published_time" content="2027-01-01T11:00:00+01:00">
+<meta property="article:modified_time" content="2027-01-01T11:00:00+01:00">
+<meta property="article:author" content="https://wellyington.github.io/">
+<meta property="article:section" content="100 дней">
+<meta property="article:tag" content="сайт ветеринара в Гибралтаре">
+<meta property="article:tag" content="дизайн сайта ветеринарной клиники">
+<meta property="article:tag" content="сайт ветклиники с круглосуточной экстренной линией">
+<meta property="article:tag" content="живые часы работы на сайте">
+<meta property="article:tag" content="сайт ветклиники с двумя филиалами">
+<meta property="article:tag" content="сайт передержки для собак и кошек">
+<meta property="article:tag" content="поездка с питомцем из Гибралтара в Великобританию">
+<meta property="article:tag" content="линия сердцебиения на Three.js">
+<meta property="article:tag" content="веб-дизайнер для клиник в Гибралтаре и на Коста-дель-Соль">
+<meta property="article:tag" content="челлендж 100 дней 100 сайтов">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Сайт ветклиники в Гибралтаре с круглосуточной экстренной линией: Gibraltar Veterinary Clinic">
+<meta name="twitter:description" content="Главная страница на английском, написанная вручную для Gibraltar Veterinary Clinic: экстренная линия всегда на экране, живой статус работы клиник Rosia и ICC...">
+<meta name="twitter:image" content="https://wellyington.github.io/images/journal/100-days-day-39/10-landscape.webp">
+<meta name="twitter:image:alt" content="Обложка кейса сайта Gibraltar Veterinary Clinic: Design Challenge Day 39, Care for every pet, компьютер со списком того, что взять для передержки кошки, из журнала, и телефон с коралловой полосой экстренной помощи и открытым меню цвета морской волны на весь экран.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://wellyington.github.io/journal/ru/articles/nomer-v-lyuboy-chas/#article",
+      "url": "https://wellyington.github.io/journal/ru/articles/nomer-v-lyuboy-chas/",
+      "mainEntityOfPage": "https://wellyington.github.io/journal/ru/articles/nomer-v-lyuboy-chas/",
+      "headline": "Сайт ветклиники в Гибралтаре с круглосуточной экстренной линией: Gibraltar Veterinary Clinic",
+      "alternativeHeadline": "номер, по которому можно позвонить в любой час",
+      "description": "Главная страница на английском, написанная вручную для Gibraltar Veterinary Clinic: экстренная линия всегда на экране, живой статус работы клиник Rosia и ICC...",
+      "inLanguage": "ru",
+      "datePublished": "2027-01-01T11:00:00+01:00",
+      "dateModified": "2027-01-01T11:00:00+01:00",
+      "articleSection": "100 дней",
+      "keywords": "сайт ветеринара в Гибралтаре, дизайн сайта ветеринарной клиники, сайт ветклиники с круглосуточной экстренной линией, живые часы работы на сайте, сайт ветклиники с двумя филиалами, сайт передержки для собак и кошек, поездка с питомцем из Гибралтара в Великобританию, линия сердцебиения на Three.js, веб-дизайнер для клиник в Гибралтаре и на Коста-дель-Соль, челлендж 100 дней 100 сайтов",
+      "image": { "@type": "ImageObject", "url": "https://wellyington.github.io/images/journal/100-days-day-39/10-landscape.webp", "caption": "Обложка кейса сайта Gibraltar Veterinary Clinic: Design Challenge Day 39, Care for every pet, компьютер со списком того, что взять для передержки кошки, из журнала, и телефон с коралловой полосой экстренной помощи и открытым меню цвета морской волны на весь экран." },
+      "about": {
+        "@type": "VeterinaryCare",
+        "name": "Gibraltar Veterinary Clinic", "url": "https://www.gibvet.com/", "address": { "@type": "PostalAddress", "addressLocality": "Gibraltar", "addressCountry": "GI" }
+      },
+      "isPartOf": { "@type": "CreativeWorkSeries", "name": "100 дней", "url": "https://wellyington.github.io/journal/ru/" },
+      "author": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" },
+      "publisher": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Журнал", "item": "https://wellyington.github.io/journal/ru/" },
+        { "@type": "ListItem", "position": 2, "name": "номер, по которому можно позвонить в любой час", "item": "https://wellyington.github.io/journal/ru/articles/nomer-v-lyuboy-chas/" }
+      ]
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body class="layout-article">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <div class="grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="bar" data-header>
+  <a href="/journal/ru/" class="bar-cell bar-brand" aria-label="Wellyington Журнал">
+    <span class="wordmark">Wellyington</span>
+    <span class="wordmark-dot" aria-hidden="true"></span>
+    <span class="bar-kicker">/ журнал</span>
+  </a>
+
+  <div class="bar-cell bar-ticker">
+    <p class="sr-only">Местное время и над чем я сейчас работаю.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" data-marquee><span class="tick tick--home">
+          <span>Estepona</span>
+          <span class="mono" data-clock="Europe/Madrid">--:--:--</span>
+          <span class="dim">CET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>London</span>
+          <span class="mono" data-clock="Europe/London">--:--:--</span>
+          <span class="dim">GMT</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>New York</span>
+          <span class="mono" data-clock="America/New_York">--:--:--</span>
+          <span class="dim">ET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>Dubai</span>
+          <span class="mono" data-clock="Asia/Dubai">--:--:--</span>
+          <span class="dim">GST</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Пишу</span><span>заметки о маленьких запусках</span></span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Слушаю</span><span>Wellyington — студийные черновики</span></span>
+        <span class="tick-sep">/</span></div>
+    </div>
+  </div>
+
+  <nav class="bar-cell lang-switch" aria-label="Язык">
+    <a href="/journal/en/articles/a-number-to-call-at-any-hour/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/un-numero-a-cualquier-hora/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/um-numero-a-qualquer-hora/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/nomer-v-lyuboy-chas/" hreflang="ru" lang="ru" data-set-lang="ru" aria-current="true" title="Русский">RU</a><a href="/journal/de/articles/eine-nummer-zu-jeder-stunde/" hreflang="de" lang="de" data-set-lang="de" title="Deutsch">DE</a>
+  </nav>
+
+  <button type="button" class="bar-cell theme-toggle" data-theme-toggle aria-pressed="false"
+          aria-label="Включить тёмную тему" data-label-dark="Включить тёмную тему" data-label-light="Включить светлую тему">
+    <span class="roll label"><span class="theme-word" data-light="Светлая" data-dark="Тёмная"></span><span class="theme-word" data-light="Светлая" data-dark="Тёмная" aria-hidden="true"></span></span>
+    <span class="theme-square" aria-hidden="true"><span></span></span>
+  </button><span class="progress" aria-hidden="true"><span data-progress></span></span></header>
+
+<button type="button" class="menu-btn" data-menu-btn aria-label="Открыть меню" data-label-open="Открыть меню" data-label-close="Закрыть меню" aria-expanded="false" aria-controls="menu">
+  <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+</button>
+
+  <div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Навигация" aria-hidden="true" inert data-menu>
+  <div class="menu-grid">
+    <nav aria-label="Навигация">
+      <p class="label">Навигация</p>
+      <ul class="menu-links"><li>
+          <a href="/journal/ru/" class="rollable">
+            <span class="roll"><span>журнал.</span><span aria-hidden="true">журнал.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/archive/" class="rollable">
+            <span class="roll"><span>архив.</span><span aria-hidden="true">архив.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/about/" class="rollable">
+            <span class="roll"><span>обо мне.</span><span aria-hidden="true">обо мне.</span></span>
+          </a>
+        </li><li>
+          <a href="https://wellyington.github.io/ru/" target="_blank" rel="noopener" class="rollable">
+            <span class="roll"><span>основной сайт.</span><span aria-hidden="true">основной сайт.</span></span>
+          </a>
+        </li></ul>
+    </nav>
+
+    <div class="menu-latest">
+      <p class="label">Последние записи</p><ol><li>
+          <a href="/journal/ru/articles/nomer-v-lyuboy-chas/" class="menu-entry">
+            <span class="mono dim">№ 043</span>
+            <span>номер, по которому можно позвонить в любой час<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/articles/seansy-bez-chasov/" class="menu-entry">
+            <span class="mono dim">№ 042</span>
+            <span>сеансы без часов<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/articles/snachala-tsifry/" class="menu-entry">
+            <span class="mono dim">№ 041</span>
+            <span>сначала цифры<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/ru/articles/dva-yazyka-odna-shkola/" class="menu-entry">
+            <span class="mono dim">№ 040</span>
+            <span>два языка, одна школа<span class="dot">.</span></span>
+          </a>
+        </li></ol></div>
+  </div>
+
+  <div class="menu-foot">
+    <nav class="lang-switch lang-switch--menu" aria-label="Язык"><a href="/journal/en/articles/a-number-to-call-at-any-hour/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/un-numero-a-cualquier-hora/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/um-numero-a-qualquer-hora/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/nomer-v-lyuboy-chas/" hreflang="ru" lang="ru" data-set-lang="ru" aria-current="true" title="Русский">RU</a><a href="/journal/de/articles/eine-nummer-zu-jeder-stunde/" hreflang="de" lang="de" data-set-lang="de" title="Deutsch">DE</a></nav>
+    <a class="label rollable" href="/journal/ru/feed.xml"><span class="roll"><span>RSS-лента →</span><span aria-hidden="true">RSS-лента →</span></span></a>
+  </div>
+</div>
+
+
+  <main id="main" tabindex="-1">
+    <article class="entry">
+
+  <div class="rail entry-bar">
+    <a href="/journal/ru/" class="entry-cell entry-back rollable"><span class="roll"><span>← журнал</span><span aria-hidden="true">← журнал</span></span></a>
+    <span class="entry-cell mono">№ 043</span>
+    <span class="entry-cell label">100 дней</span>
+    <time class="entry-cell" datetime="2027-01-01T11:00:00+01:00">1 января 2027</time>
+    <span class="entry-cell">15 мин чтения</span>
+  </div>
+
+  <header class="rail entry-head">
+    <h1 class="entry-title">номер, по которому можно позвонить в любой час<span class="dot">.</span></h1><p class="entry-lede">День тридцать девятый из ста и первый в 2027 году: главная страница для Gibraltar Veterinary Clinic — с номером экстренной помощи всегда на экране, живым статусом, который знает, который час в Гибралтаре, линией сердцебиения, январскими основами для новых питомцев, передержкой с ветеринаром под рукой и правилами поездки в Великобританию в правильном порядке.</p></header>
+
+  <div class="rail entry-cover">
+    <div class="cover cover--lg"><img src="https://wellyington.github.io/images/journal/100-days-day-39/10-landscape.webp" alt="Обложка кейса сайта Gibraltar Veterinary Clinic: Design Challenge Day 39, Care for every pet, компьютер со списком того, что взять для передержки кошки, из журнала, и телефон с коралловой полосой экстренной помощи и открытым меню цвета морской волны на весь экран." fetchpriority="high" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 043</span>
+</div>
+<p class="caption label">День тридцать девятый. Сайт для Gibraltar Veterinary Clinic.</p></div>
+
+  <div class="rail entry-grid">
+    <aside class="entry-aside" aria-label="на этой странице.">
+      <div class="entry-aside-inner">
+        <nav class="toc" data-toc hidden>
+          <p class="label">на этой странице.</p>
+          <ol data-toc-list></ol>
+        </nav>
+        <div class="share">
+          <p class="label">поделиться.</p>
+          <button type="button" class="share-btn rollable" data-copy-link data-copied="скопировано."><span class="roll"><span>скопировать ссылку</span><span aria-hidden="true">скопировать ссылку</span></span></button>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://x.com/intent/post?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fru%2Farticles%2Fnomer-v-lyuboy-chas%2F&text=%D0%BD%D0%BE%D0%BC%D0%B5%D1%80%2C+%D0%BF%D0%BE+%D0%BA%D0%BE%D1%82%D0%BE%D1%80%D0%BE%D0%BC%D1%83+%D0%BC%D0%BE%D0%B6%D0%BD%D0%BE+%D0%BF%D0%BE%D0%B7%D0%B2%D0%BE%D0%BD%D0%B8%D1%82%D1%8C+%D0%B2+%D0%BB%D1%8E%D0%B1%D0%BE%D0%B9+%D1%87%D0%B0%D1%81"><span class="roll"><span>опубликовать в X</span><span aria-hidden="true">опубликовать в X</span></span></a>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fru%2Farticles%2Fnomer-v-lyuboy-chas%2F"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="prose" data-prose>
+      <p>1 января я опубликовал тридцать девятую заметку этой серии — челленджа, который придумал Рамайя Траск: сто дней, сто бизнесов, сто сайтов. День первый — семейная строительная компания с Марина-Альты. <a href="https://wellyington.github.io/journal/ru/articles/sait-do-slova-da/">Эта страница здесь.</a> День второй — театр в Малаге. <a href="https://wellyington.github.io/journal/ru/articles/mesto-dlya-tselogo-sezona/">Она здесь.</a> День третий — семейный ресторан в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/mesto-za-dlinnym-stolom/">Она здесь.</a> День четвёртый — частная консалтинговая компания по недвижимости в Малаге. <a href="https://wellyington.github.io/journal/ru/articles/suzhdenie-vazhnee-obema/">Она здесь.</a> День пятый — ресторан дегустационных меню в Мотриле. <a href="https://wellyington.github.io/journal/ru/articles/tak-zhe-tshchatelno-kak-na-kukhne/">Она здесь.</a> День шестой — заведение с курицей-гриль в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/ot-prilavka-do-cheka/">Она здесь.</a> День седьмой — семейный отель в Кавосе на Корфу. <a href="https://wellyington.github.io/journal/ru/articles/tot-zhe-bassein-nochyu/">Она здесь.</a> День восьмой — три дома в историческом центре Малаги. <a href="https://wellyington.github.io/journal/ru/articles/tri-doma-odna-dver/">Она здесь.</a> День девятый — модельное агентство из Марбельи и Лондона. <a href="https://wellyington.github.io/journal/ru/articles/pust-govoryat-fotografii/">Она здесь.</a> День десятый — студия пилатеса в Марбелье. <a href="https://wellyington.github.io/journal/ru/articles/kachestvo-vazhnee-mody/">Она здесь.</a> День одиннадцатый — виртуальный ассистент из Лидса. <a href="https://wellyington.github.io/journal/ru/articles/vsyo-na-svoikh-mestakh/">Она здесь.</a> День двенадцатый — бич-клуб в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/tselyi-den-u-morya/">Она здесь.</a> День тринадцатый — креативное агентство из Эр-Рияда и Фуджейры. <a href="https://wellyington.github.io/journal/ru/articles/brend-v-dvizhenii/">Она здесь.</a> День четырнадцатый — установщик кондиционеров в Эстепоне. <a href="https://wellyington.github.io/journal/ru/articles/proektirovat-vozdukh/">Она здесь.</a> День пятнадцатый — диджей из Малаги. <a href="https://wellyington.github.io/journal/ru/articles/poryadok-v-mikse/">Она здесь.</a> День шестнадцатый — бутик бельгийского шоколада в Марбелье. <a href="https://wellyington.github.io/journal/ru/articles/na-ves-vruchnuyu/">Она здесь.</a> День семнадцатый — агентство недвижимости из Сан-Жозе-дус-Пиньяйса в Бразилии. <a href="https://wellyington.github.io/journal/ru/articles/pravilnyi-adres/">Она здесь.</a> День восемнадцатый — служба личного водителя в Марбелье. <a href="https://wellyington.github.io/journal/ru/articles/priekhat-ne-spesha/">Она здесь.</a> День девятнадцатый — маленький магазин одежды в стиле вестерн на заказ. <a href="https://wellyington.github.io/journal/ru/articles/mnogo-dikosti/">Она здесь.</a> День двадцатый — команда хозяев, которая присматривает за девятью домами для отпуска между Марбельей и Эстепоной. <a href="https://wellyington.github.io/journal/ru/articles/kak-doma/">Она здесь.</a> День двадцать первый — компания, которая моет высотные здания дронами. <a href="https://wellyington.github.io/journal/ru/articles/bez-lesov/">Она здесь.</a> День двадцать второй — установщик солнечных панелей из Фуэнхиролы, у которого не было сайта. <a href="https://wellyington.github.io/journal/ru/articles/solntse-po-proektu/">Она здесь.</a> День двадцать третий — поставщик автоподъёмников и оборудования для мастерских из Данденонга, Австралия. <a href="https://wellyington.github.io/journal/ru/articles/masterskie-bez-prostoya/">Она здесь.</a> День двадцать четвёртый — семейная строительная компания из Хавеи на Марина-Альте. <a href="https://wellyington.github.io/journal/ru/articles/stroim-vash-zamysel/">Она здесь.</a> День двадцать пятый — студия бренда и сайтов из Сент-Хелиера на Джерси. <a href="https://wellyington.github.io/journal/ru/articles/brendy-kotorye-zapominayutsya/">Она здесь.</a> День двадцать шестой — андеграундный клуб в старом городе Малаги. <a href="https://wellyington.github.io/journal/ru/articles/odna-tyomnaya-komnata/">Она здесь.</a> День двадцать седьмой — автомобильная компания из Лусаки, Замбия. <a href="https://wellyington.github.io/journal/ru/articles/za-rulyom-zambii/">Она здесь.</a> День двадцать восьмой — публичная организация, которая реставрирует историческое здание в Сентрал-Дистрикте Сиэтла. <a href="https://wellyington.github.io/journal/ru/articles/postroeno-dlya-vozmozhnostey/">Она здесь.</a> День двадцать девятый — городской совет самого восточного города Великобритании. <a href="https://wellyington.github.io/journal/ru/articles/pervymi-vstrechaem-rassvet/">Она здесь.</a> День тридцатый — кафе у марины Эстепоны, известное домашним чизкейком. <a href="https://wellyington.github.io/journal/ru/articles/vokrug-vitriny/">Она здесь.</a> День тридцать первый — семейный адвокат в Малаге и узел, который распутывается. <a href="https://wellyington.github.io/journal/ru/articles/spokoynaya-uverennost/">Она здесь.</a> День тридцать второй — стоматологическая и эстетическая клиника в Эстепоне, чьё имя значит «свет». <a href="https://wellyington.github.io/journal/ru/articles/kalea-znachit-svet/">Она здесь.</a> День тридцать третий — бутик-отель в старом центре Эстепоны, где бронируют напрямую у самого дома. <a href="https://wellyington.github.io/journal/ru/articles/bronirovat-napryamuyu/">Она здесь.</a> День тридцать четвёртый — силовой зал в Малаге, где никто не поднимает в одиночку. <a href="https://wellyington.github.io/journal/ru/articles/nikto-ne-podnimaet-v-odinochku/">Она здесь.</a> День тридцать пятый — клуб тенниса, падела и пиклбола в Форест-Хиллс, куда приходят играть и остаются поесть. <a href="https://wellyington.github.io/journal/ru/articles/prikhodi-igrat-ostavaysya-poest/">Она здесь.</a> День тридцать шестой — языковая школа в центре Эстепоны, с отдельной дверью для каждого языка. <a href="https://wellyington.github.io/journal/ru/articles/dva-yazyka-odna-shkola/">Она здесь.</a> День тридцать седьмой — автошкола в Эстепоне и Сан-Педро, которая ставит свой процент сдавших на первое место. <a href="https://wellyington.github.io/journal/ru/articles/snachala-tsifry/">Она здесь.</a> День тридцать восьмой — клиника физиотерапии в Эстепоне, где у сеансов нет часов. <a href="https://wellyington.github.io/journal/ru/articles/seansy-bez-chasov/">Она здесь.</a></p>
+
+<p>Сегодня, в первый день 2027 года, челлендж пересекает границу. Gibraltar Veterinary Clinic заботится о питомцах Скалы с 1993 года — ветеринар Гибралтара со времён старого RSPCA, как я написал в посте. У клиники два филиала: в Victualling Yard на Rosia Road и в ICC в Casemates, ветеринары с британской квалификацией и экстренная линия, которая работает все часы, когда клиники закрыты. Её нынешний сайт — <a href="https://www.gibvet.com/">gibvet.com</a>, а в Instagram она <a href="https://www.instagram.com/gibvetclinic/">@gibvetclinic</a>.</p>
+
+<p>Сайт здесь: <a href="https://wellyington.github.io/challenge/day39/">Gibraltar Veterinary Clinic, день тридцать девятый</a>. Это вариант главной страницы, на английском.</p>
+
+<h2 id="тот-кто-ищет-в-два-часа-ночи">тот, кто ищет в два часа ночи</h2>
+
+<p>Когда я публиковал этот день, я написал одну фразу, которая определила весь дизайн: тот, кто ищет ветеринара в два часа ночи, напуган.</p>
+
+<p>Подумайте, кто на самом деле набирает «vet Gibraltar» в телефоне. Кто-то планирует: новый щенок, отпуск, переезд в Великобританию. Но многие находятся посреди чего-то. Собака съела то, чего не следовало. Кошка с обеда не вылезает из-под кровати. Кролик странно дышит. Поздно, клиника явно закрыта, и единственное, что им нужно знать, — возьмёт ли кто-нибудь трубку.</p>
+
+<p>Почти все сайты ветеринаров где-то отвечают на этот вопрос. В подвале, на странице контактов, в строчке о дежурствах посреди страницы. Для напуганного человека ночью на маленьком экране «где-то» — это слишком далеко.</p>
+
+<p>Поэтому задача свелась к одному правилу, и всё остальное выросло из него: страница отвечает за три секунды. Да, мы здесь. Звоните по этому номеру.</p>
+
+<p><img src="/images/journal/100-days-day-39/01-cover.webp" alt="Design Challenge Day 39: Gibraltar Veterinary Clinic, 24-hour vet care in Gibraltar since 1993. Компьютер и телефон с первым экраном ночью: коралловая полоса экстренной помощи, заголовок, строка статуса о том, что в Гибралтаре 00:39, обе клиники закрыты, а экстренная линия открыта, номер +350 577 33000 или 8977 внутри Гибралтара, две кнопки звонка в Rosia и ICC с пометкой «закрыто», фото ветеринара, обнимающей собаку, и линия сердцебиения, с карточкой 24/7 о живом статусе работы." />
+<em>День тридцать девятый: ветеринар в Гибралтаре.</em></p>
+
+<h2 id="номер-всегда-на-месте">номер всегда на месте</h2>
+
+<p>Первое, что есть на странице, — над логотипом, над меню, над всем остальным — коралловая полоса: emergency? 24-hour cover, call +350 577 33000. Экстренный случай? Круглосуточная помощь, звоните +350 577 33000. Она есть на каждом экране. Она остаётся наверху, пока вы прокручиваете страницу. Она остаётся и тогда, когда открыто меню на телефоне. Нажатие на неё звонит. Нет ни одного момента, ни в одном месте сайта, когда номер экстренной помощи дальше одного касания.</p>
+
+<p>Под ней — логотип, а затем первый экран на глубоком цвете петроля. Заголовок тёплой, округлой антиквой: 24-hour vet care in Gibraltar since 1993. Круглосуточная ветеринарная помощь в Гибралтаре с 1993 года. Одна фраза: ветеринарная клиника Гибралтара, два филиала, ветеринары с британской квалификацией и номер, по которому можно позвонить в любой час.</p>
+
+<p>А дальше строка, которой я горжусь в этом сайте больше всего. Страница знает, который час в Гибралтаре, какой бы часовой пояс ни стоял на вашем телефоне, и говорит, что это значит прямо сейчас. Днём она может сказать: в Гибралтаре 11:10, обе клиники открыты. Позже: наша клиника в Rosia открыта до 19:00. А ночью: в Гибралтаре 00:39. Обе клиники закрыты. Экстренная линия открыта.</p>
+
+<p>Ниже — снова номер экстренной помощи, крупно, и короткая альтернатива рядом: 8977, если звоните изнутри Гибралтара. Затем две кнопки, по одной на клинику, у каждой свой номер и живая пометка: открыто до 13:00 или закрыто сейчас.</p>
+
+<p>Ночью первый экран немного меняет вес. Строка статуса становится жирной. Номер экстренной помощи вырастает. На маленьком экране телефона вступительная фраза уходит в сторону, чтобы номер поднялся выше. Ничего не мигает и ничего не краснеет, потому что напуганному человеку не нужна сирена. Ему нужен ответ, и ответ просто звучит громче в тот час, когда он нужнее всего.</p>
+
+<p>Всё это работает по настоящим часам работы клиник и перепроверяется каждые двадцать секунд. Если скрипт вообще не загрузится, страница всё равно покажет часы работы обеих клиник и экстренную линию обычным текстом. Живой статус — помощь, а не зависимость.</p>
+
+<h2 id="сердцебиение">сердцебиение</h2>
+
+<p>Под фотографией на первом экране — ветеринар в зелёной форме и собака, которая тянется лизнуть её в шею, — находится единственное анимированное на странице: линия сердцебиения.</p>
+
+<p>Это тонкая бледно-голубая линия во всю ширину экрана, по которой повторяется форма настоящего сердцебиения: маленький первый бугорок, острый пик, провал, мягкая волна после. По ней слева направо, неспешно, идёт более яркая точка и оставляет за собой гаснущий след, как линия на мониторе у ветеринарного стола.</p>
+
+<p>Она сделана на Three.js из нескольких простых кривых и намеренно спокойна. Она загружается последней, когда всё остальное на странице уже готово, поэтому никогда не задерживает номер экстренной помощи. Она останавливается, когда уходит с экрана или вкладка скрыта. Если устройство просит меньше движения или телефон в режиме экономии трафика, она не загружается вовсе, а на её месте остаётся неподвижная версия той же линии.</p>
+
+<p>Сердцебиение, по-моему, — правильная вещь для страницы ветеринара, потому что оно говорит то единственное, что люди хотят услышать в два часа ночи, не говоря этого словами: кто-то присматривает.</p>
+
+<p><img src="/images/journal/100-days-day-39/02-menu.webp" alt="Мобильное меню: коралловая полоса экстренной помощи по-прежнему наверху, логотип и кнопка Close, и шесть ссылок крупной антиквой — New pet, Services, Boarding, Pet travel, Journal и Contact, с карточкой 6 о ссылках и карточкой 24h о том, что полоса экстренной помощи остаётся наверху и при открытом меню." />
+<em>Шесть ссылок, а полоса экстренной помощи никуда не уходит.</em></p>
+
+<p>Под первым экраном — четыре коротких строки: с 1993 года заботимся о питомцах Гибралтара. Круглосуточная помощь, днём и ночью есть номер, по которому можно позвонить. Две клиники, Rosia Bay и Casemates. Ветеринары с британской квалификацией, уровень помощи, равный любой клинике в Великобритании. На британской территории эта последняя строка весит много: она говорит людям, что их питомца будут лечить так же, как дома.</p>
+
+<h2 id="новый-питомец-на-рождество">новый питомец на Рождество?</h2>
+
+<p>Следующий раздел — нежно-розовый, и он написан ровно для этой недели. New pet this Christmas? Новый питомец на Рождество? Январь — месяц, чтобы сделать самое основное. Первый осмотр скажет, как себя чувствует ваш щенок, котёнок или кролик, и даст вам человека, которому можно задать все остальные вопросы.</p>
+
+<p>Рядом — фото кролика, щенка, морской свинки и котёнка, сидящих в ряд и очень довольных собой.</p>
+
+<p>Затем три пронумерованных шага. Запишитесь на первый визит: позвоните в любую из клиник, питомца осмотрят и ответят на вопросы, которые вы копили, и возьмите с собой бумаги, которые пришли вместе с ним. Вакцинация и микрочип: объяснят, какие прививки нужны и когда, и поставят микрочип, чтобы питомца можно было опознать, если он когда-нибудь потеряется. И растите здоровыми с нами: расскажут о стерилизации и подходящем для неё времени, а потом будут рядом на следующих осмотрах.</p>
+
+<p>«Вопросы, которые вы копили» — фраза, которая нравится мне в этом разделе больше всего. У каждого, кто на прошлой неделе привёл домой нового питомца, есть их список, наполовину записанный в голове. Страница говорит ему, что есть человек, чья работа — на них отвечать.</p>
+
+<p><img src="/images/journal/100-days-day-39/03-new-pet.webp" alt="Новый питомец на Рождество, на телефоне и компьютере, на нежно-розовом: заголовок, фраза о январе как месяце для самого основного, фото кролика, щенка, морской свинки и котёнка и три пронумерованных шага — запишитесь на первый визит, вакцинация и микрочип, растите здоровыми с нами, — с карточкой 1–2–3 о простом первом плане." />
+<em>Три шага для нового щенка, котёнка или кролика.</em></p>
+
+<h2 id="почти-всё-под-одной-крышей">почти всё под одной крышей</h2>
+
+<p>Раздел услуг — на тёплом белом, и его заголовок — обещание: почти всё, что нужно вашему питомцу, есть под нашей собственной крышей. Узнать раньше — значит лечить раньше, поэтому операционная, диагностика и лаборатория находятся в самой клинике.</p>
+
+<p>Ниже — широкое фото рук в перчатках с хирургическими инструментами на фоне зелёной формы, а потом четыре услуги, каждая в одном-двух предложениях.</p>
+
+<p>Консультации и хирургия: от быстрого осмотра хромоты до плановой операции, с полностью оборудованной операционной, где делают всё — от операций на глазах до сложной ортопедической хирургии. Диагностика: рентген, УЗИ и эндоскопия, чтобы заглянуть внутрь без догадок, лабораторные анализы в самой клинике и лаборатории в Великобритании и Испании для образцов, которым нужен узкий специалист. Стоматология: снятие зубного камня, полировка и удаление, с фразой, которую стоит прочитать каждому владельцу: неприятный запах изо рта, слюнотечение или выпадающая из пасти еда — всё это веские причины показать зубы питомца. И вакцинация и микрочипирование — плановые визиты, которые защищают питомца и помогают вернуть его домой, если он потерялся, а стерилизацию тоже делают здесь.</p>
+
+<p>На маленьком полуострове «под нашей собственной крышей» — не маркетинговая фраза. Это значит, что УЗИ или обычный анализ крови можно сделать за один визит, а путешествуют только образцы, которым нужен специалист.</p>
+
+<p><img src="/images/journal/100-days-day-39/04-services.webp" alt="Услуги на двух компьютерах и телефоне: заголовок Most of what your pet needs is under our own roof, фото рук в перчатках с хирургическими инструментами, фото собаки, которую слушают стетоскопом, и услуги — консультации и хирургия, диагностика и стоматология, — с карточкой о вакцинации и микрочипировании." />
+<em>Операционная, диагностика и лаборатория в одном здании.</em></p>
+
+<h2 id="уезжаете-они-могут-остаться-у-нас">уезжаете? они могут остаться у нас</h2>
+
+<p>Потом передержка, с фотографией, перед которой я не устоял: четыре собаки выглядывают из-за каменной стены на фоне синего неба. Going away? They can stay with us. Уезжаете? Они могут остаться у нас. Передержка с ветеринаром под рукой, если питомец заболеет, пока вас нет.</p>
+
+<p>Четыре короткие карточки. Собаки: вольеры для собак любого размера и две большие площадки, чтобы размять лапы. Кошки: кошачья гостиница с видом на залив и место для кошек любого размера. Мелкие питомцы: морские свинки, кролики и птицы — добро пожаловать, со своей клеткой и своим кормом. И пожилые питомцы и питомцы на лекарствах: больничные условия для старых животных и для всех, кому нужны лекарства, пока вас нет.</p>
+
+<p>Именно эта последняя карточка отличает эту передержку от любой другой. Труднее всего оставить старого питомца или того, кто пьёт таблетки дважды в день. Знание, что в здании есть ветеринар, — вот что вообще позволяет человеку уехать в отпуск.</p>
+
+<p>И практическая строчка в конце, с кнопкой: праздники заполняются рано, так что бронируйте заранее. Позвонить, чтобы забронировать: +350 200 77334.</p>
+
+<p><img src="/images/journal/100-days-day-39/05-boarding.webp" alt="Передержка на компьютере и телефоне: четыре карточки для собак, кошек, мелких питомцев и пожилых питомцев или питомцев на лекарствах, строчка о том, что праздники заполняются рано, и кнопка Call to reserve, а на телефоне фото четырёх собак за каменной стеной на фоне синего неба, с карточкой Dogs &amp; cats о месте для каждого питомца." />
+<em>Вольеры, площадки для собак и кошачья гостиница с видом на залив.</em></p>
+
+<h2 id="поездка-с-питомцем-в-великобританию">поездка с питомцем в Великобританию</h2>
+
+<p>Раздел о поездках занял у меня больше всего времени, потому что ошибка здесь стоит месяцев. Taking your pet to the UK, для собак, кошек и хорьков. И фраза, которая объясняет, зачем раздел существует: порядок важен, и шаг, сделанный слишком рано, возможно, придётся повторить.</p>
+
+<p>Четыре пронумерованных шага, соединённых линией, как маршрут на карте. Микрочип: всегда первым, потому что чип должен стоять до прививки от бешенства, иначе прививка не засчитается. Прививка от бешенства: между прививкой и прибытием в Великобританию должно пройти не меньше 21 дня. Анализ крови, если он нужен для вашего маршрута: питомцам из стран не из списка нужен анализ на антитела к бешенству, а потом три месяца ожидания, и Гибралтар входит в список Великобритании, так что спросите в клинике, касается ли это вас. И сама поездка: с правильными документами, по одобренному маршруту, а собакам может понадобиться ещё и обработка от ленточных глистов прямо перед поездкой.</p>
+
+<p>Под шагами: начинайте за месяцы, поговорите с нами до того, как что-то бронировать. И ссылка на действующие рекомендации GOV.UK с напоминанием, что правила меняются. Сайт ветеринара не должен изображать сайт правительства, и он вызывает больше доверия, когда прямо об этом говорит.</p>
+
+<p><img src="/images/journal/100-days-day-39/06-travel.webp" alt="Поездка с питомцем в Великобританию на компьютере и телефоне: заголовок, фраза о важности порядка и четыре пронумерованных шага, соединённых линией, — микрочип, прививка от бешенства, анализ крови, если он нужен для маршрута, и поездка, — с карточкой 21 days об ожидании после прививки от бешенства." />
+<em>Четыре шага, в единственном порядке, который работает.</em></p>
+
+<h2 id="журнал">журнал</h2>
+
+<p>В журнале для начала три статьи, и они раскрываются прямо на странице, по одной, а не уводят куда-то ещё. Открываешь одну — открытая до этого закрывается, а страница плавно подводит к началу выбранной.</p>
+
+<p>Только что завели щенка в Гибралтаре? Список на первый месяц. Первый месяц — это в основном сон, еда и лужи, говорит статья, и кое-что стоит сделать правильно с самого начала: оставить корм, к которому щенок уже привык, дать ему одно тихое место для сна и записаться на первый визит. На этом визите спросить о прививках и о том, когда безопасно гулять там, где бывали другие собаки, о микрочипе, о глистах, блохах и клещах. К концу месяца приучить его к тому, что трогают лапы, уши и пасть, тренировать короткие периоды в одиночестве и поговорить о стерилизации. И, чётко выделено, — когда не стоит ждать записи вовсе.</p>
+
+<p>Кошка на передержке: что взять и что даём мы. Кошки замечают, когда место пахнет не так, поэтому главное в сборах — взять с собой немного дома: подстилку, которая пахнет домом, не стирая её; лекарства в оригинальной упаковке с записанной дозой и временем; ветеринарный паспорт с прививками; и второй контакт, который сможет принимать решения. И совет, до которого я бы сам не додумался: за несколько дней до поездки оставьте переноску дома с открытой дверцей, потому что кошку, которая в ней спала, легче уговорить забраться обратно.</p>
+
+<p>Переезд в Великобританию с собакой: график, о котором никто не рассказывает. Большинство сначала заказывает переезд, а потом звонит ветеринару, говорит статья. Сделайте наоборот, потому что часть ожидания сократить нельзя. Дальше — график от нескольких месяцев до последней недели, с каждым периодом ожидания, окном для обработки от ленточных глистов и сверкой всех документов с номером микрочипа в последний раз.</p>
+
+<p><img src="/images/journal/100-days-day-39/07-journal.webp" alt="Журнал на телефоне и компьютере: две карточки статей с фото кудрявого щенка и рыжей кошки — Just got a puppy in Gibraltar и Boarding your cat, — а на телефоне статья Moving to the UK with your dog, раскрытая на странице, с фото двух мальчиков с золотистой собакой и первой частью графика, с карточкой 3 о статьях." />
+<em>Три статьи, которые раскрываются на странице по одной.</em></p>
+
+<h2 id="вопросы-которые-нам-часто-задают">вопросы, которые нам часто задают</h2>
+
+<p>Затем пять вопросов, и первый — тот, на котором построена вся страница, поэтому он уже раскрыт, когда вы приходите. Что делать при экстренном случае ночью? Звоните +350 577 33000 или 8977 внутри Гибралтара. Служба работает круглосуточно вне часов работы клиник. Ни одно животное не слишком большое и не слишком маленькое.</p>
+
+<p>Эта последняя фраза стоит многого. Человек с больной черепахой или хомяком в полночь сомневается, достаточно ли это «серьёзно», чтобы звонить. Страница говорит ему не сомневаться.</p>
+
+<p>В какую клинику идти? Rosia работает полный день, с понедельника по пятницу с 08:30 до 19:00 и в субботу с 09:00 до 13:00, а ICC в Casemates удобна, если вы утром в центре: с понедельника по субботу с 10:00 до 13:00. Берёте ли вы на передержку пожилых питомцев или питомцев на лекарствах? Да, с больничными условиями, и скажите, что они принимают, когда будете звонить. Когда начинать оформлять документы для поездки? За месяцы, а не за недели. И как записаться? Позвонить в любую из клиник, оба номера кликабельны.</p>
+
+<p><img src="/images/journal/100-days-day-39/08-faq.webp" alt="Вопросы, которые нам часто задают, на компьютере и телефоне: пять раскрытых вопросов — что делать при экстренном случае ночью, в какую клинику идти, берут ли на передержку пожилых питомцев или питомцев на лекарствах, когда начинать документы для поездки и как записаться, — с карточкой 5 о том, что вопрос об экстренной помощи раскрыт по умолчанию." />
+<em>Ночной вопрос раскрыт ещё до того, как вы его зададите.</em></p>
+
+<h2 id="найдите-нас-или-позвоните">найдите нас или позвоните</h2>
+
+<p>Раздел контактов снова на цвете петроля. Find us, or call. Найдите нас или позвоните. Три колонки. Rosia: номер, крупно, адрес в Victualling Yard на Rosia Road, часы работы и ссылка, чтобы открыть его в Google Maps. ICC Casemates: то же самое для помещения F5H в ICC. И не срочно?: для всего, что может подождать, напишите нам, с адресом почты и аккаунтом в Instagram.</p>
+
+<p>Ниже — последняя строка, которая связывает всю страницу: часы могут меняться в праздники, а экстренная линия покрывает часы, когда клиники закрыты. Дальше подвал, где год обновляется сам, так что сегодня утром там уже 2027, и website by Wellyington.</p>
+
+<p><img src="/images/journal/100-days-day-39/09-contact.webp" alt="Найдите нас или позвоните, на компьютере и телефоне, на цвете петроля: клиника в Rosia с номером, адресом в Victualling Yard, часами и ссылкой на карту, ICC Casemates с номером, помещением, часами и ссылкой на карту, колонка Not urgent с почтой и Instagram, заметка о праздниках и экстренной линии и подвал, с карточкой 2 о двух клиниках." />
+<em>Две клиники и колонка для всего, что может подождать.</em></p>
+
+<h2 id="детали">детали</h2>
+
+<p>Цвета намеренно спокойные: глубокий петроль, более светлый бирюзовый, тёплый кремовый, нежно-розовый для раздела о новых питомцах и один коралловый, который используется для полосы экстренной помощи и почти больше нигде, чтобы глаз с первой секунды запомнил: коралловый значит «срочно». Заголовки набраны Young Serif, округлым и дружелюбным шрифтом. Текст — Atkinson Hyperlegible, шрифтом, созданным, чтобы читаться как можно легче, и это показалось мне правильным для страницы, которую кто-то будет читать дрожащими руками. Оба шрифта отдаются с самого сайта.</p>
+
+<p>Текст и фото мягко поднимаются на место при прокрутке, с одним твёрдым исключением, прописанным в коде: номер экстренной помощи, статус работы и кнопки звонка никогда не анимируются. Они просто есть с первого кадра. Прокрутка колесом мыши немного сглажена; прокрутка пальцем остаётся ровно такой, какой её делает телефон. На телефоне меню закрывает экран, закрывается клавишей Escape и оставляет полосу экстренной помощи над собой. Если устройство просит меньше движения, всё движение отключается.</p>
+
+<p>В декабре в длинной шутке под названием <a href="https://wellyington.github.io/journal/ru/articles/kazhdyi-sait-nachinaetsya-s-kuba/">каждый сайт начинается с куба</a> я написал, что у 3D на сайте всегда должна быть работа. Здесь работа — сердцебиение: маленькое, спокойное и последнее, что загружается.</p>
+
+<h2 id="что-это-за-сайт-и-что-дальше">что это за сайт и что дальше</h2>
+
+<p>История, клиники, адреса, часы работы, телефоны, экстренная линия, услуги, передержка, почта и аккаунт в Instagram — клиники. Шаги для поездки отсылают к GOV.UK за действующими правилами. Я не добавлял ни цен, ни отзывов, ни оценок, ни числа пациентов, ни обещаний результата.</p>
+
+<p>У меня нет цифр по посещениям, звонкам или записям, и я не буду их выдумывать. Это вариант главной страницы, а не официальный сайт клиники. Чтобы его закончить, дальше нужно: сверить с клиникой каждую строку, каждые часы работы и каждый номер, включая часы в праздники; заменить фото на снятые в самой клинике — её ветеринаров, операционную и кошачью гостиницу; проверить с ветеринарами шаги для поездки и журнал; добавить политику конфиденциальности и уведомление о cookie; дать услугам, передержке и поездкам свои страницы; и запустить сайт на собственном домене клиники. Если у вас есть клиника и вы не понимаете, почему сайт не приводит столько клиентов, сколько должен, я когда-то написал <a href="https://wellyington.github.io/journal/ru/articles/pochemu-sait-ne-privodit-klientov/">десять причин</a>, и почти все они подходят и для ветеринаров.</p>
+
+<h2 id="тридцать-девять-готово">тридцать девять готово</h2>
+
+<p>Когда я публиковал этот день, я написал: без шаблона, один бизнес, один день, переделано как следует. Этот сайт начался с одного напуганного человека в два часа ночи, и все решения после этого выросли из него: коралловая полоса, которая никогда не уходит, строка статуса, которая знает, который час в Гибралтаре, номер, который звучит громче ночью, и анимации, которым никогда нельзя трогать номер.</p>
+
+<p>Это первая заметка 2027 года. Я веб-дизайнер в Эстепоне, на Коста-дель-Соль, меньше чем в часе езды вверх по побережью от Скалы, проектирую и делаю сайты для бизнеса в Испании, Гибралтаре и других странах. Если это похоже на ваш бизнес, напишите мне через <a href="https://wellyington.github.io/ru/">основной сайт</a>. Расскажите, чем вы занимаетесь и где, и я отвечу понятным языком. Сайт <a href="https://wellyington.github.io/challenge/day39/">здесь</a>, нынешний сайт клиники — <a href="https://www.gibvet.com/">здесь</a>, а её Instagram — <a href="https://www.instagram.com/gibvetclinic/">здесь</a>. Тридцать девять готово, осталось шестьдесят один. День сороковой: кто это должен быть?</p>
+
+      <p class="fin" aria-label="Конец записи">конец.</p>
+    </div>
+  </div><div class="rail entry-tags">
+    <span class="label">рубрики</span>
+    <ul class="chips"><li>100 дней</li><li>кейс</li><li>ветеринарная клиника</li><li>Гибралтар</li><li>веб-дизайн</li><li>Three.js</li></ul>
+  </div><nav class="rail pager" aria-label="ещё записи."><a class="pager-cell rollable" href="/journal/ru/articles/seansy-bez-chasov/">
+      <span class="label">← предыдущая</span>
+      <span class="pager-title">сеансы без часов<span class="dot">.</span></span>
+    </a><span class="pager-cell pager-cell--next pager-cell--empty"><span class="label">последняя запись.</span></span></nav>
+</article><section class="section section--last" aria-labelledby="more-title">
+  <div class="rail section-head">
+    <span class="label">Читайте дальше</span>
+    <h2 id="more-title" class="h-section">ещё записи.</h2>
+  </div>
+  <div class="rail">
+    <ul class="cards"><li class="card"><a href="/journal/ru/articles/seansy-bez-chasov/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-38/10-landscape.webp" alt="Обложка кейса сайта Héctor Amigo Fisioterapia: Design Challenge Day 38, Héctor Amigo Fisioterapia Estepona, компьютер с пятью направлениями в пяти цветных колонках, от Traumatológica до Osteopatía, и телефон с ценами и абонементами и оранжевой кнопкой звонка." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 042</span>
+</div>
+<span class="label">100 дней · 31.12.26</span><span class="card-title">сеансы без часов<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/ru/articles/snachala-tsifry/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-37/10-landscape.webp" alt="Обложка кейса сайта Autoescuela Valenciana: Design Challenge Day 37, See you on the road, компьютер с красным разделом журнала и тремя статьями, отмеченными дорожными знаками 30, 17 и L, и телефон с открытым красным меню на весь экран." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 041</span>
+</div>
+<span class="label">100 дней · 30.12.26</span><span class="card-title">сначала цифры<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/ru/articles/dva-yazyka-odna-shkola/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-36/10-landscape.webp" alt="Обложка кейса сайта Estepona Language School: Design Challenge Day 36, Two languages, One school, компьютер с тёмно-синим первым экраном, фото студентов, разговаривающих в классе, и двумя переплетёнными нитями голубого и жёлтого цвета, и телефон с открытым тёмно-синим меню на весь экран." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>№ 040</span>
+</div>
+<span class="label">100 дней · 28.12.26</span><span class="card-title">два языка, одна школа<span class="dot">.</span></span></a></li></ul>
+  </div>
+</section>
+  </main>
+
+  <footer class="foot"><div class="foot-banner">
+    <img src="/images/footer-city.webp" alt="" loading="lazy" decoding="async">
+    <p class="label">Независимый дизайн · Пишу открыто</p>
+  </div><nav class="foot-nav" aria-label="Footer"><a href="/journal/ru/" class="rollable"><span class="roll"><span>журнал</span><span aria-hidden="true">журнал</span></span>
+    </a><a href="/journal/ru/archive/" class="rollable"><span class="roll"><span>архив</span><span aria-hidden="true">архив</span></span>
+    </a><a href="/journal/ru/about/" class="rollable"><span class="roll"><span>обо мне</span><span aria-hidden="true">обо мне</span></span>
+    </a><a href="https://wellyington.github.io/ru/" target="_blank" rel="noopener" class="rollable"><span class="roll"><span>основной сайт</span><span aria-hidden="true">основной сайт</span></span>
+    </a></nav>
+
+  <div class="rail rail--light">
+    <div class="foot-cols">
+      <div class="foot-col">
+        <p class="label">в других местах</p>
+        <ul class="foot-social"><li><a href="https://x.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>X</span><span aria-hidden="true">X</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://instagram.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>Instagram</span><span aria-hidden="true">Instagram</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://www.linkedin.com/in/wellyington/" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="/journal/ru/feed.xml" class="rollable"><span class="roll"><span>RSS</span><span aria-hidden="true">RSS</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-col--right">
+        <p class="label">напишите мне</p>
+        <a class="foot-mail" href="mailto:welly.almeida@gmail.com">welly.almeida@gmail.com</a>
+        <p class="foot-small">Я читаю все ответы. Каждый.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="wordmark-xl" aria-hidden="true">Wellyington</p><nav class="foot-legal" aria-label="Правовая информация">
+    <a href="/ru/privacy/">Конфиденциальность</a>
+    <a href="/ru/cookies/">Cookies</a>
+    <a href="/ru/terms/">Правовая информация</a>
+    <a href="#" data-cookie-settings>Настройки cookies</a>
+  </nav>
+
+  <div class="foot-colophon">
+    <span>© 2027 Wellyington</span>
+    <span>Набрано Space Grotesk · Собрано на Jekyll</span>
+    <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
+  </div>
+</footer>
+
+
+  <div class="hover-peek" aria-hidden="true" data-peek><img alt=""></div>
+  <script src="/journal/assets/js/journal.js" defer></script>
+</body>
+</html>

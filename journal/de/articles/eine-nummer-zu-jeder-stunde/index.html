@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="de" data-theme="light">
+<head>
+  <meta charset="utf-8">
+<meta name="google-site-verification" content="ptOX4Nblk0HEPAUqhB0MfkWI-QZh4OxOJSxmOHCPCws">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17484d">
+<script>
+  /* Set the theme before first paint — no flash. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("journal-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/journal/assets/css/journal.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="describedby" type="text/markdown" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Wellyington — Journal" href="/journal/de/feed.xml">
+<link rel="alternate" hreflang="en" href="https://wellyington.github.io/journal/en/articles/a-number-to-call-at-any-hour/">
+<link rel="alternate" hreflang="x-default" href="https://wellyington.github.io/journal/en/articles/a-number-to-call-at-any-hour/">
+<link rel="alternate" hreflang="es" href="https://wellyington.github.io/journal/es/articles/un-numero-a-cualquier-hora/">
+<link rel="alternate" hreflang="pt-BR" href="https://wellyington.github.io/journal/pt/articles/um-numero-a-qualquer-hora/">
+<link rel="alternate" hreflang="ru" href="https://wellyington.github.io/journal/ru/articles/nomer-v-lyuboy-chas/">
+<link rel="alternate" hreflang="de" href="https://wellyington.github.io/journal/de/articles/eine-nummer-zu-jeder-stunde/">
+<script src="/js/consent.js" data-ga="G-4XBY16BPLY" data-bg="rgb(var(--fg))" data-fg="rgb(var(--bg))" defer></script>
+<title>Website für einen Tierarzt in Gibraltar mit 24-Stunden-Notdienst: Gibraltar Veterinary Clinic · Wellyington</title>
+<meta name="description" content="Eine individuell programmierte englische Startseite für die Gibraltar Veterinary Clinic: die Notfallnummer immer sichtbar, Live-Öffnungsstatus für Rosia und ...">
+<meta name="keywords" content="Website für einen Tierarzt in Gibraltar, Webdesign für eine Tierarztpraxis, Tierarzt-Website mit 24-Stunden-Notdienst, Live-Öffnungszeiten auf einer Website, Tierarzt-Website mit zwei Praxen, Website für eine Hunde- und Katzenpension, mit dem Haustier von Gibraltar nach Großbritannien reisen, Herzschlaglinie mit Three.js, Webdesigner für Praxen in Gibraltar und an der Costa del Sol, Challenge 100 Tage 100 Websites">
+<meta name="author" content="Wellyington">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://wellyington.github.io/journal/de/articles/eine-nummer-zu-jeder-stunde/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Wellyington — Journal">
+<meta property="og:title" content="Website für einen Tierarzt in Gibraltar mit 24-Stunden-Notdienst: Gibraltar Veterinary Clinic">
+<meta property="og:description" content="Eine individuell programmierte englische Startseite für die Gibraltar Veterinary Clinic: die Notfallnummer immer sichtbar, Live-Öffnungsstatus für Rosia und ...">
+<meta property="og:url" content="https://wellyington.github.io/journal/de/articles/eine-nummer-zu-jeder-stunde/">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:image" content="https://wellyington.github.io/images/journal/100-days-day-39/10-landscape.webp">
+<meta property="og:image:alt" content="Titelbild der Fallstudie zur Website der Gibraltar Veterinary Clinic: Design Challenge Day 39, Care for every pet, ein Computer mit der Packliste für die Katzenpension aus dem Journal und ein Smartphone mit dem korallenfarbenen Notfallband und geöffnetem petrolblauem Vollbildmenü.">
+<meta property="article:published_time" content="2027-01-01T11:00:00+01:00">
+<meta property="article:modified_time" content="2027-01-01T11:00:00+01:00">
+<meta property="article:author" content="https://wellyington.github.io/">
+<meta property="article:section" content="100 Tage">
+<meta property="article:tag" content="Website für einen Tierarzt in Gibraltar">
+<meta property="article:tag" content="Webdesign für eine Tierarztpraxis">
+<meta property="article:tag" content="Tierarzt-Website mit 24-Stunden-Notdienst">
+<meta property="article:tag" content="Live-Öffnungszeiten auf einer Website">
+<meta property="article:tag" content="Tierarzt-Website mit zwei Praxen">
+<meta property="article:tag" content="Website für eine Hunde- und Katzenpension">
+<meta property="article:tag" content="mit dem Haustier von Gibraltar nach Großbritannien reisen">
+<meta property="article:tag" content="Herzschlaglinie mit Three.js">
+<meta property="article:tag" content="Webdesigner für Praxen in Gibraltar und an der Costa del Sol">
+<meta property="article:tag" content="Challenge 100 Tage 100 Websites">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Website für einen Tierarzt in Gibraltar mit 24-Stunden-Notdienst: Gibraltar Veterinary Clinic">
+<meta name="twitter:description" content="Eine individuell programmierte englische Startseite für die Gibraltar Veterinary Clinic: die Notfallnummer immer sichtbar, Live-Öffnungsstatus für Rosia und ...">
+<meta name="twitter:image" content="https://wellyington.github.io/images/journal/100-days-day-39/10-landscape.webp">
+<meta name="twitter:image:alt" content="Titelbild der Fallstudie zur Website der Gibraltar Veterinary Clinic: Design Challenge Day 39, Care for every pet, ein Computer mit der Packliste für die Katzenpension aus dem Journal und ein Smartphone mit dem korallenfarbenen Notfallband und geöffnetem petrolblauem Vollbildmenü.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://wellyington.github.io/journal/de/articles/eine-nummer-zu-jeder-stunde/#article",
+      "url": "https://wellyington.github.io/journal/de/articles/eine-nummer-zu-jeder-stunde/",
+      "mainEntityOfPage": "https://wellyington.github.io/journal/de/articles/eine-nummer-zu-jeder-stunde/",
+      "headline": "Website für einen Tierarzt in Gibraltar mit 24-Stunden-Notdienst: Gibraltar Veterinary Clinic",
+      "alternativeHeadline": "eine nummer, die man zu jeder stunde anrufen kann",
+      "description": "Eine individuell programmierte englische Startseite für die Gibraltar Veterinary Clinic: die Notfallnummer immer sichtbar, Live-Öffnungsstatus für Rosia und ...",
+      "inLanguage": "de",
+      "datePublished": "2027-01-01T11:00:00+01:00",
+      "dateModified": "2027-01-01T11:00:00+01:00",
+      "articleSection": "100 Tage",
+      "keywords": "Website für einen Tierarzt in Gibraltar, Webdesign für eine Tierarztpraxis, Tierarzt-Website mit 24-Stunden-Notdienst, Live-Öffnungszeiten auf einer Website, Tierarzt-Website mit zwei Praxen, Website für eine Hunde- und Katzenpension, mit dem Haustier von Gibraltar nach Großbritannien reisen, Herzschlaglinie mit Three.js, Webdesigner für Praxen in Gibraltar und an der Costa del Sol, Challenge 100 Tage 100 Websites",
+      "image": { "@type": "ImageObject", "url": "https://wellyington.github.io/images/journal/100-days-day-39/10-landscape.webp", "caption": "Titelbild der Fallstudie zur Website der Gibraltar Veterinary Clinic: Design Challenge Day 39, Care for every pet, ein Computer mit der Packliste für die Katzenpension aus dem Journal und ein Smartphone mit dem korallenfarbenen Notfallband und geöffnetem petrolblauem Vollbildmenü." },
+      "about": {
+        "@type": "VeterinaryCare",
+        "name": "Gibraltar Veterinary Clinic", "url": "https://www.gibvet.com/", "address": { "@type": "PostalAddress", "addressLocality": "Gibraltar", "addressCountry": "GI" }
+      },
+      "isPartOf": { "@type": "CreativeWorkSeries", "name": "100 Tage", "url": "https://wellyington.github.io/journal/de/" },
+      "author": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" },
+      "publisher": { "@type": "Person", "name": "Wellyington", "url": "https://wellyington.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Journal", "item": "https://wellyington.github.io/journal/de/" },
+        { "@type": "ListItem", "position": 2, "name": "eine nummer, die man zu jeder stunde anrufen kann", "item": "https://wellyington.github.io/journal/de/articles/eine-nummer-zu-jeder-stunde/" }
+      ]
+    }
+  ]
+}
+</script>
+
+
+</head>
+<body class="layout-article">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <div class="grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="bar" data-header>
+  <a href="/journal/de/" class="bar-cell bar-brand" aria-label="Wellyington Journal">
+    <span class="wordmark">Wellyington</span>
+    <span class="wordmark-dot" aria-hidden="true"></span>
+    <span class="bar-kicker">/ journal</span>
+  </a>
+
+  <div class="bar-cell bar-ticker">
+    <p class="sr-only">Ortszeiten und woran ich gerade arbeite.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" data-marquee><span class="tick tick--home">
+          <span>Estepona</span>
+          <span class="mono" data-clock="Europe/Madrid">--:--:--</span>
+          <span class="dim">CET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>London</span>
+          <span class="mono" data-clock="Europe/London">--:--:--</span>
+          <span class="dim">GMT</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>New York</span>
+          <span class="mono" data-clock="America/New_York">--:--:--</span>
+          <span class="dim">ET</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick">
+          <span>Dubai</span>
+          <span class="mono" data-clock="Asia/Dubai">--:--:--</span>
+          <span class="dim">GST</span>
+        </span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Schreibe gerade</span><span>Notizen über kleine Launches</span></span>
+        <span class="tick-sep">/</span><span class="tick"><span class="dim">Höre gerade</span><span>Wellyington — Studio-Entwürfe</span></span>
+        <span class="tick-sep">/</span></div>
+    </div>
+  </div>
+
+  <nav class="bar-cell lang-switch" aria-label="Sprache">
+    <a href="/journal/en/articles/a-number-to-call-at-any-hour/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/un-numero-a-cualquier-hora/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/um-numero-a-qualquer-hora/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/nomer-v-lyuboy-chas/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/eine-nummer-zu-jeder-stunde/" hreflang="de" lang="de" data-set-lang="de" aria-current="true" title="Deutsch">DE</a>
+  </nav>
+
+  <button type="button" class="bar-cell theme-toggle" data-theme-toggle aria-pressed="false"
+          aria-label="Zum dunklen Modus wechseln" data-label-dark="Zum dunklen Modus wechseln" data-label-light="Zum hellen Modus wechseln">
+    <span class="roll label"><span class="theme-word" data-light="Hell" data-dark="Dunkel"></span><span class="theme-word" data-light="Hell" data-dark="Dunkel" aria-hidden="true"></span></span>
+    <span class="theme-square" aria-hidden="true"><span></span></span>
+  </button><span class="progress" aria-hidden="true"><span data-progress></span></span></header>
+
+<button type="button" class="menu-btn" data-menu-btn aria-label="Menü öffnen" data-label-open="Menü öffnen" data-label-close="Menü schließen" aria-expanded="false" aria-controls="menu">
+  <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+</button>
+
+  <div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Navigation" aria-hidden="true" inert data-menu>
+  <div class="menu-grid">
+    <nav aria-label="Navigation">
+      <p class="label">Navigation</p>
+      <ul class="menu-links"><li>
+          <a href="/journal/de/" class="rollable">
+            <span class="roll"><span>journal.</span><span aria-hidden="true">journal.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/archive/" class="rollable">
+            <span class="roll"><span>archiv.</span><span aria-hidden="true">archiv.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/about/" class="rollable">
+            <span class="roll"><span>über mich.</span><span aria-hidden="true">über mich.</span></span>
+          </a>
+        </li><li>
+          <a href="https://wellyington.github.io/de/" target="_blank" rel="noopener" class="rollable">
+            <span class="roll"><span>hauptseite.</span><span aria-hidden="true">hauptseite.</span></span>
+          </a>
+        </li></ul>
+    </nav>
+
+    <div class="menu-latest">
+      <p class="label">Neueste Einträge</p><ol><li>
+          <a href="/journal/de/articles/eine-nummer-zu-jeder-stunde/" class="menu-entry">
+            <span class="mono dim">Nr. 043</span>
+            <span>eine nummer, die man zu jeder stunde anrufen kann<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/articles/sitzungen-ohne-uhr/" class="menu-entry">
+            <span class="mono dim">Nr. 042</span>
+            <span>sitzungen ohne uhr<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/articles/zuerst-die-zahlen/" class="menu-entry">
+            <span class="mono dim">Nr. 041</span>
+            <span>zuerst die zahlen<span class="dot">.</span></span>
+          </a>
+        </li><li>
+          <a href="/journal/de/articles/zwei-sprachen-eine-schule/" class="menu-entry">
+            <span class="mono dim">Nr. 040</span>
+            <span>zwei sprachen, eine schule<span class="dot">.</span></span>
+          </a>
+        </li></ol></div>
+  </div>
+
+  <div class="menu-foot">
+    <nav class="lang-switch lang-switch--menu" aria-label="Sprache"><a href="/journal/en/articles/a-number-to-call-at-any-hour/" hreflang="en" lang="en" data-set-lang="en" title="English">EN</a><a href="/journal/es/articles/un-numero-a-cualquier-hora/" hreflang="es" lang="es" data-set-lang="es" title="Español">ES</a><a href="/journal/pt/articles/um-numero-a-qualquer-hora/" hreflang="pt-BR" lang="pt-BR" data-set-lang="pt" title="Português">PT</a><a href="/journal/ru/articles/nomer-v-lyuboy-chas/" hreflang="ru" lang="ru" data-set-lang="ru" title="Русский">RU</a><a href="/journal/de/articles/eine-nummer-zu-jeder-stunde/" hreflang="de" lang="de" data-set-lang="de" aria-current="true" title="Deutsch">DE</a></nav>
+    <a class="label rollable" href="/journal/de/feed.xml"><span class="roll"><span>RSS-Feed →</span><span aria-hidden="true">RSS-Feed →</span></span></a>
+  </div>
+</div>
+
+
+  <main id="main" tabindex="-1">
+    <article class="entry">
+
+  <div class="rail entry-bar">
+    <a href="/journal/de/" class="entry-cell entry-back rollable"><span class="roll"><span>← journal</span><span aria-hidden="true">← journal</span></span></a>
+    <span class="entry-cell mono">Nr. 043</span>
+    <span class="entry-cell label">100 Tage</span>
+    <time class="entry-cell" datetime="2027-01-01T11:00:00+01:00">1. Januar 2027</time>
+    <span class="entry-cell">17 Min. Lesezeit</span>
+  </div>
+
+  <header class="rail entry-head">
+    <h1 class="entry-title">eine nummer, die man zu jeder stunde anrufen kann<span class="dot">.</span></h1><p class="entry-lede">Tag neununddreißig von hundert, und der erste von 2027: eine Startseite für die Gibraltar Veterinary Clinic, mit der Notfallnummer immer auf dem Bildschirm, einem Live-Status, der weiß, wie spät es in Gibraltar ist, einer Herzschlaglinie, den Januar-Grundlagen für neue Haustiere, Tierpension mit Tierarzt in der Nähe und den Reiseregeln für Großbritannien in der richtigen Reihenfolge.</p></header>
+
+  <div class="rail entry-cover">
+    <div class="cover cover--lg"><img src="https://wellyington.github.io/images/journal/100-days-day-39/10-landscape.webp" alt="Titelbild der Fallstudie zur Website der Gibraltar Veterinary Clinic: Design Challenge Day 39, Care for every pet, ein Computer mit der Packliste für die Katzenpension aus dem Journal und ein Smartphone mit dem korallenfarbenen Notfallband und geöffnetem petrolblauem Vollbildmenü." fetchpriority="high" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 043</span>
+</div>
+<p class="caption label">Tag neununddreißig. Eine Website für die Gibraltar Veterinary Clinic.</p></div>
+
+  <div class="rail entry-grid">
+    <aside class="entry-aside" aria-label="auf dieser seite.">
+      <div class="entry-aside-inner">
+        <nav class="toc" data-toc hidden>
+          <p class="label">auf dieser seite.</p>
+          <ol data-toc-list></ol>
+        </nav>
+        <div class="share">
+          <p class="label">teilen.</p>
+          <button type="button" class="share-btn rollable" data-copy-link data-copied="kopiert."><span class="roll"><span>Link kopieren</span><span aria-hidden="true">Link kopieren</span></span></button>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://x.com/intent/post?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fde%2Farticles%2Feine-nummer-zu-jeder-stunde%2F&text=eine+nummer%2C+die+man+zu+jeder+stunde+anrufen+kann"><span class="roll"><span>auf X posten</span><span aria-hidden="true">auf X posten</span></span></a>
+          <a class="share-btn rollable" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwellyington.github.io%2Fjournal%2Fde%2Farticles%2Feine-nummer-zu-jeder-stunde%2F"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="prose" data-prose>
+      <p>Am 1. Januar habe ich die neununddreißigste Notiz dieser Reihe veröffentlicht, die Challenge, die Ramiah Trask gestellt hat: hundert Tage, hundert Unternehmen, hundert Websites. Tag eins war ein Familienbauunternehmen in der Marina Alta. <a href="https://wellyington.github.io/journal/de/articles/die-website-vor-dem-ja/">Die Seite ist hier.</a> Tag zwei war ein Theater in Málaga. <a href="https://wellyington.github.io/journal/de/articles/platz-fuer-eine-ganze-saison/">Hier ist sie.</a> Tag drei war ein Familienrestaurant in Estepona. <a href="https://wellyington.github.io/journal/de/articles/ein-platz-an-der-langen-tafel/">Hier ist sie.</a> Tag vier war eine private Immobilienberatung in Málaga. <a href="https://wellyington.github.io/journal/de/articles/urteil-statt-masse/">Hier ist sie.</a> Tag fünf war ein Restaurant mit Degustationsmenüs in Motril. <a href="https://wellyington.github.io/journal/de/articles/so-sorgfaeltig-wie-die-kueche/">Hier ist sie.</a> Tag sechs war ein Hähnchengrill in Estepona. <a href="https://wellyington.github.io/journal/de/articles/vom-tresen-zum-bon/">Hier ist sie.</a> Tag sieben war ein familiengeführtes Hotel in Kavos auf Korfu. <a href="https://wellyington.github.io/journal/de/articles/derselbe-pool-bei-nacht/">Hier ist sie.</a> Tag acht war drei Häuser in der Altstadt von Málaga. <a href="https://wellyington.github.io/journal/de/articles/drei-haeuser-eine-haustuer/">Hier ist sie.</a> Tag neun war eine Modelagentur in Marbella und London. <a href="https://wellyington.github.io/journal/de/articles/lass-die-fotos-sprechen/">Hier ist sie.</a> Tag zehn war ein Pilates-Studio in Marbella. <a href="https://wellyington.github.io/journal/de/articles/qualitaet-vor-trends/">Hier ist sie.</a> Tag elf war eine virtuelle Assistentin in Leeds. <a href="https://wellyington.github.io/journal/de/articles/alles-an-seinem-platz/">Hier ist sie.</a> Tag zwölf war ein Beach Club in Estepona. <a href="https://wellyington.github.io/journal/de/articles/ein-ganzer-tag-am-meer/">Hier ist sie.</a> Tag dreizehn war eine Kreativagentur in Riad und Fudschaira. <a href="https://wellyington.github.io/journal/de/articles/eine-marke-in-bewegung/">Hier ist sie.</a> Tag vierzehn war ein Installateur für Klimaanlagen in Estepona. <a href="https://wellyington.github.io/journal/de/articles/die-luft-gestalten/">Hier ist sie.</a> Tag fünfzehn war ein DJ aus Málaga. <a href="https://wellyington.github.io/journal/de/articles/ordnung-im-mix/">Hier ist sie.</a> Tag sechzehn war eine Boutique für belgische Schokolade in Marbella. <a href="https://wellyington.github.io/journal/de/articles/nach-gewicht-von-hand/">Hier ist sie.</a> Tag siebzehn war eine Immobilienagentur in São José dos Pinhais, Brasilien. <a href="https://wellyington.github.io/journal/de/articles/die-richtige-adresse/">Hier ist sie.</a> Tag achtzehn war ein privater Chauffeurservice in Marbella. <a href="https://wellyington.github.io/journal/de/articles/ohne-eile-ankommen/">Hier ist sie.</a> Tag neunzehn war ein kleiner Laden für Western-Mode nach Maß. <a href="https://wellyington.github.io/journal/de/articles/ganz-schoen-wild/">Hier ist sie.</a> Tag zwanzig war eine Ferienvermietung zwischen Marbella und Estepona. <a href="https://wellyington.github.io/journal/de/articles/wie-zu-hause/">Hier ist sie.</a> Tag einundzwanzig war ein Unternehmen, das hohe Gebäude mit Drohnen reinigt. <a href="https://wellyington.github.io/journal/de/articles/ohne-geruest/">Hier ist sie.</a> Tag zweiundzwanzig war ein Solarinstallateur aus Fuengirola. <a href="https://wellyington.github.io/journal/de/articles/sonnenlicht-nach-mass/">Hier ist sie.</a> Tag dreiundzwanzig war ein Werkstattausrüster aus Australien. <a href="https://wellyington.github.io/journal/de/articles/werkstaetten-die-laufen/">Hier ist sie.</a> Tag vierundzwanzig war eine Baufirma in Jávea. <a href="https://wellyington.github.io/journal/de/articles/wir-bauen-ihre-vision/">Hier ist sie.</a> Tag fünfundzwanzig war ein Markenstudio auf Jersey. <a href="https://wellyington.github.io/journal/de/articles/marken-die-haften-bleiben/">Hier ist sie.</a> Tag sechsundzwanzig war ein Underground-Club in Málaga. <a href="https://wellyington.github.io/journal/de/articles/ein-dunkler-raum/">Hier ist sie.</a> Tag siebenundzwanzig war ein Autohaus in Lusaka. <a href="https://wellyington.github.io/journal/de/articles/sambia-in-bewegung/">Hier ist sie.</a> Tag achtundzwanzig war eine öffentliche Körperschaft, die ein denkmalgeschütztes Gebäude im Central District von Seattle restauriert. <a href="https://wellyington.github.io/journal/de/articles/gebaut-fuer-chancen/">Hier ist sie.</a> Tag neunundzwanzig war der Stadtrat der östlichsten Stadt Großbritanniens. <a href="https://wellyington.github.io/journal/de/articles/als-erste-im-licht/">Hier ist sie.</a> Tag dreißig war ein Café am Hafen von Estepona, bekannt für seinen hausgemachten Cheesecake. <a href="https://wellyington.github.io/journal/de/articles/rund-um-die-vitrine/">Hier ist sie.</a> Tag einunddreißig war eine Familienanwältin in Málaga, mit einem Knoten, der sich löst. <a href="https://wellyington.github.io/journal/de/articles/ruhige-zuversicht/">Hier ist sie.</a> Tag zweiunddreißig war eine Zahn- und Ästhetikklinik in Estepona, deren Name Licht bedeutet. <a href="https://wellyington.github.io/journal/de/articles/kalea-heisst-licht/">Hier ist sie.</a> Tag dreiunddreißig war ein Boutique-Hotel in der Altstadt von Estepona, bei dem man direkt beim Haus bucht. <a href="https://wellyington.github.io/journal/de/articles/direkt-beim-haus-buchen/">Hier ist sie.</a> Tag vierunddreißig war ein Kraftstudio in Málaga, in dem niemand allein hebt. <a href="https://wellyington.github.io/journal/de/articles/niemand-hebt-allein/">Hier ist sie.</a> Tag fünfunddreißig war ein Tennis-, Padel- und Pickleballclub in Forest Hills, zu dem man zum Spielen kommt und zum Essen bleibt. <a href="https://wellyington.github.io/journal/de/articles/zum-spielen-kommen-zum-essen-bleiben/">Hier ist sie.</a> Tag sechsunddreißig war eine Sprachschule im Zentrum von Estepona, mit einer Tür für jede Sprache. <a href="https://wellyington.github.io/journal/de/articles/zwei-sprachen-eine-schule/">Hier ist sie.</a> Tag siebenunddreißig war eine Fahrschule in Estepona und San Pedro, die ihre Bestehensquote an den Anfang stellt. <a href="https://wellyington.github.io/journal/de/articles/zuerst-die-zahlen/">Hier ist sie.</a> Tag achtunddreißig war eine Physiotherapiepraxis in Estepona mit Sitzungen ohne Uhr. <a href="https://wellyington.github.io/journal/de/articles/sitzungen-ohne-uhr/">Hier ist sie.</a></p>
+
+<p>Heute, am ersten Tag von 2027, überquert die Challenge die Grenze. Die Gibraltar Veterinary Clinic kümmert sich seit 1993 um die Tiere des Felsens, Gibraltars Tierarzt seit den alten RSPCA-Tagen, wie ich im Post schrieb. Sie hat zwei Praxen, eine im Victualling Yard an der Rosia Road und eine im ICC in Casemates, in Großbritannien ausgebildete Tierärzte und eine Notfallnummer, die jede Stunde abdeckt, in der die Praxen geschlossen sind. Ihre aktuelle Website ist <a href="https://www.gibvet.com/">gibvet.com</a>, und auf Instagram ist sie <a href="https://www.instagram.com/gibvetclinic/">@gibvetclinic</a>.</p>
+
+<p>Die Website ist hier: <a href="https://wellyington.github.io/challenge/day39/">Gibraltar Veterinary Clinic, Tag neununddreißig</a>. Sie ist ein Vorschlag für eine Startseite, auf Englisch.</p>
+
+<h2 id="wer-um-zwei-uhr-nachts-sucht">wer um zwei uhr nachts sucht</h2>
+
+<p>Als ich diesen Tag gepostet habe, schrieb ich einen Satz, der das ganze Design bestimmt hat: Wer um zwei Uhr nachts einen Tierarzt sucht, hat Angst.</p>
+
+<p>Denken Sie daran, wer tatsächlich „vet Gibraltar“ ins Handy tippt. Manche planen: ein neuer Welpe, ein Urlaub, ein Umzug nach Großbritannien. Aber viele stecken mitten in etwas. Der Hund hat etwas gefressen, was er nicht sollte. Die Katze kommt seit dem Nachmittag nicht unter dem Bett hervor. Das Kaninchen atmet seltsam. Es ist spät, die Praxis ist offensichtlich geschlossen, und das Einzige, was sie wissen müssen, ist, ob jemand ans Telefon geht.</p>
+
+<p>Fast jede Tierarzt-Website beantwortet diese Frage irgendwo. Im Footer, auf einer Kontaktseite, in einer Zeile über den Notdienst mitten auf der Seite. Für jemanden mit Angst, nachts, auf einem kleinen Bildschirm, ist „irgendwo“ zu weit weg.</p>
+
+<p>Der Auftrag war also eine einzige Regel, und alles andere ergab sich daraus: Die Seite antwortet in drei Sekunden. Ja, wir sind da. Rufen Sie diese Nummer an.</p>
+
+<p><img src="/images/journal/100-days-day-39/01-cover.webp" alt="Design Challenge Day 39: Gibraltar Veterinary Clinic, 24-hour vet care in Gibraltar since 1993. Ein Computer und ein Smartphone mit dem Hero bei Nacht: das korallenfarbene Notfallband, die Überschrift, eine Statuszeile, dass es in Gibraltar 00:39 Uhr ist, beide Praxen geschlossen sind und die Notfallnummer erreichbar ist, die Nummer +350 577 33000 oder 8977 vor Ort, zwei Buttons zum Anrufen von Rosia und ICC mit dem Hinweis geschlossen, ein Foto einer Tierärztin, die einen Hund umarmt, und eine Herzschlaglinie, mit einer Karte 24/7 über den Live-Öffnungsstatus." />
+<em>Tag neununddreißig: ein Tierarzt in Gibraltar.</em></p>
+
+<h2 id="die-nummer-ist-immer-da">die nummer ist immer da</h2>
+
+<p>Das Erste auf der Seite, über dem Logo, über dem Menü, über allem, ist ein korallenfarbenes Band: emergency? 24-hour cover, call +350 577 33000. Notfall? Rund um die Uhr erreichbar, rufen Sie +350 577 33000 an. Es ist auf jedem Bildschirm da. Es bleibt oben, während Sie die Seite hinunterscrollen. Es bleibt auch, wenn das Menü auf dem Smartphone offen ist. Ein Tippen darauf ruft an. Es gibt keinen Moment, an keiner Stelle der Website, an dem die Notfallnummer mehr als einen Fingertipp entfernt ist.</p>
+
+<p>Darunter das Logo und dann der Hero auf tiefem Petrolblau. Die Überschrift in einer warmen, runden Serifenschrift: 24-hour vet care in Gibraltar since 1993. Tierärztliche Versorgung rund um die Uhr in Gibraltar seit 1993. Ein Satz: Gibraltars Tierarztpraxis, zwei Standorte, in Großbritannien ausgebildete Tierärzte und eine Nummer, die man zu jeder Stunde anrufen kann.</p>
+
+<p>Und dann die Zeile, auf die ich hier am stolzesten bin. Die Seite weiß, wie spät es in Gibraltar ist, egal welche Zeitzone Ihr Handy eingestellt hat, und sagt Ihnen, was das gerade bedeutet. Tagsüber könnte sie sagen: Es ist 11:10 Uhr in Gibraltar, beide Praxen sind geöffnet. Später: Unsere Praxis in Rosia ist bis 19:00 Uhr geöffnet. Und nachts: Es ist 00:39 Uhr in Gibraltar. Beide Praxen sind geschlossen. Die Notfallnummer ist erreichbar.</p>
+
+<p>Darunter noch einmal die Notfallnummer, groß, mit der kurzen Alternative daneben: 8977, wenn Sie aus Gibraltar selbst anrufen. Dann zwei Buttons, einer pro Praxis, jeder mit seiner Nummer und einem Live-Hinweis: geöffnet bis 13:00 Uhr oder gerade geschlossen.</p>
+
+<p>Nachts ändert der Hero ein wenig sein Gewicht. Die Statuszeile wird fett. Die Notfallnummer wird größer. Auf einem kleinen Smartphone-Bildschirm tritt der Einleitungssatz zur Seite, damit die Nummer weiter nach oben rückt. Nichts blinkt und nichts wird rot, denn wer Angst hat, braucht keinen Alarm. Er braucht die Antwort, und die Antwort ist einfach lauter zu der Stunde, in der er sie am dringendsten braucht.</p>
+
+<p>Das alles beruht auf den echten Öffnungszeiten der Praxen und wird alle zwanzig Sekunden neu geprüft. Lädt das Skript gar nicht, zeigt die Seite trotzdem die Öffnungszeiten beider Praxen und die Notfallnummer als einfachen Text. Der Live-Status ist eine Hilfe, keine Abhängigkeit.</p>
+
+<h2 id="ein-herzschlag">ein herzschlag</h2>
+
+<p>Unter dem Foto im Hero, einer Tierärztin in grüner Praxiskleidung und einem Hund, der sich vorbeugt, um ihr den Hals zu lecken, ist das einzige Bewegte auf der Seite: eine Herzschlaglinie.</p>
+
+<p>Es ist eine dünne, hellblaue Linie über die ganze Bildschirmbreite, auf der sich die Form eines echten Herzschlags wiederholt: die kleine erste Erhebung, die scharfe Spitze, die Senke, die sanfte Welle danach. Ein hellerer Punkt wandert ohne Eile von links nach rechts darüber und zieht eine verblassende Spur hinter sich her, wie die Kurve auf einem Monitor am Behandlungstisch.</p>
+
+<p>Sie ist mit Three.js gebaut, aus ein paar einfachen Kurven gezeichnet, und bewusst ruhig. Sie lädt zuletzt, wenn alles andere auf der Seite fertig ist, und verzögert die Notfallnummer also nie. Sie pausiert, wenn sie aus dem Bildschirm verschwindet oder der Tab verborgen ist. Wenn das Gerät weniger Bewegung wünscht oder das Handy im Datensparmodus ist, lädt sie gar nicht, und eine stille Version derselben Linie bleibt an ihrem Platz.</p>
+
+<p>Ein Herzschlag passt zur Startseite eines Tierarztes, finde ich, weil er das Einzige sagt, was Menschen um zwei Uhr nachts hören wollen, ohne es in Worte zu fassen: Jemand passt auf.</p>
+
+<p><img src="/images/journal/100-days-day-39/02-menu.webp" alt="Das mobile Menü: das korallenfarbene Notfallband noch oben, das Logo und ein Close-Button, und sechs Links in großer Serifenschrift, New pet, Services, Boarding, Pet travel, Journal und Contact, mit einer Karte 6 über die Links und einer Karte 24h darüber, dass das Notfallband auch bei geöffnetem Menü oben bleibt." />
+<em>Sechs Links, und das Notfallband geht nie weg.</em></p>
+
+<p>Unter dem Hero vier kurze Zeilen: seit 1993 für Gibraltars Haustiere da. Rund um die Uhr erreichbar, Tag und Nacht gibt es eine Nummer zum Anrufen. Zwei Praxen, Rosia Bay und Casemates. In Großbritannien ausgebildete Tierärzte, eine Versorgung wie in jeder Praxis im Vereinigten Königreich. Auf einem britischen Territorium hat diese letzte Zeile Gewicht: Sie sagt den Menschen, dass ihr Tier so behandelt wird, wie es zu Hause behandelt würde.</p>
+
+<h2 id="ein-neues-haustier-zu-weihnachten">ein neues haustier zu weihnachten?</h2>
+
+<p>Der nächste Abschnitt ist zartrosa, und er ist für genau diese Woche geschrieben. New pet this Christmas? Ein neues Haustier zu Weihnachten? Der Januar ist der Monat, um die Grundlagen zu erledigen. Eine erste Untersuchung sagt Ihnen, wie es Ihrem Welpen, Kätzchen oder Kaninchen geht, und gibt Ihnen jemanden, den Sie alles andere fragen können.</p>
+
+<p>Daneben ein Foto von einem Kaninchen, einem Welpen, einem Meerschweinchen und einem Kätzchen, die nebeneinander sitzen und sehr zufrieden mit sich aussehen.</p>
+
+<p>Dann drei nummerierte Schritte. Einen ersten Termin buchen: Rufen Sie eine der beiden Praxen an, man untersucht Ihr Tier und beantwortet die Fragen, die Sie gesammelt haben, und bringen Sie die Unterlagen mit, die mit dem Tier kamen. Impfen und chippen: Man erklärt, welche Impfungen Ihr Tier wann braucht, und setzt einen Mikrochip, damit es identifiziert werden kann, falls es einmal verloren geht. Und gesund aufwachsen mit uns: Man spricht mit Ihnen über die Kastration und den richtigen Zeitpunkt dafür und bleibt bei den folgenden Untersuchungen an Ihrer Seite.</p>
+
+<p>„Die Fragen, die Sie gesammelt haben“ ist die Formulierung, die ich in diesem Abschnitt am meisten mag. Wer in der letzten Woche ein neues Tier nach Hause gebracht hat, hat eine Liste davon, halb im Kopf aufgeschrieben. Die Seite sagt ihm, dass es jemanden gibt, dessen Aufgabe es ist, sie zu beantworten.</p>
+
+<p><img src="/images/journal/100-days-day-39/03-new-pet.webp" alt="Ein neues Haustier zu Weihnachten auf einem Smartphone und einem Computer, auf Zartrosa: die Überschrift, der Satz über den Januar als Monat für die Grundlagen, ein Foto von Kaninchen, Welpe, Meerschweinchen und Kätzchen, und drei nummerierte Schritte, ersten Termin buchen, impfen und chippen, und gesund aufwachsen mit uns, mit einer Karte 1–2–3 über einen einfachen ersten Plan." />
+<em>Drei Schritte für einen neuen Welpen, ein Kätzchen oder Kaninchen.</em></p>
+
+<h2 id="fast-alles-unter-einem-dach">fast alles unter einem dach</h2>
+
+<p>Der Leistungsabschnitt steht auf warmem Weiß, und seine Überschrift ist ein Versprechen: Fast alles, was Ihr Tier braucht, gibt es unter unserem eigenen Dach. Früher wissen heißt früher behandeln, deshalb sind OP-Saal, Bildgebung und Labor im Haus.</p>
+
+<p>Darunter ein breites Foto von behandschuhten Händen mit chirurgischen Instrumenten vor grüner OP-Kleidung, und dann vier Leistungen, jede in ein, zwei Sätzen.</p>
+
+<p>Sprechstunde und Chirurgie: vom kurzen Blick auf ein Humpeln bis zur geplanten Operation, mit einem voll ausgestatteten OP-Saal, der alles abdeckt, von Augeneingriffen bis zu anspruchsvoller orthopädischer Chirurgie. Diagnostik: Röntgen, Ultraschall und Endoskopie, um ohne Raten ins Innere zu schauen, Laboranalysen im Haus und Labore in Großbritannien und Spanien für Proben, die einen Spezialisten brauchen. Zahnheilkunde: Zahnsteinentfernung, Politur und Extraktionen, mit einem Satz, den jeder Tierhalter lesen sollte: Mundgeruch, Sabbern oder Futter, das aus dem Maul fällt, sind gute Gründe, die Zähne anschauen zu lassen. Und Impfungen und Chippen, die Routinebesuche, die Ihr Tier schützen und helfen, es nach Hause zu bringen, wenn es verloren geht, mit Kastrationen ebenfalls vor Ort.</p>
+
+<p>Auf einer kleinen Halbinsel ist „unter unserem eigenen Dach“ kein Werbesatz. Es bedeutet, dass ein Ultraschall oder ein normales Blutbild im selben Besuch möglich ist und nur die Proben reisen müssen, die einen Spezialisten brauchen.</p>
+
+<p><img src="/images/journal/100-days-day-39/04-services.webp" alt="Leistungen auf zwei Computern und einem Smartphone: die Überschrift Most of what your pet needs is under our own roof, ein Foto von behandschuhten Händen mit chirurgischen Instrumenten, ein Foto eines Hundes, der mit dem Stethoskop untersucht wird, und die Leistungen Sprechstunde und Chirurgie, Diagnostik und Zahnheilkunde, mit einer Karte über Impfungen und Chippen." />
+<em>OP-Saal, Bildgebung und Labor im selben Gebäude.</em></p>
+
+<h2 id="sie-verreisen-ihr-tier-kann-bei-uns-bleiben">sie verreisen? ihr tier kann bei uns bleiben</h2>
+
+<p>Dann die Tierpension, mit einem Foto, dem ich nicht widerstehen konnte: vier Hunde, die über eine Steinmauer vor blauem Himmel schauen. Going away? They can stay with us. Sie verreisen? Ihr Tier kann bei uns bleiben. Eine Pension mit einem Tierarzt in der Nähe, falls Ihr Tier krank wird, während Sie weg sind.</p>
+
+<p>Vier kurze Karten. Hunde: Zwinger für Hunde jeder Größe und zwei große Ausläufe zum Beine vertreten. Katzen: eine Katzenpension mit Blick auf die Bucht und Platz für Katzen jeder Größe. Kleintiere: Meerschweinchen, Kaninchen und Vögel sind willkommen, mit eigenem Stall oder Käfig und eigenem Futter. Und ältere und medikamentenpflichtige Tiere: Klinikbedingungen für ältere Tiere und für jedes Tier, das während Ihrer Abwesenheit Medikamente braucht.</p>
+
+<p>Diese letzte Karte unterscheidet diese Pension von jeder anderen. Am schwersten zurückzulassen ist das alte Tier, oder das, das zweimal am Tag Tabletten bekommt. Zu wissen, dass ein Tierarzt im Haus ist, ist das, was es überhaupt erst möglich macht, in den Urlaub zu fahren.</p>
+
+<p>Und am Ende eine praktische Zeile mit einem Button: Die Feiertage sind früh ausgebucht, also reservieren Sie rechtzeitig. Zum Reservieren anrufen: +350 200 77334.</p>
+
+<p><img src="/images/journal/100-days-day-39/05-boarding.webp" alt="Die Tierpension auf einem Computer und einem Smartphone: vier Karten für Hunde, Katzen, Kleintiere und ältere oder medikamentenpflichtige Tiere, eine Zeile, dass die Feiertage früh ausgebucht sind, und ein Button Call to reserve, und auf dem Smartphone ein Foto von vier Hunden, die über eine Steinmauer vor blauem Himmel schauen, mit einer Karte Dogs &amp; cats über Platz für jedes Tier." />
+<em>Zwinger, Hundeausläufe und eine Katzenpension mit Blick auf die Bucht.</em></p>
+
+<h2 id="mit-dem-haustier-nach-großbritannien">mit dem haustier nach großbritannien</h2>
+
+<p>Der Reiseabschnitt hat mich am längsten beschäftigt, weil hier ein Fehler Monate kostet. Taking your pet to the UK, für Hunde, Katzen und Frettchen. Und der Satz, der erklärt, warum es den Abschnitt gibt: Die Reihenfolge zählt, und ein zu früh erledigter Schritt muss womöglich wiederholt werden.</p>
+
+<p>Vier nummerierte Schritte, verbunden durch eine Linie wie eine Route auf einer Karte. Mikrochip: immer zuerst, denn der Chip muss vor der Tollwutimpfung gesetzt sein, damit die Impfung zählt. Tollwutimpfung: mindestens 21 Tage zwischen Impfung und Ankunft in Großbritannien einplanen. Bluttest, wenn Ihre Route einen verlangt: Tiere aus nicht gelisteten Ländern brauchen einen Tollwut-Antikörpertest und danach drei Monate Wartezeit, und Gibraltar steht auf der britischen Liste, also fragen Sie die Praxis, ob das für Sie gilt. Und die Reise: mit den richtigen Dokumenten, auf einer zugelassenen Route, und Hunde brauchen unter Umständen kurz vor der Reise noch eine Bandwurmbehandlung.</p>
+
+<p>Unter den Schritten: Fangen Sie Monate vorher an und sprechen Sie mit uns, bevor Sie buchen. Und ein Link zu den aktuellen Hinweisen auf GOV.UK, mit dem Hinweis, dass sich Regeln ändern. Die Website eines Tierarztes sollte nicht so tun, als wäre sie die der Regierung, und sie ist glaubwürdiger, wenn sie das sagt.</p>
+
+<p><img src="/images/journal/100-days-day-39/06-travel.webp" alt="Mit dem Haustier nach Großbritannien auf einem Computer und einem Smartphone: die Überschrift, der Satz, dass die Reihenfolge zählt, und vier nummerierte Schritte, durch eine Linie verbunden, Mikrochip, Tollwutimpfung, Bluttest wenn die Route einen verlangt, und Reise, mit einer Karte 21 days über die Wartezeit nach der Tollwutimpfung." />
+<em>Vier Schritte, in der einzigen Reihenfolge, die funktioniert.</em></p>
+
+<h2 id="das-journal">das journal</h2>
+
+<p>Das Journal hat zum Start drei Artikel, und sie öffnen sich direkt auf der Seite, einer nach dem anderen, statt Sie woandershin zu schicken. Öffnen Sie einen, schließt sich der andere, und die Seite gleitet zum Anfang des gewählten.</p>
+
+<p>Gerade einen Welpen in Gibraltar bekommen? Ihre Checkliste für den ersten Monat. Der erste Monat besteht vor allem aus Schlaf, Mahlzeiten und Pfützen, heißt es, und ein paar Dinge lohnen sich früh richtig zu machen: beim Futter bleiben, das der Welpe kennt, ihm einen ruhigen Schlafplatz geben und einen ersten Termin buchen. Bei diesem Termin nach den Impfungen fragen und danach, wann man gefahrlos dort spazieren kann, wo andere Hunde waren, nach dem Mikrochip und nach Würmern, Flöhen und Zecken. Bis zum Monatsende den Welpen daran gewöhnen, dass man Pfoten, Ohren und Maul anfasst, kurze Zeiten allein üben und über die Kastration sprechen. Und, klar markiert, wann man nicht auf den Termin warten sollte.</p>
+
+<p>Ihre Katze in der Pension: was Sie einpacken, was wir stellen. Katzen merken, wenn ein Ort falsch riecht, also besteht gutes Packen vor allem darin, ein wenig Zuhause mitzubringen: eine Decke, die nach Zuhause riecht, ungewaschen; Medikamente in der Originalverpackung mit aufgeschriebener Dosis und Uhrzeit; den Impfpass; und einen zweiten Kontakt, der Entscheidungen treffen kann. Mit einem Tipp, auf den ich selbst nie gekommen wäre: Stellen Sie die Transportbox ein paar Tage vor der Reise mit offener Tür zu Hause hin, denn eine Katze, die darin geschlafen hat, lässt sich leichter wieder hineinlocken.</p>
+
+<p>Mit dem Hund nach Großbritannien ziehen: der Zeitplan, den Ihnen niemand verrät. Die meisten buchen zuerst das Umzugsunternehmen und rufen dann den Tierarzt an, heißt es. Machen Sie es umgekehrt, denn manche Wartezeiten lassen sich nicht verkürzen. Dann ein Zeitplan von mehreren Monaten vorher bis zur letzten Woche, mit jeder Wartezeit erklärt, dem Zeitfenster für die Bandwurmbehandlung und jedem Dokument, das ein letztes Mal mit der Chipnummer abgeglichen wird.</p>
+
+<p><img src="/images/journal/100-days-day-39/07-journal.webp" alt="Das Journal auf einem Smartphone und einem Computer: zwei Artikelkarten mit Fotos eines lockigen Welpen und einer roten Katze, Just got a puppy in Gibraltar und Boarding your cat, und auf dem Smartphone der Artikel Moving to the UK with your dog, auf der Seite aufgeklappt, mit einem Foto von zwei Jungen mit einem goldenen Hund und dem ersten Teil des Zeitplans, mit einer Karte 3 über die Artikel." />
+<em>Drei Artikel, die sich auf der Seite öffnen, einer nach dem anderen.</em></p>
+
+<h2 id="fragen-die-uns-oft-gestellt-werden">fragen, die uns oft gestellt werden</h2>
+
+<p>Dann fünf Fragen, und die erste ist die, auf der die ganze Seite aufbaut, deshalb ist sie schon offen, wenn Sie ankommen. Was tue ich bei einem Notfall in der Nacht? Rufen Sie +350 577 33000 an, oder 8977 in Gibraltar. Der Dienst läuft rund um die Uhr außerhalb der Öffnungszeiten. Kein Tier ist zu groß oder zu klein.</p>
+
+<p>Dieser letzte Satz ist viel wert. Wer um Mitternacht eine kranke Schildkröte oder einen Hamster hat, fragt sich, ob das „ernst genug“ für einen Anruf ist. Die Seite sagt ihm, dass er sich das nicht fragen muss.</p>
+
+<p>Zu welcher Praxis soll ich gehen? Rosia hat volle Öffnungszeiten, Montag bis Freitag 08:30 bis 19:00 Uhr und Samstag 09:00 bis 13:00 Uhr, und das ICC in Casemates ist praktisch, wenn Sie morgens in der Stadt sind, Montag bis Samstag 10:00 bis 13:00 Uhr. Nehmen Sie ältere oder medikamentenpflichtige Tiere in Pension? Ja, mit Klinikbedingungen, und sagen Sie beim Anruf, was sie bekommen. Wie früh sollte ich mit den Reiseunterlagen anfangen? Monate, nicht Wochen vorher. Und wie buche ich? Rufen Sie eine der beiden Praxen an, beide Nummern sind verlinkt.</p>
+
+<p><img src="/images/journal/100-days-day-39/08-faq.webp" alt="Fragen, die uns oft gestellt werden, auf einem Computer und einem Smartphone: fünf aufgeklappte Fragen, was bei einem nächtlichen Notfall zu tun ist, zu welcher Praxis man gehen soll, ob ältere oder medikamentenpflichtige Tiere aufgenommen werden, wie früh man mit den Reiseunterlagen anfangen sollte und wie man bucht, mit einer Karte 5, dass die Notfallfrage standardmäßig offen ist." />
+<em>Die Frage für die Nacht, offen, bevor Sie sie stellen.</em></p>
+
+<h2 id="finden-sie-uns-oder-rufen-sie-an">finden sie uns, oder rufen sie an</h2>
+
+<p>Der Kontaktabschnitt ist wieder petrolblau. Find us, or call. Finden Sie uns, oder rufen Sie an. Drei Spalten. Rosia: die Nummer, groß, die Adresse im Victualling Yard an der Rosia Road, die Öffnungszeiten und ein Link, um sie in Google Maps zu öffnen. ICC Casemates: dasselbe für Unit F5H im ICC. Und nicht dringend?: Für alles, was warten kann, schreiben Sie uns, mit der E-Mail-Adresse und dem Instagram-Konto.</p>
+
+<p>Darunter eine letzte Zeile, die die ganze Seite zusammenhält: An Feiertagen können sich die Zeiten ändern, und die Notfallnummer deckt die Stunden ab, in denen die Praxen geschlossen sind. Dann der Footer, in dem sich die Jahreszahl selbst aktualisiert, sodass dort heute Morgen schon 2027 steht, und website by Wellyington.</p>
+
+<p><img src="/images/journal/100-days-day-39/09-contact.webp" alt="Finden Sie uns, oder rufen Sie an, auf einem Computer und einem Smartphone, auf Petrolblau: die Praxis Rosia mit Nummer, Adresse im Victualling Yard, Öffnungszeiten und Kartenlink, ICC Casemates mit Nummer, Unit, Öffnungszeiten und Kartenlink, eine Spalte Not urgent mit E-Mail und Instagram, ein Hinweis zu Feiertagen und zur Notfallnummer und der Footer, mit einer Karte 2 über die zwei Praxen." />
+<em>Zwei Praxen, und eine Spalte für alles, was warten kann.</em></p>
+
+<h2 id="die-details">die details</h2>
+
+<p>Die Farben sind bewusst ruhig: ein tiefes Petrolblau, ein helleres Türkis, warmes Creme, ein zartes Rosa für den Abschnitt über neue Haustiere und ein Koralle, das für das Notfallband verwendet wird und für fast nichts sonst, damit das Auge in der ersten Sekunde lernt, dass Koralle „dringend“ bedeutet. Die Überschriften sind in Young Serif gesetzt, rund und freundlich. Der Text in Atkinson Hyperlegible, einer Schrift, die so leicht lesbar wie möglich entworfen wurde, was mir richtig schien für eine Seite, die manche mit zitternden Händen lesen werden. Beide Schriften werden von der Website selbst ausgeliefert.</p>
+
+<p>Text und Fotos steigen beim Scrollen sanft an ihren Platz, mit einer festen Ausnahme, die im Code steht: Die Notfallnummer, der Öffnungsstatus und die Anruf-Buttons werden nie animiert. Sie sind vom ersten Moment an einfach da. Das Scrollen mit dem Mausrad ist leicht geglättet; das Scrollen per Touch bleibt genau so, wie das Smartphone es macht. Auf dem Smartphone bedeckt das Menü den Bildschirm, schließt sich mit Escape und lässt das Notfallband darüber stehen. Wenn das Gerät weniger Bewegung wünscht, entfällt jede Bewegung.</p>
+
+<p>Im Dezember habe ich in einem langen Scherz mit dem Titel <a href="https://wellyington.github.io/journal/de/articles/jede-website-beginnt-mit-einem-wuerfel/">jede Website beginnt mit einem Würfel</a> geschrieben, dass 3D auf einer Website immer eine Aufgabe haben sollte. Die Aufgabe hier ist ein Herzschlag: klein, ruhig und das Letzte, was lädt.</p>
+
+<h2 id="was-die-website-ist-und-was-als-nächstes-kommt">was die website ist und was als nächstes kommt</h2>
+
+<p>Die Geschichte, die Praxen, die Adressen, die Öffnungszeiten, die Telefonnummern, die Notfallnummer, die Leistungen, die Tierpension, die E-Mail und das Instagram-Konto gehören der Praxis. Die Reiseschritte verweisen für die geltenden Regeln auf GOV.UK. Ich habe keinen Preis, keine Bewertung, keine Sterne, keine Patientenzahl und kein Heilversprechen hinzugefügt.</p>
+
+<p>Ich habe keine Zahlen zu Besuchen, Anrufen oder Terminen, und ich werde keine erfinden. Das ist ein Vorschlag für eine Startseite, nicht die offizielle Website der Praxis. Um sie fertigzustellen, wären die nächsten Schritte: jede Zeile, jede Öffnungszeit und jede Nummer mit der Praxis abstimmen, einschließlich der Feiertagszeiten; die Fotos durch solche aus der Praxis ersetzen, mit den eigenen Tierärzten, dem OP-Saal und der Katzenpension; die Reiseschritte und das Journal mit den Tierärzten durchgehen; eine Datenschutzerklärung und einen Cookie-Hinweis ergänzen; Leistungen, Tierpension und Reisen eigene Seiten geben; und sie auf die eigene Domain der Praxis bringen. Wenn Sie eine Praxis führen und sich fragen, warum Ihre Website nicht die Kunden bringt, die sie bringen sollte, habe ich vor einiger Zeit <a href="https://wellyington.github.io/journal/de/articles/warum-ihre-website-keine-kunden-bringt/">zehn Gründe</a> aufgeschrieben, und die meisten gelten auch für Tierärzte.</p>
+
+<h2 id="neununddreißig-geschafft">neununddreißig geschafft</h2>
+
+<p>Als ich diesen Tag gepostet habe, schrieb ich: keine Vorlage, ein Unternehmen, ein Tag, richtig neu gebaut. Diese hier begann mit einem einzigen verängstigten Menschen um zwei Uhr nachts, und jede Entscheidung danach ergab sich aus ihm: das korallenfarbene Band, das nie verschwindet, die Statuszeile, die weiß, wie spät es in Gibraltar ist, die Nummer, die nachts lauter wird, und die Animationen, die die Nummer nie berühren dürfen.</p>
+
+<p>Das ist die erste Notiz von 2027. Ich bin Webdesigner in Estepona an der Costa del Sol, weniger als eine Stunde die Küste hinauf vom Felsen, und gestalte und baue Websites für Unternehmen in Spanien, Gibraltar und darüber hinaus. Wenn das nach Ihrem Unternehmen klingt, schreiben Sie mir über <a href="https://wellyington.github.io/de/">die Hauptseite</a>. Sagen Sie mir, was Sie tun und wo, und ich antworte in klarer Sprache. Die Website ist <a href="https://wellyington.github.io/challenge/day39/">hier</a>, die aktuelle Website der Praxis <a href="https://www.gibvet.com/">hier</a> und ihr Instagram <a href="https://www.instagram.com/gibvetclinic/">hier</a>. Neununddreißig geschafft, noch einundsechzig. Tag vierzig: Wer sollte es sein?</p>
+
+      <p class="fin" aria-label="Ende des Eintrags">ende.</p>
+    </div>
+  </div><div class="rail entry-tags">
+    <span class="label">abgelegt unter</span>
+    <ul class="chips"><li>100 Tage</li><li>Fallstudie</li><li>Tierarztpraxis</li><li>Gibraltar</li><li>Webdesign</li><li>Three.js</li></ul>
+  </div><nav class="rail pager" aria-label="weitere einträge."><a class="pager-cell rollable" href="/journal/de/articles/sitzungen-ohne-uhr/">
+      <span class="label">← vorheriger</span>
+      <span class="pager-title">sitzungen ohne uhr<span class="dot">.</span></span>
+    </a><span class="pager-cell pager-cell--next pager-cell--empty"><span class="label">der neueste eintrag.</span></span></nav>
+</article><section class="section section--last" aria-labelledby="more-title">
+  <div class="rail section-head">
+    <span class="label">Weiterlesen</span>
+    <h2 id="more-title" class="h-section">weitere einträge.</h2>
+  </div>
+  <div class="rail">
+    <ul class="cards"><li class="card"><a href="/journal/de/articles/sitzungen-ohne-uhr/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-38/10-landscape.webp" alt="Titelbild der Fallstudie zur Website von Héctor Amigo Fisioterapia: Design Challenge Day 38, Héctor Amigo Fisioterapia Estepona, ein Computer mit fünf Fachbereichen in fünf Farbspalten, von Traumatológica bis Osteopatía, und ein Smartphone mit Preisen und Paketen und einem orangefarbenen Anruf-Button." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 042</span>
+</div>
+<span class="label">100 Tage · 31.12.26</span><span class="card-title">sitzungen ohne uhr<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/de/articles/zuerst-die-zahlen/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-37/10-landscape.webp" alt="Titelbild der Fallstudie zur Website der Autoescuela Valenciana: Design Challenge Day 37, See you on the road, ein Computer mit dem roten Journalabschnitt und drei Artikeln, die mit Verkehrszeichen markiert sind, 30, 17 und einem L, und ein Smartphone mit geöffnetem rotem Vollbildmenü." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 041</span>
+</div>
+<span class="label">100 Tage · 30.12.26</span><span class="card-title">zuerst die zahlen<span class="dot">.</span></span></a></li><li class="card"><a href="/journal/de/articles/zwei-sprachen-eine-schule/"><div class="cover cover--sm"><img src="https://wellyington.github.io/images/journal/100-days-day-36/10-landscape.webp" alt="Titelbild der Fallstudie zur Website der Estepona Language School: Design Challenge Day 36, Two languages, One school, ein Computer mit einem marineblauen Hero, einem Foto von Studierenden im Gespräch in einem Klassenzimmer und zwei verwobenen Fäden in Himmelblau und Gelb, und ein Smartphone mit geöffnetem marineblauem Vollbildmenü." loading="lazy" decoding="async"><span class="cover-tag"><span class="pulse" aria-hidden="true"></span>Nr. 040</span>
+</div>
+<span class="label">100 Tage · 28.12.26</span><span class="card-title">zwei sprachen, eine schule<span class="dot">.</span></span></a></li></ul>
+  </div>
+</section>
+  </main>
+
+  <footer class="foot"><div class="foot-banner">
+    <img src="/images/footer-city.webp" alt="" loading="lazy" decoding="async">
+    <p class="label">Unabhängig aus Überzeugung · Öffentlich geschrieben</p>
+  </div><nav class="foot-nav" aria-label="Footer"><a href="/journal/de/" class="rollable"><span class="roll"><span>journal</span><span aria-hidden="true">journal</span></span>
+    </a><a href="/journal/de/archive/" class="rollable"><span class="roll"><span>archiv</span><span aria-hidden="true">archiv</span></span>
+    </a><a href="/journal/de/about/" class="rollable"><span class="roll"><span>über mich</span><span aria-hidden="true">über mich</span></span>
+    </a><a href="https://wellyington.github.io/de/" target="_blank" rel="noopener" class="rollable"><span class="roll"><span>hauptseite</span><span aria-hidden="true">hauptseite</span></span>
+    </a></nav>
+
+  <div class="rail rail--light">
+    <div class="foot-cols">
+      <div class="foot-col">
+        <p class="label">anderswo</p>
+        <ul class="foot-social"><li><a href="https://x.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>X</span><span aria-hidden="true">X</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://instagram.com/wellyington" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>Instagram</span><span aria-hidden="true">Instagram</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="https://www.linkedin.com/in/wellyington/" target="_blank" rel="noopener me" class="rollable"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span><span class="arrow" aria-hidden="true">→</span></a></li><li><a href="/journal/de/feed.xml" class="rollable"><span class="roll"><span>RSS</span><span aria-hidden="true">RSS</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-col--right">
+        <p class="label">schreiben Sie mir</p>
+        <a class="foot-mail" href="mailto:welly.almeida@gmail.com">welly.almeida@gmail.com</a>
+        <p class="foot-small">Ich lese alle Antworten. Jede einzelne.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="wordmark-xl" aria-hidden="true">Wellyington</p><nav class="foot-legal" aria-label="Rechtliches">
+    <a href="/de/datenschutz/">Datenschutz</a>
+    <a href="/de/cookies/">Cookies</a>
+    <a href="/de/impressum/">Impressum</a>
+    <a href="#" data-cookie-settings>Cookie-Einstellungen</a>
+  </nav>
+
+  <div class="foot-colophon">
+    <span>© 2027 Wellyington</span>
+    <span>Gesetzt in Space Grotesk · Gebaut mit Jekyll</span>
+    <a href="https://wellyington.github.io/" target="_blank" rel="noopener">Website by Wellyington</a>
+  </div>
+</footer>
+
+
+  <div class="hover-peek" aria-hidden="true" data-peek><img alt=""></div>
+  <script src="/journal/assets/js/journal.js" defer></script>
+</body>
+</html>
